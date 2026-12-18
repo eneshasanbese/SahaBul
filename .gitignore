@@ -1,0 +1,10 @@
+proje.md
+plan.md
+ai_studio_code.txt
+
+# Wiki'nin ham kaynakları depoya girmez: oturum kayıtları araç çıktılarını şifresiz içerir
+# (bkz. wiki/AGENTS.md). Depoya yalnız süzülmüş wiki sayfaları girer.
+/wiki/raw/**
+!/wiki/raw/**/
+!/wiki/raw/**/.gitkeep
+/wiki/.obsidian
