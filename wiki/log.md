@@ -1,0 +1,22 @@
+# SahaBul Wiki — İşlem Kaydı
+
+Yalnız sona eklenir; eski kayıtlar düzenlenmez.
+
+## [2026-12-18] setup | Wiki kuruldu
+- Klasörler, kurallar (`wiki/AGENTS.md`) ve `wiki-ingest`, `wiki-query`, `wiki-lint` skill'leri eklendi.
+- Henüz işlenmiş oturum yok.
+
+## [2026-12-18] ingest | proje tanımı oturumu
+- Kaynak: `wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl` (oturum sürerken alınan ilk kopya: `wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.jsonl`)
+- Yeni: `wiki/sources/sessions/2026-12-18-proje-tanimi-oturumu.md`, `wiki/topics/acik-kararlar.md` ve `wiki/decisions/` altında 7 karar sayfası
+- Güncellenen: `wiki/index.md`
+
+## [2026-12-18] ingest | backend seçimi oturumu
+- Kaynak: `wiki/raw/sessions/82dd18bb-fd17-41d9-86d4-6a47d1dc719f.jsonl`; PostgreSQL ve Flyway onayı için `wiki/raw/sessions/634e184b-973e-4792-ab53-1b578a13c7fb.jsonl` (ingest oturumu, sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-18-backend-secimi-oturumu.md`, `wiki/decisions/2026-12-18-backend-spring-boot.md`, `wiki/decisions/2026-12-18-postgresql-ve-flyway.md`
+- Güncellenen: `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-18] ingest | işlevsel gereksinimler oturumu
+- Kaynak: `wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl` (oturum sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-18-islevsel-gereksinimler-oturumu.md` ve `wiki/decisions/` altında 12 karar sayfası
+- Güncellenen: ödeme ekranı, iyzico ve yorum kararları; bağlantı için takvim, iptal, roller, kapsam ve backend kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`
