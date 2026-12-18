@@ -1,0 +1,118 @@
+# SahaBul: İşlevsel Gereksinimler
+
+Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; buradaki "Kural N" oraya gönderir. Bütün saatler Türkiye saatidir.
+
+## 1. Hesap ve oturum
+
+- **FR-01** Kişi ad, e-posta, telefon ve parolayla kaydolur; hepsi zorunludur. Aynı e-postayla ikinci hesap açılamaz.
+- **FR-02** Kayıtta "oyuncu" veya "işletme sahibi" seçilir. Her hesabın tek rolü vardır. Sistem yöneticisi hesabı uygulamadan açılamaz.
+- **FR-03** Parola en az 8 karakterdir, en az bir harf ve bir rakam içerir.
+- **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
+- **FR-05** Parola aynı kod yöntemiyle sıfırlanır. Sıfırlanınca açık oturumların hepsi kapanır. Ekran, e-postanın kayıtlı olup olmadığını söylemez.
+- **FR-06** Uygulama kapatılıp açılınca oturum sürer. Çıkış yapılınca oturum backend'de de geçersiz olur.
+- **FR-07** Art arda 5 yanlış parolada hesaba giriş 15 dakika kilitlenir.
+- **FR-08** Kullanıcı adını, telefonunu ve parolasını değiştirebilir.
+- **FR-09** Giriş yapmamış kişi saha arar; saha ayrıntısını, fiyatı, yorumları ve boş/dolu saatleri görür. Diğer bütün işlemler giriş ister.
+- **FR-10** Her işlemin yetkisini backend de kontrol eder; yetkisiz istek reddedilir.
+
+## 2. İşletme ve çalışan
+
+- **FR-11** İşletme sahibi; işletme adı, telefon, il, ilçe, açık adres ve vergi numarasıyla başvurur. Bir sahibin tek işletmesi olur, işletmenin birden çok sahası olabilir.
+- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir.
+- **FR-13** Sahip, çalışanı ad ve e-postayla davet eder. Çalışan gelen kodla hesabını açar ve parolasını kendi belirler.
+- **FR-14** Çalışan tek işletmeye bağlıdır. Sahip çalışanı çıkarınca erişimi hemen kesilir.
+
+## 3. Saha, fiyat ve çalışma saati
+
+- **FR-15** Sahip ve çalışan saha bilgilerini yönetir: ad, açıklama, açık/kapalı saha, kaça kaç oynandığı, duş ve otopark gibi özellikler, en çok 5 fotoğraf.
+- **FR-16** Her saha için haftanın her gününe açılış ve kapanış saati girilir. Saatler tam saattir; kapanış ertesi güne taşabilir (ör. 16:00-02:00).
+- **FR-17** Sahip, saha başına 4 saatlik fiyat ve akşamın başlangıç saatini girer: hafta içi gündüz, hafta içi akşam, hafta sonu gündüz, hafta sonu akşam. Hafta sonu cumartesi ve pazardır. Fiyatı eksik saha oyunculara görünmez.
+- **FR-18** Gece yarısından sonraki saat takvimde gerçek tarihinde görünür, fiyatı ise başladığı çalışma gününün akşam fiyatıdır. Örnek: cumartesi 00:00-01:00, cumartesi takvimindedir ve cuma akşamı fiyatıyla satılır.
+- **FR-19** Fiyat değişikliği yapılmış rezervasyonları ve ödeme için ayrılmış saatleri etkilemez.
+- **FR-20** Sahip ve çalışan boş bir saati kapatabilir ve yeniden açabilir.
+- **FR-21** Kapatma, çalışma saati değişikliği veya sahayı yayından kaldırma gelecekteki bir rezervasyonla çakışırsa kabul edilmez ve çakışanlar listelenir.
+
+## 4. Arama ve favoriler
+
+- **FR-22** Sahalar ada, ile, ilçeye, tarih ve saate, fiyat aralığına ve puana göre aranır. Tarih ve saat ancak il seçildikten sonra seçilebilir; ilçe isteğe bağlıdır. Tarih ve saat seçilince, seçilen il veya ilçede yalnız o saati boş olan sahalar gelir.
+- **FR-23** Saha sayfasındaki "Yol tarifi", telefonun harita uygulamasını sahanın adresiyle açar.
+- **FR-24** Oyuncu sahayı favorilerine ekler, çıkarır ve favorilerini listeler.
+
+## 5. Rezervasyon
+
+- **FR-25** Rezervasyon tam saatte başlayan 1 saatlik tek dilimdir.
+- **FR-26** Oyuncu bugünden en çok 14 gün sonrasına ve başlamamış saatlere rezervasyon yapabilir. Telefon rezervasyonunda da sınır aynıdır.
+- **FR-27** Aynı saati aynı anda isteyen iki kişiden yalnız biri alır; diğerine saatin dolduğu bildirilir.
+- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır; istisnası FR-38'dir. Oyuncu aynı anda tek saat ayırabilir.
+- **FR-29** Maça 3 saatten az kaldıysa ödeme ekranı rezervasyonun iptal ve iade edilemeyeceğini yazar. Oyuncu onay kutusunu işaretlemeden ödeyemez.
+- **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
+- **FR-31** Oyuncu gelecek, geçmiş ve iptal edilmiş rezervasyonlarını görür.
+
+## 6. Ödeme
+
+- **FR-32** Ödeme formu kart üzerindeki isim, kart numarası, son kullanma tarihi ve CVV ister; hepsi zorunludur.
+- **FR-33** Kart numarası 16 hanedir, dörderli gruplanır ve Luhn ile kontrol edilir. Son kullanma AA/YY biçimindedir ve geçmiş olamaz. CVV 3 hanedir ve gizli yazılır.
+- **FR-34** Backend aynı kontrolleri yeniden yapar ve tutarı kendisi hesaplar; uygulamadan gelen tutarı kullanmaz.
+- **FR-35** "Öde" basılınca kilitlenir. Aynı istek iki kez ulaşsa da tek ödeme alınır.
+- **FR-36** Ödeme başarılıysa rezervasyon kesinleşir.
+- **FR-37** Kart reddedilirse nedeni gösterilir ve kalan süre içinde başka kartla denenebilir.
+- **FR-38** iyzico'dan cevap gelmezse backend sonucu sorgular ve sonuç belli olmadan yeni ödeme almaz. 5 dakika dolduğunda sonuç hâlâ belirsizse saat en çok 1 dakika daha tutulur, sonra boşalır. Ödeme bundan sonra başarılı çıkarsa otomatik iade edilir.
+- **FR-39** Kart bilgisi yalnız HTTPS ile gönderilir; veritabanına ve loglara yazılmaz.
+- **FR-40** Ödeme ekranında "Test ortamıdır, gerçek kart girmeyin" uyarısı sürekli görünür. T.C. kimlik numarası istenmez.
+
+## 7. İptal ve iade
+
+- **FR-41** Oyuncu Kural 5'e göre iptal eder: maça tam 3 saat kala iptal kabul edilir, daha azında reddedilir.
+- **FR-42** Sahip ve çalışan, maç başlayana kadar, gerekçe yazarak iptal eder (Kural 6). Telefon rezervasyonunda uygulamadan iade yapılmaz.
+- **FR-43** İptal edilen saat hemen boşalır.
+- **FR-44** iyzico iadeyi gerçekleştiremezse kayıt "iade bekliyor" olur ve backend yeniden dener. Oyuncu iadenin durumunu görür.
+
+## 8. Puan ve yorum
+
+- **FR-45** Değerlendirme hakkı Kural 7'ye göre belirlenir ve değerlendirme yapmak zorunlu değildir. Değerlendirme puan ve yorumdan oluşur: önce 1-5 arası puan seçilir, sonra en çok 500 karakterlik yorum yazılır. Biri eksikse gönderilemez. Gönderilen değerlendirme değiştirilemez.
+- **FR-46** Saha sayfasında ortalama puan, yorum sayısı ve yorumlar görünür. Her yorumun cevapları o yorumun altında, yazanın adı ve tarihle listelenir; işletmenin cevabı ayrıca belirtilir.
+- **FR-47** Bir yoruma birden çok cevap yazılabilir. Giriş yapmış her oyuncu her yoruma, işletme sahibi yalnız kendi sahalarına yapılan yorumlara cevap yazar; aynı kişi birden çok cevap yazabilir. Cevap en çok 500 karakterdir ve puan içermez. Sahip yorumları ve başkasının cevaplarını silemez.
+
+## 9. Oyuncu ilanı
+
+- **FR-48** Kesinleşmiş rezervasyonun sahibi ilan açar. İlanda bir veya daha çok aranan oyuncu satırı bulunur; her satırda sayı, mevki (kaleci, defans, orta saha, forvet, fark etmez), seviye (başlangıç, orta, iyi) ve kişi başı ücret vardır. Örnek: 1 kaleci, orta seviye ve 2 forvet, iyi seviye. İlana genel bir not eklenebilir. Saha, tarih ve saat rezervasyondan gelir. Bir rezervasyonun aynı anda tek açık ilanı olur.
+- **FR-49** Ücret yalnız bilgidir; uygulama tahsil etmez.
+- **FR-50** Oyuncular ilanları il/ilçe, tarih, mevki ve seviyeye göre filtreler. Dolmamış satırlarından en az biri filtreye uyan ilan listelenir.
+- **FR-51** Oyuncu, ilandaki dolmamış bir satırı seçerek katılma isteği gönderir. Kendi ilanına veya aynı ilana ikinci kez istek gönderemez. Oyuncu, cevaplanmamış isteğini istediği an geri çekebilir.
+- **FR-52** İlan sahibi isteği kabul veya reddeder. İstekler geliş sırasıyla listelenir, sahip istediğini seçer; hiçbir istek otomatik kabul edilmez. Bir satıra, o satırda aranan sayıdan fazla oyuncu kabul edilemez.
+- **FR-53** Kabul edilince ilan sahibi ve o oyuncu birbirinin telefonunu görür; başka kimse göremez. Bu paylaşım, ilan açılırken ve istek gönderilirken yazılır.
+- **FR-54** Kabul edilen oyuncu maça 1 saat kalana kadar vazgeçebilir; satırındaki yer boşalır ve dolduğu için kapanmış ilan yeniden açılır. Son 1 saatte istek gönderen kişiye vazgeçemeyeceği yazılır.
+- **FR-55** İlan; bütün satırları dolunca, sahibi kapatınca, maça 30 dakika kala veya rezervasyon iptal edilince kapanır. Satır veya ilan dolunca bekleyen istekler, yer boşalabileceği için bekler; diğer kapanmalarda düşer. Maça 30 dakika kala cevaplanmamış bütün istekler düşer ve yeni istek gönderilemez.
+
+## 10. Bildirimler
+
+- **FR-56** Her bildirim uygulamadaki Bildirimler ekranına kaydedilir ve telefona da gönderilir. Telefon bildirimi ulaşmasa da kayıt durur.
+- **FR-57** Okunmamış bildirim sayısı görünür; bildirime dokununca ilgili ekran açılır.
+- **FR-58** Şu olaylarda bildirim gönderilir:
+  - Oyuncuya: rezervasyonun kesinleşmesi, işletmenin iptali, iadenin sonucu, yorumuna gelen cevap
+  - İlan sahibine: yeni istek, oyuncunun vazgeçmesi
+  - İstek gönderene: kabul, ret, ilanın iptali
+  - Sahip ve çalışana: yeni rezervasyon, oyuncunun iptali
+  - Sahibe: başvuru sonucu, yeni yorum
+
+## 11. Raporlar
+
+- **FR-59** Sahip, seçtiği tarih aralığı ve saha için doluluk oranını görür: dolu saat / kapatılmamış açık saat. Uygulamadan ve telefonla yapılan rezervasyonlar birlikte sayılır. Gün ve saate göre dağılım da gösterilir.
+- **FR-60** Sahip geliri üç satırda görür: uygulamadan alınan ödemeler (iadeler düşülmüş), telefon rezervasyonları (iptaller hariç, FR-30'da kaydedilen fiyatla) ve toplam.
+
+## 12. Sistem yönetimi
+
+- **FR-61** Yönetici kullanıcıları arar, hesabı askıya alır ve yeniden açar. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır.
+- **FR-62** Kullanıcı yorumu, cevabı veya ilanı şikâyet edebilir; yönetici şikâyetleri listeler.
+- **FR-63** Yönetici uygunsuz yorum, cevap veya ilanı kaldırır. Kaldırılan yorumun puanı ortalamadan çıkar.
+
+## 13. Genel
+
+- **FR-64** Veri gösteren her ekranın yükleniyor, hata ve boş durumu vardır; hata durumunda yeniden denenebilir.
+- **FR-65** Ekranlar küçük telefonda ve tablette taşma olmadan çalışır.
+
+## 14. Sonraki sürüme bırakılanlar
+
+- İşletme başvurusuna belge yükleme
+- 3D Secure ile ödeme
+- Uygulamadan hesap silme
