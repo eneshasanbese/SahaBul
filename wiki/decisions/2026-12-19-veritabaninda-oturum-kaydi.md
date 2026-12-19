@@ -36,8 +36,9 @@ Gereksinimler çıkışta, parola sıfırlamada, çalışan çıkarılınca ve h
 
 ## Bağlantılar
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — hangi işlemlerin giriş istediği
-- [[2026-12-18-calisan-daveti]] — çıkarılan çalışanın erişiminin kesilmesi
+- [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — çıkarılan çalışanın erişiminin kesilmesi
 - [[2026-12-19-backend-mvc-klasor-yapisi]] — oturum filtresinin durduğu `auth/` klasörü
+- [[2026-12-19-askiya-almanin-etkileri]] — askıya alınan hesabın oturumu
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:34 — seçenekler ve 30 gün önerisi

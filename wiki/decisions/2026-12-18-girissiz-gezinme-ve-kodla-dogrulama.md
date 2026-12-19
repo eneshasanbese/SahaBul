@@ -39,7 +39,7 @@ Kullanıcı kodla doğrulamayı önce "şimdilik" diye kabul etti, taslağı ona
 - Herkese açık backend adresleri ayrıca tanımlanıp test edilmelidir.
 
 ## Bağlantılar
-- [[2026-12-18-calisan-daveti]] — aynı kod yöntemini kullanır
+- [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — aynı kod yöntemini kullanır
 - [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — giriş sonrası oturum
 

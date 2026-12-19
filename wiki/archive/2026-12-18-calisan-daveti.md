@@ -1,6 +1,6 @@
 ---
 tur: karar
-durum: aktif
+durum: arsiv
 guncelleme: 2026-12-19
 tags: [yetki, oturum]
 kaynak:
@@ -13,6 +13,8 @@ yetkili_kaynak: docs/02-functional-requirements.md
 # Çalışanı işletme sahibi e-postayla davet eder
 
 > Çalışan gelen kodla hesabını açar ve parolasını kendi belirler.
+
+**Arşiv (2026-12-19):** Davet ve parolayı çalışanın belirlemesi geçerli. Oyuncu hesabı olan kişi artık ikinci hesap açmaz, rolü değişir; davet kontenjanlıdır. Yerine geçen: [[2026-12-19-calisan-daveti-ve-rol-degisimi]].
 
 ## Karar
 Hesap davetle açılır. Çalışan tek işletmeye bağlıdır; sahip çıkarınca erişimi hemen kesilir. Kuralın güncel hâli: [işlevsel gereksinimler](../../docs/02-functional-requirements.md), FR-13 ve FR-14.
@@ -32,6 +34,7 @@ Hesap davetle açılır. Çalışan tek işletmeye bağlıdır; sahip çıkarın
 - Her hesabın tek rolü vardır. Çalışan oyuncu olarak da kullanmak isterse ayrı e-postayla ikinci hesap açar.
 
 ## Bağlantılar
+- [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — yerine geçen karar
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — çıkarılan çalışanın erişiminin hemen kesilmesi
 - [[2026-12-18-roller-ve-isletme-onayi]] — çalışan rolünün gerekçesi
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — kullanılan kod yöntemi

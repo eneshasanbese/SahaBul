@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-19 · İçerik sayfası: 35
+Son güncelleme: 2026-12-19 · İçerik sayfası: 43
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -21,7 +21,6 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-dolu-saat-kapatilamaz]] — İşletme, rezervasyonu iptal etmeden o saati kapatamaz.
 - [[2026-12-18-dort-fiyat-ve-gece-saatleri]] — Saha başına dört fiyat; gece saati gerçek tarihinde, önceki akşamın fiyatıyla.
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — Sahalar girişsiz gezilir, e-posta 6 haneli kodla doğrulanır.
-- [[2026-12-18-calisan-daveti]] — Sahip davet eder, çalışan parolasını kendi belirler.
 - [[2026-12-18-vergi-numarali-basvuru]] — Başvuruda vergi numarası istenir, belge yükleme ertelendi.
 - [[2026-12-18-il-ilce-aramasi]] — Arama il/ilçeyle yapılır, uygulama içinde harita yoktur.
 - [[2026-12-18-oyuncu-ilani-kurallari]] — İlan çok satırlıdır, katılacak kişiyi ilan sahibi seçer.
@@ -35,6 +34,13 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-19-kendi-test-odeme-modulumuz]] — iyzico yerine backend'de kendi test ödeme modülümüz var.
 - [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — Ödeme süresi 5 dakikadır, ek süre yoktur.
 - [[2026-12-19-backend-mvc-klasor-yapisi]] — Backend MVC yapısında, arayüz ve impl ayrımıyla yazılır.
+- [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — Davet kontenjanlıdır; oyuncunun rolü çalışana, çıkarılınca oyuncuya döner.
+- [[2026-12-19-yonetici-rezervasyon-iptali]] — Yönetici rezervasyonları görür ve gerekçeyle iptal eder.
+- [[2026-12-19-tek-yonetici-hesabi]] — Tek yönetici hesabı vardır ve askıya alınamaz.
+- [[2026-12-19-askiya-almanin-etkileri]] — Askı yeni işlemi durdurur, mevcut rezervasyonları bozmaz.
+- [[2026-12-19-onay-oncesi-ve-sonrasi-sahip]] — Onaydan önce yalnız başvuru yönetilir, sonra vergi numarası kilitlidir.
+- [[2026-12-19-saha-ve-sikayet-yetkileri]] — Saha ekleme sahipte; çalışma saati ve yorum şikâyeti çalışana da açık.
+- [[2026-12-19-telefon-bicimi]] — Kişi telefonu yalnız cep, işletme telefonu sabit hat da olabilir.
 
 ## Dersler
 
@@ -43,6 +49,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-backend-secimi-oturumu]] — Backend seçenekleri karşılaştırıldı, Spring Boot seçildi.
 - [[2026-12-18-islevsel-gereksinimler-oturumu]] — Açık ürün kuralları netleşti, 65 gereksinim yazıldı.
 - [[2026-12-19-mimari-dokumani-oturumu]] — Teknik konular kapandı, ödeme iyzico'dan ayrıldı, mimari yazıldı.
+- [[2026-12-19-yetkilendirme-dokumani-oturumu]] — Roller, hesap durumları ve yetki tablosu netleşti.
 
 ## Not özetleri
 
@@ -50,3 +57,4 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — Ödemenin iyzico test ortamıyla yapılması.
 - [[2026-12-18-odeme-ekranini-kendimiz-yaziyoruz]] — Kart formundan iyzico'ya giden akış.
 - [[2026-12-18-odeme-suresi-5-dakika]] — 5 dakikalık süre ve 1 dakikalık ek süre.
+- [[2026-12-18-calisan-daveti]] — Davetin kontenjansız ilk hâli ve ayrı e-postayla ikinci hesap.

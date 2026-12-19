@@ -26,3 +26,9 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Yeni: `wiki/sources/sessions/2026-12-19-mimari-dokumani-oturumu.md` ve `wiki/decisions/` altında 9 karar sayfası
 - Arşivlenen: iyzico test ortamı, ödeme ekranı ve ödeme süresi kararları (`wiki/archive/`)
 - Güncellenen: iptal, takvim, backend, PostgreSQL, girişsiz gezinme, çalışan daveti ve Firebase kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-19] ingest | yetkilendirme dokümanı oturumu
+- Kaynak: `wiki/raw/sessions/274d4dea-2e1d-409d-840c-d1e282c2a0c3.jsonl` (oturum sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-19-yetkilendirme-dokumani-oturumu.md` ve `wiki/decisions/` altında 7 karar sayfası
+- Arşivlenen: çalışan daveti kararı (`wiki/archive/2026-12-18-calisan-daveti.md`)
+- Güncellenen: roller, yorum, vergi numarası, iptal, oyuncu ilanı, girişsiz gezinme, oturum kaydı ve Brevo kararları; mimari oturumu özeti; `wiki/index.md`

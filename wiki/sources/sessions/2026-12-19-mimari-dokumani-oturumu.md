@@ -57,6 +57,7 @@ Yok.
 ## Bağlantılar
 - [[acik-kararlar]] — bu oturumdan kalan konular
 - [[2026-12-18-islevsel-gereksinimler-oturumu]] — önceki dokümanın oturumu
+- [[2026-12-19-yetkilendirme-dokumani-oturumu]] — sonraki dokümanın oturumu
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:05 – 2026-12-19 12:06
