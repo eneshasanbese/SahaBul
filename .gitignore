@@ -8,3 +8,7 @@ ai_studio_code.txt
 !/wiki/raw/**/
 !/wiki/raw/**/.gitkeep
 /wiki/.obsidian
+
+# Gizli değerler ve servis anahtarları (bkz. docs/03-technical-architecture.md, 11. bölüm)
+/backend/.env
+google-services.json
