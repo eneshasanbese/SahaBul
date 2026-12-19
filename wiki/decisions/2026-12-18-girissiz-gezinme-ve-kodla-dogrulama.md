@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [oturum, yetki]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -35,12 +35,13 @@ Kullanıcı kodla doğrulamayı önce "şimdilik" diye kabul etti, taslağı ona
 - **İkisinin de olmaması:** Parolasını unutan hesabına bir daha giremezdi.
 
 ## Sonuçlar
-- E-posta gönderecek bir dış servis gerekir; hangisi olduğu belli değil: [[acik-kararlar]].
+- E-posta gönderecek bir dış servis gerekir: [[2026-12-19-e-posta-brevo]].
 - Herkese açık backend adresleri ayrıca tanımlanıp test edilmelidir.
 
 ## Bağlantılar
 - [[2026-12-18-calisan-daveti]] — aynı kod yöntemini kullanır
-- [[acik-kararlar]] — e-posta servisi
+- [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
+- [[2026-12-19-veritabaninda-oturum-kaydi]] — giriş sonrası oturum
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:33 — girişsiz gezinme

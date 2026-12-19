@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [bildirim, mobil, backend]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -31,9 +31,10 @@ Kullanıcı iki bildirim türünü de istedi ama Firebase'siz yapılıp yapılam
 
 ## Sonuçlar
 - Firebase projesi açılır; backend'in gizli anahtarı depoya yazılmaz.
-- FCM kullanımı `docs/03-technical-architecture.md` yazılırken oraya da işlenmelidir.
+- FCM kullanımı [teknik mimarinin](../../docs/03-technical-architecture.md) 10. bölümündedir.
 
 ## Bağlantılar
+- [[2026-12-19-backend-mvc-klasor-yapisi]] — bildirimlerin olaylarla yazılması
 - [[2026-12-18-backend-spring-boot]] — Firebase'in backend olarak seçilmediği karar
 - [[2026-12-18-oyuncu-ilani-kurallari]] — bildirimlerin en acil olduğu özellik
 

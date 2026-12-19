@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [yetki, oturum]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -32,6 +32,7 @@ Hesap davetle açılır. Çalışan tek işletmeye bağlıdır; sahip çıkarın
 - Her hesabın tek rolü vardır. Çalışan oyuncu olarak da kullanmak isterse ayrı e-postayla ikinci hesap açar.
 
 ## Bağlantılar
+- [[2026-12-19-veritabaninda-oturum-kaydi]] — çıkarılan çalışanın erişiminin hemen kesilmesi
 - [[2026-12-18-roller-ve-isletme-onayi]] — çalışan rolünün gerekçesi
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — kullanılan kod yöntemi
 

@@ -1,13 +1,13 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [backend, mobil]
 kaynak:
   - wiki/raw/sessions/82dd18bb-fd17-41d9-86d4-6a47d1dc719f.jsonl
 tarih: 2026-12-18
 karar_veren: kullanici
-yetkili_kaynak: yok
+yetkili_kaynak: docs/03-technical-architecture.md
 ---
 
 # Backend Spring Boot ile yazılacak, yedek seçenek Supabase
@@ -33,12 +33,15 @@ Kullanıcı Spring Boot'u neden seçtiğini söylemedi. Agent'ın karşılaştı
 
 ## Sonuçlar
 - Giriş sistemi, rol kontrolü ve iş kuralları elle yazılır. Supabase'e geçilirse bunlar yeniden yazılır; geçiş geciktikçe pahalılaşır.
-- Backend'in ayrıca yayınlanması gerekir; yeri henüz belli değil: [[acik-kararlar]].
+- Backend'in ayrıca yayınlanması gerekir: [[2026-12-19-render-ve-neon-ucretsiz-plan]].
 
 ## Bağlantılar
 - [[2026-12-18-postgresql-ve-flyway]] — bu backend'in veritabanı; Supabase'e geçişi de kolaylaştırır
 - [[2026-12-18-firebase-yalniz-bildirim]] — Firebase'in yalnız telefon bildirimi için kullanılması
-- [[acik-kararlar]] — yayınlama yeri, geçiş kontrol noktası ve Flutter'daki backend çağrıları
+- [[2026-12-19-render-ve-neon-ucretsiz-plan]] — yayınlama yeri
+- [[2026-12-19-supabase-kontrol-noktasi]] — yedeğe geçişe ne zaman bakılacağı
+- [[2026-12-19-flutter-provider-ve-katmanlar]] — Flutter'daki backend çağrıları
+- [[2026-12-19-backend-mvc-klasor-yapisi]] — backend'in klasör ve katman yapısı
 
 ## Kaynaklar
 - Oturum `82dd18bb-fd17-41d9-86d4-6a47d1dc719f`, 2026-12-18 13:46 — ayrı klasör isteği
