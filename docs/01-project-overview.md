@@ -40,7 +40,7 @@ Saha kiralamak için işletmeyi telefonla aramak gerekir. Oyuncu hangi saatin bo
 - Bildirimler
 - İşletme için doluluk ve gelir raporları
 
-Ödeme, iyzico'nun test ortamında çalışır; gerçek para çekilmez.
+Ödeme, backend'deki test ödeme modülüyle çalışır; gerçek para çekilmez.
 
 ## 6. Kapsam dışı
 

@@ -9,7 +9,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-03** Parola en az 8 karakterdir, en az bir harf ve bir rakam içerir.
 - **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
 - **FR-05** Parola aynı kod yöntemiyle sıfırlanır. Sıfırlanınca açık oturumların hepsi kapanır. Ekran, e-postanın kayıtlı olup olmadığını söylemez.
-- **FR-06** Uygulama kapatılıp açılınca oturum sürer. Çıkış yapılınca oturum backend'de de geçersiz olur.
+- **FR-06** Uygulama kapatılıp açılınca oturum sürer; 30 gün kullanılmayan oturum kapanır. Çıkış yapılınca oturum backend'de de geçersiz olur.
 - **FR-07** Art arda 5 yanlış parolada hesaba giriş 15 dakika kilitlenir.
 - **FR-08** Kullanıcı adını, telefonunu ve parolasını değiştirebilir.
 - **FR-09** Giriş yapmamış kişi saha arar; saha ayrıntısını, fiyatı, yorumları ve boş/dolu saatleri görür. Diğer bütün işlemler giriş ister.
@@ -43,7 +43,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-25** Rezervasyon tam saatte başlayan 1 saatlik tek dilimdir.
 - **FR-26** Oyuncu bugünden en çok 14 gün sonrasına ve başlamamış saatlere rezervasyon yapabilir. Telefon rezervasyonunda da sınır aynıdır.
 - **FR-27** Aynı saati aynı anda isteyen iki kişiden yalnız biri alır; diğerine saatin dolduğu bildirilir.
-- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır; istisnası FR-38'dir. Oyuncu aynı anda tek saat ayırabilir.
+- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu aynı anda tek saat ayırabilir.
 - **FR-29** Maça 3 saatten az kaldıysa ödeme ekranı rezervasyonun iptal ve iade edilemeyeceğini yazar. Oyuncu onay kutusunu işaretlemeden ödeyemez.
 - **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
 - **FR-31** Oyuncu gelecek, geçmiş ve iptal edilmiş rezervasyonlarını görür.
@@ -55,8 +55,8 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-34** Backend aynı kontrolleri yeniden yapar ve tutarı kendisi hesaplar; uygulamadan gelen tutarı kullanmaz.
 - **FR-35** "Öde" basılınca kilitlenir. Aynı istek iki kez ulaşsa da tek ödeme alınır.
 - **FR-36** Ödeme başarılıysa rezervasyon kesinleşir.
-- **FR-37** Kart reddedilirse nedeni gösterilir ve kalan süre içinde başka kartla denenebilir.
-- **FR-38** iyzico'dan cevap gelmezse backend sonucu sorgular ve sonuç belli olmadan yeni ödeme almaz. 5 dakika dolduğunda sonuç hâlâ belirsizse saat en çok 1 dakika daha tutulur, sonra boşalır. Ödeme bundan sonra başarılı çıkarsa otomatik iade edilir.
+- **FR-37** Kart reddedilirse nedeni gösterilir ve kalan süre içinde başka kartla denenebilir. Yalnız tanımlı test kartları kabul edilir, diğerleri reddedilir.
+- **FR-38** Ödeme sırasında bağlantı koparsa uygulama sonucu backend'den sorar; sonuç öğrenilmeden yeniden ödeme başlatılmaz.
 - **FR-39** Kart bilgisi yalnız HTTPS ile gönderilir; veritabanına ve loglara yazılmaz.
 - **FR-40** Ödeme ekranında "Test ortamıdır, gerçek kart girmeyin" uyarısı sürekli görünür. T.C. kimlik numarası istenmez.
 
@@ -65,7 +65,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-41** Oyuncu Kural 5'e göre iptal eder: maça tam 3 saat kala iptal kabul edilir, daha azında reddedilir.
 - **FR-42** Sahip ve çalışan, maç başlayana kadar, gerekçe yazarak iptal eder (Kural 6). Telefon rezervasyonunda uygulamadan iade yapılmaz.
 - **FR-43** İptal edilen saat hemen boşalır.
-- **FR-44** iyzico iadeyi gerçekleştiremezse kayıt "iade bekliyor" olur ve backend yeniden dener. Oyuncu iadenin durumunu görür.
+- **FR-44** İade, iptalle aynı anda kaydedilir. Oyuncu iade edilen tutarı ve tarihi görür.
 
 ## 8. Puan ve yorum
 
@@ -89,7 +89,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-56** Her bildirim uygulamadaki Bildirimler ekranına kaydedilir ve telefona da gönderilir. Telefon bildirimi ulaşmasa da kayıt durur.
 - **FR-57** Okunmamış bildirim sayısı görünür; bildirime dokununca ilgili ekran açılır.
 - **FR-58** Şu olaylarda bildirim gönderilir:
-  - Oyuncuya: rezervasyonun kesinleşmesi, işletmenin iptali, iadenin sonucu, yorumuna gelen cevap
+  - Oyuncuya: rezervasyonun kesinleşmesi, işletmenin iptali, yapılan iade, yorumuna gelen cevap
   - İlan sahibine: yeni istek, oyuncunun vazgeçmesi
   - İstek gönderene: kabul, ret, ilanın iptali
   - Sahip ve çalışana: yeni rezervasyon, oyuncunun iptali
