@@ -20,3 +20,9 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl` (oturum sürerken alınan kopya)
 - Yeni: `wiki/sources/sessions/2026-12-18-islevsel-gereksinimler-oturumu.md` ve `wiki/decisions/` altında 12 karar sayfası
 - Güncellenen: ödeme ekranı, iyzico ve yorum kararları; bağlantı için takvim, iptal, roller, kapsam ve backend kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-19] ingest | mimari dokümanı oturumu
+- Kaynak: `wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl` ve devamı için `wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.2026-12-19.jsonl` (oturum sürerken alınan kopyalar)
+- Yeni: `wiki/sources/sessions/2026-12-19-mimari-dokumani-oturumu.md` ve `wiki/decisions/` altında 9 karar sayfası
+- Arşivlenen: iyzico test ortamı, ödeme ekranı ve ödeme süresi kararları (`wiki/archive/`)
+- Güncellenen: iptal, takvim, backend, PostgreSQL, girişsiz gezinme, çalışan daveti ve Firebase kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`

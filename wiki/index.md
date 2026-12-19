@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-18 · İçerik sayfası: 25
+Son güncelleme: 2026-12-19 · İçerik sayfası: 35
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -10,8 +10,6 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 ## Kararlar
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — Takvimi işletme yönetir, rezervasyon işletme onayı beklemez.
 - [[2026-12-18-roller-ve-isletme-onayi]] — Dört rol var; işletme, yönetici onayıyla yayına çıkar.
-- [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — Ödeme uygulamadan, iyzico test ortamıyla yapılır.
-- [[2026-12-18-odeme-ekranini-kendimiz-yaziyoruz]] — Kart formunu biz yazıyoruz; istek backend'den iyzico'ya gider.
 - [[2026-12-18-iptal-siniri-3-saat]] — Maça 3 saat kalana kadar iptalde tam iade, sonrasında iptal yok.
 - [[2026-12-18-kapsama-oyuncu-bulma-eklendi]] — Oyuncu bulma kapsamda; takım, mesajlaşma ve turnuva dışarıda.
 - [[2026-12-18-yorum-kurallari]] — Yorum hakkı rezervasyon kaydından belirlenir; yorumlara oyuncular ve sahip cevap verebilir.
@@ -22,13 +20,21 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-son-dakika-satisi]] — Maça 3 saatten az kalan saat, iptal edilemez uyarısı onaylanarak satılır.
 - [[2026-12-18-dolu-saat-kapatilamaz]] — İşletme, rezervasyonu iptal etmeden o saati kapatamaz.
 - [[2026-12-18-dort-fiyat-ve-gece-saatleri]] — Saha başına dört fiyat; gece saati gerçek tarihinde, önceki akşamın fiyatıyla.
-- [[2026-12-18-odeme-suresi-5-dakika]] — Ödeme süresi 10'dan 5 dakikaya indi, belirsiz ödemede 1 dakika eklenir.
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — Sahalar girişsiz gezilir, e-posta 6 haneli kodla doğrulanır.
 - [[2026-12-18-calisan-daveti]] — Sahip davet eder, çalışan parolasını kendi belirler.
 - [[2026-12-18-vergi-numarali-basvuru]] — Başvuruda vergi numarası istenir, belge yükleme ertelendi.
 - [[2026-12-18-il-ilce-aramasi]] — Arama il/ilçeyle yapılır, uygulama içinde harita yoktur.
 - [[2026-12-18-oyuncu-ilani-kurallari]] — İlan çok satırlıdır, katılacak kişiyi ilan sahibi seçer.
 - [[2026-12-18-firebase-yalniz-bildirim]] — Firebase yalnız telefon bildirimini taşır.
+- [[2026-12-19-render-ve-neon-ucretsiz-plan]] — Backend Render'da, veritabanı Neon'da, ücretsiz planda yayınlanır.
+- [[2026-12-19-e-posta-brevo]] — E-posta kodları Brevo'nun HTTPS API'siyle gönderilir.
+- [[2026-12-19-fotograflar-veritabaninda]] — Fotoğraflar PostgreSQL'de durur, yeni dış servis eklenmez.
+- [[2026-12-19-flutter-provider-ve-katmanlar]] — Durum yönetimi Provider ile, backend çağrıları repository'de.
+- [[2026-12-19-veritabaninda-oturum-kaydi]] — Oturum JWT yerine veritabanı kaydıyla tutulur, hemen kapatılabilir.
+- [[2026-12-19-supabase-kontrol-noktasi]] — Supabase'e geçişe giriş modülü yayına alınınca bir kez bakılır.
+- [[2026-12-19-kendi-test-odeme-modulumuz]] — iyzico yerine backend'de kendi test ödeme modülümüz var.
+- [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — Ödeme süresi 5 dakikadır, ek süre yoktur.
+- [[2026-12-19-backend-mvc-klasor-yapisi]] — Backend MVC yapısında, arayüz ve impl ayrımıyla yazılır.
 
 ## Dersler
 
@@ -36,7 +42,11 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
 - [[2026-12-18-backend-secimi-oturumu]] — Backend seçenekleri karşılaştırıldı, Spring Boot seçildi.
 - [[2026-12-18-islevsel-gereksinimler-oturumu]] — Açık ürün kuralları netleşti, 65 gereksinim yazıldı.
+- [[2026-12-19-mimari-dokumani-oturumu]] — Teknik konular kapandı, ödeme iyzico'dan ayrıldı, mimari yazıldı.
 
 ## Not özetleri
 
 ## Arşiv
+- [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — Ödemenin iyzico test ortamıyla yapılması.
+- [[2026-12-18-odeme-ekranini-kendimiz-yaziyoruz]] — Kart formundan iyzico'ya giden akış.
+- [[2026-12-18-odeme-suresi-5-dakika]] — 5 dakikalık süre ve 1 dakikalık ek süre.
