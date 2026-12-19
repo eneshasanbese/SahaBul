@@ -136,7 +136,7 @@ Bütün hata cevaplarını `exception/GlobalExceptionHandler` (`@RestControllerA
 
 - Girişte rastgele 256 bitlik bir anahtar üretilir. Veritabanında yalnız SHA-256 özeti durur; telefonda güvenli depoda saklanır.
 - Uygulama anahtarı `Authorization: Bearer` başlığıyla gönderir. `auth/` altındaki filtre her istekte oturumu, hesabın durumunu ve rolü veritabanından okur.
-- Oturum kaydı silinince erişim hemen kesilir (FR-05, FR-06, FR-14, FR-61). 30 gün kullanılmayan oturum geçersizdir.
+- Rol değişince hesabın oturum kayıtları silinir. Oturum kaydı silinince erişim hemen kesilir (FR-05, FR-06, FR-14, FR-61, FR-67). 30 gün kullanılmayan oturum geçersizdir.
 - Parolalar BCrypt ile saklanır.
 - İlk sistem yöneticisi, backend'in ilk açılışında ortam değişkenlerinden oluşturulur.
 

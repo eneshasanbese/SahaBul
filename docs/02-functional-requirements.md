@@ -4,28 +4,45 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 1. Hesap ve oturum
 
-- **FR-01** Kişi ad, e-posta, telefon ve parolayla kaydolur; hepsi zorunludur. Aynı e-postayla ikinci hesap açılamaz.
+- **FR-01** Kişi ad, e-posta, telefon ve parolayla kaydolur; hepsi zorunludur.
+  - Telefon, Türkiye cep telefonu numarasıdır. Ekranda +90 sabit durur, kişi 5 ile başlayan 10 haneyi yazar. Numara `+905XXXXXXXXX` biçiminde saklanır; biçimi backend de kontrol eder. Numaranın kişiye ait olduğu doğrulanmaz.
+  - Aynı e-postayla ikinci hesap açılamaz. İstisna pasif hesaptır (FR-14): sahibi aynı e-postayla kaydolup kodu doğrulayınca yeni hesap açılmaz, pasif hesap seçtiği rolle ve yeni parolayla yeniden açılır. Kod doğrulanana kadar hesap pasif kalır ve bilgileri değişmez. Askıdaki hesap bu yolla açılamaz.
 - **FR-02** Kayıtta "oyuncu" veya "işletme sahibi" seçilir. Her hesabın tek rolü vardır. Sistem yöneticisi hesabı uygulamadan açılamaz.
 - **FR-03** Parola en az 8 karakterdir, en az bir harf ve bir rakam içerir.
 - **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
 - **FR-05** Parola aynı kod yöntemiyle sıfırlanır. Sıfırlanınca açık oturumların hepsi kapanır. Ekran, e-postanın kayıtlı olup olmadığını söylemez.
 - **FR-06** Uygulama kapatılıp açılınca oturum sürer; 30 gün kullanılmayan oturum kapanır. Çıkış yapılınca oturum backend'de de geçersiz olur.
 - **FR-07** Art arda 5 yanlış parolada hesaba giriş 15 dakika kilitlenir.
-- **FR-08** Kullanıcı adını, telefonunu ve parolasını değiştirebilir.
+- **FR-08** Kullanıcı adını, telefonunu ve parolasını değiştirebilir. Telefon FR-01'deki biçimdedir.
 - **FR-09** Giriş yapmamış kişi saha arar; saha ayrıntısını, fiyatı, yorumları ve boş/dolu saatleri görür. Diğer bütün işlemler giriş ister.
 - **FR-10** Her işlemin yetkisini backend de kontrol eder; yetkisiz istek reddedilir.
 
 ## 2. İşletme ve çalışan
 
 - **FR-11** İşletme sahibi; işletme adı, telefon, il, ilçe, açık adres ve vergi numarasıyla başvurur. Bir sahibin tek işletmesi olur, işletmenin birden çok sahası olabilir.
-- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir.
-- **FR-13** Sahip, çalışanı ad ve e-postayla davet eder. Çalışan gelen kodla hesabını açar ve parolasını kendi belirler.
-- **FR-14** Çalışan tek işletmeye bağlıdır. Sahip çalışanı çıkarınca erişimi hemen kesilir.
+  - İşletme telefonu için sahip önce "Cep telefonu" veya "Sabit hat / 0850" seçer. Ekranda +90 sabit durur ve 10 hane yazılır.
+  - Cep telefonu 5 ile, sabit hat 2, 3 veya 4 ile başlar. 850 ile başlayan numara da "Sabit hat / 0850" seçeneğinde kabul edilir.
+  - Seçime uymayan numara kabul edilmez ve nedeni alanın altında yazar.
+  - Numara +90 ve 10 hane olarak saklanır; seçilen tür ayrıca saklanmaz. Biçimi backend de kontrol eder.
+- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir. Onaylanana kadar sahip yalnız başvurusunu yönetir.
+- **FR-68** Onaydan sonra sahip; işletme adını, telefonu, ili, ilçeyi ve adresi yeniden onay almadan değiştirir. Telefon FR-11'deki biçimdedir. Vergi numarası değiştirilemez.
+- **FR-13** Sahip çalışan davet ederken kaç çalışan aradığını ve davet edeceği kişilerin adını ve e-postasını girer. Aranan sayı, davet edilen kişi sayısından fazla olamaz. Her kişiye 6 haneli kod gider. Davet 7 gün geçerlidir. Kod 5 yanlış denemede geçersiz olur; sahip yenisini gönderebilir. Sahip açık daveti iptal edebilir.
+- **FR-66** Daveti ilk kabul edenler, aranan sayı dolana kadar çalışan olur. Son yeri, isteği backend'de ilk işlenen kişi alır. Sayı dolunca kalan davetler geçersiz olur; geç kalan "Kontenjan doldu" cevabını alır ve rolü değişmez.
+- **FR-67** Davet şöyle kabul edilir:
+  - Hesabı olmayan veya e-postasını doğrulamamış kişi, daveti kodla kabul ederken telefonunu (FR-01'deki biçimde) ve parolasını girer; çalışan hesabı açılır.
+  - Oyuncu hesabı olan kişi giriş yapıp kodu girer; hesabının rolü çalışan olur, parolası değişmez.
+  - Oyuncunun ayırdığı saat, gelecek rezervasyonu, açık ilanı, cevaplanmamış isteği veya katılacağı maç varsa davet kabul edilmez ve bunlar listelenir.
+  - Sahip, yönetici, askıdaki hesap ve bir işletmede çalışan kişi daveti kabul edemez.
+- **FR-14** Çalışan tek işletmeye bağlıdır. Sahip çalışanı çıkarınca erişimi hemen kesilir ve yeri eski davetle doldurulamaz.
+  - Önceden oyuncu olan hesap yeniden oyuncu olur ve eski kayıtlarını görür.
+  - Davetle açılmış hesap pasif olur ve giriş yapamaz. Yeni bir davet kabul edilip parola yeniden belirlenince çalışan olarak, yeniden kaydolununca (FR-01) oyuncu veya işletme sahibi olarak açılır.
+  - Pasifken oyuncu olarak açılan hesap artık oyuncu hesabı sayılır; yeniden çalışan olup çıkarılırsa oyuncuya döner.
+  - Çalışanken yapılan işlemlerin kayıtları ve bu kayıtlardaki ad değişmez.
 
 ## 3. Saha, fiyat ve çalışma saati
 
-- **FR-15** Sahip ve çalışan saha bilgilerini yönetir: ad, açıklama, açık/kapalı saha, kaça kaç oynandığı, duş ve otopark gibi özellikler, en çok 5 fotoğraf.
-- **FR-16** Her saha için haftanın her gününe açılış ve kapanış saati girilir. Saatler tam saattir; kapanış ertesi güne taşabilir (ör. 16:00-02:00).
+- **FR-15** Sahip ve çalışan saha bilgilerini yönetir: ad, açıklama, açık/kapalı saha, kaça kaç oynandığı, duş ve otopark gibi özellikler, en çok 5 fotoğraf. Saha ekleme ve yayından kaldırma yalnız sahiptedir.
+- **FR-16** Sahip ve çalışan, her saha için haftanın her gününe açılış ve kapanış saati girer. Saatler tam saattir; kapanış ertesi güne taşabilir (ör. 16:00-02:00).
 - **FR-17** Sahip, saha başına 4 saatlik fiyat ve akşamın başlangıç saatini girer: hafta içi gündüz, hafta içi akşam, hafta sonu gündüz, hafta sonu akşam. Hafta sonu cumartesi ve pazardır. Fiyatı eksik saha oyunculara görünmez.
 - **FR-18** Gece yarısından sonraki saat takvimde gerçek tarihinde görünür, fiyatı ise başladığı çalışma gününün akşam fiyatıdır. Örnek: cumartesi 00:00-01:00, cumartesi takvimindedir ve cuma akşamı fiyatıyla satılır.
 - **FR-19** Fiyat değişikliği yapılmış rezervasyonları ve ödeme için ayrılmış saatleri etkilemez.
@@ -45,7 +62,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-27** Aynı saati aynı anda isteyen iki kişiden yalnız biri alır; diğerine saatin dolduğu bildirilir.
 - **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu aynı anda tek saat ayırabilir.
 - **FR-29** Maça 3 saatten az kaldıysa ödeme ekranı rezervasyonun iptal ve iade edilemeyeceğini yazar. Oyuncu onay kutusunu işaretlemeden ödeyemez.
-- **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
+- **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Müşteri telefonu FR-01'deki biçimdedir. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
 - **FR-31** Oyuncu gelecek, geçmiş ve iptal edilmiş rezervasyonlarını görür.
 
 ## 6. Ödeme
@@ -64,6 +81,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 - **FR-41** Oyuncu Kural 5'e göre iptal eder: maça tam 3 saat kala iptal kabul edilir, daha azında reddedilir.
 - **FR-42** Sahip ve çalışan, maç başlayana kadar, gerekçe yazarak iptal eder (Kural 6). Telefon rezervasyonunda uygulamadan iade yapılmaz.
+- **FR-69** Yönetici her işletmenin rezervasyonlarını görür ve maç başlayana kadar gerekçe yazarak iptal eder; ücretin tamamı iade edilir. Telefon rezervasyonunda uygulamadan iade yapılmaz.
 - **FR-43** İptal edilen saat hemen boşalır.
 - **FR-44** İade, iptalle aynı anda kaydedilir. Oyuncu iade edilen tutarı ve tarihi görür.
 
@@ -89,10 +107,10 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-56** Her bildirim uygulamadaki Bildirimler ekranına kaydedilir ve telefona da gönderilir. Telefon bildirimi ulaşmasa da kayıt durur.
 - **FR-57** Okunmamış bildirim sayısı görünür; bildirime dokununca ilgili ekran açılır.
 - **FR-58** Şu olaylarda bildirim gönderilir:
-  - Oyuncuya: rezervasyonun kesinleşmesi, işletmenin iptali, yapılan iade, yorumuna gelen cevap
+  - Oyuncuya: rezervasyonun kesinleşmesi, işletmenin veya yöneticinin iptali, yapılan iade, yorumuna gelen cevap
   - İlan sahibine: yeni istek, oyuncunun vazgeçmesi
   - İstek gönderene: kabul, ret, ilanın iptali
-  - Sahip ve çalışana: yeni rezervasyon, oyuncunun iptali
+  - Sahip ve çalışana: yeni rezervasyon, oyuncunun veya yöneticinin iptali
   - Sahibe: başvuru sonucu, yeni yorum
 
 ## 11. Raporlar
@@ -102,8 +120,10 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 12. Sistem yönetimi
 
-- **FR-61** Yönetici kullanıcıları arar, hesabı askıya alır ve yeniden açar. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır.
-- **FR-62** Kullanıcı yorumu, cevabı veya ilanı şikâyet edebilir; yönetici şikâyetleri listeler.
+- **FR-61** Yönetici kullanıcıları arar, hesabı askıya alır ve yeniden açar. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır. Yönetici hesabı askıya alınamaz.
+- **FR-70** Sahip askıdayken sahaları oyunculara görünmez, yeni rezervasyon ve telefon rezervasyonu alınmaz, davetleri kabul edilemez. Önceden ayrılmış saat süresi içinde ödenebilir. Çalışanlar yalnız takvimi görür ve rezervasyon iptal eder. Askı kalkınca işletme eski hâline döner.
+- **FR-71** Askıya alınan oyuncunun açık ilanı kapanır; ilanına gelen ve kendisinin gönderdiği cevaplanmamış istekler düşer. Kabul edilmiş katılımlar geçerli kalır.
+- **FR-62** Oyuncu her yorumu, cevabı ve ilanı; sahip ve çalışan yalnız kendi işletmesinin sahalarındaki yorum ve cevapları şikâyet edebilir. Yönetici şikâyetleri listeler.
 - **FR-63** Yönetici uygunsuz yorum, cevap veya ilanı kaldırır. Kaldırılan yorumun puanı ortalamadan çıkar.
 
 ## 13. Genel
