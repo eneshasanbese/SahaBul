@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [rezervasyon, odeme]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -33,7 +33,7 @@ Agent 6 saat önerdi, kullanıcı 3 saati uygun buldu.
 - İşletme iptal ederse ücretin tamamı iade edilir.
 
 ## Bağlantılar
-- [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — iadenin dayandığı ödeme kararı
+- [[2026-12-19-kendi-test-odeme-modulumuz]] — iadenin dayandığı ödeme kararı
 - [[2026-12-18-yorum-kurallari]] — "gelmedi" işareti orada da reddedildi
 - [[2026-12-18-son-dakika-satisi]] — sınırdan sonra yapılan rezervasyonlar
 

@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-19
 tags: [rezervasyon, kapsam]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -37,7 +37,7 @@ Kullanıcının amacı, oyuncunun boş saatleri aramadan görmesi ve saha kirala
 
 ## Bağlantılar
 - [[2026-12-18-roller-ve-isletme-onayi]] — takvimi kimin yönettiği
-- [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — kesinleşmeyi ödemeye bağlayan karar
+- [[2026-12-19-kendi-test-odeme-modulumuz]] — kesinleşmenin bağlı olduğu ödeme
 - [[2026-12-18-bir-saatlik-tek-dilim]] — takvimin dilim süresi
 - [[2026-12-18-dolu-saat-kapatilamaz]] — takvim değişikliğinin sınırı
 

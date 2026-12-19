@@ -1,7 +1,7 @@
 ---
 tur: karar
-durum: aktif
-guncelleme: 2026-12-18
+durum: arsiv
+guncelleme: 2026-12-19
 tags: [odeme, rezervasyon]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -13,6 +13,8 @@ yetkili_kaynak: docs/02-functional-requirements.md
 # Ödeme süresi 10 yerine 5 dakikadır
 
 > Seçilen saat ödeme için 5 dakika ayrılır; ödemenin sonucu bilinmiyorsa en çok 1 dakika daha tutulur.
+
+**Arşiv (2026-12-19):** 5 dakikalık süre geçerli, 1 dakikalık ek süre kalktı. Yerine geçen: [[2026-12-19-odeme-suresi-ek-sure-kalkti]].
 
 ## Karar
 - Süre 10 dakikadan 5 dakikaya indi.
@@ -37,6 +39,7 @@ Proje tanımında 10 dakika yazıyordu. Agent, süre dolduğunda sonucu belli ol
 - [Proje tanımı](../../docs/01-project-overview.md) Kural 3 de 5 dakika olarak güncellendi.
 
 ## Bağlantılar
+- [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — yerine geçen karar
 - [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — saatin ödeme sürerken ayrılması
 - [[2026-12-18-odeme-ekranini-kendimiz-yaziyoruz]] — aynı ekranın kart kuralları
 

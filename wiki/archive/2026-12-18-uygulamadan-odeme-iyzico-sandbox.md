@@ -1,7 +1,7 @@
 ---
 tur: karar
-durum: aktif
-guncelleme: 2026-12-18
+durum: arsiv
+guncelleme: 2026-12-19
 tags: [odeme, backend]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -14,6 +14,8 @@ yetkili_kaynak: docs/01-project-overview.md
 # Ödeme uygulamadan, iyzico test ortamıyla yapılır
 
 > Oyuncu ücreti uygulamadan kartla öder; iyzico'nun test ortamı kullanıldığı için gerçek para çekilmez.
+
+**Arşiv (2026-12-19):** Ödeme uygulamadan alınmaya devam ediyor, ama iyzico kullanılmıyor. Yerine geçen: [[2026-12-19-kendi-test-odeme-modulumuz]].
 
 ## Karar
 Ödeme uygulama içinden alınır ve iyzico sandbox ile çalışır. Kuralların güncel hâli: [proje tanımı](../../docs/01-project-overview.md), 4. ve 5. bölüm.
@@ -36,6 +38,7 @@ Kullanıcı önce tesiste ödemeyi seçti (14:25). Sonraki soruda fikrini deği�
 - Kullanıcı sandbox hesabını açtı ve panele girebiliyor. Anahtarlar henüz denenmedi: [[acik-kararlar]].
 
 ## Bağlantılar
+- [[2026-12-19-kendi-test-odeme-modulumuz]] — yerine geçen karar
 - [[2026-12-18-odeme-ekranini-kendimiz-yaziyoruz]] — kart formunun kimde olduğu
 - [[2026-12-18-iptal-siniri-3-saat]] — iade kuralı
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — kesinleşme akışı

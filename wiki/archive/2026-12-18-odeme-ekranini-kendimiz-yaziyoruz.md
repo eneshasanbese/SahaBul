@@ -1,7 +1,7 @@
 ---
 tur: karar
-durum: aktif
-guncelleme: 2026-12-18
+durum: arsiv
+guncelleme: 2026-12-19
 tags: [odeme, mobil, backend]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -14,6 +14,8 @@ yetkili_kaynak: docs/02-functional-requirements.md
 # Ödeme ekranını kendimiz yazıyoruz
 
 > Kart formu iyzico'nun hazır sayfası değil, Flutter'da bizim yazdığımız ekrandır.
+
+**Arşiv (2026-12-19):** Kart formunu bizim yazmamız sürüyor; iyzico'ya giden akış kalktı. Yerine geçen: [[2026-12-19-kendi-test-odeme-modulumuz]].
 
 ## Karar
 Kart bilgisi kendi ekranımızda alınır. Flutter bilgiyi backend'e, backend iyzico'ya gönderir; sonuç aynı yoldan ekrana döner.
@@ -38,6 +40,7 @@ Agent, iyzico'nun sayfasını WebView ile açmayı önerdi. Kullanıcı ekranı 
 - İstek akışı `docs/03-technical-architecture.md` yazılırken oraya da işlenmelidir.
 
 ## Bağlantılar
+- [[2026-12-19-kendi-test-odeme-modulumuz]] — yerine geçen karar
 - [[2026-12-18-uygulamadan-odeme-iyzico-sandbox]] — dayandığı karar
 - [[2026-12-18-odeme-suresi-5-dakika]] — ödeme için ayrılan süre ve belirsiz ödeme
 
