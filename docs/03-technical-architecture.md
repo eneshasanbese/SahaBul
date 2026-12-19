@@ -23,7 +23,7 @@ Backend MVC yapısındadır. HTML üretmez, JSON döndürür; görünüm katman�
 | Mobil paketler | dio, go_router, flutter_secure_storage, firebase_messaging, image_picker, cached_network_image, url_launcher, intl |
 | Backend | Java 21, Spring Boot 4.2 |
 | Backend derleme | Maven; Spring Initializr'ın projeyle birlikte ürettiği Maven Wrapper (`mvnw`) |
-| Backend modülleri | Web, Security, Validation, Data JPA, Flyway, Firebase Admin SDK |
+| Backend modülleri | Web, Security, Validation, Data JPA, PostgreSQL Driver, Flyway, Lombok, Firebase Admin SDK |
 | Veritabanı | PostgreSQL 18 |
 | Yayın | Render (backend, Docker), Neon (veritabanı); ikisi de ücretsiz plan |
 
@@ -50,10 +50,10 @@ mobile/lib/
 backend/src/main/java/com/sahabul/
   entity/           JPA entity'leri ve enum'lar
   controller/
-    interfaces/     BookingController …
+    interfaces/     IBookingController …
     impl/           BookingControllerImpl …
   service/
-    interfaces/     BookingService …
+    interfaces/     IBookingService …
     impl/           BookingServiceImpl …
     event/          uygulama olayları (BookingConfirmedEvent …)
     listener/       olayları dinleyen bildirim sınıfları
@@ -89,7 +89,8 @@ Kod adları İngilizce, kullanıcıya görünen metinler Türkçedir.
 | Repository | Veritabanına erişir | İş kuralı içermez |
 
 - Her controller ve service'in `interfaces/` altında bir arayüzü, `impl/` altında onu `implements` eden `...Impl` sınıfı vardır.
-- Sınıflar birbirini arayüz üzerinden kullanır; `...Impl` türü başka sınıfta geçmez. Bağımlılıklar constructor ile alınır.
+- Sınıflar birbirini arayüz üzerinden kullanır; `...Impl` türü başka sınıfta geçmez. Bağımlılıklar constructor ile alınır; constructor'ı Lombok'un `@RequiredArgsConstructor` anotasyonu üretir.
+- Entity'lerde yalnız `@Getter`, `@Setter` ve `@NoArgsConstructor` kullanılır. `@Data` kullanılmaz; ürettiği `equals`, `hashCode` ve `toString` ilişkili kayıtları gereksiz yere yükleyebilir.
 - Controller arayüzü adres (`@GetMapping` vb.) ve doğrulama (`@Valid` vb.) anotasyonlarını, `...Impl` sınıfı `@RestController` anotasyonunu taşır. Doğrulama anotasyonu `...Impl` içinde tekrarlanmaz.
 - `@Service` ve `@Transactional` service'in `...Impl` sınıfındadır.
 - Repository'ler Spring Data arayüzüdür; `impl/` klasörleri yoktur.
