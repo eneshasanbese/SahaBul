@@ -37,6 +37,7 @@ Agent'ın önerisindeki nedenler:
 ## Bağlantılar
 - [[2026-12-18-backend-spring-boot]] — veritabanını kullanan backend ve Supabase yedeği
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — veritabanının barındırıldığı yer
+- [[2026-12-20-veri-modeli-24-tablo]] — oluşturulacak tablolar
 
 ## Kaynaklar
 - Oturum `634e184b-973e-4792-ab53-1b578a13c7fb`, 2026-12-18 15:10 — kullanıcının kararı

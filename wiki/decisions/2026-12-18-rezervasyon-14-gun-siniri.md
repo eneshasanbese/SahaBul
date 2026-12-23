@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-23
 tags: [rezervasyon]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
+  - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
 tarih: 2026-12-18
 karar_veren: kullanici
 yetkili_kaynak: docs/02-functional-requirements.md
@@ -31,6 +32,7 @@ Agent 14 günü önerdi, kullanıcı kabul etti. Telefon rezervasyonunun aynı s
 
 ## Sonuçlar
 - Takvim ekranı en çok 14 gün ilerisini gösterir.
+- 14. gün sınıra dahildir. Agent önerdi, kullanıcı onayladı.
 
 ## Bağlantılar
 - [[2026-12-18-bir-saatlik-tek-dilim]] — rezervasyonun süresi
@@ -38,3 +40,4 @@ Agent 14 günü önerdi, kullanıcı kabul etti. Telefon rezervasyonunun aynı s
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:16 — kullanıcının seçimi
 - Aynı oturum, 22:52 — taslağın onayı
+- Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-23 19:59 — son günün dahil olması

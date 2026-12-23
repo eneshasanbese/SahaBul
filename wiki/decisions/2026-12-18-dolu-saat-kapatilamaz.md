@@ -33,6 +33,7 @@ Saat kapatma veya çalışma saati değişikliği gelecekteki bir rezervasyonla 
 
 ## Bağlantılar
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — takvimi işletmenin yönetmesi
+- [[2026-12-20-calisma-saati-gecmisi]] — ileri tarihli saat değişikliği
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:49 — kullanıcının seçimi

@@ -37,6 +37,7 @@ Kullanıcı önce vergi numarasıyla başlanmasını, belge yüklemeye sonra ge�
 - [[2026-12-18-il-ilce-aramasi]] — başvurudaki il ve ilçenin kullanıldığı arama
 - [[2026-12-19-onay-oncesi-ve-sonrasi-sahip]] — vergi numarasının onaydan sonra kilitlenmesi
 - [[2026-12-19-telefon-bicimi]] — başvurudaki telefonun biçimi
+- [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — aynı numarayla ikinci başvuru
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:57 — kullanıcının cevabı

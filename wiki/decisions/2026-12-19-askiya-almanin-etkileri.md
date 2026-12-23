@@ -42,6 +42,7 @@ FR-61 yalnız oturumun kapandığını ve rezervasyonların geçerli kaldığın
 - [[2026-12-19-tek-yonetici-hesabi]] — askıya alınamayan hesap
 - [[2026-12-18-oyuncu-ilani-kurallari]] — ilanın kapanma kuralları
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — oturumun hemen kapanması
+- [[2026-12-23-ilan-kapaninca-bildirim]] — askıda kapanan ilanın bildirimi
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:48 — sahibin askıya alınması

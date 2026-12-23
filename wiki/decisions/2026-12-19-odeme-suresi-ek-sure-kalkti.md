@@ -33,6 +33,7 @@ Ek süre, iyzico'dan cevap gelmeyen ödeme içindi. Ödeme kendi backend'imize g
 ## Bağlantılar
 - [[2026-12-18-odeme-suresi-5-dakika]] — yerine geçtiği karar (arşiv)
 - [[2026-12-19-kendi-test-odeme-modulumuz]] — ek süreyi gereksiz kılan karar
+- [[2026-12-23-suresi-dolan-ayirma-silinmez]] — süresi dolan ayırmanın kaydı
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:44 — değişikliğin önerilmesi

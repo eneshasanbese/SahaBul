@@ -42,6 +42,7 @@ Kullanıcı kodla doğrulamayı önce "şimdilik" diye kabul etti, taslağı ona
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — aynı kod yöntemini kullanır
 - [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — giriş sonrası oturum
+- [[2026-12-23-tamamlanmamis-kayit]] — kod girilmeden kalan kayıt
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:33 — girişsiz gezinme

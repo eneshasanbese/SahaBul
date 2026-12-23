@@ -46,6 +46,8 @@ Kuralların güncel hâli: [işlevsel gereksinimler](../../docs/02-functional-re
 - [[2026-12-18-kapsama-oyuncu-bulma-eklendi]] — özelliğin kapsama girmesi
 - [[2026-12-18-firebase-yalniz-bildirim]] — istek ve kabul bildirimleri
 - [[2026-12-19-askiya-almanin-etkileri]] — askıdaki oyuncunun ilanı
+- [[2026-12-20-kabul-edilen-oyuncuyu-cikarma]] — ilan sahibinin oyuncuyu çıkarması
+- [[2026-12-23-ilan-kapaninca-bildirim]] — ilan kapanınca giden bildirim
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:18 — içerik

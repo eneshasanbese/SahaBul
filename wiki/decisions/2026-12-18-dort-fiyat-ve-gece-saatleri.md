@@ -40,6 +40,7 @@ Agent, 01:00 maçını cuma takviminde cuma gecesinin devamı olarak göstermeyi
 
 ## Bağlantılar
 - [[2026-12-18-bir-saatlik-tek-dilim]] — fiyatın uygulandığı dilim
+- [[2026-12-20-calisma-saati-gecmisi]] — çalışma saatlerinin saklanması
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:15 — dört fiyat seçimi

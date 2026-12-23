@@ -44,6 +44,7 @@ Agent, mimari yazılmadan iyzico anahtarlarının denenmesini önerdi. Kullanıc
 - [[2026-12-19-fotograflar-veritabaninda]] — dış servisi azaltan diğer karar
 - [[2026-12-18-iptal-siniri-3-saat]] — iade kuralı
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — ödemeyle kesinleşen rezervasyon
+- [[2026-12-23-suresi-dolan-ayirma-silinmez]] — reddedilmiş denemelerin kalması
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:43 — kullanıcının sorusu ve iki seçenek

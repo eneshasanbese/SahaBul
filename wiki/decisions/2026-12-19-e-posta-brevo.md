@@ -39,6 +39,7 @@ Render'ın ücretsiz planı SMTP'ye izin vermediği için HTTPS API'si olan bir 
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — kodla doğrulamayı getiren karar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — SMTP engelinin kaynağı
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — toplu davet kodları
+- [[2026-12-23-tamamlanmamis-kayit]] — parola sıfırlamada gönderim hatası
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:20 — SMTP açıklaması ve seçenekler

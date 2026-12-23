@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2026-12-23
 tags: [yetki, oturum]
 kaynak:
   - wiki/raw/sessions/274d4dea-2e1d-409d-840c-d1e282c2a0c3.jsonl
+  - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
 tarih: 2026-12-19
 karar_veren: kullanici
 yetkili_kaynak: docs/02-functional-requirements.md
@@ -48,6 +49,8 @@ Pasif hesabın yeniden kaydolup oyuncu olabilmesi ilk taslakta yoktu. Kullanıc�
 - Son yer için aynı anda gelen isteklerden backend'in ilk işlediği kabul edilir.
 - Eski kayıtlarda kişinin o günkü adı kalır; veri modeli adı işlem kaydıyla birlikte saklamalıdır.
 - Doğrulanmamış hesabın davette yok sayılması, rol değişince oturumun kapanması ve çalışanın telefonunu girmesi agent önerisidir; kullanıcı açıkça onayladı.
+- Davet kişi bazında iptal edilir; diğerlerinin daveti sürer ve aranan sayı değişmez. Kişi bazını kullanıcı seçti, sayının değişmemesini agent yazıp bildirdi ve kullanıcı itiraz etmedi.
+- Pasif hesap daveti kabul ederken yalnız yeni parola belirler, telefonu değişmez. Agent önerdi, kullanıcı onayladı.
 
 ## Bağlantılar
 - [[2026-12-18-calisan-daveti]] — yerine geçtiği karar (arşiv)
@@ -56,6 +59,8 @@ Pasif hesabın yeniden kaydolup oyuncu olabilmesi ilk taslakta yoktu. Kullanıc�
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — çıkarılan çalışanın erişiminin hemen kesilmesi
 - [[2026-12-19-e-posta-brevo]] — davet kodlarını gönderen servis
 - [[2026-12-19-telefon-bicimi]] — davet kabulünde girilen telefon
+- [[2026-12-23-tamamlanmamis-kayit]] — kaydını tamamlamamış kişi
+- [[2026-12-20-sikayet-nedeni-ve-sonucu]] — şikâyet kaydındaki ad
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:27 — rol değişimi ve pasif hesap
@@ -64,3 +69,4 @@ Pasif hesabın yeniden kaydolup oyuncu olabilmesi ilk taslakta yoktu. Kullanıc�
 - Aynı oturum, 13:33 ve 13:34 — pasif hesabın yeniden kaydolması, son yer kuralı
 - Aynı oturum, 13:50 — taslağın ve agent önerilerinin onayı
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:51 — önceki karardan süren gerekçe ve geçici parola seçeneği
+- Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-23 19:59 — kişi bazında iptal ve pasif hesabın kabulü

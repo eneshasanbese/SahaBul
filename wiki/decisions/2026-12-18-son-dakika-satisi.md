@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-23
 tags: [rezervasyon, odeme]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
+  - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
 tarih: 2026-12-18
 karar_veren: kullanici
 yetkili_kaynak: docs/02-functional-requirements.md
@@ -30,9 +31,11 @@ Saat, maç başlayana kadar satılır. Kuralın güncel hâli: [işlevsel gereks
 
 ## Sonuçlar
 - Ödeme ekranında bu durum için ayrı uyarı ve onay kutusu bulunur.
+- Onayı backend de ödeme anında kontrol eder; ekran 3 saatten önce açılıp sonra ödenirse uyarı atlanmaz. Agent önerdi, kullanıcı onayladı.
 
 ## Bağlantılar
 - [[2026-12-18-iptal-siniri-3-saat]] — bu durumu doğuran kural
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:52 — kullanıcının seçimi
+- Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-23 19:59 — onayın backend'de kontrolü
