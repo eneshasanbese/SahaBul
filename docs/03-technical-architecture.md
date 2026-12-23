@@ -138,20 +138,20 @@ Bütün hata cevaplarını `exception/GlobalExceptionHandler` (`@RestControllerA
 - Uygulama anahtarı `Authorization: Bearer` başlığıyla gönderir. `auth/` altındaki filtre her istekte oturumu, hesabın durumunu ve rolü veritabanından okur.
 - Rol değişince hesabın oturum kayıtları silinir. Oturum kaydı silinince erişim hemen kesilir (FR-05, FR-06, FR-14, FR-61, FR-67). 30 gün kullanılmayan oturum geçersizdir.
 - Parolalar BCrypt ile saklanır.
-- İlk sistem yöneticisi, backend'in ilk açılışında ortam değişkenlerinden oluşturulur.
+- İlk sistem yöneticisi, backend'in ilk açılışında ortam değişkenlerindeki e-posta ve parolayla, "admin" adıyla oluşturulur.
 
 ## 7. Takvim ve süreler
 
 - Takvimi değiştiren her işlem (ayırma, telefon rezervasyonu, saat kapatma, çalışma saati değişikliği, yayından kaldırma) aynı transaction'da önce saha satırını kilitler, sonra çakışmayı kontrol eder.
 - Son güvence olarak bir sahanın aynı saatinde tek etkin rezervasyona, bir oyuncunun da tek etkin ayırmasına izin veren koşullu benzersiz indeksler bulunur (FR-27, FR-28).
-- Süreye bağlı kurallar zamanlanmış göreve dayanmaz, çünkü backend uykudayken görev çalışmaz. Süresi dolan ayırma, ilan ve istek, kayıttaki saate göre okunurken geçersiz sayılır. Süresi dolmuş ayırma, yeni ayırmadan önce aynı transaction'da kapatılır.
-- `scheduler/` yalnız temizlik yapar: süresi geçmiş oturum, kod ve ayırma kayıtlarını backend açıldıktan sonra bir kez ve ardından 24 saatte bir temizler. Temizlik çalışmasa da kurallar doğru işler. Daha sık çalışan görev eklenmez; Neon'un aylık kotasını tüketir.
+- Süreye bağlı kurallar zamanlanmış göreve dayanmaz, çünkü backend uykudayken görev çalışmaz. Süresi dolan ayırma, ilan ve istek, kayıttaki saate göre okunurken geçersiz sayılır. Süresi dolmuş ayırma, takvimi değiştiren her işlemden önce aynı transaction'da `EXPIRED` yapılır.
+- `scheduler/` yalnız temizlik yapar: süresi geçmiş oturum ve kod kayıtlarını backend açıldıktan sonra bir kez ve ardından 24 saatte bir siler. Süresi dolan ayırmalar ve reddedilmiş ödeme denemeleri silinmez. Temizlik çalışmasa da kurallar doğru işler. Daha sık çalışan görev eklenmez; Neon'un aylık kotasını tüketir.
 - Backend, ayırmada kalan saniyeyi döndürür; geri sayım telefonun saatine bağlı değildir.
 
 ## 8. Ödeme
 
 1. Uygulama her ödeme denemesi için bir UUID üretir; kart bilgisiyle birlikte gönderir.
-2. Backend kartı, ayırmanın süresini ve sahibini kontrol eder, tutarı kendisi hesaplar (FR-34).
+2. Backend kartı, ayırmanın süresini ve sahibini, gerekiyorsa iptal edilemez onayını (FR-29) kontrol eder, tutarı kendisi hesaplar (FR-34).
 3. Ödeme sonucu ve rezervasyonun durumu tek transaction'da yazılır.
 4. Aynı UUID yeniden gelirse yeni ödeme alınmaz, ilk sonuç döner (FR-35). Bağlantı koparsa uygulama sonucu bu UUID ile sorar (FR-38).
 
@@ -176,7 +176,7 @@ Bütün hata cevaplarını `exception/GlobalExceptionHandler` (`@RestControllerA
 
 ### E-posta
 
-E-posta, Brevo'nun HTTPS API'siyle ve tek bir service'ten gönderilir; Render'ın ücretsiz planı SMTP'ye izin vermez. Gönderilemezse kullanıcıya hata döner. Kod ekranında spam klasörü hatırlatılır.
+E-posta, Brevo'nun HTTPS API'siyle ve tek bir service'ten gönderilir; Render'ın ücretsiz planı SMTP'ye izin vermez. Gönderilemezse kullanıcıya hata döner. Parola sıfırlamada ise hata yalnız loga yazılır ve FR-05'teki yazı gösterilir; yoksa e-postanın kayıtlı olduğu anlaşılırdı. Kod ekranında spam klasörü hatırlatılır.
 
 ### Bildirim
 

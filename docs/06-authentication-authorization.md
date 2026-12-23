@@ -16,8 +16,10 @@ Her hesabın aynı anda tek rolü vardır (FR-02).
 Rol yalnız şu durumlarda değişir:
 
 - Oyuncu, çalışan davetini kabul edince çalışan olur (FR-67).
+- Kaydını tamamlamamış kişi, çalışan davetini kabul edince çalışan olur (FR-67).
 - Önceden oyuncu olan çalışan, işletmeden çıkarılınca yeniden oyuncu olur (FR-14).
 - Pasif hesabın sahibi aynı e-postayla yeniden kaydolunca hesap, kayıtta seçtiği rolle (oyuncu veya işletme sahibi) açılır (FR-01).
+- Doğrulanmamış hesabın sahibi aynı e-postayla yeniden kaydolup başka rol seçince hesap o rolü alır (FR-01).
 
 Rol değişince hesabın açık oturumları kapanır.
 
@@ -25,13 +27,14 @@ Rol değişince hesabın açık oturumları kapanır.
 
 | Durum | Giriş | Nasıl çıkılır |
 |---|---|---|
-| Doğrulanmamış | Yapamaz | E-posta kodu girilir (FR-04) |
+| Doğrulanmamış | Yapamaz | E-posta kodu girilir (FR-04) veya çalışan daveti kabul edilir (FR-67) |
 | Aktif | Yapar | |
 | Pasif: davetle açılmış, işletmeden çıkarılmış çalışan | Yapamaz | Yeni bir davet kabul edilir (FR-14) veya aynı e-postayla yeniden kaydolunup kod doğrulanır (FR-01) |
 | Askıda | Yapamaz | Yönetici yeniden açar (FR-61) |
 
 - Giriş engelinin nedeni yalnız parola doğruysa söylenir. Parola yanlışsa cevap, e-postanın kayıtlı olup olmadığını belli etmez.
 - Parola sıfırlamak pasif veya askıdaki hesabı açmaz.
+- Kaydını tamamlamamış kişi parola sıfırlayamaz; aynı e-postayla yeniden kaydolur (FR-01).
 
 ## 3. Yetki tablosu
 
@@ -52,7 +55,7 @@ Sahip ve çalışan sütunları onaylanmış ve sahibi askıda olmayan işletme 
 | Kaydolma, e-posta doğrulama | FR-01, 02, 04 | ✓ | Oturum kapalıyken | Oturum kapalıyken | Oturum kapalıyken | Oturum kapalıyken |
 | Giriş, parola sıfırlama | FR-05, 07 | ✓ | Oturum kapalıyken | Oturum kapalıyken | Oturum kapalıyken | Oturum kapalıyken |
 | Çıkış | FR-06 | — | ✓ | ✓ | ✓ | ✓ |
-| Ad, telefon ve parola değiştirme | FR-08 | — | Kendi | Kendi | Kendi | Kendi |
+| Ad, telefon ve parola değiştirme | FR-08 | — | Kendi | Kendi | Kendi | Yalnız parola |
 | Çalışan davetini kabul etme | FR-66, 67 | ✓ | ✓ | — | — | — |
 | Bildirimleri görme | FR-56, 57 | — | Kendi | Kendi | Kendi | — |
 
@@ -65,8 +68,8 @@ Sahip ve çalışan sütunları onaylanmış ve sahibi askıda olmayan işletme 
 | İşletme başvurusu yapma ve düzeltme | FR-11, 12 | — | — | Kendi | — | — |
 | Başvuruyu onaylama veya reddetme | FR-12 | — | — | — | — | ✓ |
 | İşletme bilgilerini değiştirme | FR-68 | — | — | İşletme | — | — |
-| Çalışan davet etme, daveti iptal etme, çalışan çıkarma | FR-13, 14 | — | — | İşletme | — | — |
-| Saha ekleme, yayından kaldırma | FR-15, 21 | — | — | İşletme | — | — |
+| Çalışan davet etme, kişinin davetini iptal etme, çalışan çıkarma | FR-13, 14 | — | — | İşletme | — | — |
+| Saha ekleme, yayından kaldırma, yeniden yayına alma | FR-15, 21 | — | — | İşletme | — | — |
 | Saha bilgisi ve fotoğraf düzenleme | FR-15 | — | — | İşletme | İşletme | — |
 | Çalışma saatlerini değiştirme | FR-16, 21 | — | — | İşletme | İşletme | — |
 | Fiyat girme ve değiştirme | FR-17, 19 | — | — | İşletme | — | — |
@@ -93,12 +96,12 @@ Müşteri adı ve telefonu, uygulamadan rezervasyon yapan oyuncununkini de kapsa
 | Puan ve yorum yazma | FR-45 | — | Kendi | — | — | — |
 | Yoruma cevap yazma | FR-47 | — | ✓ | İşletme | — | — |
 | İlanları arama ve görme | FR-50 | — | ✓ | — | — | — |
-| İlan açma ve kapatma, isteği kabul veya reddetme | FR-48, 52, 55 | — | Kendi | — | — | — |
+| İlan açma ve kapatma, isteği kabul veya reddetme, kabul edilen oyuncuyu çıkarma | FR-48, 52, 55, 72 | — | Kendi | — | — | — |
 | Katılma isteği gönderme | FR-51 | — | ✓ | — | — | — |
 | İsteği geri çekme, katılımdan vazgeçme | FR-51, 54 | — | Kendi | — | — | — |
 | Yorum ve cevap şikâyet etme | FR-62 | — | ✓ | İşletme | İşletme | — |
 | İlan şikâyet etme | FR-62 | — | ✓ | — | — | — |
-| Şikâyetleri görme; yorum, cevap veya ilan kaldırma | FR-62, 63 | — | — | — | — | ✓ |
+| Şikâyetleri görme ve reddetme; yorum, cevap veya ilan kaldırma | FR-62, 63 | — | — | — | — | ✓ |
 | Kullanıcı arama, askıya alma ve yeniden açma | FR-61 | — | — | — | — | ✓ |
 
 ## 4. Kaydın sahibine bağlı yetkiler
@@ -114,7 +117,7 @@ Rol tek başına yetmez; backend şu bağı da kontrol eder:
 | İşletme adına cevap | Yorumun yapıldığı sahanın sahibi |
 | İlan ve ilana gelen istekler | Rezervasyonun sahibi olan oyuncu |
 | Katılma isteği | Gönderen oyuncu geri çeker; kendi ilanına istek gönderemez |
-| İlan telefonları | Yalnız ilan sahibi ve kabul edilen oyuncu, birbirininkini (FR-53) |
+| İlan telefonları | Yalnız ilan sahibi ve katılımı süren kabul edilmiş oyuncu, birbirininkini (FR-53) |
 | Çalışan daveti | Davetin gönderildiği e-postanın sahibi |
 | Profil, favori, bildirim | Hesabın kendisi |
 
@@ -163,3 +166,4 @@ Uygulama yetkisiz butonu göstermez; bu yalnız kolaylıktır, güvenlik sayılm
 10. Yönetici hesabı askıya alınamaz.
 11. Pasif hesabın sahibi aynı e-postayla oyuncu olarak kaydolunca kod doğrulanana kadar giriş yapamaz. Doğrulayınca aynı hesap oyuncu rolüyle ve yeni parolayla açılır, çalışanken yaptığı işlemlerin kayıtları durur. Yeniden çalışan olup çıkarılırsa pasif olmaz, oyuncuya döner.
 12. Pasif hesabın sahibi kayıtta "işletme sahibi" seçerse aynı hesap sahip rolüyle açılır ve yalnız başvurusunu yönetebilir. Askıdaki hesap yeniden kaydolarak açılamaz.
+13. İlandan çıkarılan oyuncu ve ilan sahibi birbirinin telefonunu artık göremez.
