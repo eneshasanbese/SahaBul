@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-19 · İçerik sayfası: 43
+Son güncelleme: 2026-12-23 · İçerik sayfası: 53
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -41,8 +41,17 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-19-onay-oncesi-ve-sonrasi-sahip]] — Onaydan önce yalnız başvuru yönetilir, sonra vergi numarası kilitlidir.
 - [[2026-12-19-saha-ve-sikayet-yetkileri]] — Saha ekleme sahipte; çalışma saati ve yorum şikâyeti çalışana da açık.
 - [[2026-12-19-telefon-bicimi]] — Kişi telefonu yalnız cep, işletme telefonu sabit hat da olabilir.
+- [[2026-12-20-veri-modeli-24-tablo]] — Veri modeli 24 tablodur; ayrı tablo açma kuralı bellidir.
+- [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — Aynı telefonla ikinci hesap, aynı vergi numarasıyla ikinci işletme açılamaz.
+- [[2026-12-20-calisma-saati-gecmisi]] — Geçmiş raporlar o günkü çalışma saatleriyle hesaplanır.
+- [[2026-12-20-sikayet-nedeni-ve-sonucu]] — Şikâyetin nedeni seçilir, sonucu kaydedilir; kaldırılan yorum silinmez.
+- [[2026-12-20-kabul-edilen-oyuncuyu-cikarma]] — İlan sahibi, kabul ettiği oyuncuyu maça 1 saat kalana kadar çıkarabilir.
+- [[2026-12-23-tamamlanmamis-kayit]] — Kodu girmeyen kişi kayıtlı sayılmaz, aynı e-postayla baştan kaydolur.
+- [[2026-12-23-ilan-kapaninca-bildirim]] — İlan kapanınca bildirimi isteğin durumu belirler.
+- [[2026-12-23-suresi-dolan-ayirma-silinmez]] — Ödenmeyen ayırmalar ve reddedilmiş denemeler kayıtta kalır.
 
 ## Dersler
+- [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -50,6 +59,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-islevsel-gereksinimler-oturumu]] — Açık ürün kuralları netleşti, 65 gereksinim yazıldı.
 - [[2026-12-19-mimari-dokumani-oturumu]] — Teknik konular kapandı, ödeme iyzico'dan ayrıldı, mimari yazıldı.
 - [[2026-12-19-yetkilendirme-dokumani-oturumu]] — Roller, hesap durumları ve yetki tablosu netleşti.
+- [[2026-12-23-veri-modeli-oturumu]] — 24 tablo yazıldı, kural eksikleri kapandı, dokümanlar eşitlendi.
 
 ## Not özetleri
 

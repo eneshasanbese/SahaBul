@@ -32,3 +32,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Yeni: `wiki/sources/sessions/2026-12-19-yetkilendirme-dokumani-oturumu.md` ve `wiki/decisions/` altında 7 karar sayfası
 - Arşivlenen: çalışan daveti kararı (`wiki/archive/2026-12-18-calisan-daveti.md`)
 - Güncellenen: roller, yorum, vergi numarası, iptal, oyuncu ilanı, girişsiz gezinme, oturum kaydı ve Brevo kararları; mimari oturumu özeti; `wiki/index.md`
+
+## [2026-12-23] ingest | veri modeli oturumu
+- Kaynak: `wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl` (oturum sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-23-veri-modeli-oturumu.md`, `wiki/lessons/dokuman-tutarlilik-kontrolu.md` ve `wiki/decisions/` altında 8 karar sayfası
+- Güncellenen: çalışan daveti, tek yönetici, yorum, 14 gün sınırı, son dakika ve Firebase kararları; bağlantı için oyuncu ilanı, telefon biçimi, vergi numarası, şikâyet yetkileri, girişsiz gezinme, PostgreSQL, dört fiyat, dolu saat, askıya alma, Brevo, ödeme süresi ve test ödeme kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`
