@@ -43,6 +43,7 @@ Agent sonra "doğrulanmamış hesap" parolasını sıfırlarsa ne olacağını s
 - [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — çıkmazı doğuran kural
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — pasif hesabın ayrı kuralı
 - [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
+- [[2026-12-24-hesap-ekranlari-kurallari]] — parola sıfırlamanın üç adımlı ekranı
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — çıkmazın gösterilmesi

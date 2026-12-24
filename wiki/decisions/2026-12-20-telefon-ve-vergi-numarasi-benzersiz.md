@@ -40,6 +40,7 @@ O güne kadar yalnız e-posta benzersizdi. Kullanıcı telefonun da benzersiz ol
 - [[2026-12-18-vergi-numarali-basvuru]] — vergi numarasının istenme nedeni
 - [[2026-12-23-tamamlanmamis-kayit]] — numara kontrolünün kayıttaki yeri
 - [[2026-12-20-veri-modeli-24-tablo]] — benzersiz indekslerin durduğu model
+- [[2026-12-24-hesap-ekranlari-kurallari]] — telefon değiştirirken çıkan hata
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-19 22:13 — telefonun benzersiz olması isteği

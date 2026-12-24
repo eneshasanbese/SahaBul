@@ -35,6 +35,7 @@ Agent yalnız rezervasyonu destekleyen özellikleri önerdi. Kullanıcı buna oy
 ## Bağlantılar
 - [[2026-12-18-yorum-kurallari]] — aynı kapsamdaki puan ve yorum özelliği
 - [[2026-12-18-oyuncu-ilani-kurallari]] — ilanın ayrıntılı kuralları
+- [[2026-12-24-yirmi-dort-ekran]] — ekran sayısı azaltılırken korunması
 
 ## Kaynaklar
 - Oturum `aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de`, 2026-12-18 14:44 — kapsam seçimi

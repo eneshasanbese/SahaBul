@@ -1,11 +1,12 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-23 · İçerik sayfası: 53
+Son güncelleme: 2026-12-24 · İçerik sayfası: 61
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
 ## Konular
 - [[acik-kararlar]] — Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
+- [[arayuz]] — Ekranlar, görünüm ve arayüzün nasıl yazıldığına dair kararlar.
 
 ## Kararlar
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — Takvimi işletme yönetir, rezervasyon işletme onayı beklemez.
@@ -49,9 +50,15 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-23-tamamlanmamis-kayit]] — Kodu girmeyen kişi kayıtlı sayılmaz, aynı e-postayla baştan kaydolur.
 - [[2026-12-23-ilan-kapaninca-bildirim]] — İlan kapanınca bildirimi isteğin durumu belirler.
 - [[2026-12-23-suresi-dolan-ayirma-silinmez]] — Ödenmeyen ayırmalar ve reddedilmiş denemeler kayıtta kalır.
+- [[2026-12-24-yirmi-dort-ekran]] — 35 ekran, gereksinim silinmeden birleştirilerek 24'e indi.
+- [[2026-12-24-docs-modules-kaldirildi]] — Modül dokümanı yok; kurallar docs/01–06'da, ayrıntı prompt'larda.
+- [[2026-12-24-arayuz-parca-parca-cizimle]] — Arayüz beş parçada çizilip onaylanarak docs/05'e yazılır.
+- [[2026-12-24-tema-yazi-tipi-ve-simgeler]] — Yeşil açık tema, "Gece maçı" karanlık tema, sistem yazı tipi, Lucide.
+- [[2026-12-24-hesap-ekranlari-kurallari]] — Üç adımlı parola sıfırlama, ayrı pencereler, alan bazlı hatalar.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
+- [[kisa-ve-konuda-cevap]] — Önce sorulan soru cevaplanır; reddedilen öneri tekrarlanmaz.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -60,6 +67,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-19-mimari-dokumani-oturumu]] — Teknik konular kapandı, ödeme iyzico'dan ayrıldı, mimari yazıldı.
 - [[2026-12-19-yetkilendirme-dokumani-oturumu]] — Roller, hesap durumları ve yetki tablosu netleşti.
 - [[2026-12-23-veri-modeli-oturumu]] — 24 tablo yazıldı, kural eksikleri kapandı, dokümanlar eşitlendi.
+- [[2026-12-24-arayuz-tasarimi-oturumu]] — 24 ekran, iki tema ve ortak bileşenler kesinleşti; hesap ekranları yazıldı.
 
 ## Not özetleri
 

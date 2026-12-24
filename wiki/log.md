@@ -37,3 +37,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl` (oturum sürerken alınan kopya)
 - Yeni: `wiki/sources/sessions/2026-12-23-veri-modeli-oturumu.md`, `wiki/lessons/dokuman-tutarlilik-kontrolu.md` ve `wiki/decisions/` altında 8 karar sayfası
 - Güncellenen: çalışan daveti, tek yönetici, yorum, 14 gün sınırı, son dakika ve Firebase kararları; bağlantı için oyuncu ilanı, telefon biçimi, vergi numarası, şikâyet yetkileri, girişsiz gezinme, PostgreSQL, dört fiyat, dolu saat, askıya alma, Brevo, ödeme süresi ve test ödeme kararları; `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-24] ingest | arayüz tasarımı oturumu
+- Kaynak: `wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl` (oturum sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-24-arayuz-tasarimi-oturumu.md`, `wiki/topics/arayuz.md`, `wiki/lessons/kisa-ve-konuda-cevap.md` ve `wiki/decisions/` altında 5 karar sayfası
+- Güncellenen: tamamlanmamış kayıt, telefon ve vergi numarası, kapsam kararları (bağlantı); `wiki/topics/acik-kararlar.md`, `wiki/index.md`
