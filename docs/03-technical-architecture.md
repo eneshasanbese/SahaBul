@@ -20,7 +20,7 @@ Backend MVC yapısındadır. HTML üretmez, JSON döndürür; görünüm katman�
 |---|---|
 | Mobil | Flutter 3.47, Dart 3.13; hedef platform Android |
 | Durum yönetimi | Provider + ChangeNotifier |
-| Mobil paketler | dio, go_router, flutter_secure_storage, firebase_messaging, image_picker, cached_network_image, url_launcher, intl |
+| Mobil paketler | dio, go_router, flutter_secure_storage, firebase_messaging, image_picker, cached_network_image, url_launcher, intl, lucide_icons_flutter |
 | Backend | Java 21, Spring Boot 4.2 |
 | Backend derleme | Maven; Spring Initializr'ın projeyle birlikte ürettiği Maven Wrapper (`mvnw`) |
 | Backend modülleri | Web, Security, Validation, Data JPA, PostgreSQL Driver, Flyway, Lombok, Firebase Admin SDK |
@@ -262,7 +262,7 @@ API adresi derlemede `--dart-define=API_BASE_URL=...` ile verilir. `google-servi
 - Yerelde PostgreSQL 18, Docker Compose ile; backend, `backend/` içinde `./mvnw spring-boot:run` ile çalışır.
 - Render, `main` dalındaki `backend/Dockerfile` dosyasını derleyip yayınlar. Render ve Neon aynı bölgede (Frankfurt) kurulur.
 - Ücretsiz sunucunun 512 MB belleği için JVM belleği sınırlanır.
-- Backend 15 dakika istek almazsa uyur. Uygulama 90 saniyeye kadar bekler ve 5 saniyeden sonra "Sunucu hazırlanıyor" yazar.
+- Backend 15 dakika istek almazsa uyur. Uygulama cevabı 90 saniyeye kadar bekler; bu sürede yükleniyor görünümü kalır.
 - `/api/health` girişsiz açıktır ve veritabanına gitmez; böylece sağlık kontrolü Neon'un aylık kotasını tüketmez.
 
 ## 13. Test

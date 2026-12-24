@@ -43,7 +43,6 @@ docs/              Nihai PDD dokümanları
   04-database-design.md             tablolar, alanlar, ilişkiler
   05-ui-ux-guidelines.md            ekranlar, navigasyon, görsel kurallar
   06-authentication-authorization.md  oturum, roller, yetki tablosu
-  modules/<modül>.md                modülün NE yapacağı
   prompts/NN-<konu>.md              yapay zekâya verilecek YAP komutu, uygulama sırasıyla
   prompts/RUNBOOK.md                projeyi sıfırdan kurma rehberi
 wiki/              Proje hafızası → wiki/AGENTS.md

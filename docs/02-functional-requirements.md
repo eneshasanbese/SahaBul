@@ -20,10 +20,10 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-02** Kayıtta "oyuncu" veya "işletme sahibi" seçilir. Her hesabın tek rolü vardır. Sistem yöneticisi hesabı uygulamadan açılamaz.
 - **FR-03** Parola en az 8 karakterdir, en az bir harf ve bir rakam içerir.
 - **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod doğrulanana kadar kayıt tamamlanmış sayılmaz. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
-- **FR-05** Parola aynı kod yöntemiyle sıfırlanır. Sıfırlanınca açık oturumların hepsi kapanır. Kod yalnız e-postası doğrulanmış hesaba gönderilir. Ekran, e-postanın kayıtlı olup olmadığını söylemez; her durumda aynı yazıyı gösterir: "Bu e-postayla doğrulanmış bir hesap varsa kod gönderildi." Kod gönderilemese veya 60 saniye dolmadan yeniden istense de aynı yazı çıkar.
+- **FR-05** Parola aynı kod yöntemiyle üç adımda sıfırlanır: e-posta yazılır, kod doğrulanır, yeni parola girilir. Kod doğrulanmadan yeni parola istenmez; backend, parolayı değiştirirken kodu yeniden kontrol eder. Sıfırlanınca açık oturumların hepsi kapanır. Kod yalnız e-postası doğrulanmış hesaba gönderilir. Ekran, e-postanın kayıtlı olup olmadığını söylemez; her durumda aynı yazıyı gösterir: "Bu e-postayla doğrulanmış bir hesap varsa kod gönderildi." Kod gönderilemese veya 60 saniye dolmadan yeniden istense de aynı yazı çıkar.
 - **FR-06** Uygulama kapatılıp açılınca oturum sürer; 30 gün kullanılmayan oturum kapanır. Çıkış yapılınca oturum backend'de de geçersiz olur.
 - **FR-07** Art arda 5 yanlış parolada hesaba giriş 15 dakika kilitlenir.
-- **FR-08** Kullanıcı adını, telefonunu ve parolasını değiştirebilir. Telefon FR-01'deki biçimdedir ve başka hesapta kullanılan numara kabul edilmez. Yöneticinin adı "admin"dir ve değiştirilemez. Yöneticinin telefonu yoktur.
+- **FR-08** Kullanıcı adını, telefonunu ve parolasını ayrı ayrı değiştirir. Telefon FR-01'deki biçimdedir, kodla doğrulanmaz; başka hesapta kullanılan numara FR-01'deki telefon hatasıyla reddedilir. Parola değiştirilirken önce mevcut parola, sonra FR-03'e uyan yeni parola girilir; mevcut parola yanlışsa parola değişmez. Yöneticinin adı "admin"dir ve değiştirilemez. Yöneticinin telefonu yoktur.
 - **FR-09** Giriş yapmamış kişi saha arar; saha ayrıntısını, fiyatı, yorumları ve boş/dolu saatleri görür. Diğer bütün işlemler giriş ister.
 - **FR-10** Her işlemin yetkisini backend de kontrol eder; yetkisiz istek reddedilir.
 
@@ -118,6 +118,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-54** Kabul edilen oyuncu maça 1 saat kalana kadar vazgeçebilir; satırındaki yer boşalır ve dolduğu için kapanmış ilan yeniden açılır. Son 1 saatte istek gönderen kişiye vazgeçemeyeceği yazılır.
 - **FR-72** İlan sahibi, kabul ettiği oyuncuyu maça 1 saat kalana kadar çıkarabilir. Oyuncunun satırındaki yer boşalır ve dolduğu için kapanmış ilan yeniden açılır. Çıkarılan oyuncuya bildirim gider; aynı ilana yeniden istek gönderemez.
 - **FR-55** İlan; bütün satırları dolunca, sahibi kapatınca, maça 30 dakika kala veya rezervasyon iptal edilince kapanır. Satır veya ilan dolunca bekleyen istekler, bir oyuncu vazgeçince veya çıkarılınca yer boşalabileceği için bekler; diğer kapanmalarda düşer. Maça 30 dakika kala cevaplanmamış bütün istekler düşer ve yeni istek gönderilemez. İlan sahibi kapatınca, sahibi askıya alınınca veya yönetici kaldırınca kabul edilmiş katılımlar ve telefon paylaşımı (FR-53) sürer.
+- **FR-73** Oyuncu, açtığı ilanları ve gönderdiği katılma isteklerini durumlarıyla ayrı listelerde görür. Dolmuş ve kapanmış ilanlar ile sonuçlanmış istekler de listelenir.
 
 ## 10. Bildirimler
 
@@ -161,6 +162,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 - **FR-64** Veri gösteren her ekranın yükleniyor, hata ve boş durumu vardır; hata durumunda yeniden denenebilir.
 - **FR-65** Ekranlar küçük telefonda ve tablette taşma olmadan çalışır.
+- **FR-74** Uygulamanın açık ve karanlık teması vardır. Kullanıcı temayı telefon ayarı, açık veya karanlık olarak seçer; seçim yapılmadıysa telefon ayarı geçerlidir. Seçim o telefonda saklanır.
 
 ## 14. Sonraki sürüme bırakılanlar
 

@@ -688,7 +688,7 @@ Yorum, cevap ve ilan şikâyetlerini ve sonuçlarını tutar.
 
 Oyuncunun, kesinleşmiş rezervasyonu için açtığı oyuncu arama ilanını tutar.
 
-**Gereksinimler:** FR-48, 50, 54, 55, 63, 71, 72
+**Gereksinimler:** FR-48, 50, 54, 55, 63, 71, 72, 73
 
 | Alan | Tür | Zorunlu |
 |---|---|---|
@@ -764,7 +764,7 @@ Oyuncunun, kesinleşmiş rezervasyonu için açtığı oyuncu arama ilanını tu
 
 Oyuncuların ilan satırlarına gönderdiği katılma isteklerini tutar.
 
-**Gereksinimler:** FR-51, 52, 53, 54, 55, 67, 71, 72
+**Gereksinimler:** FR-51, 52, 53, 54, 55, 67, 71, 72, 73
 
 | Alan | Tür | Zorunlu |
 |---|---|---|
@@ -871,3 +871,4 @@ Bunlar veri saklamaz; backend veya ekran kuralıdır:
 | FR-29 | İptal edilemez uyarısının onaylanması |
 | FR-32, 33, 40 | Ödeme formu ve uyarısı |
 | FR-64, 65 | Ekran durumları ve ekran boyutları |
+| FR-74 | Tema seçimi; telefonda saklanır |

@@ -17,7 +17,6 @@ description: SahaBul'da bir modül veya özellik bittiğinde, sohbette alınan k
 | Tablolar, alanlar, ilişkiler, kısıtlar | `docs/04-database-design.md` |
 | Ekran listesi, navigasyon, görsel kurallar | `docs/05-ui-ux-guidelines.md` |
 | Oturum, roller, yetki tablosu | `docs/06-authentication-authorization.md` |
-| Tek modülün ne yapacağı | `docs/modules/<modül>.md` |
 | Yapay zekâya verilecek adım | `docs/prompts/NN-<konu>.md` |
 | Uygulama sırası | `docs/prompts/RUNBOOK.md` |
 
@@ -39,7 +38,7 @@ Modül henüz kodlanmadıysa yine uygulanabilir: 3. maddeyi atlayın, prompt'u d
 
 ## Adım 2: Ortak dokümanları güncelle
 
-Birden çok modülü etkileyen bilgiyi (sürüm, tablo, ortak API biçimi, rol yetkisi) yukarıdaki tabloya göre `docs/01`–`06` dosyalarına, modülün davranışını `docs/modules/<modül>.md` dosyasına işleyin. Eski bilginin yerine yazın; altına ek veya düzeltme notu bırakmayın.
+Modülün iş kurallarını ve birden çok modülü etkileyen bilgiyi (sürüm, tablo, ortak API biçimi, rol yetkisi) yukarıdaki tabloya göre `docs/01`–`06` dosyalarına işleyin. Eski bilginin yerine yazın; altına ek veya düzeltme notu bırakmayın.
 
 ## Adım 3: Prompt'u yaz
 
@@ -63,7 +62,7 @@ Yazım kuralları:
 
 ## 1. Bağlam ve ön koşullar
 - **Tamamlanmış adımlar:** `docs/prompts/00-project-setup.md`, …
-- **Önce oku:** `docs/04-database-design.md` (… bölümü), `docs/modules/….md`
+- **Önce oku:** `docs/02-functional-requirements.md` (FR-…), `docs/04-database-design.md` (… bölümü)
 
 ## 2. Amaç ve kapsam
 - **Hedef:** …

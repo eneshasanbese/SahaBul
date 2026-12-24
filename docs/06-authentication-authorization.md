@@ -96,6 +96,7 @@ Müşteri adı ve telefonu, uygulamadan rezervasyon yapan oyuncununkini de kapsa
 | Puan ve yorum yazma | FR-45 | — | Kendi | — | — | — |
 | Yoruma cevap yazma | FR-47 | — | ✓ | İşletme | — | — |
 | İlanları arama ve görme | FR-50 | — | ✓ | — | — | — |
+| Kendi ilanlarını ve isteklerini görme | FR-73 | — | Kendi | — | — | — |
 | İlan açma ve kapatma, isteği kabul veya reddetme, kabul edilen oyuncuyu çıkarma | FR-48, 52, 55, 72 | — | Kendi | — | — | — |
 | Katılma isteği gönderme | FR-51 | — | ✓ | — | — | — |
 | İsteği geri çekme, katılımdan vazgeçme | FR-51, 54 | — | Kendi | — | — | — |
