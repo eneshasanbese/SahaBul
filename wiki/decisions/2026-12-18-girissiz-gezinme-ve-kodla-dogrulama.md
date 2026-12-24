@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2026-12-24
 tags: [oturum, yetki]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -43,6 +43,7 @@ Kullanıcı kodla doğrulamayı önce "şimdilik" diye kabul etti, taslağı ona
 - [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — giriş sonrası oturum
 - [[2026-12-23-tamamlanmamis-kayit]] — kod girilmeden kalan kayıt
+- [[2026-12-24-saha-gezme-ekranlari-kurallari]] — girişsiz kişinin ekranda gördükleri ve giriş penceresi
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:33 — girişsiz gezinme

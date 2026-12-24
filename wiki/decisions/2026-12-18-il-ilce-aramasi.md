@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-24
 tags: [arama, mobil]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -36,6 +36,8 @@ Kuralların güncel hâli: [işlevsel gereksinimler](../../docs/02-functional-re
 
 ## Bağlantılar
 - [[2026-12-18-vergi-numarali-basvuru]] — il ve ilçenin girildiği başvuru
+- [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — ad araması ve sonuçların sırası
+- [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — il ve ilçenin seçildiği pencereler
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:53 — arama seçenekleri ve seçim

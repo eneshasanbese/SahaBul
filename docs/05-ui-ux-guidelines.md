@@ -23,12 +23,15 @@ Alt menü, rolün ana ekranlarında görünür; formlarda ve ayrıntı ekranlar�
 
 | Rol | Alt menü |
 |---|---|
+| Girişsiz | Sahalar (7), Giriş yap (1) |
 | Oyuncu | Sahalar (7), Rezervasyon (11), İlanlar (13), Bildirimler (6), Hesabım (5) |
 | İşletme sahibi | Takvim (17), Sahalar (18), Raporlar (21), Bildirimler (6), Hesabım (5) |
 | Çalışan | Takvim (17), Sahalar (18), Bildirimler (6), Hesabım (5) |
 | Sistem yöneticisi | İşletmeler (22), Kullanıcılar (23), Şikâyetler (24), Hesabım (5) |
 
 - Sayılar ekran numarasıdır.
+- Düğme [simgeleri](#simgeler): Sahalar konum, sahip ve çalışanda saha; Rezervasyon ve Takvim takvim; İlanlar ve Kullanıcılar kişiler; Bildirimler zil; Hesabım kişi; Giriş yap giriş; Raporlar grafik; İşletmeler mağaza; Şikâyetler bayrak.
+- Girişsiz kişinin alt menüsü yalnız Saha arama'da görünür; "Giriş yap" Giriş ekranını açar.
 - Sahip, İşletmem (16) ve Çalışanlar (20) ekranlarını Hesabım'dan açar.
 - Okunmamış bildirim sayısı, Bildirimler simgesinin üstünde rozetle görünür (FR-57).
 
@@ -58,10 +61,14 @@ Açık ve karanlık tema vardır; seçim kuralı FR-74'tedir.
 | Hata ve çıkış | `#B3261E` | `#FF9A92` |
 | Rozet | `#B3261E` | `#F2B632` |
 | Rozet yazısı | `#FFFFFF` | `#1C1606` |
+| Puan yıldızı | `#B7791F` | `#F2B632` |
+| Şerit zemini | `#17211B` | `#EEF4F0` |
+| Şerit yazısı | `#EEF4F0` | `#17211B` |
+| Şerit düğmesi | `#5FDA9A` | `#12633D` |
 | Açılış ve Giriş başlığının zemini | `#12633D` | `#14301F` |
 | Açılış ve Giriş başlığının yazısı | `#FFFFFF` | `#EEF4F0` |
-| Seçili rolün zemini | `#FFFFFF` | `#4CD08A` |
-| Seçili rolün yazısı | `#12633D` | `#08140D` |
+| Seçili parçanın zemini | `#FFFFFF` | `#4CD08A` |
+| Seçili parçanın yazısı | `#12633D` | `#08140D` |
 | Giriş başlığındaki saha çizgisi | `#FFFFFF`, %28 | `#F2B632`, %75 |
 
 ### Ölçü, yazı ve simge
@@ -72,12 +79,65 @@ Açık ve karanlık tema vardır; seçim kuralı FR-74'tedir.
 - Rengi yazılmayan yazı "Ana yazı" rengindedir. Renk adları [Temalar](#temalar) tablosundadır.
 - Simgeler Lucide setindendir ([paketi](03-technical-architecture.md)); kendi çizgi kalınlığıyla kullanılır. Boyutu bileşeninde yazar; yazmıyorsa 20'dir.
 
+### Simgeler
+
+Ekran bölümleri simgeyi Türkçe adıyla verir; Lucide'deki adı bu tablodadır. Flutter'da `lucide_icons.dart` içindeki `LucideIcons` sınıfı kullanılır; ad tiresiz yazılır, tireden sonraki harf büyür: `map-pin` → `LucideIcons.mapPin`. Kalınlık sınıfları (`LucideIcons100`–`LucideIcons600`) kullanılmaz.
+
+| Simge | Lucide | Simge | Lucide |
+|---|---|---|---|
+| Arama | `search` | Kişi | `user` |
+| Arama-çarpı | `search-x` | Kişi çarpı | `user-x` |
+| Aşağı ok | `chevron-down` | Kişi ekle | `user-plus` |
+| Ay | `moon` | Kişi eksi | `user-minus` |
+| Ayar | `sliders-horizontal` | Kişi onay | `user-check` |
+| Bağlantı yok | `wifi-off` | Kişiler | `users` |
+| Bayrak | `flag` | Konum | `map-pin` |
+| Cevap | `reply` | Mağaza | `store` |
+| Çarpı | `x` | Mesaj | `message-circle` |
+| Çatı | `warehouse` | Ok | `chevron-right` |
+| Çıkış | `log-out` | Otopark | `square-parking` |
+| Dış bağlantı | `external-link` | Para | `banknote` |
+| Duş | `shower-head` | Resim | `image` |
+| Geri | `chevron-left` | Saha | `land-plot` |
+| Giriş | `log-in` | Takvim | `calendar` |
+| Gizle | `eye-off` | Telefon | `smartphone` |
+| Göster | `eye` | Tik | `check` |
+| Grafik | `chart-column` | Yıldız | `star` |
+| Güneş | `sun` | Yön | `navigation` |
+| Kalp | `heart` | Zarf | `mail` |
+| Kilit | `lock` | Zil | `bell` |
+
+**Dolu simgeler.** Bileşende "dolu" yazan yıldız, kalp ve bayrak `lucide_icons_flutter` ile çizilemez; `flutter_svg` ile `mobile/assets/icons/` altındaki üç dosyadan çizilir: `star-filled.svg`, `heart-filled.svg`, `flag-filled.svg`.
+
+- Dosyalar lucide-static 1.81.0 paketindeki `icons/star.svg`, `icons/heart.svg` ve `icons/flag.svg` dosyalarıdır. Tek değişiklik: kök `<svg>` etiketindeki `fill="none"` yerine `fill="currentColor"` yazılır.
+- Renk simgenin bütününe verilir: `ColorFilter.mode(renk, BlendMode.srcIn)`. Boyut, simgenin bileşende yazan boyutudur.
+- Bu üç simgenin dolu olmayan hâli de diğer simgeler gibi `LucideIcons` ile çizilir.
+
+### Yazım biçimleri
+
+Tarih, saat, para ve puan her ekranda böyle yazılır.
+
+| Değer | Biçim | Örnek |
+|---|---|---|
+| Tarih | Ayın günü ve ayın adı; yıl bu yıl değilse sonunda yıl | "20 Aralık", "20 Aralık 2025" |
+| Günlü tarih | Kısa gün adı, ayın günü, ayın adı; yıl yazılmaz | "Cmt 26 Aralık" |
+| Kısa tarih ve saat | Kısa gün adı, ayın günü, kısa ay adı, virgül, saat; yıl yazılmaz | "Cmt 26 Ara, 21:00" |
+| Kısa gün adları | Pazartesiden pazara | "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" |
+| Kısa ay adları | Ocaktan aralığa | "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara" |
+| Saat | 24 saat, iki haneli saat ve dakika | "09:00", "21:00" |
+| Saat aralığı | İki saat arasında boşluksuz "–" | "21:00–22:00" |
+| Para | Binler nokta ile ayrılır, sonunda boşluk ve "TL". Kuruş varsa virgülden sonra iki hane | "1.500 TL", "1.250,50 TL" |
+| Para aralığı | İki tutar arasında boşluksuz "–", "TL" bir kez | "1.000–1.500 TL" |
+| Puan | Ortalama ([FR-46](02-functional-requirements.md)), virgülden sonra tek hane; tam sayıda da yazılır | "4,6", "4,0" |
+| Sayı | Binler nokta ile ayrılır | "1.204 yorum" |
+| Telefon | "+90", boşluk, 3-3-2-2 gruplar | "+90 5XX XXX XX XX" |
+
 ### Sayfa düzeni
 
 | Kural | Değer |
 |---|---|
 | Kenar boşluğu | Yanlarda 18, üstte 16, altta 18 |
-| Parçalar arası boşluk | 13; Hesabım'da 11; Bildirimler'de 8 |
+| Parçalar arası boşluk | 13; Hesabım'da 11; Saha arama'da ve Saha yorumları'nda 10; Bildirimler'de 8 |
 | Form ve iç ekran zemini | Kart ve form zemini |
 | Liste ekranı zemini | Liste ekranlarının zemini |
 | Formda ana düğme | Ekranın en altında durur; üstündeki boşluk esner |
@@ -90,8 +150,10 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 
 | Bileşen | Görünüm |
 |---|---|
-| Ana başlık | Alt menülü ekranların başlığı. Geri düğmesi yoktur. 22 boyut, 700. Boşluk: üstte 20, yanlarda 18, altta 12 |
-| İç başlık | Solda geri simgesi (22), yanında başlık (18, 600); adımlı formda sağda "1/2" gibi adım sayısı (13, soluk yazı). Boşluk: üstte 16, yanlarda 16, altta 12 |
+| Ana başlık | Alt menülü ekranların başlığı. Geri düğmesi yoktur. 22 boyut, 700. Zemin kart ve form zemini. Boşluk: üstte 20, yanlarda 18, altta 12 |
+| İç başlık | Solda geri simgesi (22), 10 sağında başlık (18, 600, sığmazsa sonu "…"). Adımlı formda sağda "1/2" gibi adım sayısı (13, soluk yazı); ayrıntı ekranında sağda simge olabilir (22, bağlantı renginde). Zemin kart ve form zemini. Boşluk: üstte 16, yanlarda 16, altta 12 |
+| Sekme çubuğu | Başlığın altında, kart ve form zemininde; altında 1 çizgi (çizgi rengi). Yanlarda 18 boşluk. Sekmeler yazı genişliğinde, 44 yükseklikte, aralarında 22; yazı 14, 600, soluk yazı. Seçili sekme bağlantı renginde, altında 3 kalınlıkta çizgi (bağlantı rengi, üst köşeleri 2). Sığmayan sekmeler yana kayar |
+| Fotoğraf alanı | Tam genişlik, 230 yükseklik; fotoğraflar yana kaydırılır. Fotoğraf alanı kaplar, taşan kısmı ortadan kırpılır. Altta ortada nokta göstergesi: 6 çaplı noktalar, aralarında 6, alttan 10; görünen fotoğrafınki beyaz, diğerleri %50 beyaz. Sol üstte geri düğmesi, gerekiyorsa sağ üstte favori düğmesi: 38 çaplı daire, kart zemini, kenarlardan 14; simge 20 (geri ana yazı, favori bağlantı renginde; favorideyse kalp dolu). Fotoğraf yoksa ikincil zemin, ortada resim simgesi (34, alan içi ipucu), nokta yok. Sayfa kayıp fotoğraf alanının tamamı ekrandan çıkınca üstte iç başlık sabit durur; alan yeniden görününce iç başlık kalkar |
 | İlerleme çizgisi | İç başlığın altında, adım sayısı kadar parça. Parça 4 yükseklik, 2 köşe, aralarında 6. Biten ve süren adım ana düğme renginde, kalanlar çizgi renginde. Yanlarda 18 boşluk |
 | Giriş başlığı | 170 yükseklik, tam genişlik, Giriş başlığının zemini. "SahaBul" 30 boyut, 700; altında slogan 14. Boşluk: üstte 34, yanlarda 18. Sağda saha çizgisi: sağ kenardan 54 içeride dikey orta çizgi, ortasında 44 yarıçaplı daire ve 3 yarıçaplı nokta; çizgi 2 kalınlık |
 | Açılış görünümü | Bütün ekran Açılış zemini. Ortada "SahaBul" (32, 700), 22 altında yükleniyor işareti. Başka yazı yoktur |
@@ -105,6 +167,9 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Bağlantı | Bağlantı renginde, 600. Boyutu bulunduğu yerin yazısıyla aynıdır |
 | Pasif bağlantı | Alan içi ipucu renginde, 600; dokunulmaz |
 | Ortalı satır | Ortalı, soluk yazı; içinde bağlantı olabilir |
+| Bölüm başlığı | 16 boyut, 700. Üstünde 9 fazladan boşluk |
+| Ayrıntı başlığı | Fotoğraf alanının altındaki başlık: 22 boyut, 700, satır yüksekliği 1,25. Altında alt yazı (13,5, soluk yazı) |
+| Düz yazı | 14 boyut, alan başlığı rengi; satır kırılır |
 
 **Form**
 
@@ -112,17 +177,22 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 |---|---|
 | Alan | Üstte başlık (12,5, 600, alan başlığı rengi), 5 altında kutu: 48 yükseklik, 10 köşe, 1,5 kenar (alan kenarı rengi), içte yanlarda 12. Değer 14; boşken ipucu, alan içi ipucu renginde. Varsa altında 4 boşlukla yardım yazısı (12, soluk yazı) |
 | Hatalı alan | Alan gibi; kutu kenarı hata renginde. Yardım yazısının yerinde hata yazısı (12, 600, hata rengi) |
-| Parola alanı | Alan gibi; kutunun sağında göster/gizle simgesi (18, soluk yazı). Değer gizli gelir |
+| Parola alanı | Alan gibi; kutunun sağında göster simgesi (18, soluk yazı). Değer gizli gelir; simgeye dokununca görünür olur ve simge gizle simgesine döner |
 | Telefon alanı | Alan gibi; kutunun solunda "+90" (600), sağında 1,5 dikey çizgi (çizgi rengi) ve 10 boşluk. 10 hane yazılır; ipucu "5XX XXX XX XX" |
 | Kod alanı | 6 kutu yan yana, aralarında 7. Kutu 50 yükseklik, 10 köşe, 1,5 kenar (alan kenarı rengi); rakam ortada, 21, 600. Sıradaki kutunun kenarı 2 kalınlık, bağlantı renginde |
 | Hatalı kod alanı | Kod alanı gibi; bütün kutuların kenarı hata renginde. 7 altında hata yazısı (12, 600, hata rengi) |
-| Rol seçimi | İki eşit parçalı seçici. Zemin ikincil zemin, 12 köşe, içte 4. Parça 38 yükseklik, 9 köşe, yazı ortada 14, 600, soluk yazı. Seçili parça "Seçili rolün zemini" ve "Seçili rolün yazısı" renginde |
+| Parçalı seçici | İki veya üç eşit parçalı seçici; birden çok seçenekten biri seçilir. Zemin ikincil zemin, 12 köşe, içte 4. Parça 38 yükseklik, 9 köşe, yazı ortada 14 (üç parçada 13), 600, soluk yazı. Seçili parça "Seçili parçanın zemini" ve "Seçili parçanın yazısı" renginde. Başlığı varsa alan başlığı gibidir |
+| Seçim alanı | Alan gibi; kutunun sağında aşağı ok simgesi (18, soluk yazı). Seçilmemişse ipucu "Seç". Dokununca seçim penceresi açılır |
+| Pasif seçim alanı | Seçim alanı gibi; kutunun zemini ikincil zemin, kenarı çizgi rengi, yazısı ve oku alan içi ipucu renginde. Dokunulmaz |
+| Alan çifti | İki alan yan yana, eşit genişlikte, aralarında 10. Yardım ve hata yazısı ikisi için ortaktır: çiftin altında 4 boşlukla, tam genişlikte. Alanlardan biri hatalıysa hatalı alan olur, ortak yazının yerinde hata yazısı durur |
+| Metin alanı | Alan gibi; kutu 104 yükseklik, yazı üstten başlar (içte üstte 11) ve alt satıra geçer. Altında solda yardım yazısı, sağda sayaç ("34/500"; 12, soluk yazı). Sınıra gelince daha fazla yazılmaz |
+| Arama alanı | Kutu 44 yükseklik, 12 köşe, 1,5 kenar (alan kenarı rengi), kart zemini; içte solda arama simgesi (18, soluk yazı), 9 sağında yazı (14; boşken ipucu, alan içi ipucu renginde). Kutunun 8 sağında filtre düğmesi: 44 × 44, 12 köşe, 1,5 kenar (alan kenarı rengi), kart zemini, ayar simgesi (20, bağlantı renginde). Seçili filtre varsa düğmenin sağ üst köşesinde, üstten ve sağdan 7 taşan rozet; içinde seçili filtre sayısı. Filtre düğmesi yoksa kutu tam genişliktedir |
 
 **Düğmeler**
 
 | Bileşen | Görünüm |
 |---|---|
-| Ana düğme | Tam genişlik, 48 yükseklik, 12 köşe, ana düğme renginde. Yazı ortada, 15, 600, ana düğmenin yazısı renginde. Bir ekranda bir tanedir. Basılınca istek bitene kadar pasif olur |
+| Ana düğme | Tam genişlik, 48 yükseklik, 12 köşe, ana düğme renginde. Yazı ortada, 15, 600, ana düğmenin yazısı renginde. Bir ekranda bir tanedir. Basılınca istek bitene kadar dokunulmaz; yazısının yerinde ana düğmedeki küçük yükleniyor işareti döner |
 | İkincil düğme çifti | Yan yana iki eşit düğme, aralarında 10. Düğme 44 yükseklik, 12 köşe, 1,5 kenar (alan kenarı rengi), zemin yok. Yazı ortada, 13, 600, bağlantı renginde |
 
 **İçerik**
@@ -136,12 +206,30 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Satır | 48 yükseklik. Solda simge (alan başlığı rengi), 11 boşluk, yazı (14, 500), sağda ok simgesi (16). Dokununca ilgili ekranı veya pencereyi açar |
 | Değerli satır | Satır gibi; okun solunda seçili değer (13, soluk yazı) |
 | Çıkış satırı | Satır gibi; simge ve yazı hata renginde, ok yoktur |
+| Dış bağlantı satırı | Satır gibi; ok yerine dış bağlantı simgesi (16, soluk yazı). Telefonun başka bir uygulamasını açar |
 | Profil başı | Solda 54 çapında daire (ana düğme renginde), içinde adın baş harfleri (18, 600, ana düğmenin yazısı renginde). 13 sağında alt alta ad (17, 700) ve rol etiketi |
 | Rol etiketi | Yazı 12, 600, bağlantı renginde; zemin bilgi kutusu renginde, 6 köşe, içte üstte-altta 2, yanlarda 8 |
 | Gün başlığı | 12,5 boyut, 700, soluk yazı. Listede ilk olmayan gün başlığının üstünde 3 fazladan boşluk |
 | Bildirim kartı | Kart; içte üstte-altta 11, yanlarda 12. Solda 34'lük simge kutusu (10 köşe, ikincil zemin, simge 19 ve bağlantı renginde). 11 sağında alt alta başlık (14, 600), açıklama (13, alan başlığı rengi), saat (12, soluk yazı) |
 | Okunmamış bildirim kartı | Bildirim kartı gibi; zemin ve kenar okunmamış bildirim renklerinde, başlık 700, simge kutusu ana düğme renginde, simgesi ana düğmenin yazısı renginde |
 | Kayıt satırı | 1 kenar (çizgi rengi), 12 köşe, içte üstte-altta 10, yanlarda 12, zemin yok. Solda 32'lik simge kutusu (Bildirim kartındaki gibi), sağında başlık (14, 700) ve açıklama (13, soluk yazı) |
+| Filtre etiketi | 30 yükseklik, 8 köşe, bilgi kutusu renginde zemin, içte solda 10, sağda 8. Yazı 12,5, 600, bağlantı renginde; 5 sağında çarpı simgesi (14). Dokununca o filtre kalkar. Etiketler yan yana, aralarında 6; sığmayan alt satıra geçer |
+| Saha kartı | Kart; içte 10. Solda 84 × 84 küçük fotoğraf, 10 köşe, kutuyu kaplar ve ortadan kırpılır; fotoğraf yoksa ikincil zemin ve ortada resim simgesi (34, alan içi ipucu). 12 sağında alt alta: işletme adı (15, 700), "saha adı · ilçe" (13, soluk yazı), puan satırı, fiyat (14, 600; kartın altına yaslı). Sığmayan yazı tek satırda kalır, sonu "…" olur. Dokununca Saha sayfası açılır |
+| Favori saha kartı | Saha kartı gibi; sağ üstte dolu kalp (20, bağlantı renginde; dokunma alanı 36, kenarlardan 6). İşletme adının sağında 30 boşluk kalır; ad kalbin altına girmez |
+| Görünmeyen favori kartı | Favori saha kartı gibi; fotoğraf ve yazılar %50 saydam. Puan satırı yerine "Şu an yayında değil" (13, soluk yazı), fiyat yoktur. Kalp etkin kalır; karta dokunulmaz |
+| Puan satırı | Dolu yıldız (14, puan yıldızı rengi), 4 sağında ortalama ("4,6"; 13, 600), 4 sağında yorum sayısı ("(38 yorum)"; 13, soluk yazı). Yorum yoksa yalnız "Henüz puan yok" (13, soluk yazı) |
+| Puan bağlantısı | Dolu yıldız (16, puan yıldızı rengi), 5 sağında ortalama ("4,6"; 14, 700), 5 sağında "·" (soluk yazı), 5 sağında bağlantı: yorum sayısı ("38 yorum"). Yorum yoksa yalnız "Henüz puan yok" (13, soluk yazı) |
+| Yıldızlar | 5 yıldız yan yana, aralarında 1. Puan kadarı dolu ve puan yıldızı renginde, kalanı dolu ve alan kenarı renginde. Ortalamada dolu yıldız sayısı, gösterilen ortalamanın tam kısmıdır ("4,6" → 4). Boyutu bulunduğu yerde yazar |
+| Özellik etiketi | 30 yükseklik, 8 köşe, ikincil zemin, içte yanlarda 10. Simge (15) ve 6 sağında yazı (12,5, 600), ikisi de alan başlığı renginde. Etiketler yan yana, aralarında 8; sığmayan alt satıra geçer |
+| Adres kartı | Kart. Üstte konum simgesi (18, alan başlığı rengi) ve 11 sağında adres (14), içte üstte-altta 12; altında 1 çizgi (çizgi rengi) ve dış bağlantı satırı |
+| Fiyat kartı | Kart, iç boşluksuz; 2 × 2 hücre, aralarında 1 çizgi (çizgi rengi). Hücre içte üstte-altta 10, yanlarda 14: etiket (12, soluk yazı) ve altında değer (15, 700). Sıra: "Hafta içi gündüz", "Hafta içi akşam", "Hafta sonu gündüz", "Hafta sonu akşam" |
+| Gün seçici | Gün kutuları yan yana, aralarında 8; sağ kenara kadar uzanır ve yana kayar. Kutu 50 × 58, 12 köşe, 1,5 kenar (alan kenarı rengi); üstte gün (11,5, 600, soluk yazı: "Bugün", sonra "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"), altında ayın günü (17, 700). Seçili kutu ana düğme renginde, kenarı da; yazıları ana düğmenin yazısı renginde. Ekran açılınca seçili kutu görünmüyorsa gün seçici, seçili kutu ortada duracak kadar kayar; baştaki ve sondaki kutularda kayma sınırda durur |
+| Saat kutuları | 4 sütun, aralarında 8. Kutu 44 yükseklik, 10 köşe, saat ortada ("21:00"; 14). Boş: kart zemini, 1,5 kenar (alan kenarı rengi), 600. Dolu: ikincil zemin, kenarsız, yazı alan içi ipucu renginde, 500, üstü çizili; dokunulmaz. Seçili: ana düğme renginde, yazı ana düğmenin yazısı renginde, 600. Altında 10 boşlukla açıklama: 14'lük kareler (4 köşe, kutularla aynı renkte) ve yanlarında "Boş", "Dolu", saat seçiliyse "Seçili" (12, soluk yazı); kare ile yazı arası 6, ikililer arası 14 |
+| Puan özeti | Kart; içte üstte-altta 12, yanlarda 14. Solda ortalama (30, 700); 14 sağında alt alta: varsa başlık (14, 600), yıldızlar (16) ve 6 sağında yorum sayısı ("38 yorum"; 13, soluk yazı) |
+| Yorum kartı | Kart; içte üstte-altta 12, yanlarda 14. Yukarıdan aşağıya: baş satırı; 4 altında yıldızlar (14); 6 altında yorum (14); cevabı varsa 10 altında cevap listesi; gerekiyorsa 10 altında bağlantı "Cevap yaz" (13; solunda cevap simgesi 16, 6 boşluk). Baş satırı: yazanın adı soyadı (14, 600), 7 sağında tarih ("20 Aralık"; 12, soluk yazı), en sağda gerekiyorsa şikâyet bayrağı |
+| Cevap listesi | Solda 2 kalınlıkta dikey çizgi (çizgi rengi), içte solda 12; cevaplar eskiden yeniye, aralarında 10. Her cevapta baş satırı: yazanın adı (13, 600), 7 sağında tarih (12, soluk yazı), gerekiyorsa en sağda şikâyet bayrağı. İşletme cevabında yazanın adı yerine işletme adı ve yanında küçük rol etiketi "İşletme" (yazı 11, içte üstte-altta 1, yanlarda 6). Altında cevap (13,5, alan başlığı rengi) |
+| Şikâyet bayrağı | Bayrak simgesi (16, soluk yazı), dokunma alanı 40; Şikâyet penceresini açar. Kişi içeriği şikâyet ettiyse bayrak dolu ve alan içi ipucu renginde; dokunulmaz |
+| Alıntı kutusu | İkincil zemin, 10 köşe, içte üstte-altta 10, yanlarda 12. Yazanın adı (13, 600, ana yazı), 4 sağında metin (13, alan başlığı rengi); en çok 2 satır, sonu "…" |
 
 **Ekranın kalıcı ve üst parçaları**
 
@@ -149,27 +237,33 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 |---|---|
 | Alt menü | 62 yükseklik, kart zemini, üstte 1 çizgi. Düğmeler eşit genişlikte; her birinde simge (21), altında yazı (10, 600). Seçili düğme bağlantı renginde, diğerleri soluk yazı renginde. Düğmeler [Alt menü](#2-alt-menü) bölümündedir |
 | Rozet | Alt menü simgesinin sağ üstünde; rozet renginde zemin, 8 köşe, içte yanlarda 5. Sayı 10, 700, rozet yazısı renginde |
-| Pencere | Ekranın altından açılır. Kart zemini, üst köşeleri 20, içte üstte 18, yanlarda 18, altta 22. Başlık 18, 700, altında 6 boşluk. Alanlar arası 12; ana düğme son alanın 16 altında. Arkası %60 siyahla karartılır; karartılmış yere dokununca pencere kaydetmeden kapanır |
-| Seçenek satırı | Pencere içinde, 50 yükseklik, aralarında 1 çizgi. Solda 21 çapında halka (2 kenar, soluk yazı rengi), 12 sağında yazı (14, 500). Seçili olanın halkası bağlantı renginde ve 6,5 kalınlıkta |
+| Şerit | Bağlantı hatasında çıkar ([§4](#4-ortak-durumlar)). Alt menünün veya seçim çubuğunun 12 üstünde, ikisi de yoksa ekranın altından 12 yukarıda; yanlardan 12 içeride. En az 48 yükseklik, 12 köşe, şerit zemini; içte solda 16, sağda 8. Solda yazı (14, şerit yazısı renginde), sağda düğme (14, 700, şerit düğmesi renginde; 40 yükseklik, içte yanlarda 8). İçeriğin üstünde durur, sayfayla kaymaz. 4 saniye sonra kalkar; düğmeye dokununca hemen kalkar. Aynı anda bir şerit görünür; yenisi eskisinin yerini alır |
+| Seçim çubuğu | Ekranın altında sabit durur, sayfayla kaymaz. Kart zemini, üstte 1 çizgi (çizgi rengi), içte üstte 12, yanlarda 18, altta 14. Üst satırda solda seçim (13, soluk yazı), sağda tutar (16, 700); 10 altında ana düğme. Hata olunca yalnız hata yazısı durur (12, 600, hata rengi) |
+| Pencere | Ekranın altından açılır. Kart zemini, üst köşeleri 20, içte üstte 18, yanlarda 18, altta 22. Başlık 18, 700, altında 6 boşluk; başlığın sağında bağlantı olabilir (14). Alanlar arası 12; ana düğme son alanın 16 altında. Arkası %60 siyahla karartılır; karartılmış yere dokununca pencere kaydetmeden kapanır |
+| Seçenek satırı | Pencere içinde, 50 yükseklik, aralarında 1 çizgi. Solda 21 çapında halka (2 kenar, soluk yazı rengi), 12 sağında yazı (14, 500). Seçili olanın halkası bağlantı renginde ve 6,5 kalınlıkta. Satırların üstündeki yazıyla arası 4, altındaki parçayla arası 8; başlığın hemen altındaysa başlığın 6 boşluğu geçerlidir. Seçim zorunluysa ve yapılmadıysa son satırın 4 altında hata yazısı (12, 600, hata rengi) |
+| Seçim penceresi | Seçim alanına dokununca açılan pencere. Yukarıdan aşağıya: başlık; ekranın bölümünde yazıyorsa filtre düğmesiz arama alanı (başlıkla arası 6); seçenek satırları (arama alanıyla arası 4). Seçili değerin satırı seçili görünür. Satıra dokununca o değer seçilir ve pencere kapanır; düğme yoktur.<br>Arama alanı olan pencere ekranın %85'i yüksekliğindedir ve yazdıkça küçülmez; arama alanı olmayan pencere içeriği kadar uzar, en çok %85. Başlık ve arama alanı yerinde kalır, satırlar kayar; kayan satırlar pencerenin alt kenarına kadar uzanır, pencerenin alt boşluğu (22) son satırın altına eklenir. Pencere açılınca seçili satır görünmüyorsa liste, seçili satır ortada duracak kadar kayar.<br>Arama alanına yazdıkça satırlar beklemeden süzülür; eşleşme kuralı FR-22'deki ad aramasıyla aynıdır. Eşleşen yoksa satırların yerinde ortalı satır durur; yazısı ekranın bölümündedir. Seçenekler sunucudan geliyorsa, gelene kadar satırların yerinde ortada küçük yükleniyor işareti durur; gelmezse ortalı satır: "Bağlantı kurulamadı." ve bağlantı "Yeniden dene" |
 
 **Durumlar**
 
 | Bileşen | Görünüm |
 |---|---|
-| Durum görünümü | Başlık ile alt menü arasında, dikey ve yatay ortada; yanlarda 34 boşluk. 72 çapında daire (bilgi kutusu renginde) ve içinde simge (34, bağlantı renginde); 6 altında başlık (16, 700); 7 altında açıklama (14, soluk yazı). Varsa 12 altında tam genişlik ana düğme |
-| İskelet | İçerik gelene kadar onun yerinde duran soluk kutular, ikincil zemin renginde. Kart yerine 74 yükseklik ve 14 köşe; gün başlığı yerine 70 × 14, 5 köşe |
+| Durum görünümü | Yerinde kalan üst parçalarla alt menü arasında (alt menü yoksa ekranın altına kadar), dikey ve yatay ortada; yanlarda 34 boşluk. 72 çapında daire (bilgi kutusu renginde) ve içinde simge (34, bağlantı renginde); 6 altında başlık (16, 700); 7 altında açıklama (14, soluk yazı). Varsa 12 altında tam genişlik ana düğme |
+| İskelet | İçerik gelene kadar onun yerinde duran soluk kutular, ikincil zemin renginde. Kart yerine 74 yükseklik ve 14 köşe; saha kartı yerine 104 yükseklik ve 14 köşe; gün başlığı yerine 70 × 14, 5 köşe; fotoğraf alanı yerine tam genişlik, 230 yükseklik, köşesiz |
 | Yükleniyor işareti | 34 çapında dönen halka, 3 kalınlık. Halkanın kendisi Giriş başlığındaki saha çizgisi renginde, dönen parçası Açılış ve Giriş başlığının yazısı renginde |
+| Küçük yükleniyor işareti | 24 çapında dönen halka, 2,5 kalınlık. Halka çizgi renginde, dönen parçası bağlantı renginde. Ana düğmede 20 çapında; halka ana düğmenin yazısı renginde ve opaklığı %35, dönen parçası ana düğmenin yazısı renginde |
 
 ## 4. Ortak durumlar
 
-FR-64'teki durumlar bütün ekranlarda aynı görünür:
+FR-64'teki durumlar bütün ekranlarda aynı görünür. Yükleniyor, bağlantı hatası ve boş durumlarında başlık, sekme çubuğu, arama alanı, filtre etiketleri ve alt menü yerinde kalır; iskelet veya durum görünümü kalan yere gelir.
 
 | Durum | Görünüm |
 |---|---|
 | Açılış | Açılış görünümü |
-| Yükleniyor | Başlık ve alt menü yerinde kalır; içeriğin yerinde iskelet durur. Bildirimler'de: gün başlığı, iki kart, gün başlığı, iki kart |
-| Bağlantı hatası | Durum görünümü: bağlantı yok simgesi, "Bağlantı kurulamadı", "İnternetini kontrol edip yeniden dene.", ana düğme "Yeniden dene" |
+| Yükleniyor | İçeriğin yerinde iskelet durur. Bildirimler'de: gün başlığı, iki kart, gün başlığı, iki kart. Saha arama'da: dört saha kartı. Saha sayfasında: fotoğraf alanı ve üstünde fotoğraf alanının geri düğmesi; altında kenar boşluklarıyla ve 13 aralıkla 190 × 26 (6 köşe), 140 × 14 (5 köşe) ve 230 × 30 (8 köşe) kutular ve iki kart. Saha yorumları'nda: dört kart |
+| Bağlantı hatası | Sayfa açılırken bağlantı yoksa durum görünümü: bağlantı yok simgesi, "Bağlantı kurulamadı", "İnternetini kontrol edip yeniden dene.", ana düğme "Yeniden dene". Başlığı fotoğraf alanında olan ekranda üstte yalnız geri simgeli iç başlık durur |
 | Boş | Durum görünümü, düğmesiz. Simgesi ve metni ekranının bölümünde yazar |
+| Liste devamı | Sayfalı listede son kart veya satır ekrana girince sonraki 20 kayıt istenir. Gelene kadar listenin sonunda, ortada küçük yükleniyor işareti durur; son kartla arası 16. Gelmezse işaretin yerinde ortalı satır: "Devamı yüklenemedi." ve bağlantı "Yeniden dene"; dokununca aynı istek yeniden gönderilir. Liste bitince sonunda bir şey görünmez |
+| İşlem hatası | Sayfa açıldıktan sonra bir işlem bağlantı yüzünden yapılamazsa ekranın altında şerit çıkar: "Bağlantı kurulamadı.", düğme "Yeniden dene"; düğme aynı işlemi yeniden yapar. Kalp ve favoriden çıkarma gibi düğmesiz işlemler ekrana hemen yansır; işlem yapılamazsa eski hâline döner. Ana düğmeli işlemde girilen bilgiler ve seçimler silinmez; ana düğmeye yeniden basılabilir.<br>Pencere açıkken şerit çıkmaz; pencere açık kalır ve ana düğmenin 8 üstünde hata yazısı (12, 600, hata rengi) durur: "Bağlantı kurulamadı. Yeniden dene." |
 
 ## 5. Hesap ekranları
 
@@ -198,7 +292,7 @@ FR-64'teki durumlar bütün ekranlarda aynı görünür:
 - **1. adım, bileşenler:**
   1. İç başlık: "Kayıt ol", "1/2"
   2. İlerleme çizgisi: 2 parça, 1. dolu
-  3. Rol seçimi: "Oyuncu" (seçili gelir), "İşletme sahibi". Alanlar iki rolde de aynıdır.
+  3. Parçalı seçici: "Oyuncu" (seçili gelir), "İşletme sahibi". Alanlar iki rolde de aynıdır.
   4. Alan: "Ad soyad"
   5. Alan: "E-posta"
   6. Telefon alanı: "Telefon"
@@ -265,7 +359,7 @@ FR-64'teki durumlar bütün ekranlarda aynı görünür:
 - **Kabul engellenirse:**
   1. İç başlık: "Daveti kabul et"
   2. Açıklama: "**Daveti henüz kabul edemezsin.** Önce bunların bitmesi gerekiyor:"
-  3. Engelleyen her kayıt için bir kayıt satırı: simge, kayıt türü ("Gelecek rezervasyon", "Açık ilan", "Cevaplanmamış istek"), sahası ve saati
+  3. Engelleyen her kayıt için bir kayıt satırı: simge ve kayıt türü (takvim "Gelecek rezervasyon", kişiler "Açık ilan", zarf "Cevaplanmamış istek"); açıklamada sahası ve saati
   4. Ana düğme: "Tamam"
 - **Kontenjan dolduysa:**
   1. İç başlık: "Daveti kabul et"
@@ -310,9 +404,25 @@ FR-64'teki durumlar bütün ekranlarda aynı görünür:
 - **Zemin:** Liste ekranlarının zemini.
 - **Bileşenler, yukarıdan aşağıya:**
   1. Ana başlık: "Bildirimler"
-  2. Bildirimler yeniden eskiye; her günün önünde gün başlığı ("Bugün", "Dün", sonra tarih)
+  2. Bildirimler yeniden eskiye; her günün önünde gün başlığı ("Bugün", "Dün", sonra [tarih](#yazım-biçimleri))
   3. Her bildirim için bildirim kartı; okunmamışsa okunmamış bildirim kartı. Simge bildirimin türünü, başlık olayı, açıklama sahayı ve saati veya tutarı gösterir. Kime hangi bildirimin gittiği FR-58'dedir.
   4. Alt menü, "Bildirimler" seçili
+- **Bildirim simgeleri,** türe göre (türler [veri modelindedir](04-database-design.md)):
+
+  | Simge | Bildirim türü |
+  |---|---|
+  | Tik | `BOOKING_CONFIRMED` |
+  | Çarpı | `BOOKING_CANCELLED`, `BOOKING_CANCELLED_FOR_BUSINESS`, `AD_CANCELLED` |
+  | Para | `REFUND_ISSUED` |
+  | Takvim | `NEW_BOOKING` |
+  | Mesaj | `REVIEW_REPLIED` |
+  | Yıldız | `NEW_REVIEW` |
+  | Kişi ekle | `JOIN_REQUEST_RECEIVED` |
+  | Kişi onay | `JOIN_REQUEST_ACCEPTED` |
+  | Kişi çarpı | `JOIN_REQUEST_REJECTED` |
+  | Kişi eksi | `PARTICIPANT_LEFT`, `PARTICIPANT_REMOVED` |
+  | Mağaza | `APPLICATION_DECIDED` |
+
 - **İşlemler:** Bildirime dokunup ilgili ekranı açmak.
 - **Boş:** Durum görünümü, zil simgesi, "Henüz bildirimin yok", "Rezervasyon ve ilanlarındaki gelişmeler burada görünür." Sahip ve çalışanda ikinci cümle: "Rezervasyonlardaki gelişmeler burada görünür."
 - **Gereksinimler:** FR-56, 57, 58
@@ -323,28 +433,104 @@ FR-64'teki durumlar bütün ekranlarda aynı görünür:
 
 - **Kim:** Girişsiz, oyuncu
 - **Amaç:** Uygun sahayı bulmak.
-- **Sekmeler:** Tüm sahalar, Favorilerim
-- **Gösterdiği veri:** Sahanın küçük fotoğrafı, adı, ilçesi, fiyatı ve puanı.
-- **İşlemler:** Ada göre aramak, filtrelemek, sahayı açmak. Favorilerim sekmesinde sahayı favorilerden çıkarmak.
-- **Pencereler:** Filtre
+- **Zemin:** Liste ekranlarının zemini.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. Ana başlık: "Sahalar"
+  2. Yalnız oyuncuda sekme çubuğu: "Tüm sahalar" (seçili gelir), "Favorilerim"
+  3. Tüm sahalar sekmesinde:
+     1. Arama alanı, ipucu "Saha veya işletme adı"
+     2. Seçili filtre varsa filtre etiketleri, filtre başına bir tane: il ve ilçe ("İstanbul, Kadıköy" veya yalnız "İstanbul"), tarih ve saat ("Cmt 26 Ara, 21:00"), fiyat ("En az 900 TL", "En çok 1.600 TL" veya "900–1.600 TL"), puan ("4 ve üstü")
+     3. Arama veya filtre varsa not: "<sayı> saha bulundu"
+     4. Saha kartları, FR-22'deki sırayla. Fiyat, sahanın en düşük ve en yüksek fiyatıdır ("1.000–1.500 TL"; ikisi aynıysa tek fiyat). Tarih ve saat seçiliyse o saatin fiyatıdır: "21:00 · 1.500 TL".
+  4. Favorilerim sekmesinde: favori saha kartları, son eklenen üstte; oyunculara görünmeyen saha görünmeyen favori kartıyla (FR-24)
+  5. Alt menü, "Sahalar" seçili
+- **Kaydırınca:** Kartların üstündeki parçalar yerinde kalır; yalnız kartlar kayar.
+- **İşlemler:**
+  - Arama alanına yazmayı bırakınca, 0,4 saniye sonra liste işletme ve saha adına göre süzülür (FR-22). Bu sürede yeniden yazılırsa süre baştan başlar.
+  - Filtre düğmesi Filtrele penceresini açar. Filtre etiketine dokununca o filtre kalkar.
+  - Karta dokununca Saha sayfası açılır; filtrede tarih ve saat varsa sayfaya geçer (Ekran 8, "Saatler").
+  - Favorilerim'de kalbe dokununca saha onay sorulmadan favorilerden çıkar ve listeden kalkar.
+- **Pencere: Filtrele.** Başlığın sağında bağlantı "Temizle" bütün alanları boşaltır. Bileşenler:
+  1. Seçim alanı: "İl". Seçim penceresi "İl seç": arama alanı, ipucu "İl ara"; 81 il, Türk alfabesi sırasıyla. Eşleşen yoksa: "Eşleşen il yok."
+  2. Seçim alanı: "İlçe", yardım yazısı "İsteğe bağlı". İl değişince ilçe boşalır. Seçim penceresi "İlçe seç": arama alanı, ipucu "İlçe ara"; ilk satır "Bütün ilçeler", sonra seçilen ilin ilçeleri Türk alfabesi sırasıyla. Eşleşen yoksa: "Eşleşen ilçe yok." "Bütün ilçeler" ilçe seçimini kaldırır ve ilçe seçilmemişken seçili görünür; arama alanına yazı yazılınca görünmez.
+  3. Alan çifti: seçim alanı "Tarih", seçim alanı "Saat".
+     - Seçim penceresi "Tarih seç": bugün ve sonraki 14 gün, [günlü tarih](#yazım-biçimleri) olarak ("Cmt 26 Aralık"); arama alanı yoktur.
+     - Seçim penceresi "Saat seç": 00:00'dan 23:00'a 24 tam saat; arama alanı yoktur. Tarih bugünse başlamış saatler listede yoktur.
+     - Filtrele penceresi açılırken veya tarih değişince, seçili saat başlamışsa saat alanı boşalır.
+  4. Alan çifti: alan "En az fiyat", alan "En çok fiyat"; ipucu "TL", sayı klavyesi
+  5. Parçalı seçici, başlığı "Puan": "Fark etmez" (seçili gelir), "3 ve üstü", "4 ve üstü"
+  6. Ana düğme: "Sahaları göster". Basılınca pencere kapanır ve filtre uygulanır.
+
+  İl seçilmemişken ilçe, tarih ve saat pasif seçim alanıdır; tarih ve saat alan çiftinin yardım yazısı: "Tarih ve saat için önce il seç."
+- **Hata:** Tarih ve saatten yalnız biri seçiliyse boş olan hatalı alan olur: "Tarih ve saati birlikte seç." En az fiyat en çok fiyattan büyükse en çok fiyat hatalı alan olur: "En çok fiyat, en az fiyattan küçük olamaz." İkisi de alan çiftinin hata yazısıdır.
+- **Boş:** Durum görünümü.
+  - Tüm sahalar: arama-çarpı simgesi, "Uygun saha bulunamadı", "Aramayı veya filtreleri değiştirip yeniden dene."
+  - Favorilerim: kalp simgesi, "Henüz favori sahan yok", "Saha sayfasındaki kalp simgesiyle sahayı buraya eklersin."
 - **Gereksinimler:** FR-09, 17, 22, 24
 
 ### Ekran 8: Saha sayfası
 
 - **Kim:** Girişsiz, oyuncu
 - **Amaç:** Sahayı incelemek ve saat seçmek.
-- **Gösterdiği veri:** Fotoğraflar, saha bilgileri, adres, fiyatlar, 14 gün sonrasına kadar boş ve dolu saatler, ortalama puan, yorum sayısı, son yorumlar ve cevapları.
-- **İşlemler:** Saat ayırmak, favoriye eklemek veya çıkarmak, yol tarifi almak, bütün yorumları açmak.
+- **Zemin:** Kart ve form zemini; alt menü yok. Sayfa kayar; seçim çubuğu altta sabit durur.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. Fotoğraf alanı: sahanın en çok 5 fotoğrafı. Favori düğmesi yalnız oyuncuda.
+  2. Ayrıntı başlığı: işletme adı; alt yazı "saha adı · ilçe, il"
+  3. Puan bağlantısı, ayrıntı başlığıyla arası 7; yorum sayısı → Ekran 9
+  4. Özellik etiketleri: çatı simgesiyle "Kapalı saha" veya güneş simgesiyle "Açık saha"; kişiler simgesiyle "7'ye 7"; varsa duş simgesiyle "Duş", otopark simgesiyle "Otopark"
+  5. Varsa düz yazı: sahanın açıklaması
+  6. Bölüm başlığı "Adres"; adres kartı: işletmenin açık adresi, "ilçe / il"; dış bağlantı satırı, yön simgesi, "Yol tarifi" (FR-23)
+  7. Bölüm başlığı "Fiyatlar"; fiyat kartı; 8 altında not: "Akşam fiyatı başlangıcı: 18:00. Hafta sonu: cumartesi ve pazar."
+  8. Bölüm başlığı "Saat seç"; gün seçici; saat kutuları. Ayrıntılar aşağıda, "Saatler" maddesinde.
+  9. Bölüm başlığı "Yorumlar"; başlıksız puan özeti; en yeni 2 yorum kartı, cevaplarıyla, şikâyet bayrağı ve "Cevap yaz" olmadan; ortalı satır: bağlantı "Bütün yorumları gör (38)" → Ekran 9. Yorum yoksa bu bölümde yalnız not: "Henüz yorum yok."
+  10. Saat seçiliyse seçim çubuğu: "Cmt 26 Aralık · 21:00–22:00", tutar (FR-18'e göre), ana düğme "Saati ayır"
+- **Saatler:**
+  - Gün seçicide bugün ve sonraki 14 gün vardır (FR-26).
+  - Sayfa Saha arama'dan tarih ve saat filtresiyle açıldıysa o gün seçili gelir; o saat hâlâ boşsa o da seçili gelir. Diğer durumlarda "Bugün" seçili gelir, saat seçili gelmez.
+  - Saat kutuları seçilen günde başlayan saatleri sırayla gösterir. Gece yarısından sonraki saatler gerçek tarihinde, günün başında yer alır (FR-18).
+  - Bugünün başlamış saatleri görünmez.
+  - Rezerve edilmiş, ödeme için ayrılmış ve kapatılmış saat oyuncuya "dolu" görünür.
+  - Sahanın o gün açık saati yoksa saat kutuları yerine bilgi kutusu: "Saha bu gün kapalı. Başka bir gün seç." Bugünün saatlerinin hepsi başladıysa: "Bugün için saat kalmadı. Başka bir gün seç."
+- **Kaydırınca:** Fotoğraf alanı ekrandan çıkınca üstte iç başlık belirir: işletme adı; oyuncuda sağda kalp simgesi (favorideyse dolu).
+- **İşlemler:**
+  - Oyuncu kalbe dokununca saha favorilere eklenir veya favorilerden çıkar.
+  - Boş saate dokununca saat seçilir; seçili saate yeniden dokununca veya başka güne geçince seçim kalkar.
+  - "Saati ayır": oyuncuda saat ayrılır ve Ödeme ekranı (10) açılır; girişsizde Giriş yap penceresi açılır.
+- **Pencere: Giriş yap** (yalnız girişsiz):
+  1. Açıklama: "Saati ayırmak için giriş yapmalısın."
+  2. Ana düğme: "Giriş yap" → Ekran 1
+  3. Ortalı satır: "Hesabın yok mu?" ve bağlantı "Kayıt ol" → Ekran 2
+
+  Giriş yapan oyuncu Saha sayfasına döner; seçtiği gün seçili gelir, o saat hâlâ boşsa o da seçili gelir.
+- **Hata:** Saat başkası tarafından alınmışsa (FR-27) seçim kalkar, saat dolu görünür ve seçim çubuğunda yalnız hata yazısı durur: "Bu saat az önce doldu. Başka bir saat seç."
 - **Gereksinimler:** FR-09, 15, 17, 18, 23, 24, 25, 26, 27, 46
 
 ### Ekran 9: Saha yorumları
 
 - **Kim:** Girişsiz, oyuncu, sahip, çalışan
 - **Amaç:** Bir sahanın bütün yorumlarını okumak.
-- **Gösterdiği veri:** Yorumlar, puanları ve her yorumun altında cevapları.
-- **İşlemler:** Oyuncu ve sahip cevap yazar; oyuncu, sahip ve çalışan şikâyet eder.
-- **Pencereler:** Cevap yazma, şikâyet
-- **Gereksinimler:** FR-09, 46, 47, 62
+- **Zemin:** Liste ekranlarının zemini; alt menü yok. Girişsiz ve oyuncu Saha sayfasından, sahip ve çalışan Saha düzenle'den (19) açar.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. İç başlık: "Yorumlar"
+  2. Puan özeti, başlığı "<işletme adı> · <saha adı>"
+  3. Yorum kartları, yeniden eskiye. Kaldırılan yorum, altındaki cevaplar ve kaldırılan cevap görünmez (FR-63).
+- **Role göre farklar:**
+
+  | | Girişsiz | Oyuncu | Sahip | Çalışan |
+  |---|---|---|---|---|
+  | "Cevap yaz" | — | Her yorumda | Her yorumda | — |
+  | Şikâyet bayrağı | — | Kendi yazdıkları dışında her yorum ve cevapta | İşletme cevapları dışında her yorum ve cevapta | İşletme cevapları dışında her yorum ve cevapta |
+
+- **Pencereler:**
+
+  | Pencere | Bileşenler | Hata |
+  |---|---|---|
+  | Cevap yaz | Alıntı kutusu: yorumu yazan ve yorum; metin alanı "Cevabın", sayaç "0/500"; yalnız sahipte bilgi kutusu "Cevabın, işletme adıyla ve "İşletme" etiketiyle görünür."; ana düğme "Gönder" | Cevap boşsa metin alanı hatalı alan olur: "Cevabını yaz." |
+  | Şikâyet et | Not: "Neden şikâyet ediyorsun?"; seçenek satırları "Hakaret", "Spam", "Yanıltıcı bilgi", "Diğer" (hiçbiri seçili gelmez); metin alanı "Açıklama (isteğe bağlı)", ipucu "Yazmak istersen…", sayaç "0/300"; ana düğme "Şikâyet et" | Neden seçilmemişse seçenek satırlarının hata yazısı: "Bir neden seç." |
+
+  Cevap gönderilince pencere kapanır ve cevap yorumun altında en sona eklenir. Şikâyet gönderilince pencere kapanır ve bayrak dolu olur.
+- **Boş:** Durum görünümü, mesaj simgesi, "Henüz yorum yok", "Bu sahada oynayanlar maçtan sonra puan ve yorum yazabilir."
+- **Gereksinimler:** FR-09, 46, 47, 62, 63
 
 ## 7. Oyuncu ekranları
 

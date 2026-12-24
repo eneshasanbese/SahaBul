@@ -116,6 +116,7 @@ Rol tek başına yetmez; backend şu bağı da kontrol eder:
 | Ayırma, ödeme, oyuncunun rezervasyonu | Onu yapan oyuncu |
 | Değerlendirme | Rezervasyonu yapan oyuncu, Kural 7'ye göre bir kez |
 | İşletme adına cevap | Yorumun yapıldığı sahanın sahibi |
+| Şikâyet | İçeriği yazan dışındaki yetkili kişi; işletme adına yazılmış cevapta o işletmenin sahibi ve çalışanı da hariç (FR-62) |
 | İlan ve ilana gelen istekler | Rezervasyonun sahibi olan oyuncu |
 | Katılma isteği | Gönderen oyuncu geri çeker; kendi ilanına istek gönderemez |
 | İlan telefonları | Yalnız ilan sahibi ve katılımı süren kabul edilmiş oyuncu, birbirininkini (FR-53) |

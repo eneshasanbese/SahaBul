@@ -20,7 +20,7 @@ Backend MVC yapısındadır. HTML üretmez, JSON döndürür; görünüm katman�
 |---|---|
 | Mobil | Flutter 3.47, Dart 3.13; hedef platform Android |
 | Durum yönetimi | Provider + ChangeNotifier |
-| Mobil paketler | dio, go_router, flutter_secure_storage, firebase_messaging, image_picker, cached_network_image, url_launcher, intl, lucide_icons_flutter |
+| Mobil paketler | dio, go_router, flutter_secure_storage, firebase_messaging, image_picker, cached_network_image, url_launcher, intl, lucide_icons_flutter, flutter_svg |
 | Backend | Java 21, Spring Boot 4.2 |
 | Backend derleme | Maven; Spring Initializr'ın projeyle birlikte ürettiği Maven Wrapper (`mvnw`) |
 | Backend modülleri | Web, Security, Validation, Data JPA, PostgreSQL Driver, Flyway, Lombok, Firebase Admin SDK |
@@ -42,6 +42,7 @@ mobile/lib/
   providers/      ChangeNotifier durum sınıfları
   screens/        ekranlar, modüle göre alt klasörlü
   widgets/        ortak bileşenler
+mobile/assets/icons/  dolu yıldız, kalp ve bayrak SVG'leri (docs/05, Simgeler)
 ```
 
 ### Backend

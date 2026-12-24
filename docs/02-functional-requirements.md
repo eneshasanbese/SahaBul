@@ -67,9 +67,9 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 4. Arama ve favoriler
 
-- **FR-22** Sahalar ada, ile, ilçeye, tarih ve saate, fiyat aralığına ve puana göre aranır. Tarih ve saat ancak il seçildikten sonra seçilebilir; ilçe isteğe bağlıdır. Tarih ve saat seçilince, seçilen il veya ilçede yalnız o saati boş olan sahalar gelir.
+- **FR-22** Sahalar ada, ile, ilçeye, tarih ve saate, fiyat aralığına ve puana göre aranır. Ad araması işletme adında ve saha adında yapılır; yazılan metin adın herhangi bir yerinde geçebilir. Büyük-küçük harfe bakılmaz: karşılaştırmadan önce ad da yazılan metin de Türkçe kurala göre küçük harfe çevrilir ("I" → "ı", "İ" → "i"). Metnin başındaki ve sonundaki boşluklar atılır; geriye bir şey kalmazsa ad araması yapılmaz. Tarih ve saat ancak il seçildikten sonra ve birlikte seçilebilir; ilçe isteğe bağlıdır. Tarih ve saat seçilince, seçilen il veya ilçede yalnız o saati boş olan sahalar gelir. Fiyat aralığına bakılırken tarih ve saat seçildiyse o saatin fiyatı (FR-18), seçilmediyse sahanın dört fiyatından en düşüğü kullanılır. Puan filtresinde ortalaması seçilen puandan düşük olan ve hiç puanı olmayan sahalar gelmez. Sonuçlar ortalama puana (FR-46) göre yüksekten düşüğe sıralanır; puanı eşit olanlarda yorum sayısı çok olan, o da eşitse işletme adı, o da eşitse saha adı alfabede önce gelen, o da eşitse önce eklenen saha üstte durur. Puanı olmayan sahalar sonda, işletme adına, sonra saha adına göre sıralanır; ikisi de eşitse önce eklenen üstte durur. Alfabe sırası Türk alfabesidir.
 - **FR-23** Saha sayfasındaki "Yol tarifi", telefonun harita uygulamasını sahanın adresiyle açar.
-- **FR-24** Oyuncu sahayı favorilerine ekler, çıkarır ve favorilerini listeler.
+- **FR-24** Oyuncu sahayı favorilerine ekler, çıkarır ve favorilerini listeler; son eklenen favori listenin en üstündedir. Oyunculara görünmez olan saha favorilerden silinmez: listede yayında olmadığı yazılarak kalır ve açılmaz; oyuncu onu favorilerden çıkarabilir. Saha yeniden görünür olunca eski hâline döner.
 
 ## 5. Rezervasyon
 
@@ -104,7 +104,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 ## 8. Puan ve yorum
 
 - **FR-45** Değerlendirme hakkı Kural 7'ye göre belirlenir ve değerlendirme yapmak zorunlu değildir. Değerlendirme puan ve yorumdan oluşur: önce 1-5 arası puan seçilir, sonra en çok 500 karakterlik yorum yazılır. Biri eksikse gönderilemez. Gönderilen değerlendirme değiştirilemez.
-- **FR-46** Saha sayfasında ortalama puan, yorum sayısı ve yorumlar görünür. Her yorumun cevapları o yorumun altında, yazanın adı ve tarihle listelenir; işletmenin cevabı ayrıca belirtilir.
+- **FR-46** Saha sayfasında ortalama puan, yorum sayısı ve yorumlar görünür. Ortalama puan virgülden sonra tek haneye yuvarlanır; ikinci hane 5 veya büyükse yukarı yuvarlanır (4,65 → 4,7; 4,64 → 4,6). Gösterimde, sıralamada ve puan filtresinde (FR-22) bu yuvarlanmış değer kullanılır. Her yorumun cevapları o yorumun altında, yazanın adı ve tarihle listelenir; işletmenin cevabı ayrıca belirtilir.
 - **FR-47** Bir yoruma birden çok cevap yazılabilir. Giriş yapmış her oyuncu her yoruma, işletme sahibi yalnız kendi sahalarına yapılan yorumlara cevap yazar; aynı kişi birden çok cevap yazabilir. Cevap en çok 500 karakterdir ve puan içermez. Sahip yorumları ve başkasının cevaplarını silemez. Cevaplar tek seviyelidir: ana yorumun altında sıralanır, bir cevaba ayrıca cevap yazılamaz.
 
 ## 9. Oyuncu ilanı
@@ -151,7 +151,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-61** Yönetici kullanıcıları arar, hesabı askıya alır ve yeniden açar. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır. Yönetici hesabı askıya alınamaz.
 - **FR-70** Sahip askıdayken sahaları oyunculara görünmez, yeni rezervasyon ve telefon rezervasyonu alınmaz, davetleri kabul edilemez. Önceden ayrılmış saat süresi içinde ödenebilir. Çalışanlar yalnız takvimi görür ve rezervasyon iptal eder. Askı kalkınca işletme eski hâline döner.
 - **FR-71** Askıya alınan oyuncunun açık ilanı kapanır; ilanına gelen ve kendisinin gönderdiği cevaplanmamış istekler düşer. Kabul edilmiş katılımlar geçerli kalır.
-- **FR-62** Oyuncu her yorumu, cevabı ve ilanı; sahip ve çalışan yalnız kendi işletmesinin sahalarındaki yorum ve cevapları şikâyet edebilir. Şikâyet nedeni listeden seçilir ve zorunludur: hakaret, spam, yanıltıcı bilgi, diğer. En çok 300 karakterlik açıklama isteğe bağlıdır. Aynı kişi aynı içeriği bir kez şikâyet eder. Yönetici şikâyetleri ve sonuçlarını listeler.
+- **FR-62** Oyuncu her yorumu, cevabı ve ilanı; sahip ve çalışan yalnız kendi işletmesinin sahalarındaki yorum ve cevapları şikâyet edebilir. Şikâyet nedeni listeden seçilir ve zorunludur: hakaret, spam, yanıltıcı bilgi, diğer. En çok 300 karakterlik açıklama isteğe bağlıdır. Aynı kişi aynı içeriği bir kez şikâyet eder. Kimse kendi yazdığı yorumu, cevabı veya ilanı şikâyet edemez; sahip ve çalışan, işletme adına yazılmış cevabı şikâyet edemez. Yönetici şikâyetleri ve sonuçlarını listeler.
 - **FR-63** Yönetici şikâyeti iki yoldan biriyle kapatır ve sonuç kaydedilir:
   - **İçerik kaldırıldı:** Yorum, cevap veya ilan kaldırılır. Aynı içeriğin bekleyen bütün şikâyetleri bu sonuçla kapanır. İlan kaldırılınca kabul edilmiş katılımlar geçerli kalır.
   - **Şikâyet reddedildi:** İçeriğe dokunulmaz.

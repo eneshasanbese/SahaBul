@@ -42,3 +42,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl` (oturum sürerken alınan kopya)
 - Yeni: `wiki/sources/sessions/2026-12-24-arayuz-tasarimi-oturumu.md`, `wiki/topics/arayuz.md`, `wiki/lessons/kisa-ve-konuda-cevap.md` ve `wiki/decisions/` altında 5 karar sayfası
 - Güncellenen: tamamlanmamış kayıt, telefon ve vergi numarası, kapsam kararları (bağlantı); `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-24] ingest | saha gezme ekranları oturumu
+- Kaynak: `wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl` (oturum sürerken alınan kopya)
+- Yeni: `wiki/sources/sessions/2026-12-24-saha-gezme-ekranlari-oturumu.md`, `wiki/lessons/uzun-iste-kapsam-onceden-soylenir.md` ve `wiki/decisions/` altında 5 karar sayfası
+- Güncellenen: tema, parça parça çizim, girişsiz gezinme, şikâyet yetkileri ve il-ilçe kararları ile `wiki/lessons/kisa-ve-konuda-cevap.md` (bağlantı); `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`

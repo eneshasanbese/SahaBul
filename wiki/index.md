@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-24 · İçerik sayfası: 61
+Son güncelleme: 2026-12-24 · İçerik sayfası: 68
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -55,10 +55,16 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-24-arayuz-parca-parca-cizimle]] — Arayüz beş parçada çizilip onaylanarak docs/05'e yazılır.
 - [[2026-12-24-tema-yazi-tipi-ve-simgeler]] — Yeşil açık tema, "Gece maçı" karanlık tema, sistem yazı tipi, Lucide.
 - [[2026-12-24-hesap-ekranlari-kurallari]] — Üç adımlı parola sıfırlama, ayrı pencereler, alan bazlı hatalar.
+- [[2026-12-24-saha-gezme-ekranlari-kurallari]] — Girişsiz kişiye Sahalar ve Giriş yap menüsü; favoride soluk saha; puana göre sıra.
+- [[2026-12-24-simge-tablosu-ve-yazim-bicimleri]] — Her simgenin Lucide adı ve tarih, para, puanın yazılışı sabit.
+- [[2026-12-24-dolu-simgeler-flutter-svg]] — Dolu yıldız, kalp ve bayrak flutter_svg ile çizilir.
+- [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Ad araması Türkçe harf kuralıyla, sıra puana göre, ortalama tek ondalık.
+- [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — Bağlantı koparsa şerit; il, ilçe, tarih ve saat pencereden seçilir.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
 - [[kisa-ve-konuda-cevap]] — Önce sorulan soru cevaplanır; reddedilen öneri tekrarlanmaz.
+- [[uzun-iste-kapsam-onceden-soylenir]] — Uzun işte yapılacaklar baştan söylenir, ara notlar ilerlemeyi gösterir.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -68,6 +74,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-19-yetkilendirme-dokumani-oturumu]] — Roller, hesap durumları ve yetki tablosu netleşti.
 - [[2026-12-23-veri-modeli-oturumu]] — 24 tablo yazıldı, kural eksikleri kapandı, dokümanlar eşitlendi.
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 24 ekran, iki tema ve ortak bileşenler kesinleşti; hesap ekranları yazıldı.
+- [[2026-12-24-saha-gezme-ekranlari-oturumu]] — Saha gezme ekranları yazıldı; simge, yazım biçimi ve bağlantı hatası kuralları netleşti.
 
 ## Not özetleri
 
