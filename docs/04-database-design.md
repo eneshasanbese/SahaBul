@@ -216,7 +216,7 @@ Her ilin ilçelerini tutar; Flyway ile yüklenir.
 
 İşletme bilgilerini ve işletmenin başvuru durumunu tutar.
 
-**Gereksinimler:** FR-11, 12, 23, 68
+**Gereksinimler:** FR-11, 12, 23, 68, 75
 
 | Alan | Tür | Zorunlu |
 |---|---|---|
@@ -228,12 +228,14 @@ Her ilin ilçelerini tutar; Flyway ile yüklenir.
 | tax_number | varchar(30) | ✓ |
 | status | enum | ✓ |
 | rejection_reason | varchar(500) | `REJECTED` iken ✓ |
+| submitted_at | timestamptz | ✓ |
 | decided_at | timestamptz | `PENDING` dışında ✓ |
 
 **Alanlar**
 
 - `district_id`: İl ayrıca saklanmaz, ilçeden bulunur.
 - `tax_number` yalnız rakamdır; bu `CHECK` ile de korunur.
+- `submitted_at` başvurunun son gönderilme zamanıdır; reddedilen başvuru yeniden gönderilince yenilenir.
 - `decided_at` yöneticinin son kararının zamanıdır. Reddedilen başvuru yeniden gönderilince `status` `PENDING` olur, `rejection_reason` ve `decided_at` boşaltılır. `PENDING` iken satırdaki bilgiler değişmez (FR-12).
 
 **Enum değerleri**
@@ -249,7 +251,7 @@ Her ilin ilçelerini tutar; Flyway ile yüklenir.
 - Benzersiz: `owner_id` (bir sahibin tek işletmesi)
 - Koşullu benzersiz: `tax_number`, `status <> 'REJECTED'` iken
 - `district_id`
-- (`status`, `created_at`): yöneticinin başvuru listesi
+- (`status`, `submitted_at`): yöneticinin bekleyen başvuru listesi
 
 **İlişkiler (FK):** `owner_id` → `users`, `district_id` → `districts`
 
@@ -671,7 +673,7 @@ Yorum, cevap ve ilan şikâyetlerini ve sonuçlarını tutar.
 | | `SPAM` | Spam |
 | | `MISLEADING` | Yanıltıcı bilgi |
 | | `OTHER` | Diğer |
-| result | `CONTENT_REMOVED` | İçerik kaldırıldı |
+| result | `CONTENT_REMOVED` | İçerik veya şikâyet edilen cevabın bağlı olduğu yorum kaldırıldı |
 | | `REJECTED` | Şikâyet reddedildi, içeriğe dokunulmadı |
 
 **İndeksler**
@@ -712,7 +714,7 @@ Oyuncunun, kesinleşmiş rezervasyonu için açtığı oyuncu arama ilanını tu
 | close_reason | `OWNER` | İlan sahibi kapattı |
 | | `BOOKING_CANCELLED` | Rezervasyon iptal edildi |
 | | `SUSPENDED` | İlan sahibinin hesabı askıya alındı |
-| | `REMOVED` | Yönetici kaldırdı |
+| | `REMOVED` | Yönetici kaldırdı; ilan önceden kapandıysa eski nedenin yerine yazılır |
 
 **İndeksler**
 

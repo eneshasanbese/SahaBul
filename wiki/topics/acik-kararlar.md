@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 tags: [acik-kararlar, yayinlama, arayuz]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -11,15 +11,15 @@ kaynak:
   - wiki/raw/sessions/304b6e46-e05c-483e-a907-a3c35284278e.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26.jsonl
 ---
 
 # Açık kararlar
 
 > Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
 
-## Arayüz parçalarında sorulacaklar
-Agent'ın fark ettiği, kullanıcıya henüz sorulmamış konular. İlgili parça çizilirken sorulacak:
-- Oyuncu ve yönetici girişten sonra hangi ekranı görür? (Sahip ve çalışanınki belli.)
+## Arayüzde sorulacaklar
+Agent'ın fark ettiği, kullanıcıya henüz sorulmamış konular. Beş parçanın yazımında cevaplanmadı; ilgili prompt yazılmadan sorulacak:
 - Sunucu hatası, oturum düşmesi ve zaman aşımında ekranda ne yazar?
 - Bildirimlerin başlık ve açıklama metinleri türe göre ne olur?
 
@@ -59,6 +59,7 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun bağlı olduğu karar
 - [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan ödeme soruları
 - [[2026-12-25-isletme-ekranlari-kurallari]] — bu listeden kapanan başvuru, takvim ve giriş soruları
+- [[2026-12-26-yonetici-ekranlari-kurallari]] — bu listeden kapanan, oyuncu ve yöneticinin ilk ekranı sorusu
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -71,3 +72,4 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - Oturum `304b6e46-e05c-483e-a907-a3c35284278e`, 2026-12-24 21:21 — 2. parçada ölçüsü yazmayan ayrıntılar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 20:37 — ödeme sorularının kapanması
 - Aynı oturum, 2026-12-25 21:28 — başvuru, takvim, giriş ve dolmuş saat sorularının kapanması
+- Aynı oturum, 2026-12-26 00:10 — oyuncu ve yöneticinin ilk ekranı

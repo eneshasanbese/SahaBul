@@ -38,6 +38,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-20-kabul-edilen-oyuncuyu-cikarma]] — kabul edilmiş katılımın bitmesi
 - [[2026-12-20-sikayet-nedeni-ve-sonucu]] — yöneticinin ilanı kaldırması
 - [[2026-12-18-firebase-yalniz-bildirim]] — bildirimlerin gönderilme yolu
+- [[2026-12-26-yonetici-ekranlari-kurallari]] — kapanmış ilanın kaldırılması
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — eksikliğin gösterilmesi

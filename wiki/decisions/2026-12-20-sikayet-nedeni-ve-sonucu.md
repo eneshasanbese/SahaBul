@@ -37,6 +37,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-18-yorum-kurallari]] — yorum ve cevap kuralları
 - [[2026-12-23-ilan-kapaninca-bildirim]] — yönetici ilanı kaldırınca olanlar
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — eski kayıtlarda adın değişmemesi
+- [[2026-12-26-yonetici-ekranlari-kurallari]] — şikâyetlerin listelenmesi, kapanmış ilan ve cevapların şikâyetleri
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:36 — neden, sonuç ve kaldırılan içerik

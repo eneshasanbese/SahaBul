@@ -31,11 +31,12 @@ Alt menü, rolün ana ekranlarında görünür; formlarda ve ayrıntı ekranlar�
 | Sistem yöneticisi | İşletmeler (22), Kullanıcılar (23), Şikâyetler (24), Hesabım (5) |
 
 - Sayılar ekran numarasıdır. Onaylanmamış işletme sahibi, başvurusunu göndermemiş, başvurusu incelenen veya reddedilen sahiptir (FR-12).
-- Sahip ve çalışan giriş yapınca Takvim (17), onaylanmamış sahip İşletmem (16) açılır.
+- Giriş yapınca oyuncuda Sahalar (7), sahip ve çalışanda Takvim (17), onaylanmamış sahipte İşletmem (16), yöneticide İşletmeler (22) açılır. Saat seçerken giriş yapan oyuncu Saha sayfasına (8) döner.
 - Düğme [simgeleri](#simgeler): Sahalar konum, sahip ve çalışanda saha; Rezervasyon ve Takvim takvim; İlanlar ve Kullanıcılar kişiler; Bildirimler zil; Hesabım kişi; Giriş yap giriş; Raporlar grafik; İşletmem ve İşletmeler mağaza; Şikâyetler bayrak.
 - Girişsiz kişinin alt menüsü yalnız Saha arama'da görünür; "Giriş yap" Giriş ekranını açar.
 - Onaylı sahip, İşletmem (16) ve Çalışanlar (20) ekranlarını Hesabım'dan açar.
 - Okunmamış bildirim sayısı, Bildirimler simgesinin üstünde rozetle görünür (FR-57).
+- Yöneticide İşletmeler simgesinin üstünde bekleyen başvuru, Şikâyetler simgesinin üstünde bekleyen şikâyet sayısı rozetle görünür (FR-75). Sayı 0 ise rozet yoktur; listedeki arama ve filtre sayıyı değiştirmez.
 
 ## 3. Görsel kurallar
 
@@ -132,6 +133,7 @@ Tarih, saat, para ve puan her ekranda böyle yazılır.
 |---|---|---|
 | Tarih | Ayın günü ve ayın adı; yıl bu yıl değilse sonunda yıl | "20 Aralık", "20 Aralık 2025" |
 | Günlü tarih | Kısa gün adı, ayın günü, ayın adı; yıl yazılmaz | "Cmt 26 Aralık" |
+| Ekli tarih | Tarih, kesme işareti ve okunuşa uyan "-da" eki: Ocak'ta, Şubat'ta, Mart'ta, Nisan'da, Mayıs'ta, Haziran'da, Temmuz'da, Ağustos'ta, Eylül'de, Ekim'de, Kasım'da, Aralık'ta. Yıl yazılıyorsa ek yıla gelir | "22 Aralık'ta", "20 Aralık 2025'te" |
 | Kısa tarih ve saat | Kısa gün adı, ayın günü, kısa ay adı, virgül, saat; yıl yazılmaz | "Cmt 26 Ara, 21:00" |
 | Kısa gün adları | Pazartesiden pazara | "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" |
 | Kısa ay adları | Ocaktan aralığa | "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara" |
@@ -149,7 +151,7 @@ Tarih, saat, para ve puan her ekranda böyle yazılır.
 | Kural | Değer |
 |---|---|
 | Kenar boşluğu | Yanlarda 18, üstte 16, altta 18 |
-| Parçalar arası boşluk | 13; Hesabım'da 11; Saha arama'da, Saha yorumları'nda, Rezervasyonlarım'da, İlanlar'da ve Sahalar'da (18) 10; Bildirimler'de 8 |
+| Parçalar arası boşluk | 13; Hesabım'da 11; Saha arama'da, Saha yorumları'nda, Rezervasyonlarım'da, İlanlar'da, Sahalar'da (18), İşletmeler'de ve Kullanıcılar'da 10; Şikâyetler'de kartlar arasında 10; Bildirimler'de 8 |
 | Form ve iç ekran zemini | Kart ve form zemini |
 | Liste ekranı zemini | Liste ekranlarının zemini |
 | Formda ana düğme | Ekranın en altında durur; üstündeki boşluk esner |
@@ -229,6 +231,7 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Bilgi kartı | Kart; içinde alt alta etiket (12, soluk yazı) ve değer (14, 600) çiftleri. Çiftler arası 7, üstte ve altta 10. Not gibi serbest yazının değeri 400 kalınlıktadır ve satır kırılır |
 | Satır kartı | Kart; içinde satırlar. Satırlar arasında 1 çizgi (çizgi rengi) |
 | Satır | 48 yükseklik. Solda simge (alan başlığı rengi), 11 boşluk, yazı (14, 500), sağda ok simgesi (16). Dokununca ilgili ekranı veya pencereyi açar |
+| Etiketli satır | Satır gibi; okun yerinde durum etiketi. Dokunulmaz |
 | Değerli satır | Satır gibi; okun solunda seçili değer (13, soluk yazı) |
 | Çıkış satırı | Satır gibi; simge ve yazı hata renginde, ok yoktur |
 | Tehlikeli satır | Çıkış satırı gibi; simgesi ve yazısı ekranın bölümündedir |
@@ -273,6 +276,9 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Doluluk tablosu | Kart; içte üstte 12, yanlarda ve altta 14. Solda 36 genişlikte saat sütunu ("10:00"; 11, soluk yazı), sağında pazartesiden pazara 7 eşit sütun; üst satırda kısa gün adları (11, 600, soluk yazı). Hücre 24 yükseklik, 4 köşe, aralarında 2; içinde yüzde işaretsiz sayı (11, 600), zemini sayının doluluk renginde. Yazı doluluk 1–3'te ana yazı, 4 ve 5'te "Doluluk 4 ve 5'in yazısı" renginde. Açık saat yoksa zeminsiz "–" (400, alan içi ipucu). Tablonun 10 altında ölçek: "%0", beş renk kutusu (22 × 10, 3 köşe, aralarında 2), "%100" (12, soluk yazı), aralarında 8 |
 | Kişi satırı | Solda 40 çapında daire (bilgi kutusu renginde), içinde adın baş harfleri (14, 700, bağlantı renginde). 11 sağında alt alta ad (14, 600), açıklama (13, soluk yazı), gerekiyorsa üçüncü satır: telefon (13, alan başlığı rengi) veya başka bilgi (13, soluk yazı). Gerekiyorsa en sağda simge düğmesi (20, dokunma alanı 40). İçinde durduğu kartta üstte-altta 11 boşluk; aynı kartta birden çok kişi varsa aralarında 1 çizgi (çizgi rengi) |
 | Gelen istek kartı | Kart; içte üstte-altta 11. Kişi satırı; 10 altında ikincil düğme çifti; gerekiyorsa 10 altında not |
+| İşletme kartı | Kart; içte üstte-altta 12, yanlarda 14. Alt alta işletme adı (15, 700), "ilçe, il" (13, soluk yazı), üçüncü satır (13, alan başlığı rengi); gerekiyorsa 5 altında durum etiketi. 10 sağında, dikey ortada ok simgesi (16, alan başlığı rengi). Yazılar tek satırda kalır, sığmazsa sonu "…" |
+| Kullanıcı kartı | Kart; içte üstte-altta 11, yanlarda 14. Kişi satırı: ad, e-posta; 4 altında rol etiketi ve gerekiyorsa 6 sağında durum etiketi. En sağda, dikey ortada ok simgesi (16, alan başlığı rengi) |
+| Şikâyet kartı | Kart; içte üstte-altta 12, yanlarda 14, parçalar arası 8. Üst satır: nötr durum etiketi (içeriğin türü), 8 sağında şikâyet nedeni (14, 700), en sağda tarih (12, soluk yazı). Altında alıntı kutusu. Alt satır: "Şikâyet eden: <adı soyadı>" (13, soluk yazı), en sağda gerekiyorsa durum etiketi ve 8 sağında ok simgesi (16, alan başlığı rengi) |
 | Test kartı satırı | Pencere içinde, en az 56 yükseklik, aralarında 1 çizgi. Alt alta kart numarası (14, 600) ve sonucu (13, soluk yazı) |
 
 **Ekranın kalıcı ve üst parçaları**
@@ -288,8 +294,9 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Pencere | Ekranın altından açılır. Kart zemini, üst köşeleri 20, içte üstte 18, yanlarda 18, altta 22. Başlık 18, 700, altında 6 boşluk; başlığın sağında bağlantı olabilir (14). Alanlar arası 12; ana düğme son alanın 16 altında. Arkası %60 siyahla karartılır; karartılmış yere dokununca pencere kaydetmeden kapanır |
 | Seçenek satırı | Pencere içinde, 50 yükseklik, aralarında 1 çizgi. Solda 21 çapında halka (2 kenar, soluk yazı rengi), 12 sağında yazı (14, 500). Seçili olanın halkası bağlantı renginde ve 6,5 kalınlıkta. Satırların üstündeki yazıyla arası 4, altındaki parçayla arası 8; başlığın hemen altındaysa başlığın 6 boşluğu geçerlidir. Seçim zorunluysa ve yapılmadıysa son satırın 4 altında hata yazısı (12, 600, hata rengi) |
 | Seçim penceresi | Seçim alanına dokununca açılan pencere. Yukarıdan aşağıya: başlık; ekranın bölümünde yazıyorsa filtre düğmesiz arama alanı (başlıkla arası 6); seçenek satırları (arama alanıyla arası 4). Seçili değerin satırı seçili görünür. Satıra dokununca o değer seçilir ve pencere kapanır; düğme yoktur.<br>Arama alanı olan pencere ekranın %85'i yüksekliğindedir ve yazdıkça küçülmez; arama alanı olmayan pencere içeriği kadar uzar, en çok %85. Başlık ve arama alanı yerinde kalır, satırlar kayar; kayan satırlar pencerenin alt kenarına kadar uzanır, pencerenin alt boşluğu (22) son satırın altına eklenir. Pencere açılınca seçili satır görünmüyorsa liste, seçili satır ortada duracak kadar kayar.<br>Arama alanına yazdıkça satırlar beklemeden süzülür; eşleşme kuralı FR-22'deki ad aramasıyla aynıdır. Eşleşen yoksa satırların yerinde ortalı satır durur; yazısı ekranın bölümündedir. Seçenekler sunucudan geliyorsa, gelene kadar satırların yerinde ortada küçük yükleniyor işareti durur; gelmezse ortalı satır: "Bağlantı kurulamadı." ve bağlantı "Yeniden dene" |
-| Onay penceresi | Pencere; yukarıdan aşağıya: başlık, açıklama; gerekiyorsa 12 altında metin alanı veya bilgi kutusu; 16 altında tehlikeli düğme (geri alınabilen işlemde ekranın bölümünde yazıyorsa ana düğme); 4 altında ortalı bağlantı (14, 44 yükseklik), pencereyi işlem yapmadan kapatır |
+| Onay penceresi | Pencere; yukarıdan aşağıya: başlık, açıklama; gerekiyorsa 12 altında metin alanı veya bilgi kutusu; 16 altında tehlikeli düğme (geri alınabilen veya kimseye zarar vermeyen işlemde, ekranın bölümünde yazıyorsa ana düğme); 4 altında ortalı bağlantı (14, 44 yükseklik), pencereyi işlem yapmadan kapatır |
 | Kayan form penceresi | Pencere gibi, ekranın %85'i yüksekliğinde. Başlık üstte, ana düğme altta yerinde kalır; aradaki parçalar kayar |
+| Karar penceresi | Pencere; yukarıdan aşağıya: başlık; gerekiyorsa altında not veya durum etiketi; 10 altında ekranın bölümündeki parçalar, aralarında 13 (bölüm başlığının üstündeki fazladan boşluk burada 4'tür); 16 altında ikincil düğme çifti, solda reddetme. Yalnız okunan pencerede düğme yoktur. Pencere en çok ekranın %85'i yüksekliğindedir; sığmazsa parçalar kayar, başlık ve düğmeler yerinde kalır |
 | Çakışma penceresi | Pencere; yukarıdan aşağıya: başlık; açıklama; 12 altında çakışan her saat için kayıt satırı, aralarında 12; ana düğme "Tamam", pencereyi kapatır. Kayıt satırının simgesi: uygulama rezervasyonunda takvim, telefon rezervasyonunda ahize, ödeme bekleyen saatte süre. Başlığı [kısa tarih ve saat](#yazım-biçimleri), açıklaması "<müşterinin adı> · Uygulama · 1.500 TL" (telefon rezervasyonunda "Telefon"); ödeme bekleyende "Ödeme bekliyor · En geç 18:07'de boşalır". Rezervasyon satırının sağında ok simgesi (16, soluk yazı) vardır, dokununca Rezervasyon ayrıntısı (12) açılır; ödeme bekleyen satıra dokunulmaz. Satırlar sığmazsa pencere en çok %85 yükseklikte olur ve satırlar kayar |
 
 **Durumlar**
@@ -297,7 +304,7 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Bileşen | Görünüm |
 |---|---|
 | Durum görünümü | Yerinde kalan üst parçalarla alt menü arasında (alt menü yoksa ekranın altına kadar), dikey ve yatay ortada; yanlarda 34 boşluk. 72 çapında daire (bilgi kutusu renginde) ve içinde simge (34, bağlantı renginde); 6 altında başlık (16, 700); 7 altında açıklama (14, soluk yazı). Varsa 12 altında tam genişlik ana düğme |
-| İskelet | İçerik gelene kadar onun yerinde duran soluk kutular, ikincil zemin renginde. Kart yerine 74 yükseklik ve 14 köşe; saha kartı yerine 104 yükseklik ve 14 köşe; rezervasyon kartı yerine 86, ilan kartı yerine 150 yükseklik ve 14 köşe; gün başlığı yerine 70 × 14, 5 köşe; fotoğraf alanı yerine tam genişlik, 230 yükseklik, köşesiz |
+| İskelet | İçerik gelene kadar onun yerinde duran soluk kutular, ikincil zemin renginde. Kart yerine 74 yükseklik ve 14 köşe; saha kartı yerine 104 yükseklik ve 14 köşe; rezervasyon kartı yerine 86, ilan kartı yerine 150, işletme kartı yerine 88, kullanıcı kartı yerine 94, şikâyet kartı yerine 134 yükseklik ve 14 köşe; gün başlığı yerine 70 × 14, 5 köşe; fotoğraf alanı yerine tam genişlik, 230 yükseklik, köşesiz |
 | Yükleniyor işareti | 34 çapında dönen halka, 3 kalınlık. Halkanın kendisi Giriş başlığındaki saha çizgisi renginde, dönen parçası Açılış ve Giriş başlığının yazısı renginde |
 | Küçük yükleniyor işareti | 24 çapında dönen halka, 2,5 kalınlık. Halka çizgi renginde, dönen parçası bağlantı renginde. Ana düğmede 20 çapında; halka ana düğmenin yazısı renginde ve opaklığı %35, dönen parçası ana düğmenin yazısı renginde |
 
@@ -1154,28 +1161,137 @@ FR-64'teki durumlar bütün ekranlarda aynı görünür. Yükleniyor, bağlantı
 
 - **Kim:** Yönetici
 - **Amaç:** Başvuruları sonuçlandırmak ve işletmelerin takvimine ulaşmak.
-- **Gösterdiği veri:** Bekleyen, onaylı ve reddedilmiş işletmeler; seçilen işletmenin başvuru bilgileri ve sahaları.
-- **İşlemler:** Başvuruyu onaylamak veya gerekçe yazarak reddetmek; onaylı işletmenin takvimini açmak.
-- **Pencereler:** İşletme ayrıntısı, ret gerekçesi
-- **Gereksinimler:** FR-12, 69
+- **Zemin:** Liste ekranlarının zemini.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. Ana başlık: "İşletmeler"
+  2. Sekme çubuğu: "Bekleyen" (seçili gelir), "Onaylı", "Reddedilen"
+  3. Yalnız Onaylı sekmesinde filtre düğmesiz arama alanı, ipucu "İşletme adı"; arama varsa altında not: "2 işletme bulundu"
+  4. İşletme kartları
+  5. Alt menü, "İşletmeler" seçili
+- **Kartlar:** Karta dokununca işletmenin penceresi açılır. İlçe ve il "Kadıköy, İstanbul" biçimindedir.
+
+  | Sekme | Başvurunun durumu | Sıra | Üçüncü satır | Durum etiketi |
+  |---|---|---|---|---|
+  | Bekleyen | `PENDING` | En eski gönderilen üstte | "<sahibin adı soyadı> · <gönderilme tarihi>" | — |
+  | Onaylı | `APPROVED` | Türk alfabesi | "<sahibin adı soyadı> · 4 saha"; sahası yoksa "· Henüz saha yok" | Sahibin hesabı askıdaysa "Sahibi askıda" (olumsuz) |
+  | Reddedilen | `REJECTED` | Son reddedilen üstte | "<sahibin adı soyadı> · <ret tarihi>" | "Reddedildi" (olumsuz) |
+
+- **Kaydırınca:** Kartların üstündeki parçalar yerinde kalır; kartlar kayar. İlk 20 işletme gelir, devamı [Liste devamı](#4-ortak-durumlar) gibi yüklenir.
+- **Arama:** Yazmayı bırakınca, 0,4 saniye sonra liste işletme adına göre süzülür (FR-75). Bu sürede yeniden yazılırsa süre baştan başlar.
+- **İşletme pencereleri:** Başlığı işletmenin adıdır.
+  - **Bekleyen:** Karar penceresi. Not "22 Aralık'ta başvurdu"; başvuru bilgileri; düğme çifti "Reddet", "Onayla".
+  - **Onaylı:** Kayan form penceresi. Not "12 Eylül'de onaylandı", kaymaz; kayan parçalar, aralarında 13: bölüm başlığı "Sahalar (4)"; satır kartı, sahalar ekleniş sırasıyla etiketli satırlarda: saha simgesi, saha adı, Ekran 18'deki durum etiketi; bölüm başlığı "Başvuru bilgileri"; başvuru bilgileri. Ana düğme "Takvimi aç" → Ekran 17, bu işletmenin takvimi. Sahası yoksa başlık "Sahalar" olur ve satır kartının yerinde not durur: "Henüz saha eklenmemiş."; düğme yine görünür.
+  - **Reddedilen:** Karar penceresi, düğmesiz. Not "23 Aralık'ta reddedildi"; bilgi kartı: "Ret gerekçesi" (serbest yazı); başvuru bilgileri.
+
+  Başvuru bilgileri bir bilgi kartıdır: "Sahibi", "Sahibin e-postası", "İşletme telefonu" (+90 ile), "İl / ilçe" ("İstanbul / Kadıköy"), "Açık adres", "Vergi numarası".
+- **Karar pencereleri:** İşletme penceresinin yerine açılır; "Vazgeç" listeye döner. İşlem başarılı olunca pencere kapanır, kart listeden kalkar ve bilgi şeridi çıkar. Sahibe bildirim gider (FR-58).
+
+  | Pencere | Bileşenler | Bilgi şeridi |
+  |---|---|---|
+  | Onaylama | Onay penceresi: başlık "Moda Spor Tesisi onaylansın mı?"; açıklama "Sahibi saha ekleyip rezervasyon almaya başlayabilir. Onay geri alınamaz."; tehlikeli düğmenin yerinde ana düğme "Onayla"; bağlantı "Vazgeç" | "Moda Spor Tesisi onaylandı." |
+  | Reddetme | Onay penceresi: başlık "Başvuruyu reddet"; açıklama, işletmenin adı; metin alanı "Gerekçe", ipucu "Neyi düzeltmesi gerekiyor?", sayaç "0/500"; 12 altında bilgi kutusu "Gerekçeyi işletme sahibi görür. Başvurusunu düzeltip yeniden gönderebilir."; tehlikeli düğme "Reddet"; bağlantı "Vazgeç" | "Moda Spor Tesisi reddedildi." |
+
+- **Hata:** Gerekçe boşsa metin alanı hatalı alan olur: "Gerekçeyi yaz."
+- **Yükleniyor:** İşletme kartlarının yerinde iskelet; başlık, sekme çubuğu ve arama alanı yerinde kalır.
+- **Boş:** Durum görünümü.
+  - Bekleyen: mağaza simgesi, "Bekleyen başvuru yok", "Yeni başvurular burada görünür."
+  - Onaylı: mağaza simgesi, "Henüz onaylı işletme yok", "Onayladığın işletmeler burada görünür."
+  - Onaylı, arama varken: arama-çarpı simgesi, "İşletme bulunamadı", "Adı kontrol edip yeniden ara." Arama alanı yerinde kalır, not görünmez.
+  - Reddedilen: mağaza simgesi, "Reddedilen başvuru yok", "Reddettiğin başvurular burada görünür."
+- **Gereksinimler:** FR-12, 69, 70, 75
 
 ### Ekran 23: Kullanıcılar
 
 - **Kim:** Yönetici
 - **Amaç:** Hesapları yönetmek.
-- **Gösterdiği veri:** Ad, e-posta, rol, hesap durumu.
-- **İşlemler:** Kullanıcı aramak, hesabı askıya almak, yeniden açmak.
-- **Pencereler:** Askıya alma onayı
+- **Zemin:** Liste ekranlarının zemini.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. Ana başlık: "Kullanıcılar"
+  2. Filtre düğmesiz arama alanı, ipucu "Ad veya e-posta"; arama varsa altında not: "2 kullanıcı bulundu"
+  3. Kullanıcı kartları, ad soyada göre Türk alfabesi sırasıyla; rol etiketi "Oyuncu", "İşletme sahibi" veya "Çalışan". Yönetici hesabı listede yoktur (FR-61).
+  4. Alt menü, "Kullanıcılar" seçili
+- **Hesap durumu:** Tek etiket yazılır; tabloda koşulu sağlanan ilk satır geçerlidir.
+
+  | Koşul | Etiket | Renk |
+  |---|---|---|
+  | Hesap askıda (`suspended_at` dolu) | "Askıda" | Olumsuz |
+  | `UNVERIFIED` | "Doğrulanmamış" | Nötr |
+  | `PASSIVE` | "Pasif" | Nötr |
+  | `ACTIVE` | Kartta etiket yoktur, pencerede "Aktif" | Nötr |
+
+- **Kaydırınca:** Ana başlık, arama alanı ve not yerinde kalır; kartlar kayar. İlk 20 kullanıcı gelir, devamı [Liste devamı](#4-ortak-durumlar) gibi yüklenir.
+- **Arama:** Yazmayı bırakınca, 0,4 saniye sonra liste ada ve e-postaya göre süzülür (FR-61). Bu sürede yeniden yazılırsa süre baştan başlar.
+- **Pencereler:** Karta dokununca kullanıcı penceresi açılır. İşlem başarılı olunca pencere kapanır, kart yerinde kalır, etiketi değişir ve bilgi şeridi çıkar.
+
+  | Pencere | Bileşenler | Bilgi şeridi |
+  |---|---|---|
+  | Kullanıcı, askıda değil | Pencere, başlığı ad soyad. Not: e-posta; 8 altında rol etiketi ve 6 sağında durum etiketi; 8 altında tehlikeli satır, kilit simgesi, "Hesabı askıya al" → askıya alma onayı, bu pencerenin yerine açılır | — |
+  | Askıya alma onayı | Onay penceresi: başlık "Burak Yılmaz askıya alınsın mı?"; açıklama aşağıdaki tabloda; tehlikeli düğme "Hesabı askıya al"; bağlantı "Vazgeç" | "Burak Yılmaz askıya alındı." |
+  | Kullanıcı, askıda | Pencere, başlığı ad soyad. Not: "burak@ornek.com · 24 Aralık'ta askıya alındı"; 8 altında rol etiketi ve durum etiketi; 12 altında bilgi kutusu, metni aşağıdaki tabloda; ana düğme "Hesabı yeniden aç". Ayrıca onay sormaz | "Burak Yılmaz yeniden açıldı." |
+
+  | Kullanıcı | Askıya alma onayının açıklaması | Askıdaki hesabın bilgi kutusu |
+  |---|---|---|
+  | Oyuncu | "Oturumu hemen kapanır ve giriş yapamaz. Açık ilanı kapanır, cevaplanmamış istekleri düşer. Rezervasyonları ve kabul edildiği maçlar geçerli kalır." | "Yeniden açınca hesap askıdan önceki durumuna döner. Kapanan ilanı yeniden açılmaz." |
+  | Onaylı işletmesi olan sahip | "Oturumu hemen kapanır ve giriş yapamaz. Sahaları oyunculara görünmez, yeni rezervasyon alınmaz. Yapılmış rezervasyonlar geçerli kalır; çalışanları yalnız takvimi görür ve rezervasyon iptal eder." | "Yeniden açınca hesap askıdan önceki durumuna döner. İşletmesi eski hâline döner." |
+  | Çalışan ve onaylı işletmesi olmayan sahip | "Oturumu hemen kapanır ve giriş yapamaz." | "Yeniden açınca hesap askıdan önceki durumuna döner." |
+
+- **Yükleniyor:** Kullanıcı kartlarının yerinde iskelet; başlık ve arama alanı yerinde kalır.
+- **Boş:** Yalnız aramada olur. Durum görünümü, arama-çarpı simgesi, "Kullanıcı bulunamadı", "Adı veya e-postayı kontrol edip yeniden ara." Arama alanı yerinde kalır, not görünmez.
 - **Gereksinimler:** FR-61, 70, 71
 
 ### Ekran 24: Şikâyetler
 
 - **Kim:** Yönetici
 - **Amaç:** Şikâyetleri inceleyip sonuçlandırmak.
-- **Gösterdiği veri:** Bekleyen ve sonuçlanan şikâyetler; seçilen şikâyetin içeriği, nedeni, açıklaması ve şikâyet eden.
-- **İşlemler:** İçeriği kaldırmak veya şikâyeti reddetmek.
-- **Pencereler:** Şikâyet ayrıntısı
-- **Gereksinimler:** FR-62, 63
+- **Zemin:** Liste ekranlarının zemini.
+- **Bileşenler, yukarıdan aşağıya:**
+  1. Ana başlık: "Şikâyetler"
+  2. Sekme çubuğu: "Bekleyen" (seçili gelir), "Sonuçlanan"
+  3. Filtre satırı; not "4 bekleyen şikâyet" veya "3 sonuçlanan şikâyet", filtre varsa iki sekmede de "2 şikâyet bulundu". Sayı, yüklenen kartların değil, listeye uyan bütün şikâyetlerin sayısıdır.
+  4. Filtre seçiliyse filtre etiketi: "Yorum", "Cevap" veya "İlan"
+  5. Şikâyet kartları
+  6. Alt menü, "Şikâyetler" seçili
+- **Kartlar:** Her şikâyet ayrı karttır. İçeriğin türü "Yorum", "Cevap" veya "İlan"; neden "Hakaret", "Spam", "Yanıltıcı bilgi" veya "Diğer". Alıntı kutusunda içeriği yazan ve metin durur; ilanda ilanı açan ve ilanın notu. İlanın notu yoksa metnin yerinde işletme adı ve maçın [kısa tarih ve saati](#yazım-biçimleri) yazar: "Rıhtım Spor Tesisi, Cmt 26 Ara, 22:00". Karta dokununca şikâyet ayrıntısı açılır.
+
+  | Sekme | Sıra | Tarih | Durum etiketi |
+  |---|---|---|---|
+  | Bekleyen | En eski şikâyet üstte | Şikâyet tarihi | — |
+  | Sonuçlanan | Son sonuçlanan üstte | Sonuç tarihi | `CONTENT_REMOVED`: "İçerik kaldırıldı" (olumsuz); `REJECTED`: "Reddedildi" (nötr) |
+
+- **Filtre:** Filtre düğmesi, Filtrele penceresi yerine doğrudan seçim penceresini açar: başlık "Türe göre filtrele"; seçenek satırları "Bütün türler" (seçili gelir), "Yorum", "Cevap", "İlan"; arama alanı yoktur. Seçim iki sekmede de geçerlidir. "Bütün türler" seçilince veya filtre etiketine dokununca filtre kalkar.
+- **Kaydırınca:** Ana başlık, sekme çubuğu, filtre satırı ve filtre etiketi yerinde kalır; kartlar kayar. İlk 20 şikâyet gelir, devamı [Liste devamı](#4-ortak-durumlar) gibi yüklenir.
+- **Şikâyet ayrıntısı:** Karar penceresi. Parçaları yukarıdan aşağıya:
+  1. Bilgi kartı: "Neden"; yazıldıysa "Açıklama" (serbest yazı); "Şikâyet eden" ("Selin Kaya, 22 Aralık"); sonuçlandıysa "Sonuçlandı" (tarih)
+  2. İçeriğin türüne göre:
+
+     | Tür | Başlık | Bölüm başlığı | İçerik | Düğme çifti |
+     |---|---|---|---|---|
+     | Yorum | "Yorum şikâyeti" | "Şikâyet edilen yorum" | Yorum kartı, cevapsız ve bayraksız; not "Merkez Halı Saha · A Sahası" | "Şikâyeti reddet", "Yorumu kaldır" |
+     | Cevap | "Cevap şikâyeti" | "Şikâyet edilen cevap" | Kart, içte üstte-altta 12: cevap, cevap listesindeki gibi, çizgisiz ve bayraksız; not "Şu yoruma yazıldı:"; alıntı kutusu: yorumu yazan ve yorum; not "Sahil Gol Merkezi · Açık Saha" | "Şikâyeti reddet", "Cevabı kaldır" |
+     | İlan | "İlan şikâyeti" | "Şikâyet edilen ilan" | İlan kartı, dokunulmaz; bilgi kartı: "İlanı açan", not varsa "Not" (serbest yazı) | "Şikâyeti reddet", "İlanı kaldır" |
+
+  3. Aynı içeriğin bekleyen başka şikâyeti varsa bilgi kutusu: "Bu yorum için 1 şikâyet daha bekliyor." Cevapta "Bu cevap için", ilanda "Bu ilan için" ile başlar.
+
+  Sonuçlanan şikâyette başlığın altında kartın durum etiketi durur; 3. parça ve düğmeler yoktur. Kaldırılan içerik burada görünmeye devam eder (FR-63).
+- **İşlemler:**
+  - "Şikâyeti reddet" onay sormaz ve yalnız bu şikâyeti kapatır. Pencere kapanır, kart listeden kalkar, bilgi şeridi: "Şikâyet reddedildi."
+  - İçeriği kaldırma, ayrıntının yerine onay penceresi açar; bağlantısı "Vazgeç"tir. Başarılı olunca pencere kapanır ve o içeriğin bütün kartları listeden kalkar; yorum kaldırıldıysa altındaki cevapların kartları da.
+
+  | Başlık | Açıklama | Tehlikeli düğme | Bilgi şeridi |
+  |---|---|---|---|
+  | "Yorum kaldırılsın mı?" | "Yorum ve altındaki cevaplar artık görünmez, puanı ortalamadan çıkar. Bu işlem geri alınamaz." | "Yorumu kaldır" | "Yorum kaldırıldı." |
+  | "Cevap kaldırılsın mı?" | "Cevap artık görünmez. Yorum ve diğer cevaplar kalır. Bu işlem geri alınamaz." | "Cevabı kaldır" | "Cevap kaldırıldı." |
+  | "İlan kaldırılsın mı?" | "İlan kapanır ve cevap bekleyen istekler düşer. Kabul edilmiş oyuncular maça katılmaya devam eder. Bu işlem geri alınamaz." | "İlanı kaldır" | "İlan kaldırıldı." |
+
+  İçeriğin birden çok bekleyen şikâyeti varsa "Bu işlem geri alınamaz."dan önce "Yorumun bekleyen 2 şikâyeti birlikte kapanır." yazar (cevapta "Cevabın", ilanda "İlanın"); bilgi şeridi "Yorum kaldırıldı, 2 şikâyet kapandı." olur. Yorumda bu sayıya altındaki cevapların bekleyen şikâyetleri de girer; cevaplardan gelen varsa "Yorumun ve cevaplarının bekleyen 3 şikâyeti birlikte kapanır." yazar.
+
+  Şikâyet edilen ilan zaten kapanmışsa onay penceresinin açıklaması "İlan zaten kapalı. Kaldırınca ilan sahibi, ilanın yönetici tarafından kaldırıldığını görür. Bu işlem geri alınamaz." olur; başlık ve düğmeler aynıdır.
+- **Yükleniyor:** Şikâyet kartlarının yerinde iskelet; üstteki parçalar yerinde kalır, filtre satırında sayı yazmaz.
+- **Boş:** Durum görünümü; filtre satırı yerinde kalır, sayı yazmaz.
+  - Bekleyen: bayrak simgesi, "Bekleyen şikâyet yok", "Yeni şikâyetler burada görünür."
+  - Sonuçlanan: bayrak simgesi, "Henüz sonuçlanan şikâyet yok", "Kapattığın şikâyetler burada görünür."
+  - İki sekmede de filtre varken: arama-çarpı simgesi, "Uygun şikâyet bulunamadı", "Filtreyi değiştirip yeniden dene."
+- **Gereksinimler:** FR-62, 63, 75
 
 ## 10. Belirli bir ekrana bağlı olmayan gereksinimler
 

@@ -36,6 +36,7 @@ Mimari "ilk yönetici"den söz ediyordu; başka yöneticinin nasıl ekleneceği 
 ## Bağlantılar
 - [[2026-12-18-roller-ve-isletme-onayi]] — roller kararı
 - [[2026-12-19-askiya-almanin-etkileri]] — askıya almanın kuralları
+- [[2026-12-26-yonetici-ekranlari-kurallari]] — yönetici hesabının listede görünmemesi
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:59 — kullanıcının seçimi

@@ -67,6 +67,7 @@ Sahip ve çalışan sütunları onaylanmış ve sahibi askıda olmayan işletme 
 | Favoriler | FR-24 | — | Kendi | — | — | — |
 | İşletme başvurusu yapma, reddedileni düzeltip yeniden gönderme | FR-11, 12 | — | — | Kendi | — | — |
 | Başvuruyu onaylama veya reddetme | FR-12 | — | — | — | — | ✓ |
+| İşletmeleri ve başvuruları listeleme, onaylı işletme arama | FR-75 | — | — | — | — | ✓ |
 | İşletme bilgilerini değiştirme | FR-68 | — | — | İşletme | — | — |
 | Çalışan davet etme, kişinin davetini iptal etme, çalışan çıkarma | FR-13, 14 | — | — | İşletme | — | — |
 | Saha ekleme, yayına alma, yayından kaldırma | FR-15, 21 | — | — | İşletme | — | — |
@@ -103,7 +104,7 @@ Müşteri adı ve telefonu, uygulamadan rezervasyon yapan oyuncununkini de kapsa
 | Yorum ve cevap şikâyet etme | FR-62 | — | ✓ | İşletme | İşletme | — |
 | İlan şikâyet etme | FR-62 | — | ✓ | — | — | — |
 | Şikâyetleri görme ve reddetme; yorum, cevap veya ilan kaldırma | FR-62, 63 | — | — | — | — | ✓ |
-| Kullanıcı arama, askıya alma ve yeniden açma | FR-61 | — | — | — | — | ✓ |
+| Kullanıcıları listeleme ve arama, askıya alma ve yeniden açma | FR-61 | — | — | — | — | ✓ |
 
 ## 4. Kaydın sahibine bağlı yetkiler
 
@@ -165,7 +166,7 @@ Uygulama yetkisiz butonu göstermez; bu yalnız kolaylıktır, güvenlik sayılm
 7. Davetle açılan hesap çıkarılınca giriş yapamaz; önceden oyuncu olan hesap çıkarılınca oyuncu olarak girer.
 8. Sahibi askıdaki işletmenin çalışanı takvimi görür ve iptal eder, telefon rezervasyonu giremez.
 9. Onaylanmamış işletmenin sahibi saha ekleyemez ve çalışan davet edemez.
-10. Yönetici hesabı askıya alınamaz.
+10. Yönetici hesabı askıya alınamaz ve kullanıcı listesinde dönmez.
 11. Pasif hesabın sahibi aynı e-postayla oyuncu olarak kaydolunca kod doğrulanana kadar giriş yapamaz. Doğrulayınca aynı hesap oyuncu rolüyle ve yeni parolayla açılır, çalışanken yaptığı işlemlerin kayıtları durur. Yeniden çalışan olup çıkarılırsa pasif olmaz, oyuncuya döner.
 12. Pasif hesabın sahibi kayıtta "işletme sahibi" seçerse aynı hesap sahip rolüyle açılır ve yalnız başvurusunu yönetebilir. Askıdaki hesap yeniden kaydolarak açılamaz.
 13. İlandan çıkarılan oyuncu ve ilan sahibi birbirinin telefonunu artık göremez.

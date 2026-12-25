@@ -57,3 +57,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
 - Yeni: `wiki/decisions/2026-12-25-isletme-ekranlari-kurallari.md`
 - Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`, `wiki/decisions/2026-12-25-odemeden-cikinca-saat-bosalir.md`; bağlantı için parça parça çizim, onay öncesi sahip, telefon biçimi, saha yetkileri, dolu saat ve çalışma saati kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-26] ingest | yönetici ekranları (oyuncu ekranları oturumunun devamı)
+- Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
+- Yeni: `wiki/decisions/2026-12-26-yonetici-ekranlari-kurallari.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`; bağlantı için parça parça çizim, şikâyet, ilan bildirimi, tek yönetici, askıya alma ve onay öncesi sahip kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`

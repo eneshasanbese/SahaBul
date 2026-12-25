@@ -36,7 +36,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
   - Numara +90 ve 10 hane olarak saklanır; seçilen tür ayrıca saklanmaz. Biçimi backend de kontrol eder.
   - İşletme telefonu birden çok işletmede kullanılabilir.
   - Vergi numarası en çok 30 hanedir; boşluksuz ve yalnız rakam olarak saklanır. Aynı vergi numarasıyla ikinci işletme başvuramaz. Reddedilmiş başvurular bu kontrole girmez; yeniden gönderilirken numara yine kontrol edilir.
-- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir; karar bekleyen başvuru değiştirilemez. Onaylanana kadar sahip yalnız başvurusunu yönetir.
+- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir; karar bekleyen başvuru değiştirilemez. Onay geri alınamaz. Onaylanana kadar sahip yalnız başvurusunu yönetir.
 - **FR-68** Onaydan sonra sahip; işletme adını, telefonu, ili, ilçeyi ve adresi yeniden onay almadan değiştirir. Telefon FR-11'deki biçimdedir. Vergi numarası değiştirilemez.
 - **FR-13** Sahip çalışan davet ederken kaç çalışan aradığını ve davet edeceği kişilerin adını ve e-postasını girer. Aranan sayı, davet edilen kişi sayısından fazla olamaz. Her kişiye 6 haneli kod gider. Davet 7 gün geçerlidir. Kod 5 yanlış denemede geçersiz olur; sahip yenisini gönderebilir. Sahip, davet ettiği bir kişinin henüz kabul edilmemiş davetini iptal edebilir; diğer kişilerin daveti geçerli kalır ve aranan sayı değişmez.
 - **FR-66** Daveti ilk kabul edenler, aranan sayı dolana kadar çalışan olur. Son yeri, isteği backend'de ilk işlenen kişi alır. Sayı dolunca kalan davetler geçersiz olur; geç kalan "Kontenjan doldu" cevabını alır ve rolü değişmez.
@@ -149,15 +149,16 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 12. Sistem yönetimi
 
-- **FR-61** Yönetici kullanıcıları arar, hesabı askıya alır ve yeniden açar. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır. Yönetici hesabı askıya alınamaz.
+- **FR-61** Yönetici kullanıcıları listeler ve arar, hesabı askıya alır ve yeniden açar. Arama ad soyadda ve e-postada, FR-22'deki ad aramasının kurallarıyla yapılır; yalnız e-posta karşılaştırılırken "I", "i" sayılır. Doğrulanmamış ve pasif hesap da askıya alınabilir. Askıya alınan hesabın oturumu hemen kapanır, mevcut rezervasyonları geçerli kalır. Yönetici hesabı askıya alınamaz ve listede görünmez.
+- **FR-75** Yönetici işletmeleri başvuru durumuna göre listeler: bekleyen, onaylı, reddedilen. Onaylı işletmeler işletme adıyla, FR-22'deki ad aramasının kurallarıyla aranır. Yöneticiye bildirim gitmez; bekleyen başvuru ve bekleyen şikâyet sayısını uygulamada görür.
 - **FR-70** Sahip askıdayken sahaları oyunculara görünmez, yeni rezervasyon ve telefon rezervasyonu alınmaz, davetleri kabul edilemez. Önceden ayrılmış saat süresi içinde ödenebilir. Çalışanlar yalnız takvimi görür ve rezervasyon iptal eder. Askı kalkınca işletme eski hâline döner.
 - **FR-71** Askıya alınan oyuncunun açık ilanı kapanır; ilanına gelen ve kendisinin gönderdiği cevaplanmamış istekler düşer. Kabul edilmiş katılımlar geçerli kalır.
-- **FR-62** Oyuncu her yorumu, cevabı ve ilanı; sahip ve çalışan yalnız kendi işletmesinin sahalarındaki yorum ve cevapları şikâyet edebilir. Şikâyet nedeni listeden seçilir ve zorunludur: hakaret, spam, yanıltıcı bilgi, diğer. En çok 300 karakterlik açıklama isteğe bağlıdır. Aynı kişi aynı içeriği bir kez şikâyet eder. Kimse kendi yazdığı yorumu, cevabı veya ilanı şikâyet edemez; sahip ve çalışan, işletme adına yazılmış cevabı şikâyet edemez. Yönetici şikâyetleri ve sonuçlarını listeler.
-- **FR-63** Yönetici şikâyeti iki yoldan biriyle kapatır ve sonuç kaydedilir:
-  - **İçerik kaldırıldı:** Yorum, cevap veya ilan kaldırılır. Aynı içeriğin bekleyen bütün şikâyetleri bu sonuçla kapanır. İlan kaldırılınca kabul edilmiş katılımlar geçerli kalır.
-  - **Şikâyet reddedildi:** İçeriğe dokunulmaz.
+- **FR-62** Oyuncu her yorumu, cevabı ve ilanı; sahip ve çalışan yalnız kendi işletmesinin sahalarındaki yorum ve cevapları şikâyet edebilir. Şikâyet nedeni listeden seçilir ve zorunludur: hakaret, spam, yanıltıcı bilgi, diğer. En çok 300 karakterlik açıklama isteğe bağlıdır. Aynı kişi aynı içeriği bir kez şikâyet eder. Kimse kendi yazdığı yorumu, cevabı veya ilanı şikâyet edemez; sahip ve çalışan, işletme adına yazılmış cevabı şikâyet edemez. Yönetici bekleyen ve sonuçlanan şikâyetleri listeler ve içeriğin türüne göre filtreler: yorum, cevap, ilan. Aynı içeriğe gelen her şikâyet ayrı listelenir.
+- **FR-63** Yönetici şikâyeti iki yoldan biriyle kapatır ve sonuç kaydedilir; sonuç sonradan değiştirilemez:
+  - **İçerik kaldırıldı:** Yorum, cevap veya ilan kaldırılır. Aynı içeriğin bekleyen bütün şikâyetleri bu sonuçla kapanır; yorum kaldırılınca altındaki cevapların bekleyen şikâyetleri de. İlan kaldırılınca kabul edilmiş katılımlar geçerli kalır. Kapanmış ilan da kaldırılabilir; yalnız kapanma nedeni "yönetici kaldırdı" olur, yeni bildirim gitmez.
+  - **Şikâyet reddedildi:** İçeriğe dokunulmaz, yalnız o şikâyet kapanır.
 
-  Kaldırılan yorum ve cevap veritabanından silinmez, ekranda görünmez. Kaldırılan yorumun puanı ortalamadan çıkar ve altındaki cevaplar da görünmez.
+  Kaldırılan yorum ve cevap veritabanından silinmez; yalnız yönetici, sonuçlanan şikâyetin ayrıntısında görür. Kaldırılan yorumun puanı ortalamadan çıkar ve altındaki cevaplar da görünmez.
 
 ## 13. Genel
 
