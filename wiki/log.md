@@ -52,3 +52,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl` (oturum sürerken alınan kopya); çizimler için `wiki/raw/sessions/02d2bc1d-9ccb-410b-9395-f60a3fcb3d4e.jsonl` ve `wiki/raw/sessions/527dc4e5-6792-4ec0-8398-e9c120975cb4.jsonl`; yalnız açık ayrıntılar için `wiki/raw/sessions/304b6e46-e05c-483e-a907-a3c35284278e.jsonl`
 - Yeni: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`, `wiki/decisions/2026-12-25-odemeden-cikinca-saat-bosalir.md`, `wiki/decisions/2026-12-25-oyuncu-ekranlari-kurallari.md`, `wiki/lessons/cizimde-yeni-icerik-az-tutulur.md`, `wiki/lessons/uygulamada-yazilan-dokuman-depoya-alinir.md`
 - Güncellenen: oyuncu ilanı, test ödeme, askıya alma, simge tablosu, parça parça çizim, ödeme süresi ve süresi dolan ayırma kararları ile iki ders (bağlantı); `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-25] ingest | işletme ekranları (oyuncu ekranları oturumunun devamı)
+- Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
+- Yeni: `wiki/decisions/2026-12-25-isletme-ekranlari-kurallari.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`, `wiki/decisions/2026-12-25-odemeden-cikinca-saat-bosalir.md`; bağlantı için parça parça çizim, onay öncesi sahip, telefon biçimi, saha yetkileri, dolu saat ve çalışma saati kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`

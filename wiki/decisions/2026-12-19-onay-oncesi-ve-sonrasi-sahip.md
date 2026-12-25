@@ -39,6 +39,7 @@ Onaysız işletmenin oyunculara görünmeyeceği belliydi; sahibin bu sürede ne
 - [[2026-12-18-roller-ve-isletme-onayi]] — işletme onayı kararı
 - [[2026-12-18-vergi-numarali-basvuru]] — vergi numarasının istenme nedeni
 - [[2026-12-19-telefon-bicimi]] — işletme telefonunun biçimi
+- [[2026-12-25-isletme-ekranlari-kurallari]] — karar bekleyen başvurunun değiştirilememesi
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:49 — onay öncesi

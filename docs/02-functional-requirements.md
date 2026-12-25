@@ -30,13 +30,13 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 ## 2. İşletme ve çalışan
 
 - **FR-11** İşletme sahibi; işletme adı, telefon, il, ilçe, açık adres ve vergi numarasıyla başvurur. Bir sahibin tek işletmesi olur, işletmenin birden çok sahası olabilir.
-  - İşletme telefonu için sahip önce "Cep telefonu" veya "Sabit hat / 0850" seçer. Ekranda +90 sabit durur ve 10 hane yazılır.
+  - İşletme telefonu için sahip önce "Cep telefonu" veya "Sabit hat / 0850" seçer ve 10 haneyi yazar. Numara alanında +90 yazmaz; kişi yalnız kendi yazdığı numarayı görür.
   - Cep telefonu 5 ile, sabit hat 2, 3 veya 4 ile başlar. 850 ile başlayan numara da "Sabit hat / 0850" seçeneğinde kabul edilir.
   - Seçime uymayan numara kabul edilmez ve nedeni alanın altında yazar.
   - Numara +90 ve 10 hane olarak saklanır; seçilen tür ayrıca saklanmaz. Biçimi backend de kontrol eder.
   - İşletme telefonu birden çok işletmede kullanılabilir.
   - Vergi numarası en çok 30 hanedir; boşluksuz ve yalnız rakam olarak saklanır. Aynı vergi numarasıyla ikinci işletme başvuramaz. Reddedilmiş başvurular bu kontrole girmez; yeniden gönderilirken numara yine kontrol edilir.
-- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir. Onaylanana kadar sahip yalnız başvurusunu yönetir.
+- **FR-12** Sistem yöneticisi başvuruyu onaylar veya gerekçe yazarak reddeder. Reddedilen başvuru düzeltilip yeniden gönderilebilir; karar bekleyen başvuru değiştirilemez. Onaylanana kadar sahip yalnız başvurusunu yönetir.
 - **FR-68** Onaydan sonra sahip; işletme adını, telefonu, ili, ilçeyi ve adresi yeniden onay almadan değiştirir. Telefon FR-11'deki biçimdedir. Vergi numarası değiştirilemez.
 - **FR-13** Sahip çalışan davet ederken kaç çalışan aradığını ve davet edeceği kişilerin adını ve e-postasını girer. Aranan sayı, davet edilen kişi sayısından fazla olamaz. Her kişiye 6 haneli kod gider. Davet 7 gün geçerlidir. Kod 5 yanlış denemede geçersiz olur; sahip yenisini gönderebilir. Sahip, davet ettiği bir kişinin henüz kabul edilmemiş davetini iptal edebilir; diğer kişilerin daveti geçerli kalır ve aranan sayı değişmez.
 - **FR-66** Daveti ilk kabul edenler, aranan sayı dolana kadar çalışan olur. Son yeri, isteği backend'de ilk işlenen kişi alır. Sayı dolunca kalan davetler geçersiz olur; geç kalan "Kontenjan doldu" cevabını alır ve rolü değişmez.
@@ -54,15 +54,16 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 3. Saha, fiyat ve çalışma saati
 
-- **FR-15** Sahip ve çalışan saha bilgilerini yönetir: ad, açıklama, açık/kapalı saha, kaça kaç oynandığı, duş ve otopark olup olmadığı, en çok 5 fotoğraf. Saha ekleme, yayından kaldırma ve yeniden yayına alma yalnız sahiptedir.
+- **FR-15** Sahip ve çalışan saha bilgilerini yönetir: ad, açıklama, açık/kapalı saha, kaça kaç oynandığı (5'e 5 ile 11'e 11 arası), duş ve otopark olup olmadığı, en çok 5 fotoğraf. Fotoğraflardan biri kapaktır ve saha listelerinde görünür. Saha ekleme, yayına alma ve yayından kaldırma yalnız sahiptedir. Yeni saha yayında başlamaz; sahip yayına alınca yayınlanır.
 - **FR-16** Sahip ve çalışan, her saha için haftanın her gününe açılış ve kapanış saati girer veya o günü kapalı işaretler. Saatler tam saattir; kapanış ertesi güne taşabilir (ör. 16:00-02:00).
-  - Değişiklik bugünden veya ileri bir tarihten başlatılabilir. Geçmiş günlerin saatleri değişmez.
+  - Değişiklik bugünden veya ileri bir tarihten başlatılabilir. Geçmiş günlerin saatleri değişmez. Yedi günün saatleri birlikte, seçilen başlangıç tarihiyle kaydedilir.
+  - İleri tarihli değişiklik, istenen saatler aynı başlangıç tarihiyle yeniden kaydedilerek geri alınır.
   - Açılış ve kapanış aynıysa saha 24 saat açıktır.
   - Bir günün kapanışı ertesi günün açılışını geçemez; yoksa aynı saat iki güne birden ait olur ve fiyatı belirsiz kalır.
 - **FR-17** Sahip, saha başına 4 saatlik fiyat ve akşamın başlangıç saatini girer: hafta içi gündüz, hafta içi akşam, hafta sonu gündüz, hafta sonu akşam. Hafta sonu cumartesi ve pazardır. Fiyatı eksik saha oyunculara görünmez.
 - **FR-18** Gece yarısından sonraki saat takvimde gerçek tarihinde görünür, fiyatı ise başladığı çalışma gününün akşam fiyatıdır. Örnek: cumartesi 00:00-01:00, cumartesi takvimindedir ve cuma akşamı fiyatıyla satılır.
 - **FR-19** Fiyat değişikliği yapılmış rezervasyonları ve ödeme için ayrılmış saatleri etkilemez.
-- **FR-20** Sahip ve çalışan boş bir saati kapatabilir ve yeniden açabilir.
+- **FR-20** Sahip ve çalışan, başlamamış boş bir saati veya art arda birden çok saati tek seferde kapatabilir. Saatlerden biri bile FR-21'e göre çakışırsa hiçbiri kapanmaz. Kapalı saatler, başlamadıysa tek tek yeniden açılır.
 - **FR-21** Kapatma, çalışma saati değişikliği veya sahayı yayından kaldırma gelecekteki bir rezervasyonla çakışırsa kabul edilmez ve çakışanlar listelenir. Çalışma saati değişikliğinde, değişikliğin başladığı tarihten itibaren rezervasyonlara bakılır. Ödeme için ayrılmış ve süresi dolmamış saat de çakışma sayılır.
 
 ## 4. Arama ve favoriler
@@ -76,9 +77,9 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-25** Rezervasyon tam saatte başlayan 1 saatlik tek dilimdir. Maç, sahanın o gün geçerli çalışma saatleri içinde başlar ve biter.
 - **FR-26** Oyuncu bugünden en çok 14 gün sonrasına (14. gün dahil) ve başlamamış saatlere rezervasyon yapabilir. Telefon rezervasyonunda da sınır aynıdır.
 - **FR-27** Aynı saati aynı anda isteyen iki kişiden yalnız biri alır; diğerine saatin dolduğu bildirilir.
-- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu ödeme ekranından çıkmak isterse onay sorulur; onaylarsa saat hemen boşalır. Oyuncu aynı anda tek saat ayırabilir: ödemesi bekleyen saati varken başka saat seçerse eskisi hemen boşalır, yenisi ayrılır; ayrıca onay sorulmaz.
+- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu ödeme ekranından çıkmak isterse onay sorulur; onaylarsa saat hemen boşalır. Oyuncu aynı anda tek saat ayırabilir: ödemesi bekleyen saati varken başka saat seçerse eskisi hemen boşalır, yenisi ayrılır; ayrıca onay sorulmaz. Yeni saat o anda dolmuşsa (FR-27) eskisi yine boşalır ve oyuncunun ayrılmış saati kalmaz.
 - **FR-29** Maça 3 saatten az kaldıysa ödeme ekranı rezervasyonun iptal ve iade edilemeyeceğini yazar. Oyuncu onay kutusunu işaretlemeden ödeyemez. Backend ödeme anındaki süreye bakar; 3 saatten az kalmışsa ve onay gelmemişse ödemeyi almaz, uygulama kutuyu gösterip onayı ister.
-- **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Müşteri telefonu FR-01'deki biçimdedir; aynı numara birden çok rezervasyonda ve bir kullanıcı hesabında kullanılabilir. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
+- **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Müşteri telefonu FR-01'deki biçimdedir; aynı numara birden çok rezervasyonda ve bir kullanıcı hesabında kullanılabilir. Fiyatı eksik sahaya (FR-17) telefon rezervasyonu girilemez; backend de reddeder. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir. Takvimde 30 gün öncesine kadar geriye gidilebilir; başlamış saatlerde yalnız kayıtlara bakılır, saat kapatılamaz, açılamaz ve telefon rezervasyonu girilemez.
 - **FR-31** Oyuncu gelecek, geçmiş ve iptal edilmiş rezervasyonlarını görür.
 
 ## 6. Ödeme
@@ -143,8 +144,8 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 11. Raporlar
 
-- **FR-59** Sahip, seçtiği tarih aralığı ve saha için doluluk oranını görür: dolu saat / kapatılmamış açık saat. Uygulamadan ve telefonla yapılan rezervasyonlar birlikte sayılır. Gün ve saate göre dağılım da gösterilir. Geçmiş günler, o gün geçerli olan çalışma saatleriyle hesaplanır.
-- **FR-60** Sahip, seçtiği tarih aralığı ve saha için geliri üç satırda görür: uygulamadan alınan ödemeler (iadeler düşülmüş), telefon rezervasyonları (iptaller hariç, FR-30'da kaydedilen fiyatla) ve toplam. Gelir, ödeme tarihine değil maç tarihine yazılır.
+- **FR-59** Sahip, seçtiği tarih aralığı ve saha için doluluk oranını görür: dolu saat / kapatılmamış açık saat. Tek saha yerine bütün sahalarını da seçebilir; o zaman sahaların saatleri toplanır. Yalnız başlamış saatler sayılır. Uygulamadan ve telefonla yapılan rezervasyonlar birlikte sayılır. Gün ve saate göre dağılım da gösterilir. Geçmiş günler, o gün geçerli olan çalışma saatleriyle hesaplanır.
+- **FR-60** Sahip, FR-59'da seçtiği tarih aralığı ve saha için geliri üç satırda görür: uygulamadan alınan ödemeler (iadeler düşülmüş), telefon rezervasyonları (iptaller hariç, FR-30'da kaydedilen fiyatla) ve toplam. Gelir, ödeme tarihine değil maç tarihine yazılır; yalnız başlamış maçların geliri sayılır.
 
 ## 12. Sistem yönetimi
 

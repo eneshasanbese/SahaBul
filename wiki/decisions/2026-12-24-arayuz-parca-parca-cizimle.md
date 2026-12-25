@@ -45,6 +45,7 @@ Kullanıcının amacı, dokümanları okuyan başka bir yapay zekânın aynı ek
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — 3. parçada çıkan kurallar
 - [[cizimde-yeni-icerik-az-tutulur]] — çizimde yeni içeriğin sınırı
 - [[uygulamada-yazilan-dokuman-depoya-alinir]] — yazılan dokümanın depoya alınması
+- [[2026-12-25-isletme-ekranlari-kurallari]] — 4. parçada çıkan kurallar
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-24 10:55 — her ekranın içeriğinin yazılması

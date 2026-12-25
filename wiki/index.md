@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-25 · İçerik sayfası: 73
+Son güncelleme: 2026-12-25 · İçerik sayfası: 74
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -62,6 +62,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — Bağlantı koparsa şerit; il, ilçe, tarih ve saat pencereden seçilir.
 - [[2026-12-25-odemeden-cikinca-saat-bosalir]] — Ödemeden çıkınca veya başka saat seçince ayrılan saat hemen boşalır.
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — İlanda 5 satır ve 1–10 kişi sınırı, ücretsiz ilan, görünen ad, test kartları listesi.
+- [[2026-12-25-isletme-ekranlari-kurallari]] — Bekleyen başvuru kilitli, yeni saha yayında değil, toplu saat kapatma, 30 gün geriye takvim, rapor kuralı.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -79,7 +80,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-23-veri-modeli-oturumu]] — 24 tablo yazıldı, kural eksikleri kapandı, dokümanlar eşitlendi.
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 24 ekran, iki tema ve ortak bileşenler kesinleşti; hesap ekranları yazıldı.
 - [[2026-12-24-saha-gezme-ekranlari-oturumu]] — Saha gezme ekranları yazıldı; simge, yazım biçimi ve bağlantı hatası kuralları netleşti.
-- [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları iki denemede çizildi, dokümanlar depoya alındı.
+- [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları çizildi; oyuncu ve işletme ekranlarının dokümanları depoya alındı.
 
 ## Not özetleri
 

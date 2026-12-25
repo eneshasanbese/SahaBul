@@ -234,7 +234,7 @@ Her ilin ilçelerini tutar; Flyway ile yüklenir.
 
 - `district_id`: İl ayrıca saklanmaz, ilçeden bulunur.
 - `tax_number` yalnız rakamdır; bu `CHECK` ile de korunur.
-- `decided_at` yöneticinin son kararının zamanıdır. Reddedilen başvuru yeniden gönderilince `status` `PENDING` olur, `rejection_reason` ve `decided_at` boşaltılır.
+- `decided_at` yöneticinin son kararının zamanıdır. Reddedilen başvuru yeniden gönderilince `status` `PENDING` olur, `rejection_reason` ve `decided_at` boşaltılır. `PENDING` iken satırdaki bilgiler değişmez (FR-12).
 
 **Enum değerleri**
 
@@ -346,7 +346,7 @@ Sahaları, özelliklerini ve fiyatlarını tutar.
 | name | varchar(100) | ✓ |
 | description | varchar(1000) | — |
 | is_covered | boolean | ✓ |
-| players_per_side | smallint | ✓ |
+| players_per_side | smallint (5–11) | ✓ |
 | has_shower | boolean, varsayılan false | ✓ |
 | has_parking | boolean, varsayılan false | ✓ |
 | weekday_day_price | numeric(10,2) | — |
@@ -354,15 +354,15 @@ Sahaları, özelliklerini ve fiyatlarını tutar.
 | weekend_day_price | numeric(10,2) | — |
 | weekend_evening_price | numeric(10,2) | — |
 | evening_start_hour | smallint (0–23) | — |
-| is_published | boolean | ✓ |
+| is_published | boolean, varsayılan false | ✓ |
 
 **Alanlar**
 
 - `is_covered`: `true` kapalı saha, `false` açık sahadır.
 - `players_per_side` bir takımdaki oyuncu sayısıdır; 7, "7'ye 7" demektir.
-- Dört fiyat ve `evening_start_hour` boş olabilir, çünkü çalışan bunları giremez ve sahip sonradan girebilir. Biri bile boşsa saha oyunculara görünmez (FR-17).
+- Dört fiyat ve `evening_start_hour` boş olabilir, çünkü çalışan bunları giremez ve sahip sonradan girebilir. Biri bile boşsa saha oyunculara görünmez (FR-17) ve telefon rezervasyonu girilemez (FR-30).
 - `evening_start_hour` akşam fiyatının başladığı saattir.
-- `is_published` sahibin yayında tutma seçimidir; tek başına görünürlük demek değildir. Saha ancak yayındaysa, fiyatları tamsa, işletmesi onaylıysa ve sahibi askıda değilse oyunculara görünür.
+- `is_published` sahibin yayında tutma seçimidir; yeni sahada `false`tur (FR-15). Tek başına görünürlük demek değildir. Saha ancak yayındaysa, fiyatları tamsa, işletmesi onaylıysa ve sahibi askıda değilse oyunculara görünür.
 
 **İndeksler**
 
@@ -385,7 +385,7 @@ Saha fotoğraflarını ve küçük kopyalarını tutar.
 
 **Alanlar**
 
-- `sort_order` fotoğrafın ekrandaki sırasıdır. 1–5 sınırı ve benzersizlik birlikte, saha başına en çok 5 fotoğraf kuralını korur.
+- `sort_order` fotoğrafın ekrandaki sırasıdır; değeri en küçük olan fotoğraf kapaktır. 1–5 sınırı ve benzersizlik birlikte, saha başına en çok 5 fotoğraf kuralını korur.
 - Fotoğraf değişince eski satır silinir, yenisi eklenir; yeni `id` ile adres de değişir.
 
 **İndeksler**

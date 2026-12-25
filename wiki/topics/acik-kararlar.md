@@ -10,6 +10,7 @@ kaynak:
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
   - wiki/raw/sessions/304b6e46-e05c-483e-a907-a3c35284278e.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl
 ---
 
 # Açık kararlar
@@ -18,14 +19,9 @@ kaynak:
 
 ## Arayüz parçalarında sorulacaklar
 Agent'ın fark ettiği, kullanıcıya henüz sorulmamış konular. İlgili parça çizilirken sorulacak:
-- Her rol girişten sonra hangi ekranı görür; onay bekleyen sahip ne görür?
-- Bekleyen işletme başvurusu düzenlenebilir mi?
-- Takvimde geçmiş günler gösterilir mi?
+- Oyuncu ve yönetici girişten sonra hangi ekranı görür? (Sahip ve çalışanınki belli.)
 - Sunucu hatası, oturum düşmesi ve zaman aşımında ekranda ne yazar?
 - Bildirimlerin başlık ve açıklama metinleri türe göre ne olur?
-
-## Rezervasyonda sorulacak
-- Ödemesi bekleyen saati olan oyuncu başka saat seçti, ama yeni saat o anda dolmuş (FR-27, FR-28): eski ayırma kalır mı, yine boşalır mı? Agent fark etti; rezervasyon prompt'u yazılmadan sorulacak.
 
 ## 2. parçada ölçüsü yazmayan ayrıntılar
 2. parça yalnız [arayüz dokümanından](../../docs/05-ui-ux-guidelines.md) yeniden çizilince agent dokümanda bulamadığı şu ayrıntıları listeledi ve çizimdeki değerlerin yazılmasını önerdi; kullanıcı henüz cevap vermedi:
@@ -61,7 +57,8 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Türkçe arama ve sıralamanın bağlı olduğu karar
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun bağlı olduğu karar
-- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan iki ödeme sorusu ve çıkan yeni soru
+- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan ödeme soruları
+- [[2026-12-25-isletme-ekranlari-kurallari]] — bu listeden kapanan başvuru, takvim ve giriş soruları
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -73,3 +70,4 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - Aynı oturum, 2026-12-24 19:48 ve 19:49 — sunucu hatası, bildirim metinleri ve veritabanında Türkçe sıralama soruları
 - Oturum `304b6e46-e05c-483e-a907-a3c35284278e`, 2026-12-24 21:21 — 2. parçada ölçüsü yazmayan ayrıntılar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 20:37 — ödeme sorularının kapanması
+- Aynı oturum, 2026-12-25 21:28 — başvuru, takvim, giriş ve dolmuş saat sorularının kapanması

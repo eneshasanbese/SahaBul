@@ -65,11 +65,11 @@ Sahip ve çalışan sütunları onaylanmış ve sahibi askıda olmayan işletme 
 |---|---|---|---|---|---|---|
 | Saha arama; ayrıntı, fiyat, yorum ve saatleri görme | FR-09, 22, 23, 46 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Favoriler | FR-24 | — | Kendi | — | — | — |
-| İşletme başvurusu yapma ve düzeltme | FR-11, 12 | — | — | Kendi | — | — |
+| İşletme başvurusu yapma, reddedileni düzeltip yeniden gönderme | FR-11, 12 | — | — | Kendi | — | — |
 | Başvuruyu onaylama veya reddetme | FR-12 | — | — | — | — | ✓ |
 | İşletme bilgilerini değiştirme | FR-68 | — | — | İşletme | — | — |
 | Çalışan davet etme, kişinin davetini iptal etme, çalışan çıkarma | FR-13, 14 | — | — | İşletme | — | — |
-| Saha ekleme, yayından kaldırma, yeniden yayına alma | FR-15, 21 | — | — | İşletme | — | — |
+| Saha ekleme, yayına alma, yayından kaldırma | FR-15, 21 | — | — | İşletme | — | — |
 | Saha bilgisi ve fotoğraf düzenleme | FR-15 | — | — | İşletme | İşletme | — |
 | Çalışma saatlerini değiştirme | FR-16, 21 | — | — | İşletme | İşletme | — |
 | Fiyat girme ve değiştirme | FR-17, 19 | — | — | İşletme | — | — |
@@ -129,7 +129,7 @@ Yönetici, yetkili olduğu işlemlerde bütün işletmelerin kayıtlarına eriş
 
 | Durum | Etkisi |
 |---|---|
-| İşletme onaylanmamış veya reddedilmiş | Sahip, "Hesap" tablosundakiler dışında yalnız başvurusunu yönetir (FR-12) |
+| İşletme onaylanmamış veya reddedilmiş | Sahip, "Hesap" tablosundakiler dışında yalnız başvurusunu yönetir; karar beklerken başvuruyu değiştiremez (FR-12) |
 | İşletmenin sahibi askıda | Çalışan yalnız takvimi görür ve rezervasyon iptal eder (FR-70) |
 | Oyuncu askıda | İlanı kapanır, cevaplanmamış istekleri düşer (FR-71) |
 
@@ -169,3 +169,4 @@ Uygulama yetkisiz butonu göstermez; bu yalnız kolaylıktır, güvenlik sayılm
 11. Pasif hesabın sahibi aynı e-postayla oyuncu olarak kaydolunca kod doğrulanana kadar giriş yapamaz. Doğrulayınca aynı hesap oyuncu rolüyle ve yeni parolayla açılır, çalışanken yaptığı işlemlerin kayıtları durur. Yeniden çalışan olup çıkarılırsa pasif olmaz, oyuncuya döner.
 12. Pasif hesabın sahibi kayıtta "işletme sahibi" seçerse aynı hesap sahip rolüyle açılır ve yalnız başvurusunu yönetebilir. Askıdaki hesap yeniden kaydolarak açılamaz.
 13. İlandan çıkarılan oyuncu ve ilan sahibi birbirinin telefonunu artık göremez.
+14. Karar bekleyen başvuruyu değiştirme isteği reddedilir ve başvurunun bilgileri aynı kalır.

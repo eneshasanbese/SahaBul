@@ -38,6 +38,7 @@ Gereksinimler bu işlemleri hangi rolün yapacağını açık yazmıyordu. Şik�
 - [[2026-12-18-yorum-kurallari]] — sahibin yorum silememesi
 - [[2026-12-20-sikayet-nedeni-ve-sonucu]] — şikâyetin nedeni ve sonucu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — kimsenin kendi yazdığını şikâyet edememesi
+- [[2026-12-25-isletme-ekranlari-kurallari]] — yeni sahanın yayında başlamaması
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:58 — şikâyet yetkisi

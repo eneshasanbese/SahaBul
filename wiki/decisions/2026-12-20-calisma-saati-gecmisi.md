@@ -37,6 +37,7 @@ Doluluk oranı açık saate bölünür. Agent, saat değişince geçmiş ayları
 - [[2026-12-18-dort-fiyat-ve-gece-saatleri]] — gece yarısını geçen saatlerin fiyatı
 - [[2026-12-18-dolu-saat-kapatilamaz]] — değişikliğin rezervasyonla çakışması
 - [[2026-12-20-veri-modeli-24-tablo]] — tablonun yer aldığı model
+- [[2026-12-25-isletme-ekranlari-kurallari]] — ileri tarihli saat kutusu ve raporda sayılan saatler
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-19 16:43 — iki seçenek ve öneri

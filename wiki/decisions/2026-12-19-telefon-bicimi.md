@@ -37,6 +37,7 @@ Gereksinimler telefonu istiyor, biçimini söylemiyordu. Kuralı kullanıcı yaz
 - [[2026-12-19-onay-oncesi-ve-sonrasi-sahip]] — işletme telefonunun değiştirilmesi
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — çalışanın telefonu
 - [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — kişi telefonunun benzersizliği
+- [[2026-12-25-isletme-ekranlari-kurallari]] — işletme telefonunda +90'ın görünmemesi
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 13:43 — telefon kuralı
