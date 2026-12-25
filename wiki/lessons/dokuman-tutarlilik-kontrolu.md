@@ -31,6 +31,7 @@ Beş doküman baştan sona okundu; bulunanlar kullanıcının onayıyla düzelti
 
 ## Bağlantılar
 - [[2026-12-20-veri-modeli-24-tablo]] — dersin çıktığı doküman
+- [[uygulamada-yazilan-dokuman-depoya-alinir]] — dışarıdan alınan dokümanın kontrolü
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — ilk kontrol

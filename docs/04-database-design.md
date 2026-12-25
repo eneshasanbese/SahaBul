@@ -515,7 +515,7 @@ Oyuncuların favori sahalarını tutar.
 | status | `HELD` | Ödeme için ayrıldı |
 | | `CONFIRMED` | Kesinleşti |
 | | `CANCELLED` | Kesinleştikten sonra iptal edildi |
-| | `EXPIRED` | Süresinde ödenmedi, saat boşaldı |
+| | `EXPIRED` | Süresinde ödenmedi veya oyuncu ödemeden bıraktı, saat boşaldı |
 | cancelled_by_role | `PLAYER`, `OWNER`, `EMPLOYEE`, `ADMIN` | `users.role` ile aynı |
 
 Telefon rezervasyonu doğrudan `CONFIRMED` olarak açılır. `HELD` kaydın süresi geçtiyse kayıt `EXPIRED` sayılır; takvimi değiştiren bir işlem kaydı `EXPIRED` yapar. Süresi dolan ayırmalar ve reddedilmiş ödeme denemeleri silinmez.
@@ -737,8 +737,8 @@ Oyuncunun, kesinleşmiş rezervasyonu için açtığı oyuncu arama ilanını tu
 
 **Alanlar**
 
-- `needed_count` bu satırda aranan toplam oyuncu sayısıdır; oyuncu kabul edilince azalmaz. Kalan yer, kabul edilmiş istekler sayılarak bulunur. İstek kabul edilirken ilan satırı kilitlenir.
-- `fee_per_person` yalnız bilgidir, uygulama tahsil etmez.
+- `needed_count` bu satırda aranan toplam oyuncu sayısıdır, 1-10 arasındadır (FR-48); oyuncu kabul edilince azalmaz. Kalan yer, kabul edilmiş istekler sayılarak bulunur. İstek kabul edilirken ilan satırı kilitlenir.
+- `fee_per_person` yalnız bilgidir, uygulama tahsil etmez. 0 olabilir, eksi olamaz (FR-49).
 
 **Enum değerleri**
 

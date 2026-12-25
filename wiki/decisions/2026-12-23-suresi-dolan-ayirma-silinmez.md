@@ -33,6 +33,7 @@ Mimari, süresi dolan ayırmaların temizlikte silinmesini söylüyordu. Reddedi
 ## Bağlantılar
 - [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — ayırmanın 5 dakikalık süresi
 - [[2026-12-19-kendi-test-odeme-modulumuz]] — ödeme denemelerini üreten modül
+- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — oyuncunun bıraktığı ayırma
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — sorunun gösterilmesi ve öneri

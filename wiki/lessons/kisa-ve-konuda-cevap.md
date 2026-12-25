@@ -28,6 +28,7 @@ Cevaplar kısaltıldı: önce sorunun cevabı, sonra en fazla bir soru veya onay
 ## Bağlantılar
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — dersin çıktığı oturum
 - [[uzun-iste-kapsam-onceden-soylenir]] — uzun işte yapılacakların baştan söylenmesi
+- [[cizimde-yeni-icerik-az-tutulur]] — aynı dersin çizimdeki hâli
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-24 10:53 — "hasta olduğumdan pek anlayamıyorum"

@@ -40,6 +40,7 @@ Yok; kullanıcı öneriyi olduğu gibi kabul etti.
 - [[2026-12-24-tema-yazi-tipi-ve-simgeler]] — Lucide'in seçildiği karar
 - [[2026-12-24-dolu-simgeler-flutter-svg]] — dolu simgelerin çizimi
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — puanın yuvarlanması
+- [[2026-12-25-oyuncu-ekranlari-kurallari]] — tabloya eklenen dört simge
 
 ## Kaynaklar
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 19:11 — "her bilgisayarda aynı şekilde çalışacak bir sistem"

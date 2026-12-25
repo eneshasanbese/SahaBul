@@ -1,11 +1,12 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-25
 tags: [arayuz]
 kaynak:
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl
 ---
 
 # Arayüz
@@ -23,13 +24,17 @@ Nihai hâli [arayüz dokümanındadır](../../docs/05-ui-ux-guidelines.md).
 - [[2026-12-24-dolu-simgeler-flutter-svg]] — dolu yıldız, kalp ve bayrak
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — ad araması, sıralama, puanın yuvarlanması
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — şerit, liste devamı, seçim pencereleri
+- [[2026-12-25-oyuncu-ekranlari-kurallari]] — 3. parçada çıkan kurallar
+- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — ödemeden çıkış ve bekleyen saat
 
-Durum (2026-12-24): 1. ve 2. parça bitti; parça 3–5, geçiş şeması, küçük telefon ve tablet düzeni kaldı. Parçalarda sorulacaklar: [[acik-kararlar]].
+Durum (2026-12-25): 1., 2. ve 3. parça bitti; parça 4–5, geçiş şeması, küçük telefon ve tablet düzeni kaldı. Parçalarda sorulacaklar: [[acik-kararlar]].
 
 ## Bağlantılar
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 1. parçanın ve genel kararların oturumu
 - [[2026-12-24-saha-gezme-ekranlari-oturumu]] — 2. parçanın oturumu
+- [[2026-12-25-oyuncu-ekranlari-oturumu]] — 3. parçanın oturumu
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-23 20:45 – 2026-12-24 17:45
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 17:52 – 19:58 — 2. parça ve yeni kararlar
+- Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 20:33 – 20:37 — 3. parçanın depoya alınması ve kararları

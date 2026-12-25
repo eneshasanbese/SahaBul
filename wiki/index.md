@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-24 · İçerik sayfası: 68
+Son güncelleme: 2026-12-25 · İçerik sayfası: 73
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -60,11 +60,15 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-24-dolu-simgeler-flutter-svg]] — Dolu yıldız, kalp ve bayrak flutter_svg ile çizilir.
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Ad araması Türkçe harf kuralıyla, sıra puana göre, ortalama tek ondalık.
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — Bağlantı koparsa şerit; il, ilçe, tarih ve saat pencereden seçilir.
+- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — Ödemeden çıkınca veya başka saat seçince ayrılan saat hemen boşalır.
+- [[2026-12-25-oyuncu-ekranlari-kurallari]] — İlanda 5 satır ve 1–10 kişi sınırı, ücretsiz ilan, görünen ad, test kartları listesi.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
 - [[kisa-ve-konuda-cevap]] — Önce sorulan soru cevaplanır; reddedilen öneri tekrarlanmaz.
 - [[uzun-iste-kapsam-onceden-soylenir]] — Uzun işte yapılacaklar baştan söylenir, ara notlar ilerlemeyi gösterir.
+- [[cizimde-yeni-icerik-az-tutulur]] — Çizim mevcut bileşenlerle yapılır, yalnız gerçek kararlar sorulur.
+- [[uygulamada-yazilan-dokuman-depoya-alinir]] — Depo dışında yazılan doküman karşılaştırılıp depoya alınınca iş biter.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -75,6 +79,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-23-veri-modeli-oturumu]] — 24 tablo yazıldı, kural eksikleri kapandı, dokümanlar eşitlendi.
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 24 ekran, iki tema ve ortak bileşenler kesinleşti; hesap ekranları yazıldı.
 - [[2026-12-24-saha-gezme-ekranlari-oturumu]] — Saha gezme ekranları yazıldı; simge, yazım biçimi ve bağlantı hatası kuralları netleşti.
+- [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları iki denemede çizildi, dokümanlar depoya alındı.
 
 ## Not özetleri
 

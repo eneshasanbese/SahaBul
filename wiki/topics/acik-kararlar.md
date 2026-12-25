@@ -1,13 +1,15 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-25
 tags: [acik-kararlar, yayinlama, arayuz]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
+  - wiki/raw/sessions/304b6e46-e05c-483e-a907-a3c35284278e.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl
 ---
 
 # Açık kararlar
@@ -17,12 +19,26 @@ kaynak:
 ## Arayüz parçalarında sorulacaklar
 Agent'ın fark ettiği, kullanıcıya henüz sorulmamış konular. İlgili parça çizilirken sorulacak:
 - Her rol girişten sonra hangi ekranı görür; onay bekleyen sahip ne görür?
-- Ödemede tutulan saat, oyuncu geri dönerse hemen bırakılır mı?
-- Oyuncunun ödemesi bekleyen başka saati varken yeni saat seçerse ne olur (FR-28)?
 - Bekleyen işletme başvurusu düzenlenebilir mi?
 - Takvimde geçmiş günler gösterilir mi?
 - Sunucu hatası, oturum düşmesi ve zaman aşımında ekranda ne yazar?
 - Bildirimlerin başlık ve açıklama metinleri türe göre ne olur?
+
+## Rezervasyonda sorulacak
+- Ödemesi bekleyen saati olan oyuncu başka saat seçti, ama yeni saat o anda dolmuş (FR-27, FR-28): eski ayırma kalır mı, yine boşalır mı? Agent fark etti; rezervasyon prompt'u yazılmadan sorulacak.
+
+## 2. parçada ölçüsü yazmayan ayrıntılar
+2. parça yalnız [arayüz dokümanından](../../docs/05-ui-ux-guidelines.md) yeniden çizilince agent dokümanda bulamadığı şu ayrıntıları listeledi ve çizimdeki değerlerin yazılmasını önerdi; kullanıcı henüz cevap vermedi:
+- Çizimde kullanılan telefon genişliği
+- Seçim penceresi Filtrele'nin üstünde mi açılır, yerine mi geçer
+- Seçim alanında değer ile ok arasındaki boşluk
+- Alt menüde simge ile yazının arası ve rozetin tam yeri
+- Şikâyet bayrağının 40'lık dokunma alanı satırı yükseltir mi
+- İşletme cevabında ad ile "İşletme" etiketinin arası
+- Penceredeki bağlantı hatası yazısı ile son alanın arası
+- Puan özetinde uzun başlık alt satıra mı geçer, "…" ile mi biter
+- Adres iki satır olunca adres kartındaki simgenin hizası
+- "Eşleşen il yok." satırının yüksekliği
 
 ## Doğrulanmamış bilgiler
 
@@ -45,6 +61,7 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Türkçe arama ve sıralamanın bağlı olduğu karar
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun bağlı olduğu karar
+- [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan iki ödeme sorusu ve çıkan yeni soru
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -54,3 +71,5 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 18:49 — girişsiz alt menü ve görünmeyen favori sorularının kapanması
 - Aynı oturum, 2026-12-24 19:00 — ödemesi bekleyen saat sorusu
 - Aynı oturum, 2026-12-24 19:48 ve 19:49 — sunucu hatası, bildirim metinleri ve veritabanında Türkçe sıralama soruları
+- Oturum `304b6e46-e05c-483e-a907-a3c35284278e`, 2026-12-24 21:21 — 2. parçada ölçüsü yazmayan ayrıntılar
+- Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 20:37 — ödeme sorularının kapanması

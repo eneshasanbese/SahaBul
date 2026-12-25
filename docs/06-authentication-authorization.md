@@ -79,7 +79,7 @@ Sahip ve çalışan sütunları onaylanmış ve sahibi askıda olmayan işletme 
 
 | İşlem | FR | Girişsiz | Oyuncu | Sahip | Çalışan | Yönetici |
 |---|---|---|---|---|---|---|
-| Saat ayırma, ödeme, ödeme sonucunu sorma | FR-25–29, 32–38 | — | Kendi | — | — | — |
+| Saat ayırma ve bırakma, ödeme, ödeme sonucunu sorma | FR-25–29, 32–38 | — | Kendi | — | — | — |
 | Kendi rezervasyonlarını ve iadelerini görme | FR-31, 44 | — | Kendi | — | — | — |
 | Oyuncu olarak iptal | FR-41 | — | Kendi | — | — | — |
 | İşletme takvimini, müşteri adını ve telefonunu görme | FR-30, 69 | — | — | İşletme | İşletme | ✓ |

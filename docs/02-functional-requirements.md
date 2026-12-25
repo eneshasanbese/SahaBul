@@ -76,7 +76,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-25** Rezervasyon tam saatte başlayan 1 saatlik tek dilimdir. Maç, sahanın o gün geçerli çalışma saatleri içinde başlar ve biter.
 - **FR-26** Oyuncu bugünden en çok 14 gün sonrasına (14. gün dahil) ve başlamamış saatlere rezervasyon yapabilir. Telefon rezervasyonunda da sınır aynıdır.
 - **FR-27** Aynı saati aynı anda isteyen iki kişiden yalnız biri alır; diğerine saatin dolduğu bildirilir.
-- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu aynı anda tek saat ayırabilir.
+- **FR-28** Seçilen saat ödeme için 5 dakika ayrılır ve ekranda geri sayım görünür. Süre dolunca saat boşalır. Oyuncu ödeme ekranından çıkmak isterse onay sorulur; onaylarsa saat hemen boşalır. Oyuncu aynı anda tek saat ayırabilir: ödemesi bekleyen saati varken başka saat seçerse eskisi hemen boşalır, yenisi ayrılır; ayrıca onay sorulmaz.
 - **FR-29** Maça 3 saatten az kaldıysa ödeme ekranı rezervasyonun iptal ve iade edilemeyeceğini yazar. Oyuncu onay kutusunu işaretlemeden ödeyemez. Backend ödeme anındaki süreye bakar; 3 saatten az kalmışsa ve onay gelmemişse ödemeyi almaz, uygulama kutuyu gösterip onayı ister.
 - **FR-30** Sahip ve çalışan telefon rezervasyonunu müşterinin adı ve telefonuyla girer; saat hemen dolar. Müşteri telefonu FR-01'deki biçimdedir; aynı numara birden çok rezervasyonda ve bir kullanıcı hesabında kullanılabilir. Kayıt, girildiği andaki fiyatla veritabanında tutulur ve işletmenin takviminde uygulamadan yapılan rezervasyonlardan ayrı gösterilir.
 - **FR-31** Oyuncu gelecek, geçmiş ve iptal edilmiş rezervasyonlarını görür.
@@ -91,7 +91,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-37** Kart reddedilirse nedeni gösterilir ve kalan süre içinde başka kartla denenebilir. Yalnız tanımlı test kartları kabul edilir, diğerleri reddedilir.
 - **FR-38** Ödeme sırasında bağlantı koparsa uygulama sonucu backend'den sorar; sonuç öğrenilmeden yeniden ödeme başlatılmaz.
 - **FR-39** Kart bilgisi yalnız HTTPS ile gönderilir; veritabanına ve loglara yazılmaz.
-- **FR-40** Ödeme ekranında "Test ortamıdır, gerçek kart girmeyin" uyarısı sürekli görünür. T.C. kimlik numarası istenmez.
+- **FR-40** Ödeme ekranında "Test ortamıdır, gerçek kart girmeyin" uyarısı sürekli görünür. Kullanılabilecek test kartları bu ekrandan açılan listede sonuçlarıyla yazar; oyuncu birine dokununca numarası kart alanına yazılır. T.C. kimlik numarası istenmez.
 
 ## 7. İptal ve iade
 
@@ -109,12 +109,12 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 
 ## 9. Oyuncu ilanı
 
-- **FR-48** Kesinleşmiş rezervasyonun sahibi ilan açar. İlanda bir veya daha çok aranan oyuncu satırı bulunur; her satırda sayı, mevki (kaleci, defans, orta saha, forvet, fark etmez), seviye (başlangıç, orta, iyi) ve kişi başı ücret vardır. Örnek: 1 kaleci, orta seviye ve 2 forvet, iyi seviye. İlana genel bir not eklenebilir. Saha, tarih ve saat rezervasyondan gelir. Bir rezervasyonun aynı anda tek açık ilanı olur.
-- **FR-49** Ücret yalnız bilgidir; uygulama tahsil etmez.
+- **FR-48** Kesinleşmiş rezervasyonun sahibi ilan açar. İlanda bir veya daha çok aranan oyuncu satırı bulunur; her satırda sayı, mevki (kaleci, defans, orta saha, forvet, fark etmez), seviye (başlangıç, orta, iyi) ve kişi başı ücret vardır. Bir satırda 1-10 kişi aranır, bir ilanda en çok 5 satır olur. Örnek: 1 kaleci, orta seviye ve 2 forvet, iyi seviye. İlana genel bir not eklenebilir. Saha, tarih ve saat rezervasyondan gelir. Bir rezervasyonun aynı anda tek açık ilanı olur.
+- **FR-49** Ücret yalnız bilgidir; uygulama tahsil etmez. Ücret 0 TL olabilir; bu durumda tutar yerine "Ücretsiz" yazar.
 - **FR-50** Oyuncular ilanları il/ilçe, tarih, mevki ve seviyeye göre filtreler. Dolmamış satırlarından en az biri filtreye uyan ilan listelenir.
 - **FR-51** Oyuncu, ilandaki dolmamış bir satırı seçerek katılma isteği gönderir. Kendi ilanına veya aynı ilana ikinci kez istek gönderemez. Geri çekilmiş, reddedilmiş veya sona ermiş istek de ilk istek sayılır. Oyuncu, cevaplanmamış isteğini istediği an geri çekebilir.
 - **FR-52** İlan sahibi isteği kabul veya reddeder. İstekler geliş sırasıyla listelenir, sahip istediğini seçer; hiçbir istek otomatik kabul edilmez. Bir satıra, o satırda aranan sayıdan fazla oyuncu kabul edilemez.
-- **FR-53** Kabul edilince ilan sahibi ve o oyuncu birbirinin telefonunu görür; başka kimse göremez. Oyuncu çıkarılınca veya vazgeçince iki taraf da numarayı artık göremez. Bu paylaşım, ilan açılırken ve istek gönderilirken yazılır.
+- **FR-53** Kabul edilince ilan sahibi ve o oyuncu birbirinin telefonunu görür; başka kimse göremez. Oyuncu çıkarılınca veya vazgeçince iki taraf da numarayı artık göremez. Bu paylaşım, ilan açılırken ve istek gönderilirken yazılır. İlanı açanın adı soyadı, ilanı gören herkese görünür.
 - **FR-54** Kabul edilen oyuncu maça 1 saat kalana kadar vazgeçebilir; satırındaki yer boşalır ve dolduğu için kapanmış ilan yeniden açılır. Son 1 saatte istek gönderen kişiye vazgeçemeyeceği yazılır.
 - **FR-72** İlan sahibi, kabul ettiği oyuncuyu maça 1 saat kalana kadar çıkarabilir. Oyuncunun satırındaki yer boşalır ve dolduğu için kapanmış ilan yeniden açılır. Çıkarılan oyuncuya bildirim gider; aynı ilana yeniden istek gönderemez.
 - **FR-55** İlan; bütün satırları dolunca, sahibi kapatınca, maça 30 dakika kala veya rezervasyon iptal edilince kapanır. Satır veya ilan dolunca bekleyen istekler, bir oyuncu vazgeçince veya çıkarılınca yer boşalabileceği için bekler; diğer kapanmalarda düşer. Maça 30 dakika kala cevaplanmamış bütün istekler düşer ve yeni istek gönderilemez. İlan sahibi kapatınca, sahibi askıya alınınca veya yönetici kaldırınca kabul edilmiş katılımlar ve telefon paylaşımı (FR-53) sürer.
