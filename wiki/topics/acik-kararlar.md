@@ -12,29 +12,16 @@ kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-2.jsonl
+  - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-3.jsonl
 ---
 
 # Açık kararlar
 
 > Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
 
-## Arayüzde sorulacaklar
-Agent'ın fark ettiği, kullanıcıya henüz sorulmamış konular. Beş parçanın yazımında cevaplanmadı; ilgili prompt yazılmadan sorulacak:
-- Sunucu hatası, oturum düşmesi ve zaman aşımında ekranda ne yazar?
-- Bildirimlerin başlık ve açıklama metinleri türe göre ne olur?
-
-## 2. parçada ölçüsü yazmayan ayrıntılar
-2. parça yalnız [arayüz dokümanından](../../docs/05-ui-ux-guidelines.md) yeniden çizilince agent dokümanda bulamadığı şu ayrıntıları listeledi ve çizimdeki değerlerin yazılmasını önerdi; kullanıcı henüz cevap vermedi:
-- Çizimde kullanılan telefon genişliği
-- Seçim penceresi Filtrele'nin üstünde mi açılır, yerine mi geçer
-- Seçim alanında değer ile ok arasındaki boşluk
-- Alt menüde simge ile yazının arası ve rozetin tam yeri
-- Şikâyet bayrağının 40'lık dokunma alanı satırı yükseltir mi
-- İşletme cevabında ad ile "İşletme" etiketinin arası
-- Penceredeki bağlantı hatası yazısı ile son alanın arası
-- Puan özetinde uzun başlık alt satıra mı geçer, "…" ile mi biter
-- Adres iki satır olunca adres kartındaki simgenin hizası
-- "Eşleşen il yok." satırının yüksekliği
+## Kod aşamasında sorulacaklar
+- 2. parça tek prompt yerine ekran başına bir prompt olarak mı yazılsın? Agent, Ekran 7'deki Filtrele penceresi yoğun olduğu için ekran başına önerdi; kullanıcı buna ayrıca cevap vermedi.
 
 ## Doğrulanmamış bilgiler
 
@@ -56,10 +43,13 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - [[arayuz]] — arayüz parçalarının konusu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Türkçe arama ve sıralamanın bağlı olduğu karar
-- [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun bağlı olduğu karar
+- [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun çıktığı karar
 - [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan ödeme soruları
 - [[2026-12-25-isletme-ekranlari-kurallari]] — bu listeden kapanan başvuru, takvim ve giriş soruları
 - [[2026-12-26-yonetici-ekranlari-kurallari]] — bu listeden kapanan, oyuncu ve yöneticinin ilk ekranı sorusu
+- [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — bu listeden kapanan hata yazıları sorusu
+- [[2026-12-26-bildirim-metinleri]] — bu listeden kapanan bildirim metinleri sorusu
+- [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — bu listeden kapanan on ölçü ayrıntısı
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -73,3 +63,5 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 20:37 — ödeme sorularının kapanması
 - Aynı oturum, 2026-12-25 21:28 — başvuru, takvim, giriş ve dolmuş saat sorularının kapanması
 - Aynı oturum, 2026-12-26 00:10 — oyuncu ve yöneticinin ilk ekranı
+- Aynı oturum, 2026-12-26 11:12 — hata yazıları ve bildirim metinleri sorularının kapanması
+- Aynı oturum, 2026-12-26 11:18 ve 11:25 — on ölçünün kapanması, ekran başına prompt önerisi

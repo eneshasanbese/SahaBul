@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-26
 tags: [arayuz, mobil]
 kaynak:
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
@@ -36,13 +36,15 @@ Agent'ın "her bilgisayarda aynı" kontrolünde bulduğu altı konudan ikisi yen
 
 ## Sonuçlar
 - Agent çizimde olmayan iki ayrıntı ekledi ve bildirdi: ilçe aramasına yazı yazılınca "Bütün ilçeler" satırı gizlenir; il listesi yüklenirken pencerede küçük yükleniyor işareti döner, yüklenemezse "Bağlantı kurulamadı." ve "Yeniden dene" yazar.
-- Sunucu hatası ve oturum düşmesinde ekranda ne yazacağı henüz yazılmadı: [[acik-kararlar]].
+- Sunucu hatası ve oturum düşmesinin yazıları sonradan kararlaştı: [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]].
 
 ## Bağlantılar
 - [[arayuz]] — arayüz kararlarının toplandığı konu
-- [[acik-kararlar]] — sunucu hatası yazılarının bekleyen sorusu
+- [[acik-kararlar]] — sunucu hatası yazılarının durduğu, sonra kapanan soru
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — pencere aramasında da geçen harf kuralı
 - [[2026-12-18-il-ilce-aramasi]] — il ve ilçe seçiminin önceki kararı
+- [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — sunucu hatası ve oturum düşmesinde ne yazdığı
+- [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — seçim penceresinin Filtrele'nin üstünde açılması
 
 ## Kaynaklar
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 19:19 — şerit ve il seçimi önerisi

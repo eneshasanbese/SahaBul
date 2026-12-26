@@ -133,9 +133,16 @@ Bütün hata cevaplarını `exception/GlobalExceptionHandler` (`@RestControllerA
 }
 ```
 
+### Mobil istekler
+
+- Bir isteğin cevabı en çok 3 dakika beklenir (dio `receiveTimeout`). Süre uzundur, çünkü Render'ın ücretsiz planında uyuyan backend'in açılması yaklaşık bir dakika sürer.
+- Bağlantı kurulamazsa bağlantı hatası, backend 500 veya üstü bir kod döndürürse ya da süre dolarsa sunucu hatası gösterilir.
+- Anahtar gönderilen bir istek 401 alırsa uygulama anahtarı telefondan siler ve Giriş ekranını açar.
+- Bu durumların görünümü ve yazıları [arayüz dokümanının](05-ui-ux-guidelines.md#4-ortak-durumlar) 4. bölümündedir.
+
 ## 6. Oturum
 
-- Girişte rastgele 256 bitlik bir anahtar üretilir. Veritabanında yalnız SHA-256 özeti durur; telefonda güvenli depoda saklanır.
+- Oturum; girişte, kayıt kodu doğrulanınca (FR-04) ve oturumu olmayan kişi çalışan davetini kabul edince (FR-67) açılır. Her oturumda rastgele 256 bitlik bir anahtar üretilir. Veritabanında yalnız SHA-256 özeti durur; telefonda güvenli depoda saklanır.
 - Uygulama anahtarı `Authorization: Bearer` başlığıyla gönderir. `auth/` altındaki filtre her istekte oturumu, hesabın durumunu ve rolü veritabanından okur.
 - Rol değişince hesabın oturum kayıtları silinir. Oturum kaydı silinince erişim hemen kesilir (FR-05, FR-06, FR-14, FR-61, FR-67). 30 gün kullanılmayan oturum geçersizdir.
 - Parolalar BCrypt ile saklanır.
@@ -199,7 +206,8 @@ BookingServiceImpl ──olay yayınlar──▶ ApplicationEventPublisher
 | `PushNotificationListener` | Commit'ten sonra, ayrı iş parçacığında (`AFTER_COMMIT`, `@Async`) | Loga yazılır; işlem ve kayıt korunur (FR-56) |
 
 - İkisi de `@TransactionalEventListener` kullanır; bu yüzden olay her zaman transaction içinde yayınlanır.
-- Cihazın FCM anahtarı girişte kaydedilir, çıkışta silinir.
+- Başlık ve açıklama olay anında backend'de oluşturulur; kayıt ve telefon bildirimi aynı metni taşır. Metinler [arayüz dokümanındaki](05-ui-ux-guidelines.md) Ekran 6'dadır.
+- Cihazın FCM anahtarı oturum açılınca kaydedilir, çıkışta silinir.
 
 ## 11. Ayarlar
 

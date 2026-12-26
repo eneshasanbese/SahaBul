@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-26
 tags: [arayuz, hesap]
 kaynak:
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
@@ -42,6 +42,7 @@ Kullanıcı çizimleri inceleyip düzeltti. Parola sıfırlamanın ikinci adım�
 - [[2026-12-24-arayuz-parca-parca-cizimle]] — kuralların çıktığı çizim ve onay süreci
 - [[2026-12-23-tamamlanmamis-kayit]] — parola sıfırlamanın önceki kuralları
 - [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — telefon hatasının kaynağı
+- [[2026-12-26-ekranlar-arasi-gecisler]] — kayıt ve parola sıfırlamadan sonra açılan ekran
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-24 14:59 — üç adımlı sıfırlama

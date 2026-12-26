@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2026-12-26
 tags: [yayinlama, backend, veritabani]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -40,6 +40,7 @@ Yayınlama yeri, backend seçiminden beri açıktı. Agent ücretsiz planların 
 - [[2026-12-19-e-posta-brevo]] — SMTP engelinin etkilediği karar
 - [[2026-12-19-fotograflar-veritabaninda]] — geçici diskin etkilediği karar
 - [[acik-kararlar]] — hesap açarken doğrulanacaklar
+- [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — uyuyan backend için 3 dakikalık bekleme
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — seçenekler ve araştırma

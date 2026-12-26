@@ -19,7 +19,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
   - Kayıt ekranının e-postanın kayıtlı olduğunu söylemesi bilinçli bir tercihtir. Giriş ve parola sıfırlama ekranları bunu söylemez (FR-05).
 - **FR-02** Kayıtta "oyuncu" veya "işletme sahibi" seçilir. Her hesabın tek rolü vardır. Sistem yöneticisi hesabı uygulamadan açılamaz.
 - **FR-03** Parola en az 8 karakterdir, en az bir harf ve bir rakam içerir.
-- **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod doğrulanana kadar kayıt tamamlanmış sayılmaz. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
+- **FR-04** E-posta 6 haneli kodla doğrulanır; doğrulanmamış hesap giriş yapamaz. Kod doğrulanana kadar kayıt tamamlanmış sayılmaz; doğrulanınca oturum açılır, yeniden giriş istenmez. Kod 10 dakika geçerlidir ve 5 yanlış denemede geçersiz olur. Yeni kod 60 saniyede bir istenebilir.
 - **FR-05** Parola aynı kod yöntemiyle üç adımda sıfırlanır: e-posta yazılır, kod doğrulanır, yeni parola girilir. Kod doğrulanmadan yeni parola istenmez; backend, parolayı değiştirirken kodu yeniden kontrol eder. Sıfırlanınca açık oturumların hepsi kapanır. Kod yalnız e-postası doğrulanmış hesaba gönderilir. Ekran, e-postanın kayıtlı olup olmadığını söylemez; her durumda aynı yazıyı gösterir: "Bu e-postayla doğrulanmış bir hesap varsa kod gönderildi." Kod gönderilemese veya 60 saniye dolmadan yeniden istense de aynı yazı çıkar.
 - **FR-06** Uygulama kapatılıp açılınca oturum sürer; 30 gün kullanılmayan oturum kapanır. Çıkış yapılınca oturum backend'de de geçersiz olur.
 - **FR-07** Art arda 5 yanlış parolada hesaba giriş 15 dakika kilitlenir.
@@ -41,9 +41,9 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 - **FR-13** Sahip çalışan davet ederken kaç çalışan aradığını ve davet edeceği kişilerin adını ve e-postasını girer. Aranan sayı, davet edilen kişi sayısından fazla olamaz. Her kişiye 6 haneli kod gider. Davet 7 gün geçerlidir. Kod 5 yanlış denemede geçersiz olur; sahip yenisini gönderebilir. Sahip, davet ettiği bir kişinin henüz kabul edilmemiş davetini iptal edebilir; diğer kişilerin daveti geçerli kalır ve aranan sayı değişmez.
 - **FR-66** Daveti ilk kabul edenler, aranan sayı dolana kadar çalışan olur. Son yeri, isteği backend'de ilk işlenen kişi alır. Sayı dolunca kalan davetler geçersiz olur; geç kalan "Kontenjan doldu" cevabını alır ve rolü değişmez.
 - **FR-67** Davet şöyle kabul edilir:
-  - Hesabı olmayan veya e-postasını doğrulamamış kişi, daveti kodla kabul ederken telefonunu (FR-01'deki kurallarla) ve parolasını girer; çalışan hesabı açılır.
+  - Hesabı olmayan veya e-postasını doğrulamamış kişi, daveti kodla kabul ederken telefonunu (FR-01'deki kurallarla) ve parolasını girer; çalışan hesabı ve oturumu açılır.
   - Oyuncu hesabı olan kişi giriş yapıp kodu girer; hesabının rolü çalışan olur, parolası değişmez.
-  - Pasif hesabın sahibi kodu girip yeni parolasını belirler; telefonu değişmez ve hesap çalışan olarak açılır (FR-14).
+  - Pasif hesabın sahibi kodu girip yeni parolasını belirler; telefonu değişmez, hesap çalışan olarak açılır (FR-14) ve oturumu başlar.
   - Oyuncunun ayırdığı saat, gelecek rezervasyonu, açık ilanı, cevaplanmamış isteği veya katılacağı maç varsa davet kabul edilmez ve bunlar listelenir.
   - Sahip, yönetici, askıdaki hesap ve bir işletmede çalışan kişi daveti kabul edemez.
 - **FR-14** Çalışan tek işletmeye bağlıdır. Sahip çalışanı çıkarınca erişimi hemen kesilir ve yeri eski davetle doldurulamaz.
@@ -163,7 +163,7 @@ Temel kurallar [proje tanımının](01-project-overview.md) 4. bölümündedir; 
 ## 13. Genel
 
 - **FR-64** Veri gösteren her ekranın yükleniyor, hata ve boş durumu vardır; hata durumunda yeniden denenebilir.
-- **FR-65** Ekranlar küçük telefonda ve tablette taşma olmadan çalışır.
+- **FR-65** Ekranlar 320 dp genişlikteki telefondan tablete kadar taşma olmadan çalışır. Düzen kuralları [arayüz dokümanındadır](05-ui-ux-guidelines.md#ekran-boyutları).
 - **FR-74** Uygulamanın açık ve karanlık teması vardır. Kullanıcı temayı telefon ayarı, açık veya karanlık olarak seçer; seçim yapılmadıysa telefon ayarı geçerlidir. Seçim o telefonda saklanır.
 
 ## 14. Sonraki sürüme bırakılanlar

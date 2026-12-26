@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-26
 tags: [arayuz, saha]
 kaynak:
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
@@ -48,6 +48,7 @@ Agent 2. parçayı çizip altı öneriyle sundu; girişsiz kişinin alt menüsü
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — sıralamanın eşitlik kuralları
 - [[2026-12-18-girissiz-gezinme-ve-kodla-dogrulama]] — girişsiz gezinmenin önceki kararı
 - [[2026-12-19-saha-ve-sikayet-yetkileri]] — şikâyet yetkisinin önceki kararı
+- [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — 2. parçanın eksik ölçüleri
 
 ## Kaynaklar
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 18:03 — altı öneri ve iki seçenek

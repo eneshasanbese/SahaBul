@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 tags: [arayuz, isletme, saha, rapor]
 kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl
@@ -49,6 +49,7 @@ O oturumda konuşulan seçenekler bilinmiyor.
 - [[2026-12-19-saha-ve-sikayet-yetkileri]] — sahayı kimin yayına aldığı
 - [[2026-12-18-dolu-saat-kapatilamaz]] — toplu kapatmanın bağlı olduğu çakışma kuralı
 - [[2026-12-20-calisma-saati-gecmisi]] — ileri tarihli çalışma saatleri ve rapor
+- [[2026-12-26-kucuk-telefon-ve-tablet]] — Raporlar'daki tarih yazımı
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 21:22 — kararların ve kutu önerisinin listelenmesi

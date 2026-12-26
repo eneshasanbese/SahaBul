@@ -824,6 +824,7 @@ Kullanıcının Bildirimler ekranında gördüğü kayıtları tutar.
 **Alanlar**
 
 - `user_id` bildirimi alan kişidir. Olay birden çok kişiyi ilgilendiriyorsa her kişi için ayrı satır yazılır.
+- `title` ve `body` türe göre yazılır; metinleri [arayüz dokümanındaki](05-ui-ux-guidelines.md) Ekran 6'dadır.
 - `target_type` ve `target_id` bildirime dokununca açılacak kaydı gösterir. `target_id` farklı tabloları gösterebildiği için FK değildir.
 - `read_at` boşsa bildirim okunmamıştır.
 

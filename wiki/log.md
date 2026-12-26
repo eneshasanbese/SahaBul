@@ -62,3 +62,18 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
 - Yeni: `wiki/decisions/2026-12-26-yonetici-ekranlari-kurallari.md`
 - Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`; bağlantı için parça parça çizim, şikâyet, ilan bildirimi, tek yönetici, askıya alma ve onay öncesi sahip kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-26] ingest | hata yazıları ve bildirim metinleri (oyuncu ekranları oturumunun devamı)
+- Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-2.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
+- Yeni: `wiki/decisions/2026-12-26-sunucu-hatasi-ve-oturum-dusmesi.md`, `wiki/decisions/2026-12-26-bildirim-metinleri.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`, `wiki/decisions/2026-12-24-baglanti-hatasi-ve-secim-pencereleri.md`; bağlantı için Render ve Neon, oturum kaydı, ilan bildirimi, Firebase ve askıya alma kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-26] ingest | 2. parçanın eksik ölçüleri (oyuncu ekranları oturumunun devamı)
+- Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-3.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
+- Yeni: `wiki/decisions/2026-12-26-ikinci-parca-olcu-ayrintilari.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`; bağlantı için seçim penceresi ve saha gezme kararları; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-26] ingest | geçiş şeması, küçük telefon ve tablet (oyuncu ekranları oturumunun devamı)
+- Kaynak: `wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-4.jsonl` (aynı oturumun uzayan hâli, oturum sürerken alınan kopya)
+- Yeni: `wiki/decisions/2026-12-26-ekranlar-arasi-gecisler.md`, `wiki/decisions/2026-12-26-kucuk-telefon-ve-tablet.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-25-oyuncu-ekranlari-oturumu.md`; bağlantı için 24 ekran, girişsiz gezinme, çalışan daveti, oturum kaydı, hesap ekranları, işletme ekranları, bildirim metinleri ve ölçü kararları; `wiki/topics/arayuz.md`, `wiki/index.md`

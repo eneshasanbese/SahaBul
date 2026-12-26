@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-26
 tags: [bildirim, mobil, backend]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -41,6 +41,7 @@ Kullanıcı iki bildirim türünü de istedi ama Firebase'siz yapılıp yapılam
 - [[2026-12-18-backend-spring-boot]] — Firebase'in backend olarak seçilmediği karar
 - [[2026-12-18-oyuncu-ilani-kurallari]] — bildirimlerin en acil olduğu özellik
 - [[2026-12-23-ilan-kapaninca-bildirim]] — ilan kapanınca bildirimi kimin aldığı
+- [[2026-12-26-bildirim-metinleri]] — telefon bildiriminde yazan metin
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:38 — kullanıcının Firebase'siz yolu sorması

@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-26
 tags: [arayuz, pdd]
 kaynak:
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
@@ -36,6 +36,7 @@ Agent önce 35 ekran önerdi. Kullanıcı bunu çok buldu, 20-25 ekran istedi ve
 - [[arayuz]] — arayüz kararlarının toplandığı konu
 - [[2026-12-24-arayuz-parca-parca-cizimle]] — ekranların nasıl yazıldığı
 - [[2026-12-18-kapsama-oyuncu-bulma-eklendi]] — silinmesi düşünülüp korunan ilan özelliği
+- [[2026-12-26-ekranlar-arasi-gecisler]] — ekranların birbirine nasıl bağlandığı
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-23 20:54 — 35 ekranın çok bulunması
