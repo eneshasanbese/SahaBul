@@ -13,7 +13,7 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** Yok. Bilgisayarda [Gerekenler](RUNBOOK.md#gerekenler) listesindeki araçlar kurulu ve Docker çalışır durumda olmalı.
+- **Önce bitmesi gerekenler:** Yok. Bilgisayarda [Gerekenler](RUNBOOK.md#gerekenler) listesindeki araçlar kurulu olmalı; backend kısmı için Docker da çalışır durumda olmalı.
 - **Diğer modüllerden kullandıkları:** Yok.
 - **Diğer modüllere verdikleri:**
   - 01 → çalışan yerel veritabanı, boş `db/migration/` klasörü, `TestcontainersConfiguration`
@@ -47,6 +47,7 @@
 | `backend/src/test/java/com/sahabul/TestcontainersConfiguration.java` | yeni | Testlerin PostgreSQL'i |
 | `backend/src/test/java/com/sahabul/SahabulApplicationTests.java` | yeni | Uygulamanın açıldığını sınayan test |
 | `backend/src/test/java/com/sahabul/controller/HealthControllerTest.java` | yeni | `/api/health` ve 401 testleri |
+| `backend/src/test/java/com/sahabul/controller/impl/HealthControllerImplTest.java` | yeni | Cevabın birim testi; Spring ve veritabanı açmaz |
 | `mobile/` | yeni | `flutter create` ile üretilen Android projesi |
 | `mobile/pubspec.yaml` | değişecek | Paketler ve `assets/icons/` |
 | `mobile/lib/main.dart` | değişecek | "SahaBul" yazan boş ekran |
@@ -141,8 +142,8 @@ Komutlar Linux, macOS ve Git Bash içindir. Windows PowerShell'de `./mvnw` yerin
    - Kontrol: `backend/` içinde `docker compose up -d --wait` → `db` servisi `healthy` olur
 4. Başlangıç sınıfında `UserDetailsServiceAutoConfiguration`'ı devre dışı bırak. `SecurityConfig` ile `/api/health` sınıflarını yaz.
    - Kontrol: `backend/` içinde `./mvnw spring-boot:run`, başka bir terminalde `curl -i http://localhost:8080/api/health` → 200 ve `{"status":"UP"}`
-5. `TestcontainersConfiguration`'da imajı `postgres:18.7` yap ve sınıfı `public` yap. `HealthControllerTest`'i yaz: `/api/health` oturumsuz 200 ve `UP` döner; `/api/unknown` oturumsuz 401 döner.
-   - Kontrol: `backend/` içinde `./mvnw test` → 3 test geçer
+5. `TestcontainersConfiguration`'da imajı `postgres:18.7` yap ve sınıfı `public` yap. `HealthControllerTest`'i yaz: `/api/health` oturumsuz 200 ve `UP` döner; `/api/unknown` oturumsuz 401 döner. Bu sınıf ve `SahabulApplicationTests` `@Tag("integration")` taşır; böylece veritabanı isteyen testler ayrı koşulabilir. `HealthControllerImplTest`'i yaz: cevap `UP`'tır.
+   - Kontrol: `backend/` içinde `./mvnw test` → 4 test geçer; `./mvnw test -DexcludedGroups=integration` → 1 test geçer
 6. Depo kökünde mobil projeyi üret ve paketleri `flutter pub add <paket>:<sürüm>` ile ekle.
    - Kontrol: `mobile/` içinde `flutter pub get` → hatasız biter; `pubspec.yaml`'daki paket sürümlerinde `^` yok
 7. Mobil klasörleri oluştur, `assets/icons/` klasörünü `pubspec.yaml`'a ekle, projenin açıklamasını "SahaBul mobil uygulaması" yap.
@@ -177,7 +178,7 @@ Komutlar Linux, macOS ve Git Bash içindir. Windows PowerShell'de `./mvnw` yerin
 
 ## 9. Testler ve kabul kriterleri
 
-- [ ] `backend/` içinde `./mvnw test` → 3 test geçer
+- [ ] `backend/` içinde `./mvnw test` → 4 test geçer
 - [ ] Backend çalışırken `curl -i http://localhost:8080/api/health` → 200, `{"status":"UP"}`, `Set-Cookie` başlığı yok
 - [ ] Oturumsuz `curl -i http://localhost:8080/api/unknown` → 401
 - [ ] Oturumsuz `curl -i -X POST http://localhost:8080/api/health` → 401

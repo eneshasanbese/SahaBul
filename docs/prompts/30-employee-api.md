@@ -43,7 +43,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 8 adres |
 | `exception/ErrorCode.java` | değişecek | 5. bölümdeki 10 kod |
 | `exception/InvalidInputException.java` | yeni | Service'in bulduğu alan hataları; 400 `VALIDATION_FAILED` |
-| `entity/NotificationType.java` | değişecek | Her tür, alıcısının rollerini verir |
+| `enums/NotificationType.java` | değişecek | Her tür, alıcısının rollerini verir |
 | `repository/`: `InvitationRepository`, `InvitationRecipientRepository`, `EmployeeRepository`, `UserRepository`, `VerificationCodeRepository`, `BookingRepository`, `PlayerAdRepository`, `JoinRequestRepository`, `NotificationRepository`, `SessionRepository` | değişecek | 5. bölümdeki sorgular |
 | `validation/OptionalPhone.java` | yeni | Boş (`null`) olabilen, doluysa `@ValidPhone` kuralına uyan telefon |
 | `dto/staff/` | yeni | İstek ve cevap `record`'ları |

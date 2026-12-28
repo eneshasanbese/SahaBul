@@ -43,7 +43,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `config/AsyncConfig.java` | yeni | `@EnableAsync` |
 | `config/FirebaseProperties.java` | yeni | `app.firebase` ayarı: `credentials` |
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 5 adres |
-| `entity/NotificationType.java` | değişecek | Her değer, docs/04'teki `target_type`'ını `getTargetType()` ile verir |
+| `enums/NotificationType.java` | değişecek | Her değer, docs/04'teki `target_type`'ını `getTargetType()` ile verir |
 | `repository/NotificationRepository.java`, `SessionRepository.java` | değişecek | 5. bölümdeki sorgular |
 | `dto/notification/` | yeni | `NotificationResponse`, `UnreadCountResponse`, `DeviceTokenRequest` |
 | `service/event/NotificationEvent.java` | yeni | Bütün bildirim olaylarının arayüzü |

@@ -42,10 +42,11 @@
 | `backend/src/main/resources/db/migration/V8__province_district_data.sql` | yeni | 81 il ve 973 ilçe |
 | `backend/src/main/java/com/sahabul/entity/BaseEntity.java` | yeni | `id` ve `createdAt` |
 | `backend/src/main/java/com/sahabul/entity/<Entity>.java` | yeni | 24 entity; adları docs/04'teki başlıklarda, parantez içindedir |
-| `backend/src/main/java/com/sahabul/entity/<Enum>.java` | yeni | 5. bölümdeki 17 enum |
+| `backend/src/main/java/com/sahabul/enums/<Enum>.java` | yeni | 5. bölümdeki 17 enum |
 | `backend/src/main/java/com/sahabul/repository/<Entity>Repository.java` | yeni | 24 repository |
 | `backend/src/main/java/com/sahabul/util/TurkishText.java` | yeni | Aranan metni hazırlayan yöntem |
-| `backend/src/test/java/com/sahabul/repository/SchemaTest.java` | yeni | Tablo, entity, il ve ilçe sayıları |
+| `backend/src/test/java/com/sahabul/util/TurkishTextTest.java` | yeni | Aranan metnin hazırlanması; Spring açmaz |
+| `backend/src/test/java/com/sahabul/repository/SchemaTest.java` | yeni | Tablo, entity, il ve ilçe sayıları; `createdAt` |
 | `backend/src/test/java/com/sahabul/repository/EnumConstraintTest.java` | yeni | Enum'ların veritabanıyla eşleşmesi |
 | `backend/src/test/java/com/sahabul/repository/ConstraintTest.java` | yeni | Yanlış verinin reddedilmesi |
 | `backend/src/test/java/com/sahabul/repository/TurkishSearchTest.java` | yeni | Türkçe arama ve sıralama |
@@ -239,7 +240,7 @@ Yok.
    - Kontrol: `./mvnw spring-boot:run` → "Schema validation" hatası olmadan açılır
 4. 24 repository'yi ve `TurkishText`'i yaz.
    - Kontrol: `./mvnw -DskipTests package` → `BUILD SUCCESS`
-5. 9. bölümdeki dört test sınıfını yaz.
+5. 9. bölümdeki beş test sınıfını yaz.
    - Kontrol: `./mvnw test` → bütün testler geçer
 
 ## 7. Uç durumlar
@@ -263,10 +264,11 @@ Yok.
 
 ## 9. Testler ve kabul kriterleri
 
-Testler 00'daki Testcontainers PostgreSQL'inde çalışır. Her test kendi eklediği kaydı geri alır.
+`TurkishTextTest` dışındaki testler 00'daki Testcontainers PostgreSQL'inde çalışır. Her test kendi eklediği kaydı geri alır.
 
-- [ ] `./mvnw test` → bütün testler geçer; önceki 3 test dahil
-- [ ] `SchemaTest`: Flyway'in kendi tablosu dışında 24 tablo, 24 entity, 81 il, 973 ilçe; her ilin ilçe sayısı listedekiyle aynı
+- [ ] `./mvnw test` → bütün testler geçer; önceki 4 test dahil
+- [ ] `TurkishTextTest` (FR-22): "IŞIK İnci" → "ışık inci"; bilgisayarın dili Türkçe olmasa da "ILGIN" → "ılgın"; yalnız baştaki ve sondaki boşluk atılır; `null` ve boşluktan oluşan metin boş metin olur
+- [ ] `SchemaTest`: Flyway'in kendi tablosu dışında 24 tablo, 24 entity, 81 il, 973 ilçe; her ilin ilçe sayısı listedekiyle aynı; boş `createdAt` kayıtta dolar, verilmiş değer değişmez
 - [ ] `EnumConstraintTest`: 19 enum alanının her birinde Java değerleri `CHECK`'teki değerlerle aynı; yalnız `pending_role` sadece `PLAYER` ve `OWNER` kabul eder
 - [ ] `TurkishSearchTest` (FR-22):
   - İller sıralanınca art arda "Iğdır", "Isparta", "İstanbul", "İzmir" gelir; "Çanakkale" "Bursa"dan sonra, "Denizli"den öncedir
@@ -307,4 +309,4 @@ Testler 00'daki Testcontainers PostgreSQL'inde çalışır. Her test kendi ekled
 - 8 Flyway dosyası; boş veritabanını tek açılışta kurar
 - 24 entity, 17 enum, 24 boş repository
 - `TurkishText.searchKey` ve Türkçe sıralanan ad sütunları
-- Şemayı koruyan dört test sınıfı
+- Şemayı ve Türkçe aramayı koruyan beş test sınıfı

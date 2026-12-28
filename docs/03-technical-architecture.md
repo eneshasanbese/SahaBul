@@ -50,7 +50,8 @@ mobile/tool/          Android 7'nin uygulama simgesi dosyalarını çizen betik
 
 ```text
 backend/src/main/java/com/sahabul/
-  entity/           JPA entity'leri ve enum'lar
+  entity/           JPA entity'leri
+  enums/            entity alanlarının enum'ları (UserRole, BookingStatus …)
   controller/
     interfaces/     IBookingController …
     impl/           BookingControllerImpl …
@@ -99,6 +100,7 @@ Kod adları İngilizce, kullanıcıya görünen metinler Türkçedir.
 - Her controller ve service'in `interfaces/` altında bir arayüzü, `impl/` altında onu `implements` eden `...Impl` sınıfı vardır.
 - Sınıflar birbirini arayüz üzerinden kullanır; `...Impl` türü başka sınıfta geçmez. Bağımlılıklar constructor ile alınır; constructor'ı Lombok'un `@RequiredArgsConstructor` anotasyonu üretir.
 - Entity'lerde yalnız `@Getter`, `@Setter` ve `@NoArgsConstructor` kullanılır. `@Data` kullanılmaz; ürettiği `equals`, `hashCode` ve `toString` ilişkili kayıtları gereksiz yere yükleyebilir.
+- Entity alanlarının enum'ları entity sınıfının içine veya `entity/` klasörüne yazılmaz; her biri `enums/` altında kendi dosyasındadır. `enum` Java'da ayrılmış sözcük olduğu için paket adı `enums`'tur.
 - Controller arayüzü adres (`@GetMapping` vb.) ve doğrulama (`@Valid` vb.) anotasyonlarını, `...Impl` sınıfı `@RestController` anotasyonunu taşır. Doğrulama anotasyonu `...Impl` içinde tekrarlanmaz. `...Impl` metotlarının parametre adları arayüzdekiyle aynıdır; Spring, istek parametresinin adını `...Impl`'den okur.
 - Giriş yapan kullanıcı, controller arayüzünde `@AuthenticationPrincipal CurrentUser` parametresiyle alınır ve service'e verilir. Girişsiz istekte `null`'dur.
 - `@Service` ve `@Transactional` service'in `...Impl` sınıfındadır.
