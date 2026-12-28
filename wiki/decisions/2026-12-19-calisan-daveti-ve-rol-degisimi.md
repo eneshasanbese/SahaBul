@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [yetki, oturum]
 kaynak:
   - wiki/raw/sessions/274d4dea-2e1d-409d-840c-d1e282c2a0c3.jsonl
@@ -62,6 +62,10 @@ Pasif hesabın yeniden kaydolup oyuncu olabilmesi ilk taslakta yoktu. Kullanıc�
 - [[2026-12-23-tamamlanmamis-kayit]] — kaydını tamamlamamış kişi
 - [[2026-12-20-sikayet-nedeni-ve-sonucu]] — şikâyet kaydındaki ad
 - [[2026-12-26-ekranlar-arasi-gecisler]] — davet kabul edilince açılan ekran
+- [[2026-12-26-davet-ekrani-iki-adim]] — davet ekranının adımları
+- [[2026-12-27-davet-kabul-engelleri]] — kabul edemeyen kişinin gördüğü yazılar
+- [[2026-12-27-kodu-gitmeyen-davetli]] — e-postası gönderilemeyen kişi
+- [[2026-12-27-davet-ve-calisan-ayrintilari]] — 10 kişi sınırı, engeller ve bildirimler
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:27 — rol değişimi ve pasif hesap

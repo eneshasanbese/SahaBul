@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [arayuz, isletme, saha, rapor]
 kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-25.jsonl
@@ -50,6 +50,12 @@ O oturumda konuşulan seçenekler bilinmiyor.
 - [[2026-12-18-dolu-saat-kapatilamaz]] — toplu kapatmanın bağlı olduğu çakışma kuralı
 - [[2026-12-20-calisma-saati-gecmisi]] — ileri tarihli çalışma saatleri ve rapor
 - [[2026-12-26-kucuk-telefon-ve-tablet]] — Raporlar'daki tarih yazımı
+- [[2026-12-26-yayinda-olmayan-sahaya-telefon-rezervasyonu]] — telefon rezervasyonuna eklenen şart
+- [[2026-12-26-isletme-saha-ve-takvim-ayrintilari]] — sonradan eklenen ayrıntılar
+- [[2026-12-26-calisma-saatleri-secilen-tarihe-gore]] — listenin gösterdiği tarih
+- [[2026-12-26-saha-saatleri-ve-takvim-ekrani-ayrintilari]] — saat, fiyat ve takvim ekranı
+- [[2026-12-27-isletme-ve-saha-ekranlari-ayrintilari]] — işletme ve saha ekranları
+- [[2026-12-27-rapor-ayrintilari]] — raporun sonradan eklenen ayrıntıları
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-25 21:22 — kararların ve kutu önerisinin listelenmesi

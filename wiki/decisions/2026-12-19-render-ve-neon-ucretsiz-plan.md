@@ -5,6 +5,7 @@ guncelleme: 2026-12-26
 tags: [yayinlama, backend, veritabani]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
 tarih: 2026-12-19
 karar_veren: kullanici
 yetkili_kaynak: docs/03-technical-architecture.md
@@ -32,7 +33,7 @@ Yayınlama yeri, backend seçiminden beri açıktı. Agent ücretsiz planların 
 - Backend 15 dakika istek almazsa uyur. Bu yüzden süreye bağlı kurallar zamanlanmış göreve değil, kayıttaki saate dayanır.
 - Neon ayda 100 CU-saat verir. Agent'ın hesabına göre her dakika veritabanına giden bir görev bunu yaklaşık 17 günde bitirir; backend bu yüzden sürekli uyanık tutulmaz.
 - Render'ın ücretsiz planı SMTP portlarını kapatır ve diski kalıcı değildir; e-posta ve fotoğraf kararlarını bu iki sınır belirledi.
-- Bölge ve kart şartı doğrulanmadı: [[acik-kararlar]].
+- Frankfurt bölgesi 2026-12-26'da Render'ın ve Neon'un güncel listelerinde görüldü. Kart şartı doğrulanmadı: [[acik-kararlar]].
 
 ## Bağlantılar
 - [[2026-12-18-backend-spring-boot]] — yayınlanan backend
@@ -41,8 +42,12 @@ Yayınlama yeri, backend seçiminden beri açıktı. Agent ücretsiz planların 
 - [[2026-12-19-fotograflar-veritabaninda]] — geçici diskin etkilediği karar
 - [[acik-kararlar]] — hesap açarken doğrulanacaklar
 - [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — uyuyan backend için 3 dakikalık bekleme
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — 0,1 işlemciye göre kurulan Docker imajı
+- [[2026-12-28-saatler-uygulama-one-gelince-yenilenir]] — saatlerin zamanlayıcıyla yenilenmemesinin nedeni
+- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — telefonda yayındaki backend'le deneme
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — seçenekler ve araştırma
 - Aynı oturum, 2026-12-19 10:19 — kullanıcının seçimi
 - [Render ücretsiz plan](https://render.com/docs/free), [Render SMTP](https://render.com/articles/can-i-send-email-over-smtp-from-render), [Neon planları](https://neon.com/docs/introduction/plans)
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:23 — bölge listeleri

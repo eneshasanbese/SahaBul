@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-27
 tags: [saha, rapor, veritabani]
 kaynak:
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
@@ -38,6 +38,9 @@ Doluluk oranı açık saate bölünür. Agent, saat değişince geçmiş ayları
 - [[2026-12-18-dolu-saat-kapatilamaz]] — değişikliğin rezervasyonla çakışması
 - [[2026-12-20-veri-modeli-24-tablo]] — tablonun yer aldığı model
 - [[2026-12-25-isletme-ekranlari-kurallari]] — ileri tarihli saat kutusu ve raporda sayılan saatler
+- [[2026-12-26-calisma-saati-gecis-gunu]] — yeni saatlerin başladığı gün
+- [[2026-12-26-calisma-saatleri-secilen-tarihe-gore]] — ileri tarihli değişikliğin ekranda girilmesi
+- [[2026-12-27-rapor-ayrintilari]] — rezervasyonu olan saatin açık sayılması
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-19 16:43 — iki seçenek ve öneri

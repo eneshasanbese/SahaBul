@@ -36,6 +36,7 @@ Agent 14 günü önerdi, kullanıcı kabul etti. Telefon rezervasyonunun aynı s
 
 ## Bağlantılar
 - [[2026-12-18-bir-saatlik-tek-dilim]] — rezervasyonun süresi
+- [[2026-12-26-isletme-saha-ve-takvim-ayrintilari]] — aynı sınırın saat kapatmada kullanılması
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:16 — kullanıcının seçimi

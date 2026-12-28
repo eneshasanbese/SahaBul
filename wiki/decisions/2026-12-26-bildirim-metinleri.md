@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [arayuz, bildirim]
 kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-2.jsonl
@@ -42,6 +42,8 @@ Metinleri backend olay anında oluşturur; [veri modelindeki](../../docs/04-data
 - [[2026-12-18-firebase-yalniz-bildirim]] — telefon bildiriminin gönderilme yolu
 - [[2026-12-19-askiya-almanin-etkileri]] — bildirimde belli edilmeyen askı
 - [[2026-12-26-ekranlar-arasi-gecisler]] — bildirime dokununca açılan ekran
+- [[2026-12-26-bildirim-okundu-kurali]] — bildirimin ne zaman okunmuş sayıldığı
+- [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — iade bildirimini kimin aldığı
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 00:15 — bildirim tablosu önerisi

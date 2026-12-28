@@ -40,6 +40,7 @@ Agent yedi paleti tıklanınca değişen bir sayfada gösterdi. Kullanıcı ilk 
 - [[2026-12-24-arayuz-parca-parca-cizimle]] — renklerin seçildiği çizim süreci
 - [[2026-12-24-simge-tablosu-ve-yazim-bicimleri]] — simgelerin Lucide adları
 - [[2026-12-24-dolu-simgeler-flutter-svg]] — Lucide'in çizemediği dolu simgeler
+- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — uygulama simgesi
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-24 14:36 — paletlerin istenmesi

@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-24
+guncelleme: 2026-12-26
 tags: [arayuz, backend]
 kaynak:
   - wiki/raw/sessions/1fe9ef95-7618-4b21-bf71-33dcb2a0e007.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
 tarih: 2026-12-24
 karar_veren: kullanici
 yetkili_kaynak: docs/02-functional-requirements.md
@@ -32,7 +33,7 @@ Kullanıcı puana göre sıralamayı kabul etti; agent yorum sayısı ve işletm
 - **Ortalamada küsuratı atmak:** Agent'ın ilk yazdığı yıldız kuralıydı; yerine yuvarlanmış ortalamanın tam kısmı geçti.
 
 ## Sonuçlar
-- Türkçe küçük harfe çevirmenin ve Türk alfabesi sırasının veritabanında nasıl yapılacağı backend prompt'unda kararlaştırılacak; Neon'daki imkân doğrulanmadı: [[acik-kararlar]].
+- Veritabanında PostgreSQL'in `tr-x-icu` harf sırası kullanılır: [[2026-12-26-teknik-altyapi-ayrintilari]]. Yerelde çalıştı, Neon'da denenmedi: [[acik-kararlar]].
 - Bu kurala göre "IST" yazan kişi İstanbul'u bulamaz; "ist" veya "İST" yazan bulur.
 
 ## Bağlantılar
@@ -42,9 +43,11 @@ Kullanıcı puana göre sıralamayı kabul etti; agent yorum sayısı ve işletm
 - [[2026-12-24-simge-tablosu-ve-yazim-bicimleri]] — puanın yazılışı
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — aynı harf kuralının il ve ilçe aramasında kullanılması
 - [[2026-12-18-il-ilce-aramasi]] — aramanın önceki kararı
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — seçilen harf sırası
 
 ## Kaynaklar
 - Oturum `1fe9ef95-7618-4b21-bf71-33dcb2a0e007`, 2026-12-24 19:04 — "evet öyle kalsın" ve eşitlik kuralları
 - Aynı oturum, 2026-12-24 19:19 — harf kuralı, bekleme ve yuvarlama önerisi
 - Aynı oturum, 2026-12-24 19:27 — "evet önerdiğin gibi yaz"
 - Aynı oturum, 2026-12-24 19:49 — saha adı ve eklenme sırasının bildirilmesi
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:04 — harf sırasının seçilmesi

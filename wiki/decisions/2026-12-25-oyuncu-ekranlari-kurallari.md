@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-25
+guncelleme: 2026-12-27
 tags: [arayuz, ilan, odeme]
 kaynak:
   - wiki/raw/sessions/527dc4e5-6792-4ec0-8398-e9c120975cb4.jsonl
@@ -47,6 +47,8 @@ Kullanıcı gerekçe belirtmedi.
 - [[2026-12-19-askiya-almanin-etkileri]] — askıda kapanan ilan
 - [[2026-12-24-arayuz-parca-parca-cizimle]] — kuralların çıktığı çizim ve onay süreci
 - [[2026-12-24-simge-tablosu-ve-yazim-bicimleri]] — yeni simgelerin eklendiği tablo
+- [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — ödeme ekranının sonraki ayrıntıları
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — ilan ekranlarının sonraki ayrıntıları
 
 ## Kaynaklar
 - Oturum `527dc4e5-6792-4ec0-8398-e9c120975cb4`, 2026-12-24 21:46 ve 21:49 — sorular ve seçenekler

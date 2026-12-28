@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2026-12-27
 tags: [rezervasyon, odeme]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -37,6 +37,7 @@ Agent 6 saat önerdi, kullanıcı 3 saati uygun buldu.
 - [[2026-12-18-yorum-kurallari]] — "gelmedi" işareti orada da reddedildi
 - [[2026-12-18-son-dakika-satisi]] — sınırdan sonra yapılan rezervasyonlar
 - [[2026-12-19-yonetici-rezervasyon-iptali]] — yöneticinin iptali
+- [[2026-12-27-suren-mac-yazisi]] — süren maçta görünen not
 
 ## Kaynaklar
 - Oturum `aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de`, 2026-12-18 14:26 ve 14:30 — seçenekler

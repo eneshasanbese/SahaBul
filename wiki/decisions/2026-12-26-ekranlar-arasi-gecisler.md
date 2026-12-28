@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [arayuz, oturum]
 kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-4.jsonl
@@ -45,6 +45,8 @@ Kullanıcı gerekçe belirtmedi. Kod ve parola az önce girildiği için kayıt 
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — açılan oturum
 - [[2026-12-24-hesap-ekranlari-kurallari]] — kayıt ve parola sıfırlama ekranları
 - [[2026-12-26-bildirim-metinleri]] — dokununca ekran açan bildirimler
+- [[2026-12-26-davet-ekrani-iki-adim]] — davet ekranının adımları
+- [[2026-12-27-davet-kabul-engelleri]] — girişten sonra davet ekranına dönüş
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 11:30 — yazmayan altı geçiş ve öneriler

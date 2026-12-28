@@ -35,6 +35,7 @@ Saat kapatma veya çalışma saati değişikliği gelecekteki bir rezervasyonla 
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — takvimi işletmenin yönetmesi
 - [[2026-12-20-calisma-saati-gecmisi]] — ileri tarihli saat değişikliği
 - [[2026-12-25-isletme-ekranlari-kurallari]] — art arda saatlerin toplu kapatılması
+- [[2026-12-26-yayinda-olmayan-sahaya-telefon-rezervasyonu]] — yayından kalkan sahaya rezervasyon girilmemesi
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:49 — kullanıcının seçimi

@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-26
 tags: [hesap, oturum]
 kaynak:
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
 tarih: 2026-12-23
 karar_veren: kullanici
 yetkili_kaynak: docs/02-functional-requirements.md
@@ -35,7 +36,7 @@ Agent sonra "doğrulanmamış hesap" parolasını sıfırlarsa ne olacağını s
 - **Yeniden kayıtta ilk rolün kalması:** Form baştan doldurulduğu için son seçim geçerlidir.
 
 ## Sonuçlar
-- Başkası aynı e-postayla yeniden kaydolursa, kod ekranındaki gerçek sahip hesabı onun parolasıyla doğrulayabilir; parolasını sıfırlayarak geri alır. Agent bu küçük riski bildirdi ve önlem önermedi, kullanıcı itiraz etmedi.
+- Başkası aynı e-postayla yeniden kaydolursa, kod ekranındaki gerçek sahip hesabı onun parolasıyla doğrulayabilir; parolasını sıfırlayarak geri alır. Agent bu küçük riski bildirdi ve önlem önermedi, kullanıcı itiraz etmedi. **2026-12-26:** Kod artık parolayla birlikte doğrulanıyor, risk kapandı: [[2026-12-26-hesap-ve-oturum-ayrintilari]].
 - Parola sıfırlamada e-posta gönderilemezse hata gösterilmez, loga yazılır; yoksa e-postanın kayıtlı olduğu anlaşılırdı.
 
 ## Bağlantılar
@@ -44,6 +45,8 @@ Agent sonra "doğrulanmamış hesap" parolasını sıfırlarsa ne olacağını s
 - [[2026-12-19-calisan-daveti-ve-rol-degisimi]] — pasif hesabın ayrı kuralı
 - [[2026-12-19-e-posta-brevo]] — kodları gönderen servis
 - [[2026-12-24-hesap-ekranlari-kurallari]] — parola sıfırlamanın üç adımlı ekranı
+- [[2026-12-26-hesap-ve-oturum-ayrintilari]] — kodun parolayla birlikte doğrulanması
+- [[2026-12-26-giris-engeli-yazilari]] — kaydı tamamlanmamış kişinin girişte gördüğü yazı
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — çıkmazın gösterilmesi
@@ -52,3 +55,4 @@ Agent sonra "doğrulanmamış hesap" parolasını sıfırlarsa ne olacağını s
 - Aynı oturum, 2026-12-23 19:15 — rol ve hata kodu
 - Aynı oturum, 2026-12-23 20:03 ve 20:07 — parola sıfırlama
 - Aynı oturum, 2026-12-23 20:34 — gönderim hatasının gizlenmesi
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 14:06 — riskin kapanması

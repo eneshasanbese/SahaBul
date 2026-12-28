@@ -43,6 +43,10 @@ Kullanıcı çizimleri inceleyip düzeltti. Parola sıfırlamanın ikinci adım�
 - [[2026-12-23-tamamlanmamis-kayit]] — parola sıfırlamanın önceki kuralları
 - [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — telefon hatasının kaynağı
 - [[2026-12-26-ekranlar-arasi-gecisler]] — kayıt ve parola sıfırlamadan sonra açılan ekran
+- [[2026-12-26-davet-ekrani-iki-adim]] — kodu önce doğrulayan davet ekranı
+- [[2026-12-26-giris-engeli-yazilari]] — giriş engellenince yazılanlar
+- [[2026-12-26-hesap-ve-oturum-ayrintilari]] — kod, parola ve çıkışın sonradan eklenen kuralları
+- [[acik-kararlar]] — davet kodunda açık kalan soru
 
 ## Kaynaklar
 - Oturum `2fe311e0-54ae-48cc-8552-e1eefb569728`, 2026-12-24 14:59 — üç adımlı sıfırlama

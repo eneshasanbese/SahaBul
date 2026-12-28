@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-25
+guncelleme: 2026-12-27
 tags: [odeme, rezervasyon]
 kaynak:
   - wiki/raw/sessions/527dc4e5-6792-4ec0-8398-e9c120975cb4.jsonl
@@ -38,6 +38,7 @@ Kullanıcı ayrıca gerekçe belirtmedi. Agent'ın önerirken yazdıkları:
 
 ## Sonuçlar
 - Bırakılan ayırma da `EXPIRED` olur; [veritabanı tasarımı](../../docs/04-database-design.md) ve [yetki tablosu](../../docs/06-authentication-authorization.md) buna göre güncellendi.
+- Yeni saat dolma dışında bir nedenle ayrılamazsa da (ör. saha yayından kalktıysa) eskisi boşalır. Agent genişletti, kullanıcı 2026-12-27'de onayladı.
 - Ödemenin sonucu öğrenilene kadar ekrandan çıkılamaz (FR-38), bu yüzden bırakma ile ödeme aynı anda olmaz.
 - Eski ayırma ayrı bir transaction'da bırakılır; yoksa yeni saat alınamayınca eskisi de geri gelirdi. Bunu agent [mimariye](../../docs/03-technical-architecture.md) ekledi.
 
@@ -47,6 +48,7 @@ Kullanıcı ayrıca gerekçe belirtmedi. Agent'ın önerirken yazdıkları:
 - [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — 5 dakikalık süre
 - [[2026-12-23-suresi-dolan-ayirma-silinmez]] — bırakılan ayırmanın da kayıtta kalması
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — aynı parçada çıkan diğer kurallar
+- [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — kuralın genişletilmesi
 
 ## Kaynaklar
 - Oturum `527dc4e5-6792-4ec0-8398-e9c120975cb4`, 2026-12-24 21:46 ve 21:49 — seçenekler ve öneri

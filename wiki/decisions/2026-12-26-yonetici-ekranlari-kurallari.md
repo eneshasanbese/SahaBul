@@ -52,6 +52,7 @@ O oturumda konuşulan seçenekler bilinmiyor. Agent'ın üç önerisinde başka 
 - [[2026-12-19-tek-yonetici-hesabi]] — askıya alınamayan yönetici hesabı
 - [[2026-12-19-askiya-almanin-etkileri]] — askının etkileri
 - [[2026-12-19-onay-oncesi-ve-sonrasi-sahip]] — başvuru ve onayın önceki kuralı
+- [[2026-12-27-kullanici-ve-sikayet-ayrintilari]] — sonradan eklenen ayrıntılar
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 00:08 — kararların ve üç önerinin listelenmesi

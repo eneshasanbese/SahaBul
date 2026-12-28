@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-27
 tags: [yorum, yetki]
 kaynak:
   - wiki/raw/sessions/aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de.2026-12-18.jsonl
@@ -47,6 +47,7 @@ Agent sonradan yorum başına tek cevap ve isteğe bağlı yorum önerdi; kullan
 - [[2026-12-18-kapsama-oyuncu-bulma-eklendi]] — kapsam kararı
 - [[2026-12-19-saha-ve-sikayet-yetkileri]] — yorumu kimin şikâyet edebildiği
 - [[2026-12-20-sikayet-nedeni-ve-sonucu]] — şikâyetin sonucu ve kaldırılan yorum
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — görünmeyen sahada değerlendirme ve cevap
 
 ## Kaynaklar
 - Oturum `aacd7e1b-7f8c-488e-b502-5f6cd8dbb9de`, 2026-12-18 14:48 — sahibin yorumlara cevap vermesi

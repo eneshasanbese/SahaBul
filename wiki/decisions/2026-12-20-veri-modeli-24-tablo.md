@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-26
 tags: [veritabani, pdd]
 kaynak:
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
 tarih: 2026-12-20
 karar_veren: kullanici
 yetkili_kaynak: docs/04-database-design.md
@@ -40,16 +41,17 @@ Yapıyı agent önerdi. Kullanıcı bunu agent'a bırakmak istemedi; bütün mod
 
 ## Sonuçlar
 - Yeni bir saha özelliği eklemek migration gerektirir.
-- Tablolar gerçek PostgreSQL'de henüz denenmedi: [[acik-kararlar]].
+- Tablolar 2026-12-26'da, 01 numaralı prompt yazılırken geçici bir klasörde gerçek PostgreSQL 18'de kuruldu; tasarımda hata çıkmadı.
 
 ## Bağlantılar
 - [[2026-12-18-postgresql-ve-flyway]] — tabloların oluşturulma yöntemi
 - [[2026-12-20-calisma-saati-gecmisi]] — çalışma saati tablosunun kuralı
 - [[2026-12-20-telefon-ve-vergi-numarasi-benzersiz]] — benzersizlik kuralları
 - [[dokuman-tutarlilik-kontrolu]] — dokümanlar yazılırken çıkan ders
-- [[acik-kararlar]] — şemanın denenmemiş olması
+- [[acik-kararlar]] — bu listeden kapanan, tabloların denenmesi
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-19 16:44 — tablo sayısı sorusu ve ayrım kuralı
 - Aynı oturum, 2026-12-19 16:53 — modellerin tek tek istenmesi
 - Aynı oturum, 2026-12-20 03:50 — 24 tablonun onayı
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:04 — tabloların gerçek PostgreSQL'de kurulması

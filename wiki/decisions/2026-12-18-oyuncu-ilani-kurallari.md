@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-18
+guncelleme: 2026-12-27
 tags: [ilan, kapsam]
 kaynak:
   - wiki/raw/sessions/c9fc1ea4-4566-4699-ab18-479a8a966b80.jsonl
@@ -49,6 +49,7 @@ Kuralların güncel hâli: [işlevsel gereksinimler](../../docs/02-functional-re
 - [[2026-12-20-kabul-edilen-oyuncuyu-cikarma]] — ilan sahibinin oyuncuyu çıkarması
 - [[2026-12-23-ilan-kapaninca-bildirim]] — ilan kapanınca giden bildirim
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — satır ve kişi sınırı, ücretsiz ilan, ilanı açanın adı
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — kapanan ilanın yerine yenisi, süreler ve sıralama
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:18 — içerik

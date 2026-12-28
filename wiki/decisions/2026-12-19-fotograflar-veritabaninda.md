@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2026-12-27
 tags: [fotograf, veritabani, backend, mobil]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -39,6 +39,8 @@ Render'ın ücretsiz diski kalıcı olmadığı için fotoğraflara ayrı bir ye
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — geçici disk ve depolama sınırı
 - [[2026-12-19-kendi-test-odeme-modulumuz]] — dış servisi azaltan diğer karar
+- [[2026-12-26-isletme-saha-ve-takvim-ayrintilari]] — kapak sırası ve çekim yerinin silinmesi
+- [[2026-12-27-isletme-ve-saha-ekranlari-ayrintilari]] — yüklemeden önce JPEG'e çevirme
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:24 — seçenekler

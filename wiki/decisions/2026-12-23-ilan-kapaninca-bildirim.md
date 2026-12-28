@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [ilan, bildirim]
 kaynak:
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
@@ -31,6 +31,7 @@ Başka seçenek konuşulmadı.
 ## Sonuçlar
 - Rezervasyon iptal edilse de kabul edilmiş istek "kabul edildi" durumunda kalır; maçın iptali rezervasyondan anlaşılır.
 - Son 30 dakikada cevapsız kalan oyuncu, isteğinin düştüğünü bildirimle öğrenmez.
+- İlan önceden kapanmışken rezervasyon iptal edilirse kabul edilmiş oyuncular yine bildirim alır. Bu durum ilk tabloda yoktu; agent ekledi, kullanıcı 2026-12-27'de onayladı.
 
 ## Bağlantılar
 - [[2026-12-18-oyuncu-ilani-kurallari]] — ilanın kapanma kuralları
@@ -40,6 +41,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-18-firebase-yalniz-bildirim]] — bildirimlerin gönderilme yolu
 - [[2026-12-26-yonetici-ekranlari-kurallari]] — kapanmış ilanın kaldırılması
 - [[2026-12-26-bildirim-metinleri]] — bu bildirimin metni
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — önceden kapanmış ilanda maçın iptali
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:53 — eksikliğin gösterilmesi

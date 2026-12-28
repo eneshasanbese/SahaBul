@@ -41,6 +41,7 @@ Gereksinimler çıkışta, parola sıfırlamada, çalışan çıkarılınca ve h
 - [[2026-12-19-askiya-almanin-etkileri]] — askıya alınan hesabın oturumu
 - [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — oturum kapanınca uygulamada ne olduğu
 - [[2026-12-26-ekranlar-arasi-gecisler]] — oturumun açıldığı durumlar
+- [[2026-12-26-hesap-ve-oturum-ayrintilari]] — son kullanım zamanı, çıkış ve parola değişikliği
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:34 — seçenekler ve 30 gün önerisi

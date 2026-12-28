@@ -45,6 +45,8 @@ Agent dokümana yazarken üç ayrıntı ekledi ve kullanıcıya bildirdi:
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — aynı düzeni kullanan bağlantı hatası
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — uyuyan backend'in nedeni
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — oturumun hemen kapanabilmesi
+- [[2026-12-26-hesap-ve-oturum-ayrintilari]] — girişsiz sayfada oturumun kapanması
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — 15 saniyelik bağlantı süresi
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 00:15 — hata durumları önerisi

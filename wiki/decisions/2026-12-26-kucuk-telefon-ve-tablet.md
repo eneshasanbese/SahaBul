@@ -40,6 +40,7 @@ Yazısını 1,3 kattan fazla büyüten kullanıcı bu sınırda kalır; agent bu
 - [[arayuz]] — arayüz kararlarının toplandığı konu
 - [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — ölçülerin dayandığı 360 genişlik
 - [[2026-12-25-isletme-ekranlari-kurallari]] — tarih yazımı değişen Raporlar
+- [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — 600 sınırının listeli ekranlarda düzeltilmesi
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 11:30 — ölçüm ve öneriler

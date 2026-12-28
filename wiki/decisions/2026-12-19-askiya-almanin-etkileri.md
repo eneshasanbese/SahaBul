@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 tags: [yetki, rezervasyon, ilan]
 kaynak:
   - wiki/raw/sessions/274d4dea-2e1d-409d-840c-d1e282c2a0c3.jsonl
@@ -46,6 +46,8 @@ FR-61 yalnız oturumun kapandığını ve rezervasyonların geçerli kaldığın
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — askıda kapanan ilanda yazan metin
 - [[2026-12-26-yonetici-ekranlari-kurallari]] — hangi hesapların askıya alınabildiği
 - [[2026-12-26-bildirim-metinleri]] — askının ilan bildiriminde yazmaması
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — askıdaki işletmenin sahasındaki ilan ve değerlendirme
+- [[2026-12-27-kullanici-ve-sikayet-ayrintilari]] — dolmuş ilan ve bekleyen ödeme
 
 ## Kaynaklar
 - Oturum `274d4dea-2e1d-409d-840c-d1e282c2a0c3`, 2026-12-19 12:48 — sahibin askıya alınması

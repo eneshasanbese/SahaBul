@@ -42,6 +42,9 @@ Kullanıcı iki bildirim türünü de istedi ama Firebase'siz yapılıp yapılam
 - [[2026-12-18-oyuncu-ilani-kurallari]] — bildirimlerin en acil olduğu özellik
 - [[2026-12-23-ilan-kapaninca-bildirim]] — ilan kapanınca bildirimi kimin aldığı
 - [[2026-12-26-bildirim-metinleri]] — telefon bildiriminde yazan metin
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — hangi telefonlara gittiği ve ayar yokken ne olduğu
+- [[2026-12-27-bildirim-izni-ilk-giristen-sonra]] — bildirim izninin istendiği an
+- [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — Firebase'in yeni telefon anahtarı
 
 ## Kaynaklar
 - Oturum `c9fc1ea4-4566-4699-ab18-479a8a966b80`, 2026-12-18 15:38 — kullanıcının Firebase'siz yolu sorması

@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-23
+guncelleme: 2026-12-27
 tags: [ilan]
 kaynak:
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
@@ -28,12 +28,14 @@ Başka seçenek konuşulmadı.
 
 ## Sonuçlar
 - Yer boşalır; dolduğu için kapanmış ilan yeniden açılır.
+- İlan dolma dışında bir nedenle kapandıysa ilan sahibi oyuncu çıkaramaz. Agent ekledi, kullanıcı 2026-12-27'de onayladı.
 - İki taraf birbirinin telefonunu artık göremez. Aynı kuralın vazgeçen oyuncuya da uygulanmasını agent önerdi, kullanıcı onayladı.
 - Çıkarılan, vazgeçen veya isteğini geri çeken oyuncu aynı ilana yeniden istek gönderemez. FR-51'in bu yorumu agent'ındır, kullanıcı onayladı.
 
 ## Bağlantılar
 - [[2026-12-18-oyuncu-ilani-kurallari]] — ilanın diğer kuralları
 - [[2026-12-23-ilan-kapaninca-bildirim]] — ilan kapanınca kabul edilmiş katılımlar
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — kapanmış ilanda çıkarma
 
 ## Kaynaklar
 - Oturum `c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a`, 2026-12-20 03:36 — kullanıcının kuralı
