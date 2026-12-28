@@ -25,7 +25,7 @@ Backend MVC yapısındadır. HTML üretmez, JSON döndürür; görünüm katman�
 | Backend derleme | Maven; Spring Initializr'ın projeyle birlikte ürettiği Maven Wrapper (`mvnw`) |
 | Backend modülleri | Web, Security, Validation, Data JPA, PostgreSQL Driver, Flyway, Lombok, Firebase Admin SDK, Thumbnailator (fotoğraf küçültme) |
 | Veritabanı | PostgreSQL 18 |
-| Yayın | Render (backend, Docker), Neon (veritabanı); ikisi de ücretsiz plan |
+| Yayın | Render (backend, Docker), Neon (veritabanı), GitHub Actions (testler ve yayın); hepsi ücretsiz plan |
 
 Tablodakiler ile Brevo ve FCM dışında dış servis kullanılmaz.
 
@@ -307,7 +307,8 @@ Yayın derlemesi projenin kendi imza anahtarıyla imzalanır. Anahtar dosyası d
 ## 12. Yerelde çalıştırma ve yayınlama
 
 - Yerelde PostgreSQL 18, `backend/compose.yaml` ile Docker Compose'da ve 5433 portunda; backend, `backend/` içinde `./mvnw spring-boot:run` ile çalışır.
-- Render, `main` dalındaki `backend/Dockerfile` dosyasını derleyip yayınlar. Render ve Neon aynı bölgede (Frankfurt) kurulur.
+- `main` dalına gönderilen backend değişikliği GitHub Actions'ta sırayla birim ve integration testlerinden geçer; hepsi geçerse pipeline Render'da yayını başlatır. Bir aşama düşerse yayın yapılmaz. Render'ın kendi otomatik yayını kapalıdır.
+- Render, `backend/Dockerfile` dosyasını derleyip yayınlar. Render ve Neon aynı bölgede (Frankfurt) kurulur.
 - Render'ın ücretsiz sunucusu 0,1 işlemci ve 512 MB bellek verir. JVM belleği sınırlanır; açılışı kısaltmak için sınıf arşivi (CDS) Docker imajı derlenirken üretilir.
 - Backend 15 dakika istek almazsa uyur. Uyanırken uygulamada yükleniyor görünümü kalır; bekleme süresi [5. bölümdedir](#mobil-istekler).
 - `/api/health` girişsiz açıktır ve veritabanına gitmez; böylece sağlık kontrolü Neon'un aylık kotasını tüketmez.
@@ -318,6 +319,7 @@ Yayın derlemesi projenin kendi imza anahtarıyla imzalanır. Anahtar dosyası d
 ## 13. Test
 
 - **Backend:** İş kuralları birim testiyle; API, yetki ve aynı saati aynı anda alma durumu Testcontainers üzerinde gerçek PostgreSQL ile sınanır. Testler Brevo'ya ve FCM'ye bağlanmaz ve `.env` dosyasındaki gizli değerleri kullanmaz.
+- Spring veya veritabanı açan test sınıfı `@Tag("integration")` taşır; pipeline birim ve integration testlerini bu etiketle ayırır.
 - **Yetki ve senaryo:** Yetki tablosunun her hücresi HTTP ile denenir. Uçtan uca senaryolar yalnız API üzerinden, gerçek PostgreSQL ile koşar.
 - **Mobil:** Provider'lar birim, ekranlar widget testiyle sınanır. 24 ekranın hepsi, açık olduğu her rolde, FR-64'ün dört durumunda ve FR-65'in ekran boyutlarında ayrıca denenir.
 - Her test, karşıladığı gereksinimin numarasını adında veya açıklamasında taşır. Birden çoksa her numara ayrı ve tam yazılır: "FR-41, FR-44".

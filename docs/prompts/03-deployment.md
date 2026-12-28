@@ -2,7 +2,7 @@
 
 ## 1. Amaç ve kapsam
 
-- **Hedef:** Backend internetteki bir adresten çalışır, Neon'daki PostgreSQL'e bağlanır ve 24 tabloyu orada kurar. `main` dalına gönderilen her backend değişikliği kendiliğinden yayınlanır.
+- **Hedef:** Backend internetteki bir adresten çalışır, Neon'daki PostgreSQL'e bağlanır ve 24 tabloyu orada kurar. `main` dalına gönderilen her backend değişikliği önce testlerden geçer; testler geçerse kendiliğinden yayınlanır, geçmezse yayınlanmaz.
 - **Karşılanan gereksinimler:** Yok. Dersin "online çalışan gerçek backend" şartını karşılar.
 - **Kapsam dışı:**
   - Brevo ve ilk yönetici değişkenleri → 06, Firebase değişkeni → 08
@@ -16,6 +16,7 @@
 - **Diğer modüllere verdikleri:**
   - 04 ve sonraki ekran prompt'ları → `API_BASE_URL` olarak kullanılan yayın adresi
   - 06 ve 08 → kendi değişkenlerini ekleyecekleri Render servisi
+  - Sonraki bütün backend prompt'ları → testlerini kendiliğinden koşan pipeline
 
 ## 3. Önce oku
 
@@ -29,6 +30,8 @@
 |---|---|---|
 | `backend/Dockerfile` | yeni | 5. bölümdeki içerik, birebir |
 | `backend/.dockerignore` | yeni | 5. bölümdeki içerik, birebir |
+| `.github/workflows/pipeline.yml` | yeni | Testler ve yayın, sırayla (GitHub Actions) |
+| `.github/scripts/deploy.sh` | yeni | Render'da yayını başlatır, sonucunu bekler |
 
 ## 5. Teknik sözleşme
 
@@ -101,7 +104,31 @@ Yalnız gereken dosyalar imaja girer; `.env` hiçbir zaman girmez.
 | Kök klasör (Root Directory) | `backend` |
 | Plan | Free |
 | Sağlık kontrolü adresi (Health Check Path) | `/api/health` |
-| Otomatik yayın (Auto-Deploy) | Açık |
+| Otomatik yayın (Auto-Deploy) | Kapalı (Off); yayını yalnız pipeline başlatır |
+
+### Pipeline
+
+`main` dalına `backend/` veya `.github/` içinde bir değişiklik gönderilince başlar; Actions sekmesinden elle de başlatılabilir (`workflow_dispatch`). Aynı anda tek pipeline çalışır, süren yayın yarıda kesilmez.
+
+| Sıra | Aşama | Ne yapar |
+|---|---|---|
+| 1 | Birim testleri | `./mvnw -B test -DexcludedGroups=integration` |
+| 2 | Integration testleri | `./mvnw -B test -Dgroups=integration`; PostgreSQL'i Testcontainers açar |
+| 3 | Yayın | `.github/scripts/deploy.sh`; yalnız `main` dalında |
+
+- Her aşama ayrı `job`'dır ve `needs` ile öncekine bağlıdır; biri düşerse sonrakiler başlamaz.
+- Testler JDK 21 ile (`temurin`) koşar. Test raporu (`target/surefire-reports/`) test düşse de saklanır.
+- **`deploy.sh`:** `POST https://api.render.com/v1/services/<servis>/deploys` isteğine `commitId` olarak testleri geçen commit'i yazar. Sonra `GET …/deploys/<yayın>` ile durumu 10 saniyede bir, en çok 30 dakika sorar.
+  - `live` → `<adres>/api/health` cevabında `UP` arar
+  - `build_failed`, `update_failed`, `pre_deploy_failed`, `canceled`, `deactivated`, süre dolması veya eksik ayar → nedenini yazar, hata koduyla biter
+
+GitHub deposunda (Settings → Secrets and variables → Actions) üç değer girilir:
+
+| Ad | Türü | Değer |
+|---|---|---|
+| `RENDER_API_KEY` | Secret | Render hesap ayarlarında üretilen, yalnız **Deploys: Run** izni olan anahtar |
+| `RENDER_SERVICE_ID` | Variable | Servisin `srv-` ile başlayan numarası; Render'daki sayfa adresinde yazar |
+| `BACKEND_URL` | Variable | Yayın adresi, sonunda `/` olmadan |
 
 ### Ortam değişkenleri
 
@@ -115,7 +142,7 @@ Render panelinde üç değişken girilir. `PORT` girilmez; Render kendisi verir.
 
 ## 6. Adımlar
 
-1–2. adımları yapay zekâ, 3–5. adımları proje sahibi yapar; hesap açma, push ve gizli değerlerin girilmesi yapay zekâya bırakılmaz. Yapay zekâ bu adımlarda kişiyi yönlendirir ve bitince 6. adımla devam eder.
+1–3. adımları yapay zekâ, 4–7. adımları proje sahibi yapar; hesap açma, push ve gizli değerlerin girilmesi yapay zekâya bırakılmaz. Yapay zekâ bu adımlarda kişiyi yönlendirir ve bitince 8. adımla devam eder.
 
 1. `Dockerfile` ve `.dockerignore` dosyalarını yaz.
    - Kontrol: `backend/` içinde `docker build -t sahabul-backend .` → hatasız biter
@@ -128,13 +155,17 @@ Render panelinde üç değişken girilir. `PORT` girilmez; Render kendisi verir.
    ```
 
    - Kontrol: `curl http://localhost:10000/api/health` → `{"status":"UP"}`
-3. Kodu `main` dalına gönder.
-   - Kontrol: GitHub'da `backend/Dockerfile` görünür, `backend/.env` görünmez
-4. Neon'da hesap ve 5. bölümdeki ayarlarla `sahabul` projesini aç. "Connect" penceresinden havuzsuz bağlantının sunucu, veritabanı, kullanıcı ve parolasını al.
+3. `pipeline.yml` ve `deploy.sh` dosyalarını yaz.
+   - Kontrol: `backend/` içinde iki test komutu da geçer; `deploy.sh`, `RENDER_API_KEY` tanımsızken hata verir
+4. Kodu `main` dalına gönder.
+   - Kontrol: GitHub'da `backend/Dockerfile` görünür, `backend/.env` görünmez. Pipeline'da iki test aşaması geçer; yayın aşaması, Render değerleri henüz girilmediği için düşer
+5. Neon'da hesap ve 5. bölümdeki ayarlarla `sahabul` projesini aç. "Connect" penceresinden havuzsuz bağlantının sunucu, veritabanı, kullanıcı ve parolasını al.
    - Kontrol: Neon'un SQL Editor'ünde `SELECT version();` → PostgreSQL 18
-5. Render'da hesap ve 5. bölümdeki ayarlarla servisi aç, üç değişkeni gir.
+6. Render'da hesap ve 5. bölümdeki ayarlarla servisi aç, üç değişkeni gir. İlk yayını Render, servis açılınca kendisi başlatır.
    - Kontrol: Yayın "Live" olur; logda "Successfully applied 8 migrations" ve "Started SahabulApplication" yazar
-6. Yayın adresinde 9. bölümdeki kontrolleri yap.
+7. Render anahtarını üret, üç değeri GitHub'a gir ve pipeline'ı Actions sekmesinden başlat.
+   - Kontrol: Üç aşama da geçer
+8. Yayın adresinde 9. bölümdeki kontrolleri yap.
    - Kontrol: Hepsi geçer
 
 ## 7. Uç durumlar
@@ -143,12 +174,14 @@ Render panelinde üç değişken girilir. `PORT` girilmez; Render kendisi verir.
 - **Neon'un verdiği adres:** `postgresql://kullanıcı:parola@sunucu/…` biçimindedir ve backend'de çalışmaz. Başına `jdbc:` eklemek yetmez; kullanıcı ve parola adresten çıkarılıp kendi değişkenlerine yazılır.
 - **Sınıf arşivi adımı:** Bu adımda veritabanı yoktur. Açılışta veritabanına giden veya ayar isteyen bir sınıf eklenirse imaj derlemesi burada durur; o sınıfı ekleyen prompt bu adımı da çalışır tutar.
 - **Derlemede gizli değer:** Render, ortam değişkenlerini imaj derlemesine de verir. `Dockerfile`'a gizli değer için `ARG` veya `ENV` yazılmaz; yazılırsa değer imajın içinde kalır.
-- **Yayın başarısız olursa:** Render eski sürümü çalıştırmaya devam eder. İlk yayında eski sürüm olmadığı için adres cevap vermez; nedeni logdadır.
+- **Yayın başarısız olursa:** Render eski sürümü çalıştırmaya devam eder, pipeline'ın yayın aşaması düşer. İlk yayında eski sürüm olmadığı için adres cevap vermez; nedeni logdadır.
 - **Uykudan uyanma:** İlk istek, backend açılana kadar bekler. Cevap olarak JSON yerine Render'ın HTML bekleme sayfası gelirse bu mobil uygulamayı etkiler; dur ve sor.
 - **Ücretsiz sınırlar:** Neon ayda 100 CU-saat, 1 GB depolama ve 5 GB veri aktarımı; Render ayda 750 saat verir. Sınır dolunca servis sonraki aya kadar durur.
 
 ## 8. Sınırlar
 
+- Pipeline'ı geçirmek için test silinmez, kapatılmaz veya gevşetilmez.
+- Pipeline yayındaki veritabanına bağlanmaz; Neon bilgileri GitHub'a girilmez.
 - Backend'i uyanık tutan zamanlanmış istek veya dış servis kurulmaz.
 - Neon'da elle tablo veya veri oluşturulmaz; şemayı yalnız Flyway kurar.
 - Bağlantı bilgisi ve parola depoya, dokümana, loga veya yapay zekâ sohbetine yazılmaz.
@@ -172,11 +205,13 @@ Render panelinde üç değişken girilir. `PORT` girilmez; Render kendisi verir.
 | `SELECT string_agg(name, ', ' ORDER BY name) FROM districts WHERE position('ılg' in lower(name)) > 0;` | Ilgaz, Ilgın |
 
 - [ ] En az 20 dakika istek gönderilmedikten sonra `curl -w '\n%{time_total}\n' <adres>/api/health` → 3 dakikadan kısa sürede 200 ve `{"status":"UP"}`
-- [ ] `backend/` dışında bir dosya değiştirip göndermek yeni yayın başlatmaz; `backend/` içindeki değişiklik başlatır
-- [ ] Depoda Neon sunucu adı, kullanıcısı veya parolası yoktur
+- [ ] `backend/` ve `.github/` dışında bir dosya değiştirip göndermek pipeline'ı başlatmaz; `backend/` içindeki değişiklik başlatır ve sonunda yayınlanır
+- [ ] Bir test düşünce sonraki aşamalar başlamaz ve yayındaki sürüm değişmez
+- [ ] Depoda Neon sunucu adı, kullanıcısı, parolası veya Render anahtarı yoktur
 
 ## 10. Çıktılar
 
 - `backend/Dockerfile` ve `backend/.dockerignore`
+- `.github/workflows/pipeline.yml` ve `.github/scripts/deploy.sh`
 - Çalışan yayın adresi ve Neon'da kurulu şema
-- `main` dalından otomatik yayın
+- `main` dalından, yalnız testler geçince otomatik yayın
