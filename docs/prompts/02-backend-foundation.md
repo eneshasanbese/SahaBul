@@ -64,10 +64,12 @@ Testler `backend/src/test/java/com/sahabul/` altındadır:
 |---|---|---|
 | `support/TestUsers.java` | yeni | Rolüne göre kullanıcı oluşturur, oturum açıp başlık değerini döndürür |
 | `support/ITestController.java`, `support/TestControllerImpl.java` | yeni | Yalnız testte var olan `/api/test/...` adresleri |
+| `support/TestAccessRules.java` | yeni | Asıl izin listesine test adreslerini ekler |
 | `auth/SessionAuthenticationTest.java` | yeni | Oturum kontrolü |
 | `auth/AccessRulesTest.java` | yeni | İzin listesinin denetimi |
+| `auth/SessionTokensTest.java`, `auth/AccessRuleTest.java` | yeni | Anahtar üretme ve özet; rolsüz kuralın reddi |
 | `exception/GlobalExceptionHandlerTest.java` | yeni | Hata cevapları |
-| `dto/PageQueryTest.java`, `util/TurkeyTimeTest.java` | yeni | Sayfalama ve saat |
+| `dto/PageQueryTest.java`, `dto/PageResponseTest.java`, `util/TurkeyTimeTest.java` | yeni | Sayfalama ve saat |
 
 ## 5. Teknik sözleşme
 
@@ -135,13 +137,13 @@ Yeni adres yok.
 
 1. `ErrorCode`, `AppException`, beş hata sınıfı, `FieldErrorDetail` ve `GlobalExceptionHandler`'ı yaz.
    - Kontrol: `backend/` içinde `./mvnw -DskipTests package` → `BUILD SUCCESS`
-2. `TimeConfig`, `TurkeyTime`, `PageQuery`, `PageResponse` ve testlerini yaz.
-   - Kontrol: `./mvnw test -Dtest='PageQueryTest,TurkeyTimeTest'` → geçer
+2. `TimeConfig`, `TurkeyTime`, `PageQuery`, `PageResponse`, `PageResponseTest` ve `TurkeyTimeTest`'i yaz.
+   - Kontrol: `./mvnw test -Dtest='PageResponseTest,TurkeyTimeTest'` → geçer
 3. `SessionProperties`, `SessionTokens`, `CurrentUser`, `SessionRepository` sorguları ve `ISessionService`'i yaz.
    - Kontrol: `./mvnw -DskipTests package` → `BUILD SUCCESS`
 4. `AccessRule`, `AccessRules`, `SecurityErrorHandler` ve `SessionAuthenticationFilter`'ı yaz, `SecurityConfig`'i bunlara bağla.
    - Kontrol: `./mvnw spring-boot:run`, ardından `curl -i http://localhost:8080/api/unknown` → 401 ve `"code":"UNAUTHENTICATED"`
-5. `support/` sınıflarını ve kalan üç testi yaz.
+5. `support/` sınıflarını ve kalan testleri yaz.
    - Kontrol: `./mvnw test` → bütün testler geçer
 
 ## 7. Uç durumlar
@@ -177,6 +179,8 @@ Yeni adres yok.
   - 30 güne 5 dakika kalan oturum geçerlidir
   - Son kullanım 61 dakika önceyse yenilenir, 30 dakika önceyse değişmez
   - Yanlış rol, gövdesiz istekte bile 403 alır; doğru rol 200 alır
+- [ ] `SessionTokensTest` (FR-10): anahtar 43 karakterdir, URL'ye uygundur ve her seferinde farklıdır; özet SHA-256'dır
+- [ ] `AccessRuleTest` (FR-10): `allow` rolsüz çağrılınca hata verir
 - [ ] `AccessRulesTest` (FR-10); listeyi okur, sonraki prompt'larda eklenen adresleri kendiliğinden kapsar:
   - `com.sahabul` controller'larındaki her metot ve adres listede tam bir kez vardır; listede karşılığı olmayan kural yoktur
   - Açık olmayan her adres anahtarsız 401, izinli olmayan her rolle 403 döner
@@ -188,6 +192,7 @@ Yeni adres yok.
   - 500 cevabında hatanın iç metni yoktur
   - XML gövde 415 alır
 - [ ] `PageQueryTest`: boş istek 0 ve 20; `size=51`, `size=0` ve `page=-1` → `VALIDATION_FAILED`
+- [ ] `PageResponseTest`: kayıtlar ve sayfa bilgileri doğrudur; `hasNext` ortadaki sayfada `true`, son sayfada `false`'tur
 - [ ] `TurkeyTimeTest`: 10 Ocak 2027 saat 21 → `2027-01-10T18:00:00Z`; `2027-01-10T22:30:00Z` → 11 Ocak 2027, saat 1
 
 ## 10. Çıktılar

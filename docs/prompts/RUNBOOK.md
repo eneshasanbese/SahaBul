@@ -59,9 +59,9 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 00 | Backend + mobil | `00-project-setup.md` | Backend ve mobil projenin iskeleti, klasörler, paketler, yerel PostgreSQL, ayar dosyaları, `/api/health` | — | — | Backend uygulandı |
+| 00 | Backend + mobil | `00-project-setup.md` | Backend ve mobil projenin iskeleti, klasörler, paketler, yerel PostgreSQL, ayar dosyaları, `/api/health` | — | — | Uygulandı |
 | 01 | Backend | `01-database-schema.md` | 24 tablonun Flyway dosyaları, il ve ilçe verisi, entity, enum ve repository'ler, Türkçe arama ve sıralama | — | — | Uygulandı |
-| 02 | Backend | `02-backend-foundation.md` | Hata yönetimi, oturum filtresi, rol kontrolü, girişsiz adres listesi, sayfalama, Türkiye saati | — | FR-10 | Yazıldı |
+| 02 | Backend | `02-backend-foundation.md` | Hata yönetimi, oturum filtresi, rol kontrolü, girişsiz adres listesi, sayfalama, Türkiye saati | — | FR-10 | Uygulandı |
 | 03 | Backend | `03-deployment.md` | Backend'in Render'da, veritabanının Neon'da yayına alınması | — | — | Yazıldı |
 | 04 | Mobil | `04-mobile-foundation.md` | Açık ve karanlık tema, simgeler, yönlendirme, role göre alt menü, API istemcisi, güvenli depo | — | FR-64, 74 | Yazıldı |
 | 05 | Mobil | `05-mobile-components.md` | Ortak bileşenler, yazım biçimleri, yükleniyor, hata ve boş durumları, ekran boyutları | — | FR-64, 65 | Yazıldı |
