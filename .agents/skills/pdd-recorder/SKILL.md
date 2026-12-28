@@ -18,7 +18,8 @@ description: SahaBul'da bir modül veya özellik bittiğinde, sohbette alınan k
 | Ekran listesi, navigasyon, görsel kurallar | `docs/05-ui-ux-guidelines.md` |
 | Oturum, roller, yetki tablosu | `docs/06-authentication-authorization.md` |
 | Yapay zekâya verilecek adım | `docs/prompts/NN-<konu>.md` |
-| Uygulama sırası | `docs/prompts/RUNBOOK.md` |
+| Prompt şablonu | `docs/prompts/TEMPLATE.md` |
+| Prompt'ların sırası, kapsamı ve durumu | `docs/prompts/RUNBOOK.md` |
 
 Bir kural tek yerde yazılır. Prompt, ortak bilgiyi kopyalamaz; hangi dosyanın hangi bölümünün okunacağını söyler. Kararın geçmişi ve gerekçesi `docs/`'a değil `wiki/`'ye aittir.
 
@@ -42,7 +43,7 @@ Modülün iş kurallarını ve birden çok modülü etkileyen bilgiyi (sürüm, 
 
 ## Adım 3: Prompt'u yaz
 
-- **Yeni konu:** sıradaki iki haneli numara. `00` proje kurulumudur (`00-project-setup.md`).
+- **Yeni konu:** numarası, dosya adı ve kapsamı RUNBOOK'taki sıra tablosundan alınır. Konu tabloda yoksa önce kullanıcıya sorup tabloya ekleyin.
 - **Mevcut konunun değişmesi:** aynı dosyayı baştan yazılmış gibi yeniden düzenleyin; sonuna yama eklemeyin.
 - Bir prompt tek oturumda uygulanıp test edilebilecek büyüklükte olur; büyükse bölün.
 
@@ -55,37 +56,7 @@ Yazım kuralları:
 - **Kaynak kod yapıştırmayın;** sözleşmeyi yazın (klasör ağacı, tablo, JSON örneği, iş kuralı). Yalnız birebir aynı olması gereken kısa parça (ör. yapılandırma satırı) alınır.
 - **Gizli değer yazmayın;** ortam değişkeninin adını ve nasıl elde edileceğini yazın.
 
-Şablon (ilgisiz başlığa "Yok" yazın):
-
-```markdown
-# [NN] Konu
-
-## 1. Bağlam ve ön koşullar
-- **Tamamlanmış adımlar:** `docs/prompts/00-project-setup.md`, …
-- **Önce oku:** `docs/02-functional-requirements.md` (FR-…), `docs/04-database-design.md` (… bölümü)
-
-## 2. Amaç ve kapsam
-- **Hedef:** …
-- **Karşılanan gereksinimler:** FR-…, FR-…
-- **Kapsam dışı:** …
-
-## 3. Dosyalar ve sözleşmeler
-- Oluşturulacak ve değişecek dosya yolları
-- Eklenen paketler (sabit sürümle) ve ortam değişkenleri
-- Veri modeli ve migration
-- API: yol, yetkili roller, istek ve yanıt JSON'u, durum kodları
-- Ekranlar: alanlar, eylemler, navigasyon, loading / error / empty durumları
-
-## 4. İş kuralları ve uç durumlar
-- …
-
-## 5. Yapılmayacaklar
-- …
-
-## 6. Kabul kriterleri
-- [ ] Çalıştırılacak komut veya yapılacak işlem → beklenen sonuç
-- [ ] Yetkisiz rolle aynı istek → beklenen hata kodu
-```
+Prompt, [`docs/prompts/TEMPLATE.md`](../../../docs/prompts/TEMPLATE.md) şablonuyla yazılır. Bölümlerin adını ve sırasını değiştirmeyin; şablon değişecekse o dosyada değiştirin.
 
 ## Adım 4: `docs/prompts/RUNBOOK.md`
 
@@ -94,7 +65,7 @@ Projeyi sıfırdan kuracak kişinin tek rehberidir. Şu bölümleri güncel tutu
 1. **Gerekenler:** kurulacak araçlar ve sürümleri, açılacak hesaplar, doldurulacak ortam değişkenleri.
 2. **Başlangıç mesajı:** yapay zekâya kopyalanıp verilecek ilk mesaj. Örnek:
    > Bu klasördeki `docs/01`–`06` dosyalarını oku. Sonra `docs/prompts/` altındaki dosyaları RUNBOOK tablosundaki sırayla, her seferinde yalnız birini uygula. Her adımın sonunda kabul kriterlerini çalıştır; hepsi geçmeden sonraki adıma geçme. Dokümanda yazmayan bir karar gerekirse varsayım yapma, bana sor.
-3. **Sıra tablosu:** `Sıra | Dosya | Ne kurar | Karşıladığı gereksinimler`.
+3. **Sıra tablosu:** `No | Dosya | Ne kurar | Ekran | Gereksinimler | Durum`. Eşitlenen prompt'un satırını koda göre düzeltin; kabul kriterleri geçtiyse durumunu "Uygulandı" yapın. Altındaki "Birden çok prompt'a bölünen işler" tablosunu da güncel tutun.
 4. **Son kontrol:** sistemin bütününü doğrulayan birkaç uçtan uca senaryo, her rol için en az bir tane.
 
 Depo kökünde `README.md` varsa RUNBOOK'a bağlantı verdiğini kontrol edin; yoksa oluşturmayı kullanıcıya önerin.

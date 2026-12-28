@@ -34,6 +34,7 @@ Uygulamanın konusu, rolleri ve kapsamı `docs/` altındadır. Bir konu `docs/` 
 ## Depo haritası
 
 ```text
+README.md          uygulamanın tanıtımı, APK ve doküman bağlantıları
 mobile/            Flutter uygulaması
 backend/           Spring Boot API
 docs/              Nihai PDD dokümanları
@@ -44,7 +45,8 @@ docs/              Nihai PDD dokümanları
   05-ui-ux-guidelines.md            ekranlar, navigasyon, görsel kurallar
   06-authentication-authorization.md  oturum, roller, yetki tablosu
   prompts/NN-<konu>.md              yapay zekâya verilecek YAP komutu, uygulama sırasıyla
-  prompts/RUNBOOK.md                projeyi sıfırdan kurma rehberi
+  prompts/TEMPLATE.md               bütün prompt'ların şablonu
+  prompts/RUNBOOK.md                prompt'ların sıralı listesi ve durumu; projeyi sıfırdan kurma rehberi
 wiki/              Proje hafızası → wiki/AGENTS.md
 .agents/skills/    Bütün agent'ların ortak skill'leri
 .claude/commands/  Claude Code komutları; skill'i okutan ince sarmalayıcılar
@@ -54,14 +56,47 @@ wiki/              Proje hafızası → wiki/AGENTS.md
 
 ## Çalışma sırası
 
+Proje iki aşamada yürür:
+
+1. **Prompt aşaması:** Listedeki bütün prompt'lar sırayla yazılır. Bu aşamada `backend/` ve `mobile/` içine kod yazılmaz ve kod yazmak önerilmez.
+2. **Kod aşaması:** Listede "Yazılacak" satır kalmayınca ve kullanıcı başlatınca, prompt'lar baştan sırayla uygulanır.
+
+Prompt yazarken bir bilgiyi denemek gerekirse deneme proje klasörünün dışında, geçici bir klasörde yapılır.
+
+Prompt aşamasında 1, 2 ve 6. adımlar, kod aşamasında 3–6. adımlar uygulanır:
+
 1. **Gereksinim:** Kuralı kullanıcıyla netleştirip ilgili `docs/` dosyasına yazın. Maddeler numaralı ve test edilebilir olur.
-2. **Prompt:** `docs/prompts/NN-<konu>.md` taslağını yazın.
+2. **Prompt:** Sıradaki `docs/prompts/NN-<konu>.md` dosyasını [aşağıdaki kurallarla](#prompt-listesi) yazın.
 3. **Kod:** Prompt'u uygulayın.
 4. **Test:** Kabul kriterlerini çalıştırarak doğrulayın.
 5. **Eşitleme:** Modül bitince `pdd-recorder` ile prompt'u kodun son hâline eşitleyin.
 6. **Hafıza:** Karar alınan veya sorun çözülen oturumun sonunda kullanıcıya `wiki-ingest` önerin.
 
 Çıktı istenen gibi değilse önce nedenini bulun. Doküman eksikse önce dokümanı, sonra kodu düzeltin. Doküman doğruysa yalnız kodu düzeltin. Düzeltme yalnız sohbette kalmaz.
+
+## Prompt listesi
+
+Hangi prompt'un ne zaman yazılacağı ve neyi kapsadığı [`docs/prompts/RUNBOOK.md`](docs/prompts/RUNBOOK.md) dosyasındadır. Bir prompt'u yazmadan, değiştirmeden veya uygulamadan önce her seferinde bu dosyayı okuyun.
+
+- **Sıra:** Prompt aşamasında sıradaki, durumu "Yazılacak" olan ilk satırdır; kod aşamasında, durumu "Yazıldı" olan ilk satırdır. Kullanıcı istemeden sıra atlanmaz.
+- **Kapsam:** Prompt yalnız kendi satırındaki işi, ekranları ve gereksinimleri kapsar. Birden çok prompt'a yayılan işte "Birden çok prompt'a bölünen işler" tablosuna uyulur.
+- **Biçim:** Bütün prompt'lar [`TEMPLATE.md`](docs/prompts/TEMPLATE.md) şablonuyla yazılır.
+- **Deneme:** Prompt'taki iş geçici klasörde kurulup test edilir. Testler geçince önemli kurallar bilerek tek tek bozulur; testlerin yakalamadığı kural için test güçlendirilir.
+- **Durum:** Dosya yazılınca satır "Yazıldı", kodu bitip kabul kriterleri geçince "Uygulandı" yapılır. Teslimden önce Durum sütunu ve açıklaması kaldırılır.
+- **Değişiklik:** Prompt eklemek, bölmek, birleştirmek veya sırasını değiştirmek için önce kullanıcıya sorulur, sonra tablo güncellenir. Tabloda olmayan prompt dosyası açılmaz.
+
+### Teslim mesajı
+
+Prompt bitince kullanıcıya sade Türkçeyle, kısa bir mesaj yazılır. Bölümler bu sıradadır; içeriği olmayan bölüm yazılmaz:
+
+1. "Hedef okuyucu: …" satırı
+2. Dosyanın bağlantısı, listedeki durumu ve neyi kapsadığı
+3. **Deneme:** neyle denendiği, kaç testin geçtiği, kaç kuralın bozulduğu ve kaçının ilk seferde yakalanmadığı, neyin denenmediği
+4. **Benim verdiğim kararlar** (uymayan varsa söyle): her karar kalın başlıklı tek madde, yanında yazıldığı dokümanın bağlantısı. Önemli ürün kararı burada bildirilmez, prompt yazılmadan önce sorulur.
+5. **Önceki prompt'larda değişenler**
+6. **Hâlâ açık** konular
+7. Commit durumu ve kararları henüz wiki'de olmayan prompt'lar
+8. Sıradaki prompt ve kapsamı. Mesaj, ona geçilsin mi diye tek soruyla biter.
 
 ## Skill'ler
 
