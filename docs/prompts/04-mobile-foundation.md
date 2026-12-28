@@ -72,7 +72,7 @@ Yollar `mobile/` altındadır:
   |---|---|
   | Android emülatörü, yerel backend | `http://10.0.2.2:8080` |
   | USB ile bağlı telefon, yerel backend | `http://localhost:8080`; önce `adb reverse tcp:8080 tcp:8080` |
-  | Yayındaki backend | 03'te oluşan Render adresi |
+  | Yayındaki backend | 03'te oluşan Render adresi; uzak backend seçildiyse [RUNBOOK'taki](RUNBOOK.md#önce-sor-hangi-backend) canlı adres |
 
 ### Renk adları
 

@@ -36,7 +36,7 @@ Uygulamanın konusu, rolleri ve kapsamı `docs/` altındadır. Bir konu `docs/` 
 ```text
 README.md          uygulamanın tanıtımı, APK ve doküman bağlantıları
 mobile/            Flutter uygulaması
-backend/           Spring Boot API
+backend/           Spring Boot API; yalnız kendi backend'imizi kurarken kullanılır, uzak backend seçildiyse boş kalır
 docs/              Nihai PDD dokümanları
   01-project-overview.md            konu, kullanıcılar, kapsam
   02-functional-requirements.md     numaralı gereksinimler (FR-01, FR-02 …)
@@ -59,7 +59,7 @@ wiki/              Proje hafızası → wiki/AGENTS.md
 Proje iki aşamada yürür:
 
 1. **Prompt aşaması:** Listedeki bütün prompt'lar sırayla yazılır. Bu aşamada `backend/` ve `mobile/` içine kod yazılmaz ve kod yazmak önerilmez.
-2. **Kod aşaması:** Listede "Yazılacak" satır kalmayınca ve kullanıcı başlatınca, prompt'lar baştan sırayla uygulanır.
+2. **Kod aşaması:** Listede "Yazılacak" satır kalmayınca ve kullanıcı başlatınca, prompt'lar [Sıra kuralına](#prompt-listesi) göre uygulanır.
 
 Prompt yazarken bir bilgiyi denemek gerekirse deneme proje klasörünün dışında, geçici bir klasörde yapılır.
 
@@ -78,11 +78,13 @@ Prompt aşamasında 1, 2 ve 6. adımlar, kod aşamasında 3–6. adımlar uygula
 
 Hangi prompt'un ne zaman yazılacağı ve neyi kapsadığı [`docs/prompts/RUNBOOK.md`](docs/prompts/RUNBOOK.md) dosyasındadır. Bir prompt'u yazmadan, değiştirmeden veya uygulamadan önce her seferinde bu dosyayı okuyun.
 
-- **Sıra:** Prompt aşamasında sıradaki, durumu "Yazılacak" olan ilk satırdır; kod aşamasında, durumu "Yazıldı" olan ilk satırdır. Kullanıcı istemeden sıra atlanmaz.
+- **Sıra:** Prompt aşamasında sıradaki, durumu "Yazılacak" olan ilk satırdır. Kod aşamasında sıradaki, [RUNBOOK'taki backend sorusunun](docs/prompts/RUNBOOK.md#önce-sor-hangi-backend) cevabına göre seçilir; cevap yoksa önce soru sorulur. Kullanıcı istemeden sıra atlanmaz.
+  - **Uzak backend:** Backend prompt'ları ile 00 ve 39'un backend kısımları atlanır. Sıradaki, durumu "Yazıldı" olan ilk mobil prompt'tur. 00 ve 39'un mobil kısımları da bu sıradadır: durum "Backend uygulandı" ise mobil kısım hâlâ yapılacaktır, "Mobil uygulandı" ise satır bitmiştir.
+  - **Kendi backend'imiz:** Sıradaki, durumu "Yazıldı" olan ilk satırdır. Yalnız bir kısmı uygulanmış 00 veya 39 da bitmemiş sayılır.
 - **Kapsam:** Prompt yalnız kendi satırındaki işi, ekranları ve gereksinimleri kapsar. Birden çok prompt'a yayılan işte "Birden çok prompt'a bölünen işler" tablosuna uyulur.
 - **Biçim:** Bütün prompt'lar [`TEMPLATE.md`](docs/prompts/TEMPLATE.md) şablonuyla yazılır.
 - **Deneme:** Prompt'taki iş geçici klasörde kurulup test edilir. Testler geçince önemli kurallar bilerek tek tek bozulur; testlerin yakalamadığı kural için test güçlendirilir.
-- **Durum:** Dosya yazılınca satır "Yazıldı", kodu bitip kabul kriterleri geçince "Uygulandı" yapılır. Teslimden önce Durum sütunu ve açıklaması kaldırılır.
+- **Durum:** Dosya yazılınca satır "Yazıldı", kodu bitip kabul kriterleri geçince "Uygulandı" yapılır; yalnız bir kısmı biten 00 ve 39'a ne yazılacağı RUNBOOK'tadır. Teslimden önce Durum sütunu ve açıklaması kaldırılır.
 - **Değişiklik:** Prompt eklemek, bölmek, birleştirmek veya sırasını değiştirmek için önce kullanıcıya sorulur, sonra tablo güncellenir. Tabloda olmayan prompt dosyası açılmaz.
 
 ### Teslim mesajı
@@ -114,7 +116,7 @@ Yeni skill `.agents/skills/<ad>/SKILL.md` olarak eklenir; bu tabloya satırı ve
 ## Genel kurallar
 
 - Açık bir ürün veya teknoloji kararını kendiniz vermeyin; seçenekleri kısaca sunup kullanıcıya sorun.
-- Parola, token, API anahtarı ve bağlantı bilgisi depoya yazılmaz; ortam değişkeninin yalnız adı yazılır.
+- Parola, token, API anahtarı ve bağlantı bilgisi depoya yazılmaz; ortam değişkeninin yalnız adı yazılır. Canlı backend'in adresi bunun dışındadır, RUNBOOK'ta durur.
 - Örnek ve test verilerinde gerçek kişi bilgisi kullanılmaz.
 - Commit ve push yalnız kullanıcı istediğinde yapılır.
 - Kullanıcıyla ve dokümanlarda dil Türkçedir.

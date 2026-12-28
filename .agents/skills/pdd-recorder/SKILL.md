@@ -64,8 +64,8 @@ Projeyi sıfırdan kuracak kişinin tek rehberidir. Şu bölümleri güncel tutu
 
 1. **Gerekenler:** kurulacak araçlar ve sürümleri, açılacak hesaplar, doldurulacak ortam değişkenleri.
 2. **Başlangıç mesajı:** yapay zekâya kopyalanıp verilecek ilk mesaj. Örnek:
-   > Bu klasördeki `docs/01`–`06` dosyalarını oku. Sonra `docs/prompts/` altındaki dosyaları RUNBOOK tablosundaki sırayla, her seferinde yalnız birini uygula. Her adımın sonunda kabul kriterlerini çalıştır; hepsi geçmeden sonraki adıma geçme. Dokümanda yazmayan bir karar gerekirse varsayım yapma, bana sor.
-3. **Sıra tablosu:** `No | Dosya | Ne kurar | Ekran | Gereksinimler | Durum`. Eşitlenen prompt'un satırını koda göre düzeltin; kabul kriterleri geçtiyse durumunu "Uygulandı" yapın. Altındaki "Birden çok prompt'a bölünen işler" tablosunu da güncel tutun.
+   > Bu klasördeki `docs/01`–`06` dosyalarını oku. RUNBOOK'un başındaki backend sorusunu bana sor. Sonra `docs/prompts/` altındaki dosyaları cevabıma göre, RUNBOOK tablosundaki sırayla, her seferinde yalnız birini uygula. Her adımın sonunda kabul kriterlerini çalıştır; hepsi geçmeden sonraki adıma geçme. Dokümanda yazmayan bir karar gerekirse varsayım yapma, bana sor.
+3. **Sıra tablosu:** `No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum`. Eşitlenen prompt'un satırını koda göre düzeltin; kabul kriterleri geçtiyse durumunu "Uygulandı" yapın. Altındaki "Birden çok prompt'a bölünen işler" tablosunu da güncel tutun.
 4. **Son kontrol:** sistemin bütününü doğrulayan birkaç uçtan uca senaryo, her rol için en az bir tane.
 
 Depo kökünde `README.md` varsa RUNBOOK'a bağlantı verdiğini kontrol edin; yoksa oluşturmayı kullanıcıya önerin.
