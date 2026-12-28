@@ -1,0 +1,62 @@
+---
+tur: ders
+durum: tamamlandi
+guncelleme: 2026-12-28
+tags: [pdd, calisma-duzeni]
+kaynak:
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
+  - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+---
+
+# Prompt yazılırken geçici projede denenir
+
+> Doğru görünen prompt çalışmayabilir; hataya açık parça depo dışında kurulup denenince hata prompt'a girmeden çıkar.
+
+## Belirti
+00–12 yazılırken denemeler, dokümandan okununca görünmeyen hatalar buldu:
+- Firebase'in getirdiği bir parça yüzünden API, JSON yanında XML de kabul ediyordu.
+- Firebase ayarı eklenince 03'teki Docker imajı derlenemiyordu.
+- Parametre adı iki sınıfta farklı yazılınca yöneticinin liste isteği reddediliyordu.
+- Liste devamı yüklenirken arka plandaki yenileme başarısız olursa "yükleniyor" işareti takılı kalıyordu.
+- 05'in test ayarı, 04'ün bağlantı testlerini bozuyordu.
+
+13–31 yazılırken testlerin kendisi de denendi: kurallar tek tek bilerek bozuldu. Testler geçtiği hâlde 16, 17, 21, 24, 28, 29, 30 ve 31'de bazı bozmalar ilk seferde yakalanmadı.
+
+32–39'da da denemeler yalnız yazılan prompt'ta değil, öncekilerde de hata buldu:
+- Ad değiştirmek veya daveti kabul etmek, o sırada verilen askıyı siliyordu (06, 30).
+- Arama değişince liste eski kaydırma yerinden açılıyordu (05).
+- Yatay tablette listeli ekranlar genişlik sınırını aşıyordu (05).
+- Uygulama öne gelince yenileme eklenince takvim penceresi eski saatlerle kapanıyordu (16).
+
+## Kök neden
+Hataların çoğu tek bir prompt'ta değil, iki prompt'un veya bir kütüphanenin birleştiği yerdeydi.
+
+Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu.
+
+## Çözüm
+Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendirenler orada düzeltildi. Yakalanmayan her kural için test güçlendirildi.
+
+## Önlem
+- Sıradaki prompt, önceki prompt'ların denemesinin üstüne kurulur; böylece birleşme hataları da görünür.
+- Testler geçince önemli kurallar bilerek bozulur; yakalanmayan kuralın testi güçlendirilir.
+- Docker kapalıysa PostgreSQL geçici klasörden, ayrı bir portta çalıştırılır; kullanıcının veritabanına dokunulmaz.
+- Bütün ekranları ve bütün yetkileri birlikte sınayan test, tek ekranın testinin göremediği hatayı bulur.
+- Denenmeyen kısım raporda açıkça söylenir ve prompt'a kabul kriteri olarak yazılır.
+- Deneme `backend/` ve `mobile/` dışında kalır.
+
+## Bağlantılar
+- [[2026-12-26-once-promptlar-sonra-kod]] — kodun sona kaldığı karar
+- [[turkce-dil-ayari-kutuphaneyi-bozar]] — denemede çıkan ayrı ders
+- [[dokuman-tutarlilik-kontrolu]] — dokümanı okuyarak yapılan kontrol
+- [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — deneme sonucunun kendisinin kontrolü
+
+## Kaynaklar
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:14 — XML
+- Aynı oturum, 2026-12-26 13:43 ve 14:19 — yükleniyor işareti, test ayarı
+- Aynı oturum, 2026-12-26 14:34 — Docker imajı
+- Aynı oturum, 2026-12-26 15:08 — parametre adı
+- Aynı oturum, 2026-12-26 20:59 – 2026-12-27 15:19 — yakalanmayan bozmalar
+- Aynı oturum, 2026-12-27 11:57 — geçici PostgreSQL
+- Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 17:24, 18:52 ve 2026-12-28 00:01 — 32, 35 ve 39'da önceki prompt'larda bulunan hatalar
+- Aynı oturum, 2026-12-28 21:43 — takvim penceresi

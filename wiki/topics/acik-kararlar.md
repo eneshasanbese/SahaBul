@@ -1,8 +1,8 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-26
-tags: [acik-kararlar, yayinlama, arayuz]
+guncelleme: 2026-12-28
+tags: [acik-kararlar, yayinlama, arayuz, odeme]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
@@ -14,32 +14,46 @@ kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-2.jsonl
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-3.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
+  - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
+  - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
 ---
 
 # Açık kararlar
 
 > Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
 
-## Kod aşamasında sorulacaklar
-- 2. parça tek prompt yerine ekran başına bir prompt olarak mı yazılsın? Agent, Ekran 7'deki Filtrele penceresi yoğun olduğu için ekran başına önerdi; kullanıcı buna ayrıca cevap vermedi.
+## Teslimden önce verilecek karar
+
+### Depoyu herkese açmak
+APK [[2026-12-27-teslim-ve-uctan-uca-deneme|GitHub Releases'tan verilecek]]. Herkesin indirebilmesi için deponun herkese açık olması gerekir; o zaman bütün geçmiş, wiki ve commit'lerdeki e-posta adresi de görünür. Agent geçmişte bilinen anahtar biçimlerini taradı, eşleşme çıkmadı. [39 numaralı prompt](../../docs/prompts/39-release.md) bu adımı proje sahibine bırakır.
 
 ## Doğrulanmamış bilgiler
 
 ### Render'ın bölgesi
-Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu bölgenin olduğu doğrulandı; Render'ın ücretsiz planında seçilebildiği hesap açılırken kontrol edilecek.
+Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin de güncel listesinde var; Render'ın ücretsiz planında seçilebildiği hesap açılırken görülecek.
 
 ### Render'ın kart şartı
-Ücretsiz planın kart isteyip istemediği konusunda kaynaklar çelişiyor. Hesap açılırken görülecek.
+Ücretsiz planın kart isteyip istemediği konusunda kaynaklar çelişiyor. Hesap açılırken görülecek; isterse kart girilmeden kullanıcıya sorulacak.
 
-### Tabloların PostgreSQL'de çalışması
-[Veritabanı tasarımı](../../docs/04-database-design.md) gerçek PostgreSQL'de denenmedi. İlk Flyway dosyası yazılınca denenecek; küçük düzeltmeler çıkabilir.
+### Render uyanırken gelen cevap
+Render, uyuyan backend açılırken tarayıcıya bir bekleme sayfası gösteriyor. Mobil uygulamaya da JSON yerine bu sayfa gelirse uygulama sunucu hatası gösterir ve kullanıcı yeniden dener. Bunun yetip yetmediği yayına alınınca görülecek; [03 numaralı prompt](../../docs/prompts/03-deployment.md) bu durumda sorulmasını istiyor.
 
 ### Veritabanında Türkçe arama ve sıralama
-[Ad araması](../../docs/02-functional-requirements.md) (FR-22) Türkçe küçük harf kuralı ve Türk alfabesi sırası istiyor. Bunun Neon'daki PostgreSQL'de nasıl yapılacağı, ICU desteği olup olmadığı doğrulanmadı. Backend prompt'u yazılırken karar verilecek.
+[Ad araması](../../docs/02-functional-requirements.md) (FR-22) Türkçe küçük harf kuralı ve Türk alfabesi sırası istiyor. `tr-x-icu` harf sırası seçildi ve yerel PostgreSQL'de çalıştı. Neon'un dokümanı bunu desteklediğini yazıyor; 03'ün kodu uygulanınca Neon'da denenecek.
+
+### Gerçek telefon, e-posta ve bildirim
+Prompt'lar yazılırken şunlar denenmedi, prompt'larda kabul kriteri olarak duruyor:
+- Uygulamanın telefonda açılması ve ekranların son görünümü
+- Backend'in Brevo ile e-posta göndermesi
+- Firebase'in gerçek telefona bildirim göndermesi (38)
+- Backend testlerinin Testcontainers (Docker) ile koşması
+- Uçtan uca senaryoların telefonda, yayındaki backend'le denenmesi ve APK'nın GitHub Releases'tan kurulması (39)
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
-- [[2026-12-20-veri-modeli-24-tablo]] — denenmemiş tabloların kararı
+- [[2026-12-20-veri-modeli-24-tablo]] — bu listeden kapanan, tabloların denenmesi
 - [[arayuz]] — arayüz parçalarının konusu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
 - [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Türkçe arama ve sıralamanın bağlı olduğu karar
@@ -50,6 +64,15 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — bu listeden kapanan hata yazıları sorusu
 - [[2026-12-26-bildirim-metinleri]] — bu listeden kapanan bildirim metinleri sorusu
 - [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — bu listeden kapanan on ölçü ayrıntısı
+- [[2026-12-26-prompt-sirasi]] — bu listeden kapanan, ekran başına prompt sorusu
+- [[2026-12-27-davet-kabul-engelleri]] — bu listeden kapanan davet sorusu
+- [[2026-12-26-davet-ekrani-iki-adim]] — davet sorusunun çıktığı karar
+- [[2026-12-28-saatler-uygulama-one-gelince-yenilenir]] — bu listeden kapanan yenilenme sorusu
+- [[2026-12-28-mac-baslasa-da-odeme-alinir]] — bu listeden kapanan ödeme sorusu
+- [[2026-12-24-hesap-ekranlari-kurallari]] — davetin kullandığı kod ekranının kuralları
+- [[2026-12-26-giris-engeli-yazilari]] — bu listeden kapanan giriş engeli sorusu
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — harf sırası ve mobil bağlantı kararları
+- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -65,3 +88,13 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Neon'da bu böl
 - Aynı oturum, 2026-12-26 00:10 — oyuncu ve yöneticinin ilk ekranı
 - Aynı oturum, 2026-12-26 11:12 — hata yazıları ve bildirim metinleri sorularının kapanması
 - Aynı oturum, 2026-12-26 11:18 ve 11:25 — on ölçünün kapanması, ekran başına prompt önerisi
+- Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 12:10 ve 12:24 — ekran başına prompt sorusunun kapanması, giriş ve davet soruları
+- Aynı oturum, 2026-12-26 13:04 — tabloların denenmesi ve harf sırası
+- Aynı oturum, 2026-12-26 13:23 — bölge, kart şartı ve bekleme sayfası
+- Aynı oturum, 2026-12-26 13:54 — giriş engeli sorusunun kapanması
+- Aynı oturum, 2026-12-26 13:35, 14:06, 14:19 ve 14:34 — denenmeyen telefon, e-posta ve bildirim
+- Aynı oturum, 2026-12-26 21:08 — takvimin yenilenmesinin açık bırakılması
+- Aynı oturum, 2026-12-27 02:32 — ödeme beklerken maçın başlaması sorusunun açık bırakılması
+- Aynı oturum, 2026-12-27 14:22 — davet sorusunun kapanması
+- Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-28 00:01 — deponun herkese açılması ve 39'da denenmeyenler
+- Aynı oturum, 2026-12-28 21:30 — yenilenme ve ödeme sorularının kapanması

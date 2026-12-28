@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-26 · İçerik sayfası: 80
+Son güncelleme: 2026-12-28 · İçerik sayfası: 113
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -69,6 +69,34 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — Ölçüler 360 genişliğe göre; seçim penceresi önceki pencerenin üstünde açılır.
 - [[2026-12-26-ekranlar-arasi-gecisler]] — Oturum yoksa Giriş açılır; kayıt ve davetten sonra yeniden giriş istenmez.
 - [[2026-12-26-kucuk-telefon-ve-tablet]] — En küçük genişlik 320; tablette telefon düzeni ortada, en çok 600.
+- [[2026-12-26-prompt-sablonu]] — Bütün prompt'lar aynı 10 bölümle yazılır, kuralı kopyalamaz.
+- [[2026-12-26-prompt-sirasi]] — 40 prompt RUNBOOK'taki sırayla yazılır; backend ve ekranlar ayrıdır.
+- [[2026-12-26-davet-ekrani-iki-adim]] — Davette önce e-posta ve kod, sonra telefon ve parola istenir.
+- [[2026-12-26-once-promptlar-sonra-kod]] — 40 prompt bitmeden kod yazılmaz.
+- [[2026-12-26-giris-engeli-yazilari]] — Girişi engellenen kişi nedenini görür; kilitliyken parolaya bakılmaz.
+- [[2026-12-26-bildirim-okundu-kurali]] — Bildirim dokununca veya "Tümünü okundu say" ile okunur.
+- [[2026-12-26-calisma-saati-gecis-gunu]] — Yeni saatler başlarken eski gece saatleri yeni açılışa kadar sürer.
+- [[2026-12-26-yayinda-olmayan-sahaya-telefon-rezervasyonu]] — Yayından kalkan sahaya telefon rezervasyonu girilmez.
+- [[2026-12-26-hesap-ve-oturum-ayrintilari]] — Kod parolayla doğrulanır, parola en çok 72 bayt, bağlantısız çıkış yok.
+- [[2026-12-26-isletme-saha-ve-takvim-ayrintilari]] — Kapatmada 14 gün sınırı, kapak sırası, çekim yerinin silinmesi, başvuru ayrıntıları.
+- [[2026-12-26-teknik-altyapi-ayrintilari]] — Hızlı açılan Docker imajı, Türkçe harf sırası, tek yetki listesi, mobil altyapı.
+- [[2026-12-26-calisma-saatleri-secilen-tarihe-gore]] — Çalışma saatleri listesi seçilen tarihte geçerli saatleri gösterir.
+- [[2026-12-26-saha-saatleri-ve-takvim-ekrani-ayrintilari]] — İleri tarihli kutular, fiyat yazımı, takvimde yenilenemeyen saatler.
+- [[2026-12-27-davet-kabul-engelleri]] — Oyuncu girişe yönlendirilir, daveti kabul edemeyen nedenini görür.
+- [[2026-12-27-kodu-gitmeyen-davetli]] — Kodu gitmeyen kişi ayrı işaretlenir, diğerlerinin daveti geçerli kalır.
+- [[2026-12-27-suren-mac-yazisi]] — Süren maçta "Maç oynanıyor, artık iptal edilemez." yazar.
+- [[2026-12-27-isletme-ve-saha-ekranlari-ayrintilari]] — Rozet, fotoğraf yükleme, bağlantı kopunca saha ekleme.
+- [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — Filtreler, eski ayırmanın boşalması, ödeme sonucu, iptal yazıları.
+- [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — Kapanan ilanın yerine yenisi, iptal bildirimi, görünmeyen sahada değerlendirme.
+- [[2026-12-27-davet-ve-calisan-ayrintilari]] — Davette 10 kişi sınırı, kabule engel olanlar, role göre bildirim.
+- [[2026-12-27-kullanici-ve-sikayet-ayrintilari]] — Askıda dolmuş ilan da kapanır; görülmeyen içerik şikâyet edilemez.
+- [[2026-12-27-rapor-ayrintilari]] — Rezervasyonu olan saat açık sayılır, yayında olmayan saha da rapora girer.
+- [[2026-12-27-bildirim-izni-ilk-giristen-sonra]] — İzin ilk girişten sonra istenir, uygulama açıkken yalnız rozet artar.
+- [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — Yeni Firebase anahtarı, bildirime dokununca açılan ekran, tek imzalı APK.
+- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK GitHub Releases'tan verilir; senaryolar backend'de otomatik, telefonda elle denenir.
+- [[2026-12-28-saatler-uygulama-one-gelince-yenilenir]] — Takvim ve Saha sayfası uygulama öne gelince yenilenir, açık dururken yenilenmez.
+- [[2026-12-28-mac-baslasa-da-odeme-alinir]] — Maç başlasa da oyuncu 5 dakikası dolana kadar öder.
+- [[2026-12-28-selenium-testleri-ayri-projede]] — Selenium testleri ayrı SahaBul-Web projesinde, web üzerinde yazılır.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -76,6 +104,9 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[uzun-iste-kapsam-onceden-soylenir]] — Uzun işte yapılacaklar baştan söylenir, ara notlar ilerlemeyi gösterir.
 - [[cizimde-yeni-icerik-az-tutulur]] — Çizim mevcut bileşenlerle yapılır, yalnız gerçek kararlar sorulur.
 - [[uygulamada-yazilan-dokuman-depoya-alinir]] — Depo dışında yazılan doküman karşılaştırılıp depoya alınınca iş biter.
+- [[prompt-yazarken-gecici-projede-denenir]] — Geçici projede deneme, okuyarak bulunamayan hataları yakalar; kuralı bozmak testi de sınar.
+- [[turkce-dil-ayari-kutuphaneyi-bozar]] — Dili Türkçe olan bilgisayarda "I" → "ı"; backend varsayılan dili sabitler.
+- [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, bozulmamış kod da koşulur.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -87,6 +118,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 24 ekran, iki tema ve ortak bileşenler kesinleşti; hesap ekranları yazıldı.
 - [[2026-12-24-saha-gezme-ekranlari-oturumu]] — Saha gezme ekranları yazıldı; simge, yazım biçimi ve bağlantı hatası kuralları netleşti.
 - [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları çizildi; oyuncu, işletme ve yönetici ekranlarının dokümanları depoya alındı; hata ve bildirim metinleri yazıldı.
+- [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — Prompt şablonu ve 40 maddelik liste belirlendi, 00–31 numaralı prompt'lar yazıldı.
+- [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
 
 ## Not özetleri
 
