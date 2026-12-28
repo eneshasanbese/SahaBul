@@ -7,9 +7,11 @@
 - Veritabanında 24 tablo vardır. Tablo adları çoğul, Java entity adları tekildir.
 - Her tabloda `id` (bigint, otomatik artan birincil anahtar) ve `created_at` (timestamptz, zorunlu) bulunur; tablolarda tekrar yazılmaz. Tek istisna `provinces.id` alanıdır: otomatik artmaz, plaka kodudur.
 - Enum alanlar Java'da enum, veritabanında `varchar` ve izin verilen değerleri sınırlayan `CHECK` ile tutulur.
-- "Zorunlu" sütununda **✓** her zaman, koşul yazıyorsa yalnız o durumda dolu olmalıdır; **—** boş olabilir. Koşullu zorunluluklar `CHECK` ile korunur.
+- "Zorunlu" sütununda **✓** her zaman, koşul yazıyorsa yalnız o durumda dolu olmalıdır; **—** boş olabilir. Koşullu zorunluluk `CHECK` ile iki yönde korunur: koşul sağlanınca alan dolu, sağlanmayınca boştur.
 - `..._by_name` alanları ve `complaints.reporter_name`, işlemi yapanın o günkü adını tutar; kişi adını değiştirse de işletmeden çıkarılsa da değişmez (FR-14).
 - Kodun, parolanın ve oturum anahtarının kendisi değil, özeti saklanır (`..._hash`).
+- Kısıt ve indeks adları `<önek>_<tablo>_<alanlar>` biçimindedir; `uk` benzersiz, `ix` diğer indeks, `fk` ilişki, `ck` `CHECK` demektir. Örnek: `uk_favorites_user_id_pitch_id`.
+- `provinces.name`, `districts.name`, `businesses.name`, `pitches.name` ve `users.full_name` alanlarının harf sırası (`COLLATE`) `tr-x-icu`'dur; bu adlar Türk alfabesiyle sıralanır ve Türkçe kurala göre küçük harfe çevrilir (FR-22).
 - Benzersiz indeksler ayrıca aşağıda "Benzersiz" diye yazılır. "Koşullu" indeks yalnız koşula uyan satırları kapsar.
 
 ## 2. İlişki şeması
@@ -90,7 +92,7 @@ Bütün rollerdeki kullanıcı hesaplarını tutar.
 - Doğrulanmamış hesaba aynı e-postayla yeniden kaydolununca ad, telefon, parola ve rol bu satırda hemen değişir. Telefonun benzersizlik kontrolünde hesabın kendi numarası sayılmaz.
 - `suspended_at` doluysa hesap askıdadır; `status` ne olursa olsun giriş yapamaz. Askı kalkınca alan boşaltılır ve hesap önceki durumuna döner.
 - `returns_to_player`, çalışan işletmeden çıkarılınca ne olacağını belirler: `true` ise hesap yeniden oyuncu olur, `false` ise pasif olur. Oyuncu hesabı daveti kabul edince `true` yapılır; davetle açılan hesapta `false` kalır.
-- `failed_login_count` art arda yanlış parola sayısıdır; doğru girişte sıfırlanır.
+- `failed_login_count` art arda yanlış parola sayısıdır; parola doğru girilince, giriş kilitlenince ve parola sıfırlanınca 0 olur.
 - `locked_until` gelecekteyse giriş kilitlidir. Geçmişte kalan değer kilit sayılmaz.
 
 **Enum değerleri**
@@ -128,7 +130,7 @@ Açık oturumları ve oturumun açıldığı telefonun bildirim anahtarını tut
 **Alanlar**
 
 - `last_used_at` 30 günlük kullanılmama süresinin başlangıcıdır.
-- `fcm_token` telefona bildirim göndermek için Firebase'in verdiği anahtardır. Kullanıcı bildirime izin vermediyse boştur.
+- `fcm_token` telefona bildirim göndermek için kullanılan [FCM anahtarıdır](03-technical-architecture.md#bildirim). Kullanıcı bildirime izin vermediyse boştur.
 - Oturum kapanınca satır silinir. 30 gün kullanılmayan oturumu temizlik siler.
 
 **İndeksler**
@@ -270,7 +272,7 @@ Sahibin tek seferde açtığı çalışan davetini ve kontenjanını tutar.
 **Alanlar**
 
 - `wanted_count` aranan çalışan sayısıdır; davet edilen kişi sayısı değildir.
-- Davet kabul edilirken veya bir kişinin daveti iptal edilirken bu satır kilitlenir; son yeri tek kişi alır (FR-66).
+- Davet kabul edilirken, kodu denenirken, yenilenirken veya bir kişinin daveti iptal edilirken bu satır kilitlenir; son yeri tek kişi alır (FR-66).
 
 **İndeksler**
 
@@ -291,13 +293,16 @@ Bir davetin gönderildiği kişileri ve her birinin kodunu tutar.
 | email | varchar(254) | ✓ |
 | code_hash | varchar(100) | ✓ |
 | attempt_count | smallint, varsayılan 0 | ✓ |
+| code_sent_at | timestamptz | — |
 | accepted_at | timestamptz | — |
 | cancelled_at | timestamptz | — |
 
 **Alanlar**
 
 - `email` küçük harfe çevrilerek saklanır.
-- `attempt_count` yanlış deneme sayısıdır; 5 olunca kod geçersizdir. Sahip yeni kod gönderince `code_hash` yenilenir ve sayı sıfırlanır.
+- `attempt_count` yanlış deneme sayısıdır; 5 olunca kod geçersizdir. Sahip yeni kod gönderince `code_hash` yenilenir ve sayı sıfırlanır; davetin bitişi değişmez.
+- `code_sent_at` kişinin şimdiki kodunun e-postayla gönderildiği andır. Kod kaydedilirken boştur, e-posta gidince dolar; boşsa kişi "kod gitmedi" sayılır (FR-13). Kodun geçerliliğini etkilemez.
+- Aynı e-postaya birden çok işletmeden davet gelebilir. Girilen kod, e-postanın süresi dolmamış bütün davetlerinde aranır; hiçbiriyle eşleşmezse hepsinde yanlış deneme sayılır.
 - `accepted_at` doluysa kişi kontenjandan yer almıştır. Kontenjan bu alanla sayılır; kişi sonradan işten çıkarılsa da alan boşaltılmaz, bu yüzden yeri eski davetle doldurulamaz (FR-14).
 - `cancelled_at` doluysa sahip yalnız bu kişinin davetini iptal etmiştir ve kod artık geçersizdir. `accepted_at` ile birlikte dolu olamaz.
 
@@ -364,7 +369,7 @@ Sahaları, özelliklerini ve fiyatlarını tutar.
 - `players_per_side` bir takımdaki oyuncu sayısıdır; 7, "7'ye 7" demektir.
 - Dört fiyat ve `evening_start_hour` boş olabilir, çünkü çalışan bunları giremez ve sahip sonradan girebilir. Biri bile boşsa saha oyunculara görünmez (FR-17) ve telefon rezervasyonu girilemez (FR-30).
 - `evening_start_hour` akşam fiyatının başladığı saattir.
-- `is_published` sahibin yayında tutma seçimidir; yeni sahada `false`tur (FR-15). Tek başına görünürlük demek değildir. Saha ancak yayındaysa, fiyatları tamsa, işletmesi onaylıysa ve sahibi askıda değilse oyunculara görünür.
+- `is_published` sahibin yayında tutma seçimidir; yeni sahada `false`tur (FR-15). `false` iken telefon rezervasyonu da girilemez (FR-30). Tek başına görünürlük demek değildir. Saha ancak yayındaysa, fiyatları tamsa, işletmesi onaylıysa ve sahibi askıda değilse oyunculara görünür.
 
 **İndeksler**
 
@@ -387,12 +392,12 @@ Saha fotoğraflarını ve küçük kopyalarını tutar.
 
 **Alanlar**
 
-- `sort_order` fotoğrafın ekrandaki sırasıdır; değeri en küçük olan fotoğraf kapaktır. 1–5 sınırı ve benzersizlik birlikte, saha başına en çok 5 fotoğraf kuralını korur.
+- `sort_order` fotoğrafın ekrandaki sırasıdır; 1'den başlar, arada boşluk kalmaz ve 1 numaralı fotoğraf kapaktır. Kapak yapılan fotoğraf başa geçer, diğerlerinin sırası korunur. 1–5 sınırı ve benzersizlik birlikte, saha başına en çok 5 fotoğraf kuralını korur.
 - Fotoğraf değişince eski satır silinir, yenisi eklenir; yeni `id` ile adres de değişir.
 
 **İndeksler**
 
-- Benzersiz: (`pitch_id`, `sort_order`)
+- Benzersiz: (`pitch_id`, `sort_order`); kontrolü komutun sonunda yapılır (`DEFERRABLE INITIALLY IMMEDIATE`), böylece sıralar tek komutla kayar
 
 **İlişki (FK):** `pitch_id` → `pitches`
 
@@ -445,7 +450,7 @@ Sahip veya çalışanın kapattığı saatleri tutar.
 
 **Alanlar**
 
-- `starts_at` kapatılan 1 saatin başlangıcıdır. Her satır tek saattir; üç saat kapatmak üç satırdır.
+- `starts_at` kapatılan 1 saatin başlangıcıdır; tam saat olması `CHECK` ile korunur. Her satır tek saattir; üç saat kapatmak üç satırdır.
 - Saat yeniden açılınca satır silinir.
 
 **İndeksler**
@@ -501,7 +506,7 @@ Oyuncuların favori sahalarını tutar.
 
 **Alanlar**
 
-- `starts_at` tam saattir. Bitiş saklanmaz; her zaman başlangıçtan 1 saat sonradır.
+- `starts_at` tam saattir; bu `CHECK` ile de korunur. Bitiş saklanmaz; her zaman başlangıçtan 1 saat sonradır.
 - `price` saatin ayrıldığı veya telefon rezervasyonunun girildiği andaki fiyattır; sonraki fiyat değişikliğinden etkilenmez.
 - `hold_expires_at` ödeme için ayrılan 5 dakikanın bitişidir. Bu zaman geçtiyse `status` hâlâ `HELD` olsa bile saat boş sayılır. Rezervasyon kesinleştikten sonra anlamı kalmaz.
 - `customer_name` ve `customer_phone` yalnız telefon rezervasyonundadır. Uygulamadan yapılan rezervasyonda müşteri bilgisi `player_id` ile `users` tablosundan okunur.
@@ -739,7 +744,7 @@ Oyuncunun, kesinleşmiş rezervasyonu için açtığı oyuncu arama ilanını tu
 
 **Alanlar**
 
-- `needed_count` bu satırda aranan toplam oyuncu sayısıdır, 1-10 arasındadır (FR-48); oyuncu kabul edilince azalmaz. Kalan yer, kabul edilmiş istekler sayılarak bulunur. İstek kabul edilirken ilan satırı kilitlenir.
+- `needed_count` bu satırda aranan toplam oyuncu sayısıdır, 1-10 arasındadır (FR-48); oyuncu kabul edilince azalmaz. Kalan yer, kabul edilmiş istekler sayılarak bulunur. İstek veya kalan yer değişirken ilanın `player_ads` satırı kilitlenir.
 - `fee_per_person` yalnız bilgidir, uygulama tahsil etmez. 0 olabilir, eksi olamaz (FR-49).
 
 **Enum değerleri**
@@ -826,7 +831,7 @@ Kullanıcının Bildirimler ekranında gördüğü kayıtları tutar.
 - `user_id` bildirimi alan kişidir. Olay birden çok kişiyi ilgilendiriyorsa her kişi için ayrı satır yazılır.
 - `title` ve `body` türe göre yazılır; metinleri [arayüz dokümanındaki](05-ui-ux-guidelines.md) Ekran 6'dadır.
 - `target_type` ve `target_id` bildirime dokununca açılacak kaydı gösterir. `target_id` farklı tabloları gösterebildiği için FK değildir.
-- `read_at` boşsa bildirim okunmamıştır.
+- `read_at` boşsa bildirim okunmamıştır; ne zaman dolduğu FR-57'dedir. Dolu değer sonradan değişmez.
 
 **Enum değerleri: `type`**
 

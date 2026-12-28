@@ -32,7 +32,9 @@ Rol değişince hesabın açık oturumları kapanır.
 | Pasif: davetle açılmış, işletmeden çıkarılmış çalışan | Yapamaz | Yeni bir davet kabul edilir (FR-14) veya aynı e-postayla yeniden kaydolunup kod doğrulanır (FR-01) |
 | Askıda | Yapamaz | Yönetici yeniden açar (FR-61) |
 
-- Giriş engelinin nedeni yalnız parola doğruysa söylenir. Parola yanlışsa cevap, e-postanın kayıtlı olup olmadığını belli etmez.
+- Bu durumlardan biri girişi engelliyorsa neden yalnız parola doğruysa söylenir. Parola yanlışsa cevap, e-postanın kayıtlı olup olmadığını belli etmez.
+- Giriş kilidi (FR-07) bunun istisnasıdır: kilit yazısı parola yanlışken de çıkar. Yalnız doğru parolada çıksaydı, deneme yapan kişi parolayı bulduğunu anlardı.
+- Hem askıda hem doğrulanmamış veya pasif olan hesapta askı söylenir.
 - Parola sıfırlamak pasif veya askıdaki hesabı açmaz.
 - Kaydını tamamlamamış kişi parola sıfırlayamaz; aynı e-postayla yeniden kaydolur (FR-01).
 
@@ -133,13 +135,14 @@ Yönetici, yetkili olduğu işlemlerde bütün işletmelerin kayıtlarına eriş
 | İşletme onaylanmamış veya reddedilmiş | Sahip, "Hesap" tablosundakiler dışında yalnız başvurusunu yönetir; karar beklerken başvuruyu değiştiremez (FR-12) |
 | İşletmenin sahibi askıda | Çalışan yalnız takvimi görür ve rezervasyon iptal eder (FR-70) |
 | Oyuncu askıda | İlanı kapanır, cevaplanmamış istekleri düşer (FR-71) |
+| Saha oyunculara görünmüyor ([koşulu](04-database-design.md#51-pitches-pitch)) | Aramada çıkmaz; ayrıntısı, saatleri ve yorumları açılmaz, 404 döner. Sahanın sahibi ve çalışanı yorumlarını yine görür (Ekran 9). Kesinleşmiş rezervasyonlar ve oyuncu ilanları etkilenmez |
 
 ## 6. Backend'de uygulama
 
 Her istekte sırayla:
 
-1. **Oturum:** `auth/` filtresi oturumu, hesap durumunu ve rolü veritabanından okur. Girişsiz açık adresler tek listede tanımlıdır; listede olmayan her adres giriş ister.
-2. **Rol:** Rolün bu işleme izni var mı?
+1. **Oturum:** `auth/` filtresi oturumu, hesap durumunu ve rolü veritabanından okur. Geçersiz oturum anahtarı her adreste 401 alır.
+2. **Rol:** Her adresin girişsiz mi, hangi rollere mi açık olduğu tek listede (`auth/AccessRules`) yazar. Listede olmayan adres kimseye açılmaz. Rol, istek gövdesi okunmadan kontrol edilir.
 3. **Sahiplik ve durum:** Service, kaydın 4. bölümdeki bağını ve 5. bölümdeki durumu kontrol eder.
 
 Kullanıcı, rol ve bağlı işletme oturumdan alınır; istekte gelen kullanıcı veya rol bilgisi yetki için kullanılmaz.
@@ -148,10 +151,11 @@ Kullanıcı, rol ve bağlı işletme oturumdan alınır; istekte gelen kullanıc
 |---|---|
 | Oturum yok veya geçersiz | 401 |
 | Rolün izni yok | 403 |
+| Rolün izni var ama işletmenin 5. bölümdeki durumu engelliyor | 403, kendi hata koduyla |
 | Kayıt başkasının ve kişi onu göremez (ör. başka oyuncunun rezervasyonu) | 404; kaydın varlığı belli edilmez |
 | Kayıt başkasının ama kişi onu görebilir (ör. başka işletmenin sahası) | 403 |
 
-Girişsiz açık adresler: 3. bölümde "Girişsiz" sütunu ✓ olan işlemler, saha fotoğrafları ve `/api/health`.
+Girişsiz açık adresler: 3. bölümde "Girişsiz" sütunu ✓ olan işlemler, il ve ilçe listesi, saha fotoğrafları ve `/api/health`.
 
 Uygulama yetkisiz butonu göstermez; bu yalnız kolaylıktır, güvenlik sayılmaz.
 
