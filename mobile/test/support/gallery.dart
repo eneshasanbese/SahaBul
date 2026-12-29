@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
+import 'package:sahabul/widgets/account/brand_spinner.dart';
+import 'package:sahabul/widgets/account/login_header.dart';
+import 'package:sahabul/widgets/account/profile_header.dart';
+import 'package:sahabul/widgets/account/splash_view.dart';
 import 'package:sahabul/widgets/bars/app_strip.dart';
 import 'package:sahabul/widgets/bars/bottom_bar.dart';
 import 'package:sahabul/widgets/bars/selection_bar.dart';
@@ -113,9 +117,9 @@ final _replies = [
 TextEditingController _controller([String text = '']) => TextEditingController(text: text);
 
 const _positions = [
-  AdPosition('Fark etmez', 'Başlangıç', 10, 12345678.5),
-  AdPosition('Forvet', 'İyi', 2, 0),
-  AdPosition('Kaleci', 'Orta', 0, 150),
+  AdCardRow('Fark etmez', 'Başlangıç', 10, 12345678.5),
+  AdCardRow('Forvet', 'İyi', 2, 0),
+  AdCardRow('Kaleci', 'Orta', 0, 150),
 ];
 
 /// docs/05'teki adıyla her bileşen; yazıları bilerek uzundur.
@@ -438,4 +442,8 @@ final gallery = <String, GalleryItem>{
     ),
   ),
   'Küçük yükleniyor işareti': GalleryItem((_) => const SmallSpinner()),
+  'Giriş başlığı': GalleryItem.fullWidth((_) => const LoginHeader()),
+  'Açılış görünümü': GalleryItem.fullWidth((_) => const SizedBox(height: 400, child: SplashView())),
+  'Yükleniyor işareti': GalleryItem((_) => const BrandSpinner()),
+  'Profil başı': GalleryItem((_) => const ProfileHeader(longText, 'Sistem yöneticisi')),
 };

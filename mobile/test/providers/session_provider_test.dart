@@ -1,11 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/models/session_user.dart';
 
 import '../support/broken_storage.dart';
 import '../support/test_app.dart';
 
-const _player = SessionUser(role: UserRole.player);
+final _player = sessionUserOf(Visitor.player);
 
 void main() {
   test('open anahtarı saklar, close yalnız anahtarı siler', () async {
@@ -52,14 +51,24 @@ void main() {
 
   test('updateUser açık oturumda kişiyi günceller, oturum yoksa bir şey yapmaz', () async {
     final app = TestApp();
-    const approved = SessionUser(role: UserRole.owner, businessApproved: true);
+    final approved = sessionUserOf(Visitor.owner);
     app.session.updateUser(approved);
     expect(app.session.user, isNull);
 
-    await app.session.open('abc', const SessionUser(role: UserRole.owner));
+    await app.session.open('abc', sessionUserOf(Visitor.pendingOwner));
     app.session.updateUser(approved);
     expect(app.session.user, approved);
     expect(app.session.token, 'abc');
+  });
+
+  test('updateUser bilgiler aynıysa haber vermez', () async {
+    final app = TestApp();
+    await app.session.open('abc', sessionUserOf(Visitor.player));
+    var notified = 0;
+    app.session.addListener(() => notified++);
+
+    app.session.updateUser(sessionUserOf(Visitor.player));
+    expect(notified, 0);
   });
 
   test('depo hata verse de oturum açılır ve kapanır', () async {

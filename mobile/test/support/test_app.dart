@@ -11,19 +11,23 @@ import 'package:sahabul/providers/theme_provider.dart';
 import 'package:sahabul/services/api_client.dart';
 import 'package:sahabul/services/secure_store.dart';
 
-/// Sahte güvenli depoyla bütün uygulama. [screens] verilmezse bütün adresler
-/// geçici ekran açar.
+import 'fake_api.dart';
+
+/// Sahte güvenli depo ve sahte backend ile bütün uygulama. [screens] verilmezse
+/// bütün adresler geçici ekran açar.
 class TestApp {
   TestApp({
     Map<String, GoRouterWidgetBuilder> screens = const {},
     Map<String, String> stored = const {},
-  }) {
+    FakeApi? fakeApi,
+  }) : fakeApi = fakeApi ?? FakeApi() {
     FlutterSecureStorage.setMockInitialValues({...stored});
     router = AppRouter(session, screens: screens);
   }
 
   static const sessionToken = 'test-anahtari';
 
+  final FakeApi fakeApi;
   final store = const SecureStore();
   late final session = SessionProvider(store);
   late final theme = ThemeProvider(store);
@@ -33,16 +37,18 @@ class TestApp {
     baseUrl: 'http://test',
     token: () => session.token,
     onExpired: session.expire,
+    adapter: fakeApi,
   );
 
   String get location => router.router.state.uri.toString();
   bool get canPop => router.router.canPop();
 
-  Future<void> pump(WidgetTester tester) async {
+  /// Açılış görünümünün işareti hiç durmaz; o dururken [settle] `false` verilir.
+  Future<void> pump(WidgetTester tester, {bool settle = true}) async {
     await tester.pumpWidget(
       SahaBulApp(api: api, session: session, theme: theme, badges: badges, router: router),
     );
-    await tester.pumpAndSettle();
+    await (settle ? tester.pumpAndSettle() : tester.pump());
   }
 
   Future<void> logIn(WidgetTester tester, Visitor visitor, {String? returnTo}) async {
@@ -67,11 +73,28 @@ class TestApp {
   }
 }
 
-SessionUser sessionUserOf(Visitor visitor) => switch (visitor) {
-  Visitor.guest => throw ArgumentError('Girişsiz kişinin oturumu yoktur'),
-  Visitor.player => const SessionUser(role: UserRole.player),
-  Visitor.pendingOwner => const SessionUser(role: UserRole.owner),
-  Visitor.owner => const SessionUser(role: UserRole.owner, businessApproved: true),
-  Visitor.employee => const SessionUser(role: UserRole.employee),
-  Visitor.admin => const SessionUser(role: UserRole.admin),
+SessionUser sessionUserOf(Visitor visitor) => SessionUser.fromJson(accountJson(visitor));
+
+/// Backend'in `AccountResponse` cevabı.
+Map<String, dynamic> accountJson(Visitor visitor) {
+  final (role, name) = switch (visitor) {
+    Visitor.guest => throw ArgumentError('Girişsiz kişinin oturumu yoktur'),
+    Visitor.player => (UserRole.player, 'Örnek Oyuncu'),
+    Visitor.pendingOwner || Visitor.owner => (UserRole.owner, 'Örnek Sahip'),
+    Visitor.employee => (UserRole.employee, 'Örnek Çalışan'),
+    Visitor.admin => (UserRole.admin, 'admin'),
+  };
+  return {
+    'fullName': name,
+    'email': '${visitor.name.toLowerCase()}@example.com',
+    'phone': visitor == Visitor.admin ? null : '+905550000001',
+    'role': role.code,
+    'businessApproved': visitor == Visitor.owner,
+  };
+}
+
+/// Backend'in `SessionResponse` cevabı.
+Map<String, dynamic> sessionJson(Visitor visitor) => {
+  'token': TestApp.sessionToken,
+  'account': accountJson(visitor),
 };

@@ -6,7 +6,7 @@ import 'package:sahabul/core/theme/app_theme.dart';
 import '../support/gallery.dart';
 import '../support/screen.dart';
 
-/// Prompt 05'in Bileşenler tablosundaki 74 ad.
+/// Prompt 05'in Bileşenler tablosundaki 74 ad ve sonraki prompt'ların bileşenleri.
 const _names = {
   // text
   'Ana başlık',
@@ -89,11 +89,16 @@ const _names = {
   'Durum görünümü',
   'İskelet',
   'Küçük yükleniyor işareti',
+  // account
+  'Giriş başlığı',
+  'Açılış görünümü',
+  'Yükleniyor işareti',
+  'Profil başı',
 };
 
 void main() {
-  test('FR-65: 74 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(74));
+  test('FR-65: 78 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(78));
     expect(gallery.keys.toSet(), _names);
   });
 

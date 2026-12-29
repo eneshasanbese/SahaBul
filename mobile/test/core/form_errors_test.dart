@@ -19,6 +19,19 @@ void main() {
     expect(changes, 3);
   });
 
+  test('replaceAll eski yazıların hepsini siler, bir kez haber verir', () {
+    final errors = FormErrors()..addAll({'name': 'Adını yaz.', 'phone': 'Telefon hatalı.'});
+    var changes = 0;
+    errors.addListener(() => changes++);
+
+    errors.replaceAll({'email': 'E-posta hatalı.'});
+
+    expect(errors.of('name'), isNull);
+    expect(errors.of('phone'), isNull);
+    expect(errors.of('email'), 'E-posta hatalı.');
+    expect(changes, 1);
+  });
+
   test('hatasız alan temizlenince ekran boşuna çizilmez', () {
     final errors = FormErrors();
     var changes = 0;

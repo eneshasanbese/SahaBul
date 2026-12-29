@@ -39,6 +39,18 @@ void main() {
     expect(stripRect(tester), Rect.fromLTRB(12, menuTop - 12 - 48, 348, menuTop - 12));
   });
 
+  testWidgets('oturum düşmesinde (401) hata şeridi çıkmaz', (tester) async {
+    await pumpScreen(tester, const Scaffold(body: _screen));
+    AppStrip.error(
+      screenContext(tester),
+      const ApiError(status: 401, code: 'UNAUTHENTICATED'),
+      onRetry: () {},
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
   testWidgets('FR-65: 1000 genişlikte 576 genişlikte ve ortadadır', (tester) async {
     setScreen(tester, const Size(1000, 640));
     await pumpScreen(tester, const Scaffold(body: _screen));

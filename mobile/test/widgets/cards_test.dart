@@ -198,9 +198,9 @@ void main() {
     await pumpComponent(
       tester,
       PlayerAdCard(_saturday, 'Merkez Halı Saha', 'A Sahası · Kadıköy', const [
-        AdPosition('Forvet', 'İyi', 2, 150),
-        AdPosition('Defans', 'Orta', 1, 0),
-        AdPosition('Kaleci', 'Orta', 0, 150),
+        AdCardRow('Forvet', 'İyi', 2, 150),
+        AdCardRow('Defans', 'Orta', 1, 0),
+        AdCardRow('Kaleci', 'Orta', 0, 150),
       ]),
     );
     expect(find.text('2 yer · 150 TL'), findsOneWidget);
