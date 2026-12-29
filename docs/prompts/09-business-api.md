@@ -22,7 +22,7 @@
   - 13 → 5. bölümdeki API
   - 20 ve 28 → `GET /api/provinces`
   - 10 → `IBusinessAdminService.detail`, sahalar bu cevaba eklenir
-  - 10 ve sonrası → `IBusinessService.approvedBusinessId(ownerId)`
+  - 10 ve sonrası → `IBusinessService.approvedBusinessId(ownerId)`, istekteki yazının boşluğunu atan `Texts.strip`
 
 ## 3. Önce oku
 
@@ -43,6 +43,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 9 adres |
 | `exception/ErrorCode.java` | değişecek | 5. bölümdeki 4 kod |
 | `validation/ValidBusinessPhone.java` | yeni | İşletme telefonu |
+| `util/Texts.java` | yeni | `strip(String)`: baştaki ve sondaki boşluğu atar, `null` için `null` döner |
 | `repository/DistrictRepository.java`, `BusinessRepository.java` | değişecek | 5. bölümdeki sorgular |
 | `dto/business/` | yeni | İstek ve cevap `record`'ları |
 | `service/event/ApplicationDecidedEvent.java` | yeni | Başvurunun sonuçlanması |
@@ -53,13 +54,14 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `…/IBusinessController` + `BusinessControllerImpl` | yeni | `/api/business...` |
 | `…/IBusinessAdminController` + `BusinessAdminControllerImpl` | yeni | `/api/admin/businesses...` |
 
-Testler `backend/src/test/java/com/sahabul/business/` altındadır:
+Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
-| `ProvinceTest.java` | yeni | İl ve ilçe listesi |
-| `ApplicationTest.java` | yeni | Başvuru, ret, yeniden gönderme, bilgi değiştirme |
-| `BusinessAdminTest.java` | yeni | Liste, arama, karar, yetki |
+| `business/ProvinceTest.java` | yeni | İl ve ilçe listesi |
+| `business/ApplicationTest.java` | yeni | Başvuru, ret, yeniden gönderme, bilgi değiştirme |
+| `business/BusinessAdminTest.java` | yeni | Liste, arama, karar, yetki |
+| `validation/BusinessPhoneTest.java`, `util/TextsTest.java`, `service/event/ApplicationDecidedEventTest.java` | yeni | Spring açmayan unit testler: telefonun biçimi ve yazıları, boşluk atma, bildirimin metni ve alıcısı |
 
 ## 5. Teknik sözleşme
 
@@ -131,18 +133,18 @@ Cevaplar:
 
 ### Doğrulama
 
-Mesajlar docs/05'te Ekran 16 ve 22'nin hata yazılarıdır.
+Mesajlar docs/05'te Ekran 16 ve 22'nin hata yazılarıdır. Uygulama sınırı aşan yazıyı yazdırmadığı için orada bulunmayan iki mesaj tabloda yazar.
 
 | Alan | Kural |
 |---|---|
 | `name` | Boş olamaz, en çok 150 karakter |
 | `phone` | `@ValidBusinessPhone`: `+90` ve ardından 2, 3, 4 veya 5 ile başlayan 10 hane ya da 850 ile başlayan 10 hane. Boşsa veya `+905` ile başlıyorsa cep telefonu mesajı, yoksa sabit hat mesajı döner |
 | `districtId` | Boş olamaz: "İlçe seç." |
-| `address` | Boş olamaz, en çok 500 karakter |
+| `address` | Boş olamaz, en çok 500 karakter: "Açık adres en çok 500 karakter olabilir." |
 | `taxNumber` | Boş olamaz, yalnız 0–9, en çok 30 hane |
-| `reason` | Boş olamaz, en çok 500 karakter |
+| `reason` | Boş olamaz, en çok 500 karakter: "Gerekçe en çok 500 karakter olabilir." |
 
-Yazılı alanların başındaki ve sonundaki boşluklar doğrulamadan önce atılır.
+Yazılı alanların başındaki ve sonundaki boşluklar doğrulamadan önce, istek `record`'unun constructor'ında `Texts.strip` ile atılır.
 
 ### Olay
 
@@ -160,22 +162,23 @@ Yazılı alanların başındaki ve sonundaki boşluklar doğrulamadan önce atı
 
 ## 6. Adımlar
 
-1. `ErrorCode`'a kodları ekle, `ValidBusinessPhone`'u ve DTO'ları yaz.
-   - Kontrol: `backend/` içinde `./mvnw -DskipTests package` → `BUILD SUCCESS`
+1. `ErrorCode`'a kodları ekle; `Texts`'i, `ValidBusinessPhone`'u ve DTO'ları yaz.
+   - Kontrol: `backend/` içinde `./mvnw test -Dtest="TextsTest,BusinessPhoneTest"` → geçer
 2. İl ve ilçe listesini yaz, adresini `AccessRules`'a ekle.
    - Kontrol: `./mvnw test -Dtest=ProvinceTest` → geçer
 3. `IBusinessService`'i ve adreslerini yaz:
    1. Başvuruda sahibin işletmesini kilitleyerek oku. Varsa ve `REJECTED` değilse `APPLICATION_NOT_EDITABLE` fırlat.
    2. Yoksa yeni satır aç, varsa aynı satırı güncelle; `status`, `submittedAt`, `decidedAt` ve `rejectionReason` docs/04'ün 4.3 bölümündeki gibi değişir.
    3. Kaydı `saveAndFlush` ile yaz. Vergi numarasının kullanıldığını indeks bulur, ayrıca sorgu yazılmaz.
-   4. `approvedBusinessId(ownerId)`, `APPROVED` işletmenin kimliğini döndürür; yoksa `BUSINESS_NOT_APPROVED` fırlatır. Bilgi değiştirme de bu kuralla çalışır.
+   4. `approvedBusinessId(ownerId)`, `APPROVED` işletmenin kimliğini döndürür; yoksa `BUSINESS_NOT_APPROVED` fırlatır. Bilgi değiştirme de bu kuralla çalışır; onay geri alınmadığı için satırı kilitlemez.
    - Kontrol: `./mvnw test -Dtest=ApplicationTest` → karar gerektirmeyen testler geçer
 4. `ApplicationDecidedEvent`'i, `IBusinessAdminService`'i ve adreslerini yaz. Onay ve ret, satırı kilitleyerek okur; `PENDING` değilse `APPLICATION_ALREADY_DECIDED` fırlatır.
    - Kontrol: `./mvnw test` → bütün testler geçer
 
 ## 7. Uç durumlar
 
-- **Aynı anda iki ilk başvuru:** Biri kaydolur, diğerini `uk_businesses_owner_id` durdurur; cevabı `APPLICATION_NOT_EDITABLE`'dır.
+- **Aynı anda iki ilk başvuru:** Biri kaydolur, diğerini `uk_businesses_owner_id` durdurur; cevabı `APPLICATION_NOT_EDITABLE`'dır. İkisinde vergi numarası da aynıdır; veritabanı önce açılmış olan sahip indeksine önce baktığı için cevap değişmez.
+- **Aynı anda iki yeniden gönderme:** İkincisi satır kilidini bekler, başvuruyu `PENDING` bulur ve `APPLICATION_NOT_EDITABLE` alır; ilkinin bilgileri kalır.
 - **Aynı anda aynı vergi numarası:** Biri kaydolur, diğeri `TAX_NUMBER_IN_USE` alır.
 - **Reddedilen başvurunun numarasını bu sırada başkası kullandıysa:** Yeniden gönderme `TAX_NUMBER_IN_USE` alır; başvuru `REJECTED` kalır, eski bilgileri ve gerekçesi değişmez.
 - **Aynı anda onay ve ret:** İlk işlenen geçerlidir, diğeri 409 alır; sahibe tek bildirim gider.
@@ -198,7 +201,8 @@ Yazılı alanların başındaki ve sonundaki boşluklar doğrulamadan önce atı
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 9 yeni adresi de denetler (FR-10)
-- [ ] `ProvinceTest`: girişsiz istek 81 il ve 973 ilçe döndürür; Bursa'dan sonra Çanakkale, Isparta'dan sonra İstanbul gelir (FR-11)
+- [ ] `ProvinceTest`: girişsiz istek 81 il ve 973 ilçe döndürür; Bursa'dan sonra Çanakkale, Isparta'dan sonra İstanbul gelir; ilçeler kendi ilinin altındadır ve liste tek sorguyla okunur (FR-11)
+- [ ] `BusinessPhoneTest`, `TextsTest`, `ApplicationDecidedEventTest`: boş numara ve hanesi yanlış `+905…` cep telefonu mesajını, diğer yanlış numaralar sabit hat mesajını verir; gelmeyen alan `null` kalır; onay ve ret metinleri docs/05'teki gibidir (FR-11, 58)
 - [ ] `ApplicationTest` (FR-11, 12, 68):
   - İlk başvurudan önce `GET /api/business` 204 döner; başvuru `PENDING` olur, boşluklar atılır
   - Bekleyen başvuruyu değiştirme 409 alır ve bilgiler aynı kalır; onaysız `PUT /api/business` 403 alır
@@ -207,15 +211,22 @@ Yazılı alanların başındaki ve sonundaki boşluklar doğrulamadan önce atı
   - Kullanılan vergi numarası 409 ve `taxNumber` satırı alır; o başvuru reddedilince numara başka işletmede kullanılabilir
   - "12 34", "12a" ve 31 haneli numara 400 alır; 30 haneli kabul edilir
   - `+902…`, `+903…`, `+904…`, `+905…` ve `+90850…` kabul edilir; `+901…`, `+906…`, `+90851…`, eksik ve fazla hane 400 alır
-  - Boş gövde beş alanın hatasını birlikte döndürür
+  - Boş gövde beş alanın, bilgi değiştirmede dört alanın hatasını birlikte döndürür
+  - 150 karakterlik ad ve 500 karakterlik adres kenarlarında boşluk olsa da kabul edilir, bir fazlası 400 alır
+  - Olmayan ilçe 404 ve `districtId` satırı alır
+  - `approvedBusinessId` onaylı işletmenin kimliğini verir, onaysızda `BUSINESS_NOT_APPROVED` fırlatır
   - Aynı anda gelen 4 ilk başvurunun yalnız biri 200 alır
+  - Sahibin kendi başvurusu veya aynı vergi numaralı başka başvuru kaydedilirken (işlem henüz bitmemişken) gelen istek onu bekler; ilkinde `APPLICATION_NOT_EDITABLE`, ikincisinde `TAX_NUMBER_IN_USE` alır
+  - Reddedilen başvuru yeniden gönderilirken gelen ikinci gönderme onu bekler, sonra 409 alır ve ilkinin bilgilerini değiştirmez
 - [ ] `BusinessAdminTest` (FR-12, 75):
-  - Her durum 5. bölümdeki sırayla gelir; saha sayısı ve askıdaki sahip doğrudur; bir sayfa tek liste sorgusuyla okunur
+  - Her durum 5. bölümdeki sırayla gelir, eşitlikte `id` sıralar; saha sayısı ve askıdaki sahip doğrudur; işletme sayısı artınca sorgu sayısı artmaz
+  - `status` yoksa veya yanlışsa `INVALID_REQUEST`, `size` 50'den büyükse `VALIDATION_FAILED` döner
   - "ırmak" ve "  İNCİ " bulur, "irmak" "Irmak"ı bulmaz, "%" yalnız adında % olanı bulur, boşluktan oluşan arama hepsini döndürür
-  - `pending-count` yalnız bekleyenleri sayar
+  - Arama yalnız seçilen durumda yapılır; `pending-count` yalnız bekleyenleri sayar
+  - Askıdaki sahibin başvurusu listede ve sayıda kalır, onaylanabilir
   - Boş gerekçe 400, sonuçlanmış başvuruya karar 409, olmayan işletme 404 alır
   - Onay ve ret, sahibe docs/05'teki başlık ve açıklamayla birer bildirim yazar (FR-58); onaydan sonra `GET /api/account` `businessApproved: true` döndürür
-  - Aynı anda gelen onay ve retten yalnız biri 204 alır, tek bildirim oluşur
+  - Onay bitmeden gelen ret onu bekler, sonra 409 alır; tek bildirim oluşur
 - [ ] Oyuncu, sahip ve çalışan `/api/admin/businesses` adreslerinde; oyuncu, çalışan ve yönetici `/api/business` adreslerinde 403 alır; girişsiz istek 401 alır (FR-10)
 
 ## 10. Çıktılar

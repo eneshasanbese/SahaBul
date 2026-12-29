@@ -62,23 +62,23 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 00 | Backend + mobil | `00-project-setup.md` | Backend ve mobil projenin iskeleti, klasörler, paketler, yerel PostgreSQL, ayar dosyaları, `/api/health` | — | — | Uygulandı |
 | 01 | Backend | `01-database-schema.md` | 24 tablonun Flyway dosyaları, il ve ilçe verisi, entity, enum ve repository'ler, Türkçe arama ve sıralama | — | — | Uygulandı |
 | 02 | Backend | `02-backend-foundation.md` | Hata yönetimi, oturum filtresi, rol kontrolü, girişsiz adres listesi, sayfalama, Türkiye saati | — | FR-10 | Uygulandı |
-| 03 | Backend | `03-deployment.md` | Backend'in Render'da, veritabanının Neon'da yayına alınması | — | — | Yazıldı |
-| 04 | Mobil | `04-mobile-foundation.md` | Açık ve karanlık tema, simgeler, yönlendirme, role göre alt menü, API istemcisi, güvenli depo | — | FR-64, 74 | Yazıldı |
+| 03 | Backend | `03-deployment.md` | Backend'in Render'da, veritabanının Neon'da yayına alınması | — | — | Yazıldı; backend yayında, pipeline'ın son iki kriteri sonra denenecek |
+| 04 | Mobil | `04-mobile-foundation.md` | Açık ve karanlık tema, simgeler, yönlendirme, role göre alt menü, API istemcisi, güvenli depo | — | FR-64, 74 | Uygulandı |
 | 05 | Mobil | `05-mobile-components.md` | Ortak bileşenler, yazım biçimleri, yükleniyor, hata ve boş durumları, ekran boyutları | — | FR-64, 65 | Uygulandı |
 
 ### Hesap
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 06 | Backend | `06-account-api.md` | Kayıt, e-posta kodu, giriş, çıkış, parola sıfırlama, hesap bilgileri, ilk yönetici, oturum ve kod temizliği | — | FR-01–08 | Yazıldı; kodu hazır, gerçek e-posta denemesi yapılmadı |
-| 07 | Mobil | `07-account-screens.md` | Açılış, giriş, kayıt, parola sıfırlama, Hesabım, tema seçimi, oturumun sürmesi ve düşmesi | 1, 2, 3, 5 | FR-01–08, 74 | Yazıldı |
-| 08 | Backend | `08-notification-api.md` | Bildirim altyapısı: olaylar, iki dinleyici, FCM gönderimi, bildirim listesi ve okunmamış sayısı | — | FR-56–58 | Yazıldı |
+| 06 | Backend | `06-account-api.md` | Kayıt, e-posta kodu, giriş, çıkış, parola sıfırlama, hesap bilgileri, ilk yönetici, oturum ve kod temizliği | — | FR-01–08 | Uygulandı |
+| 07 | Mobil | `07-account-screens.md` | Açılış, giriş, kayıt, parola sıfırlama, Hesabım, tema seçimi, oturumun sürmesi ve düşmesi | 1, 2, 3, 5 | FR-01–08, 74 | Uygulandı |
+| 08 | Backend | `08-notification-api.md` | Bildirim altyapısı: olaylar, iki dinleyici, FCM gönderimi, bildirim listesi ve okunmamış sayısı | — | FR-56–58 | Yazıldı; kodu hazır, Firebase anahtarıyla deneme yapılmadı |
 
 ### İşletme ve saha
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 09 | Backend | `09-business-api.md` | İl ve ilçe listesi, işletme başvurusu, onay ve ret, işletme bilgileri, yöneticinin işletme listesi | — | FR-11, 12, 68, 75 | Yazıldı |
+| 09 | Backend | `09-business-api.md` | İl ve ilçe listesi, işletme başvurusu, onay ve ret, işletme bilgileri, yöneticinin işletme listesi | — | FR-11, 12, 68, 75 | Uygulandı |
 | 10 | Backend | `10-pitch-api.md` | Saha bilgileri, fotoğraflar, fiyatlar, yayına alma ve kaldırma, saha durumu, ortalama puan | — | FR-15, 17, 19, 21, 46, 70 | Yazıldı |
 | 11 | Backend | `11-working-hours-api.md` | Çalışma saatleri ve geçmişi, bir günün saatlerinin ve fiyatlarının hesabı, çakışma kontrolü | — | FR-16, 18, 21, 25 | Yazıldı |
 | 12 | Backend | `12-calendar-api.md` | İşletme takvimi, saat kapatma ve açma, telefon rezervasyonu | — | FR-20, 21, 26, 27, 30, 69, 70 | Yazıldı |

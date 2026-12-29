@@ -48,7 +48,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `dto/notification/` | yeni | `NotificationResponse`, `UnreadCountResponse`, `DeviceTokenRequest` |
 | `service/event/NotificationEvent.java` | yeni | Bütün bildirim olaylarının arayüzü |
 | `service/event/NotificationTexts.java` | yeni | Açıklamalardaki saha, maç ve para yazımı |
-| `service/interfaces/INotificationService.java`, `service/impl/NotificationServiceImpl.java` | yeni | Kaydetme, gönderilecekleri hazırlama, listeleme, okunmuş yapma |
+| `service/interfaces/INotificationService.java`, `service/impl/NotificationServiceImpl.java` | yeni | `save(event)`, `preparePushes(event)` → `List<Push>`; listeleme, okunmamış sayısı, okunmuş yapma |
 | `service/interfaces/IPushSender.java`, `service/impl/FirebasePushSenderImpl.java` | yeni | FCM'ye gönderim; Firebase sınıfları yalnız burada kullanılır |
 | `service/interfaces/ISessionService.java`, `service/impl/SessionServiceImpl.java` | değişecek | `setDeviceToken(sessionId, token)`, `clearDeviceTokens(tokens)` |
 | `service/listener/NotificationRecordListener.java`, `PushNotificationListener.java` | yeni | docs/03'ün 10. bölümündeki iki dinleyici |
@@ -62,8 +62,10 @@ Diğer dosyalar:
 | `backend/src/test/resources/config/application.properties` | değişecek | `app.firebase.credentials=` (değeri boş) |
 | `backend/src/test/java/com/sahabul/support/FakePushSender.java` | yeni | Gönderileni saklar; istenince hata verir, bekler veya bir anahtarı geçersiz sayar |
 | `backend/src/test/java/com/sahabul/support/TestNotificationEvent.java` | yeni | Testlerin yayınladığı olay |
+| `backend/src/test/java/com/sahabul/support/TestReviews.java` | yeni | Yorum yapılmış maç hazırlar: sahip, işletme, saha, rezervasyon, yorum |
 | `backend/src/test/java/com/sahabul/notification/NotificationEventTest.java`, `NotificationApiTest.java`, `DeviceTokenTest.java` | yeni | Olaydan kayda ve gönderime, API, cihaz anahtarı |
 | `backend/src/test/java/com/sahabul/service/event/NotificationTextsTest.java`, `service/impl/FirebasePushSenderTest.java` | yeni | Metinler ve FCM isteği |
+| `backend/src/test/java/com/sahabul/enums/NotificationTypeTest.java`, `ApplicationLanguageTest.java` | yeni | Türlerin hedefi; `main`'in dili `Locale.ROOT` yapması |
 
 ## 5. Teknik sözleşme
 
@@ -160,21 +162,21 @@ public interface NotificationEvent {
   - yorum kimliklerinden saha kimlikleri, tek sorguda (`review.booking.pitch`)
 - `SessionRepository`:
   - alıcıların anahtarı dolu ve son `idleDays` günde kullanılmış oturumları
-  - verilen anahtarları oturumlardan silme, isteğe bağlı olarak bir oturum hariç
+  - verilen anahtarları oturumlardan silme
   - bir oturuma anahtar yazma
 
 ## 6. Adımlar
 
 1. `NotificationType`'ı genişlet, `NotificationEvent` ve `NotificationTexts`'i yaz.
-   - Kontrol: `backend/` içinde `./mvnw test -Dtest=NotificationTextsTest` → geçer
+   - Kontrol: `backend/` içinde `./mvnw test -Dtest="NotificationTextsTest,NotificationTypeTest"` → geçer
 2. `SahabulApplication`'a dil satırını ekle. `FirebaseProperties`, `IPushSender`, `FirebasePushSenderImpl`'i yaz; test ayar dosyasını ve `Dockerfile`'ı güncelle.
-   - Kontrol: `./mvnw test -Dtest=FirebasePushSenderTest` → geçer
+   - Kontrol: `./mvnw test -Dtest="FirebasePushSenderTest,ApplicationLanguageTest"` → geçer
 3. Repository sorgularını, `ISessionService`'in iki yeni metodunu ve `INotificationService`'i yaz.
    - Kontrol: `./mvnw -DskipTests package` → `BUILD SUCCESS`
 4. `AsyncConfig`'i ve dinleyicileri yaz:
    1. `NotificationRecordListener`, `BEFORE_COMMIT`'te her alıcı için bir satır yazar; listede iki kez geçen kişiye tek satır yazılır.
    2. Aynı sınıftaki düz bir `@EventListener`, olay transaction dışında yayınlandıysa `IllegalStateException` fırlatır.
-   3. `PushNotificationListener`, `AFTER_COMMIT`'te ve `@Async("applicationTaskExecutor")` ile çalışır: alıcıların anahtarlarını bulur, mesajları gönderir, geçersiz dönen anahtarları siler. Hata loga yazılır.
+   3. `PushNotificationListener`, `AFTER_COMMIT`'te ve `@Async("applicationTaskExecutor")` ile çalışır: `preparePushes` ile mesajları hazırlar, `IPushSender` ile gönderir, geçersiz dönen anahtarları siler. Metodun kendisi transaction açmaz. Hata loga yazılır.
    - Kontrol: `./mvnw test -Dtest=NotificationEventTest` → geçer
 5. Controller'ı yaz, adresleri `AccessRules`'a ekle.
    - Kontrol: `./mvnw test` → bütün testler geçer
@@ -189,17 +191,18 @@ public interface NotificationEvent {
 - **Kayıt yazılamazsa:** İşlemin kendisi de geri alınır.
 - **FCM'ye ulaşılamazsa:** Kayıt durur, isteğin cevabı etkilenmez.
 - **Gönderim sırasında veritabanı:** FCM çağrısı transaction içinde yapılmaz. Yoksa 5 bağlantılık havuz, FCM beklenirken dolar.
-- **Türkçe bilgisayar:** Firebase kütüphanesi önceliği bilgisayarın diliyle küçük harfe çevirir; dil Türkçeyse `high` yerine `hıgh` gider. `Locale.ROOT` bunu önler. `@SpringBootTest` `main`'i çalıştırmadığı için `FirebasePushSenderTest` dili kendisi ayarlar ve sonunda geri alır.
+- **Türkçe bilgisayar:** Firebase kütüphanesi önceliği bilgisayarın diliyle küçük harfe çevirir; dil Türkçeyse `high` yerine `hıgh` gider. `Locale.ROOT` bunu önler. `@SpringBootTest` `main`'i çalıştırmadığı için `FirebasePushSenderTest` dili kendisi ayarlar ve sonunda geri alır; `main`'i `ApplicationLanguageTest` sınar.
 - **Öncelik yazılmazsa:** Google'ın dokümanları varsayılan konusunda çelişir; bu yüzden `HIGH` açıkça yazılır.
 - **Değişken boşsa:** Açılışta tek uyarı loglanır, telefon bildirimi gönderilmez, kayıt tutulur.
 - **Değişken bozuksa veya Render'da hiç tanımlı değilse:** Backend açılmaz. Hata mesajı değişkenin adını yazar, değerini yazmaz. Bu yüzden değişken, kod yayınlanmadan önce Render'a girilir.
 - **Geçersiz anahtar:** Yalnız `UNREGISTERED` cevabında silinir. `INVALID_ARGUMENT` mesajın kendisi bozukken de gelir; onda silinseydi tek hata bütün anahtarları silerdi.
-- **Aynı telefonda başka hesap:** `setDeviceToken` anahtarı önce diğer oturumdan siler, sonra bu oturuma yazar.
+- **Aynı telefonda başka hesap:** `setDeviceToken` anahtarı önce bulunduğu oturumdan siler, sonra bu oturuma yazar.
 - **Aynı anahtarın iki oturuma aynı anda yazılması:** Biri 409 alabilir. Anahtar yalnız bir oturumda kalır; uygulama sonraki açılışta yeniden gönderir.
 - **Çıkış yapan veya 30 gün girmeyen kişi:** Telefonuna bildirim gitmez, kayıt tutulur.
 - **Zaten okunmuş bildirimi okunmuş yapmak:** 204 döner, `readAt` değişmez.
 - **Başkasının bildirimi:** Olmayan kayıtla aynı 404'ü alır.
 - **Kaldırılmış yorum:** `pitchId` yine dolar; satır silinmediği için saha bulunur.
+- **Yorumla aynı numaralı rezervasyon veya ilan:** `pitchId` boştur; saha yalnız `REVIEW` hedefinde aranır.
 - **Alıcısı olmayan olay:** Hata vermez, bir şey yazılmaz.
 
 ## 8. Sınırlar
@@ -224,22 +227,26 @@ Testlerde FCM yerine `FakePushSender` vardır; arka plandaki gönderim Awaitilit
   - `data` alanındaki `notificationId`, listedeki `id` ile aynıdır
   - Geri alınan işlemde kayıt ve gönderim yoktur
   - 151 karakterlik başlık işlemi geri alır, telefon bildirimi gitmez
-  - Gönderim hata verince kayıt durur
+  - Gönderim hata verince kayıt durur; gönderim sırasında açık transaction yoktur
+  - Aynı türde ve hedefte ikinci bildirimin `data`'sında ikincinin kimliği yazar; `REVIEW` hedefinde `pitchId` vardır
   - Transaction dışında yayınlanan olay `IllegalStateException` verir
 - [ ] `NotificationApiTest` (FR-57, 10):
-  - Liste yeniden eskiyedir ve sayfalanır; `REVIEW` hedefinde `pitchId` doludur
+  - Liste yeniden eskiyedir ve sayfalanır; `REVIEW` hedefinde `pitchId` doludur, numarası yorumla aynı olan rezervasyonda boştur
   - Liste çağrısı hiçbir bildirimi okunmuş yapmaz; `read` sayıyı 1 azaltır, `read-all` 0 yapar ve başkasının sayısını değiştirmez
   - İkinci `read` 204 döner ve `read_at` değişmez; başkasının bildirimi 404 alır
-  - Girişsiz istek 401, yönetici 403 alır
+  - Oyuncu, sahip ve çalışan 5 adresin hepsini kullanır; girişsiz istek hepsinde 401, yönetici 403 alır
 - [ ] `DeviceTokenTest`:
-  - Anahtar ikinci hesabın oturumuna geçer; aynı oturum yeni anahtar yazınca eskisi kalmaz
+  - Anahtar ikinci hesabın oturumuna geçer; aynı oturum yeni anahtar yazınca eskisi kalmaz; başka telefonların anahtarı durur
+  - Anahtar başka bir oturuma yazılırken (işlem henüz bitmemişken) gelen istek onu bekler, sonra 409 alır; anahtar tek oturumda kalır
   - `UNREGISTERED` dönen anahtar oturumdan silinir, bildirim kaydı durur
   - Boş anahtar 400 alır; çıkıştan sonra anahtar veritabanında kalmaz
 - [ ] `NotificationTextsTest`: 5. bölümdeki örnekler, yedi gün ve on iki ay kısaltması docs/05'teki gibidir
 - [ ] `FirebasePushSenderTest`, sahte `HttpTransport` ile:
   - İstek 5. bölümdeki biçimdedir ve `priority` değeri `high`'dır
   - Yalnız `UNREGISTERED` anahtar döner; 501 mesajın hepsi gönderilir
-  - Boş değerde uygulama çalışır; bozuk Base64 ve eksik JSON `IllegalStateException` verir
+  - Boş değerde uygulama çalışır; Firebase biçimindeki anahtar kabul edilir; bozuk Base64 ve eksik JSON, değeri yazmayan bir `IllegalStateException` verir
+- [ ] `NotificationTypeTest`: 14 türün hedefi docs/04'teki gibidir
+- [ ] `ApplicationLanguageTest`: dili Türkçe olan bilgisayarda `main` çalışınca varsayılan dil `Locale.ROOT` olur
 - [ ] `docker build -t sahabul-backend .` → hatasız biter
 - [ ] Yayındaki backend yeni değişkenle açılır; `GET /api/notifications/unread-count` oyuncuda 200 döner
 
