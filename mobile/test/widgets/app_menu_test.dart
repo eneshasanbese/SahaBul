@@ -6,6 +6,7 @@ import 'package:sahabul/core/theme/app_colors.dart';
 import 'package:sahabul/widgets/app_badge.dart';
 import 'package:sahabul/widgets/app_menu.dart';
 
+import '../support/screen.dart';
 import '../support/test_app.dart';
 
 /// docs/05, Alt menü: kişinin düğmeleri, sırasıyla.
@@ -60,14 +61,6 @@ void main() {
     return app;
   }
 
-  void setScreen(WidgetTester tester, Size size, {double textScale = 1}) {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = size;
-    tester.platformDispatcher.textScaleFactorTestValue = textScale;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-  }
-
   for (final MapEntry(key: visitor, value: buttons) in _menus.entries) {
     testWidgets('${visitor.name}: düğmeler, sıraları ve simgeleri', (tester) async {
       await openMenu(tester, visitor);
@@ -104,8 +97,7 @@ void main() {
 
   testWidgets('hareket çubuğunun payı 62 yüksekliğin altına eklenir', (tester) async {
     setScreen(tester, const Size(360, 720));
-    tester.view.padding = const FakeViewPadding(bottom: 24);
-    tester.view.viewPadding = const FakeViewPadding(bottom: 24);
+    setSystemBars(tester, bottom: 24);
     await openMenu(tester, Visitor.player);
 
     expect(tester.getSize(_menu).height, 62 + 24);

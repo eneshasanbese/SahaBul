@@ -1,0 +1,441 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:sahabul/core/day_range.dart';
+import 'package:sahabul/core/errors/app_error.dart';
+import 'package:sahabul/widgets/bars/app_strip.dart';
+import 'package:sahabul/widgets/bars/bottom_bar.dart';
+import 'package:sahabul/widgets/bars/selection_bar.dart';
+import 'package:sahabul/widgets/buttons/icon_link.dart';
+import 'package:sahabul/widgets/buttons/primary_button.dart';
+import 'package:sahabul/widgets/buttons/secondary_button.dart';
+import 'package:sahabul/widgets/buttons/secondary_button_pair.dart';
+import 'package:sahabul/widgets/cards/app_card.dart';
+import 'package:sahabul/widgets/cards/app_row.dart';
+import 'package:sahabul/widgets/cards/booking_card.dart';
+import 'package:sahabul/widgets/cards/card_subtitle.dart';
+import 'package:sahabul/widgets/cards/card_title.dart';
+import 'package:sahabul/widgets/cards/info_box.dart';
+import 'package:sahabul/widgets/cards/info_card.dart';
+import 'package:sahabul/widgets/cards/person_row.dart';
+import 'package:sahabul/widgets/cards/pitch_card.dart';
+import 'package:sahabul/widgets/cards/player_ad_card.dart';
+import 'package:sahabul/widgets/cards/quote_box.dart';
+import 'package:sahabul/widgets/cards/rating_line.dart';
+import 'package:sahabul/widgets/cards/rating_summary.dart';
+import 'package:sahabul/widgets/cards/record_row.dart';
+import 'package:sahabul/widgets/cards/reply_list.dart';
+import 'package:sahabul/widgets/cards/reply_tile.dart';
+import 'package:sahabul/widgets/cards/review_card.dart';
+import 'package:sahabul/widgets/cards/role_tag.dart';
+import 'package:sahabul/widgets/cards/row_card.dart';
+import 'package:sahabul/widgets/cards/stars.dart';
+import 'package:sahabul/widgets/cards/status_card.dart';
+import 'package:sahabul/widgets/cards/status_tag.dart';
+import 'package:sahabul/widgets/fields/app_field.dart';
+import 'package:sahabul/widgets/fields/app_text_area.dart';
+import 'package:sahabul/widgets/fields/check_row.dart';
+import 'package:sahabul/widgets/fields/code_field.dart';
+import 'package:sahabul/widgets/fields/day_picker.dart';
+import 'package:sahabul/widgets/fields/field_pair.dart';
+import 'package:sahabul/widgets/fields/filter_chips.dart';
+import 'package:sahabul/widgets/fields/filter_row.dart';
+import 'package:sahabul/widgets/fields/month_calendar.dart';
+import 'package:sahabul/widgets/fields/password_field.dart';
+import 'package:sahabul/widgets/fields/phone_field.dart';
+import 'package:sahabul/widgets/fields/row_form.dart';
+import 'package:sahabul/widgets/fields/search_field.dart';
+import 'package:sahabul/widgets/fields/segmented_picker.dart';
+import 'package:sahabul/widgets/fields/select_field.dart';
+import 'package:sahabul/widgets/sheets/app_sheet.dart';
+import 'package:sahabul/widgets/sheets/confirm_sheet.dart';
+import 'package:sahabul/widgets/sheets/conflict_sheet.dart';
+import 'package:sahabul/widgets/sheets/decision_sheet.dart';
+import 'package:sahabul/widgets/sheets/option_row.dart';
+import 'package:sahabul/widgets/sheets/select_sheet.dart';
+import 'package:sahabul/widgets/sheets/sheet_frame.dart';
+import 'package:sahabul/widgets/states/skeleton_box.dart';
+import 'package:sahabul/widgets/states/skeleton_card.dart';
+import 'package:sahabul/widgets/states/small_spinner.dart';
+import 'package:sahabul/widgets/states/status_view.dart';
+import 'package:sahabul/widgets/text/app_link.dart';
+import 'package:sahabul/widgets/text/app_tabs.dart';
+import 'package:sahabul/widgets/text/body_text.dart';
+import 'package:sahabul/widgets/text/centered_line.dart';
+import 'package:sahabul/widgets/text/detail_title.dart';
+import 'package:sahabul/widgets/text/inner_header.dart';
+import 'package:sahabul/widgets/text/main_header.dart';
+import 'package:sahabul/widgets/text/note_text.dart';
+import 'package:sahabul/widgets/text/section_title.dart';
+import 'package:sahabul/widgets/text/step_line.dart';
+import 'package:sahabul/widgets/text/text_link.dart';
+
+/// Bileşenin galerideki örneği.
+class GalleryItem {
+  /// Kenar boşluklu sayfanın içinde durur.
+  const GalleryItem(this.build) : fullWidth = false, open = null;
+
+  /// Ekranın bir kenarından öbürüne uzanır.
+  const GalleryItem.fullWidth(this.build) : fullWidth = true, open = null;
+
+  /// Çizilmez, [open] ile ekranın üstünde açılır: pencere veya şerit.
+  const GalleryItem.opened(this.open) : fullWidth = false, build = null;
+
+  final WidgetBuilder? build;
+  final bool fullWidth;
+  final void Function(BuildContext context)? open;
+}
+
+const longWord = 'Afyonkarahisarlılaştıramadıklarımızdanmışsınızcasınaspor';
+
+/// Pencerenin kaymayan başlığı ve düğmesi gibi, paragraf yazılmayan yerler için.
+const longName = '$longWord Halı Saha';
+const longText =
+    '$longWord Halı Saha ve Spor Tesisleri Merkez Şubesi, kapalı saha, 7 kişilik, '
+    'gündüz ve akşam açık; duş, otopark ve kafeterya vardır.';
+
+final _today = DateTime.utc(2026, 12, 24);
+final _lastYear = DateTime.utc(2025, 12, 20, 21);
+final _saturday = DateTime.utc(2026, 12, 26, 21);
+
+void _nothing() {}
+
+final _flag = SizedBox.square(
+  dimension: 40,
+  child: Align(alignment: Alignment.topRight, child: Icon(LucideIcons.flag, size: 16)),
+);
+
+final _replies = [
+  ReplyData(longText, _lastYear, longText, isBusiness: true, flag: _flag),
+  ReplyData('Ali Örgü', _saturday, 'Kısa cevap.', flag: _flag),
+  ReplyData('Can Su', _saturday, longText),
+];
+
+TextEditingController _controller([String text = '']) => TextEditingController(text: text);
+
+const _positions = [
+  AdPosition('Fark etmez', 'Başlangıç', 10, 12345678.5),
+  AdPosition('Forvet', 'İyi', 2, 0),
+  AdPosition('Kaleci', 'Orta', 0, 150),
+];
+
+/// docs/05'teki adıyla her bileşen; yazıları bilerek uzundur.
+final gallery = <String, GalleryItem>{
+  'Ana başlık': GalleryItem.fullWidth(
+    (_) => const MainHeader(longText, action: IconLink(LucideIcons.plus, 'Saha ekle', _nothing)),
+  ),
+  'İç başlık': GalleryItem.fullWidth(
+    (_) => const InnerHeader(
+      longText,
+      step: '1/2',
+      trailing: Icon(LucideIcons.flag, size: 22),
+      onBack: _nothing,
+    ),
+  ),
+  'İlerleme çizgisi': GalleryItem.fullWidth((_) => const StepLine(3, 2)),
+  'Sekme çubuğu': GalleryItem.fullWidth(
+    (_) => AppTabs(const ['Bilgiler', 'Çalışma saatleri', 'Fiyatlar', longWord], 1, (_) {}),
+  ),
+  'Ayrıntı başlığı': GalleryItem((_) => const DetailTitle(longText, longText)),
+  'Bölüm başlığı': GalleryItem((_) => const SectionTitle(longText, trailing: '3/5')),
+  'Açıklama': GalleryItem((_) => const BodyText('**Kalın kısım.** $longText')),
+  'Not': GalleryItem((_) => const NoteText(longText)),
+  'Bağlantı': GalleryItem((_) => const AppLink(longText, _nothing)),
+  'Pasif bağlantı': GalleryItem((_) => const AppLink(longText, null)),
+  'Ortalı satır': GalleryItem(
+    (_) => const CenteredLine(text: longText, link: TextLink(longText, _nothing)),
+  ),
+  'Ana düğme': GalleryItem((_) => const PrimaryButton(longText, _nothing)),
+  'Tehlikeli düğme': GalleryItem((_) => const PrimaryButton(longText, _nothing, danger: true)),
+  'İkincil düğme çifti': GalleryItem(
+    (_) => const SecondaryButtonPair(
+      SecondaryButton('Reddet', _nothing),
+      SecondaryButton(longText, _nothing),
+    ),
+  ),
+  'Pasif ikincil düğme': GalleryItem((_) => const SecondaryButton(longText, null)),
+  'Simgeli bağlantı': GalleryItem((_) => const IconLink(LucideIcons.plus, longText, _nothing)),
+  'Kart': GalleryItem((_) => const AppCard(Text(longText))),
+  'Bilgi kutusu': GalleryItem(
+    (_) => const InfoBox('**Kalın kısım.** $longText', link: TextLink('Test kartları', _nothing)),
+  ),
+  'Simgeli bilgi kutusu': GalleryItem(
+    (_) => const InfoBox(longText, icon: LucideIcons.triangleAlert),
+  ),
+  'Bilgi kartı': GalleryItem(
+    (_) => const InfoCard([
+      InfoItem('İşletme adı', longText),
+      InfoItem('Ret gerekçesi', longText, isNote: true),
+    ]),
+  ),
+  'Satır kartı': GalleryItem(
+    (_) => const RowCard([
+      AppRow(LucideIcons.user, 'Ad soyad', onTap: _nothing),
+      AppRow(LucideIcons.landPlot, longText, onTap: _nothing),
+    ]),
+  ),
+  'Satır': GalleryItem((_) => const AppRow(LucideIcons.landPlot, longText, onTap: _nothing)),
+  'Değerli satır': GalleryItem(
+    (_) => const AppRow(LucideIcons.star, longText, value: longText, onTap: _nothing),
+  ),
+  'Etiketli satır': GalleryItem(
+    (_) => const AppRow(
+      LucideIcons.users,
+      longText,
+      tag: StatusTag('Onay bekliyor', StatusTone.neutral),
+    ),
+  ),
+  'Çıkış satırı': GalleryItem(
+    (_) => const AppRow(
+      LucideIcons.logOut,
+      longText,
+      kind: AppRowKind.danger,
+      busy: true,
+      onTap: _nothing,
+    ),
+  ),
+  'Tehlikeli satır': GalleryItem(
+    (_) => const AppRow(LucideIcons.x, longText, kind: AppRowKind.danger, onTap: _nothing),
+  ),
+  'Dış bağlantı satırı': GalleryItem(
+    (_) =>
+        const AppRow(LucideIcons.navigation, longText, kind: AppRowKind.external, onTap: _nothing),
+  ),
+  'Rol etiketi': GalleryItem((_) => const RoleTag(longText)),
+  'Durum etiketi': GalleryItem((_) => const StatusTag(longText, StatusTone.negative)),
+  'Kayıt satırı': GalleryItem(
+    (_) => const RecordRow(LucideIcons.calendar, longText, longText, onTap: _nothing),
+  ),
+  'Saha kartı': GalleryItem(
+    (_) => PitchCard(
+      'https://test/1',
+      const [CardTitle(longText), CardSubtitle(longText), RatingLine(4.6, 12345678)],
+      bottom: const Text('12.345.678,50–99.999.999,50 TL'),
+      corner: const Icon(LucideIcons.heart),
+      onTap: () {},
+    ),
+  ),
+  'Puan satırı': GalleryItem((_) => const RatingLine(4.6, 12345678)),
+  'Yıldızlar': GalleryItem((_) => const Stars(4, 16)),
+  'Puan özeti': GalleryItem((_) => const RatingSummary(4.6, 12345678, title: longText)),
+  'Yorum kartı': GalleryItem(
+    (_) => ReviewCard(
+      longText,
+      _lastYear,
+      4,
+      longText,
+      _replies,
+      today: _today,
+      flag: _flag,
+      onReply: _nothing,
+    ),
+  ),
+  'Cevap listesi': GalleryItem((_) => ReplyList(_replies, today: _today)),
+  'Alıntı kutusu': GalleryItem((_) => const QuoteBox('Mehmet Ş.', longText)),
+  'Rezervasyon kartı': GalleryItem(
+    (_) => BookingCard(
+      _saturday,
+      longText,
+      longText,
+      price: 12345678.5,
+      tag: const StatusTag('İşletme iptal etti', StatusTone.negative),
+      trailing: const Stars(4, 12),
+      onTap: _nothing,
+    ),
+  ),
+  'İlan kartı': GalleryItem(
+    (_) => PlayerAdCard(
+      _saturday,
+      longText,
+      longText,
+      _positions,
+      tag: const StatusTag('Cevap bekliyor', StatusTone.neutral),
+      onTap: _nothing,
+    ),
+  ),
+  'Durum kartı': GalleryItem(
+    (_) => const StatusCard(
+      StatusTag('Reddedildi', StatusTone.negative),
+      '**Gerekçe:** $longText',
+      row: AppRow(LucideIcons.x, longText, kind: AppRowKind.danger, onTap: _nothing),
+    ),
+  ),
+  'Kişi satırı': GalleryItem(
+    (_) => const PersonRow(
+      longText,
+      description: longText,
+      third: Text('+90 500 111 22 33'),
+      trailing: SizedBox.square(dimension: 40, child: Icon(LucideIcons.userMinus)),
+    ),
+  ),
+  'Alan': GalleryItem((_) => AppField(longText, _controller(longText), helper: longText)),
+  'Hatalı alan': GalleryItem((_) => AppField('Ad', _controller(), hint: longWord, error: longText)),
+  'Pasif alan': GalleryItem((_) => AppField('Ad', _controller(longText), enabled: false)),
+  'Metin alanı': GalleryItem(
+    (_) => AppTextArea(longText, _controller(longText), 500, helper: longText),
+  ),
+  'Parola alanı': GalleryItem(
+    (_) => PasswordField('Parola', _controller(longText), error: longText),
+  ),
+  'Telefon alanı': GalleryItem(
+    (_) => PhoneField(_controller('500 111 22 33'), label: longText, error: longText),
+  ),
+  'Kod alanı': GalleryItem((_) => CodeField(_controller('123'))),
+  'Hatalı kod alanı': GalleryItem((_) => CodeField(_controller('123456'), error: longText)),
+  'Alan çifti': GalleryItem(
+    (_) => FieldPair(
+      SelectField(longText, longText, _nothing, error: ''),
+      AppField('Son kullanma tarihi', _controller()),
+      error: longText,
+    ),
+  ),
+  'Seçim alanı': GalleryItem(
+    (_) => const SelectField(longText, longText, _nothing, helper: longText),
+  ),
+  'Pasif seçim alanı': GalleryItem((_) => const SelectField('İlçe', null, null)),
+  'Parçalı seçici': GalleryItem(
+    (_) => SegmentedPicker(
+      const ['Fark etmez', 'Kapalı saha', 'Açık saha ve çok uzun bir seçenek'],
+      1,
+      (_) {},
+      label: longText,
+    ),
+  ),
+  'Arama alanı': GalleryItem(
+    (_) => SearchField(_controller(longText), longText, onFilter: _nothing, filterCount: 12),
+  ),
+  'Filtre satırı': GalleryItem((_) => const FilterRow(longText, _nothing, 3)),
+  'Filtre etiketi': GalleryItem(
+    (_) => const FilterChips([
+      FilterItem('En az 4 puan', _nothing),
+      FilterItem('12.345–99.999 TL', _nothing),
+      FilterItem(longText, _nothing),
+    ]),
+  ),
+  'Onay kutusu': GalleryItem((_) => CheckRow(longText, true, (_) {}, error: longText)),
+  'Satır formu': GalleryItem(
+    (_) => RowForm(longText, [
+      const SelectField('Mevki', null, _nothing),
+      AppField('Kişi sayısı', _controller('2')),
+    ], onRemove: _nothing),
+  ),
+  'Ay takvimi': GalleryItem(
+    (_) => MonthCalendar(
+      _today,
+      DayRange(DateTime.utc(2026, 12, 3), DateTime.utc(2026, 12, 24)),
+      (day) => !day.isAfter(_today),
+      (_) {},
+      range: true,
+    ),
+  ),
+  'Gün seçici': GalleryItem.fullWidth(
+    (_) => DayPicker(
+      [for (var i = -30; i <= 14; i++) _today.add(Duration(days: i))],
+      _today,
+      _today,
+      (_) {},
+    ),
+  ),
+  'Şerit': GalleryItem.opened(
+    (context) =>
+        AppStrip.error(context, const ConnectionError(), text: longText, onRetry: _nothing),
+  ),
+  'Bilgi şeridi': GalleryItem.opened((context) => AppStrip.info(context, longText)),
+  'Seçim çubuğu': GalleryItem.fullWidth(
+    (_) => const SelectionBar(
+      Text(longText),
+      'kişi başı 12.345.678,50 TL',
+      PrimaryButton(longText, _nothing),
+    ),
+  ),
+  'Alt çubuk': GalleryItem.fullWidth((_) => const BottomBar(PrimaryButton(longText, _nothing))),
+  'Pencere': GalleryItem.opened(
+    (context) => showAppSheet<void>(
+      context,
+      (_) => SheetFrame(
+        longName,
+        [AppField('Ad', _controller(longText), error: longText), const SectionTitle(longText)],
+        link: const TextLink('Temizle', _nothing),
+        under: const NoteText(longName),
+        footer: const PrimaryButton(longName, _nothing),
+        error: longName,
+      ),
+    ),
+  ),
+  'Kayan form penceresi': GalleryItem.opened(
+    (context) => showAppSheet<void>(
+      context,
+      (_) => SheetFrame(
+        'Filtrele',
+        [for (var i = 0; i < 12; i++) AppField('Alan $i', _controller())],
+        footer: const PrimaryButton('Uygula', _nothing),
+        fullHeight: true,
+      ),
+    ),
+  ),
+  'Seçenek satırı': GalleryItem((_) => const OptionRow(longText, true, _nothing)),
+  'Seçim penceresi': GalleryItem.opened(
+    (context) => showSelectSheet<int>(
+      context,
+      longName,
+      () => [for (var i = 0; i < 40; i++) SelectOption(i, '$i $longText')],
+      selected: 20,
+      first: const SelectOption(-1, longText),
+      search: longText,
+      emptyText: longText,
+    ),
+  ),
+  'Onay penceresi': GalleryItem.opened(
+    (context) => showConfirmSheet(
+      context,
+      longName,
+      longText,
+      longName,
+      longName,
+      () async => true,
+      extra: const InfoBox(longText),
+    ),
+  ),
+  'Karar penceresi': GalleryItem.opened(
+    (context) => showDecisionSheet(
+      context,
+      longName,
+      const [
+        SectionTitle(longText),
+        InfoCard([InfoItem(longText, longText)]),
+      ],
+      tag: const StatusTag(longName, StatusTone.neutral),
+      reject: 'Reddet',
+      approve: longName,
+    ),
+  ),
+  'Çakışma penceresi': GalleryItem.opened(
+    (context) => showConflictSheet(context, longName, longText, [
+      SlotConflict.booking(
+        id: 1,
+        startsAt: _saturday,
+        customerName: longText,
+        byPhone: true,
+        price: 12345678.5,
+      ),
+      for (var i = 0; i < 9; i++)
+        SlotConflict.pendingPayment(startsAt: _saturday, freeAt: _saturday),
+    ]),
+  ),
+  'Durum görünümü': GalleryItem(
+    (_) => const StatusView(
+      LucideIcons.wifiOff,
+      longText,
+      longText,
+      button: PrimaryButton('Yeniden dene', _nothing),
+    ),
+  ),
+  'İskelet': GalleryItem(
+    (_) => Column(
+      children: [
+        const SkeletonBox(140, 14, 5),
+        for (final kind in SkeletonCardKind.values) SkeletonCard(kind),
+      ],
+    ),
+  ),
+  'Küçük yükleniyor işareti': GalleryItem((_) => const SmallSpinner()),
+};
