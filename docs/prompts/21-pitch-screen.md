@@ -11,12 +11,12 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `14-pitch-screens.md`, `15-pitch-hours-prices-screens.md`, `17-discovery-api.md`, `18-booking-payment-api.md`, `20-search-screen.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `14-pitch-screens.md`, `17-discovery-api.md`, `18-booking-payment-api.md`, `20-search-screen.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`replacesData`, `setData`, `setError`, `cancel`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `InnerHeader`, `DetailTitle`, `DayPicker`, `InfoBox`, `SelectionBar`, `RatingSummary`, `ReviewCard`, `CenteredLine`, `AppRow`, `AppPhoto`, `SkeletonBox`, `SkeletonCard`, `StatusView`, `SmallSpinner`, `SheetFrame`, `showAppSheet`, `AppStrip`, `Formats`
   - 07 → `AppRoutes.loginThen`, `registerThen`, `Countdown.now`, `FakeApi`, `TestApp`
-  - 14 → `PitchText`, `ApiClient.photoUrl`; 15 → `Formats.today()`
+  - 13 → `Formats.today()`; 14 → `PitchText`, `ApiClient.photoUrl`
   - 17 → saha, saat ve favori adresleri; 18 → `POST /api/bookings`
   - 20 → `DiscoveryRepository`, `FavoriteRepository`, `AppRoutes.pitch(id, {date, hour})`
 - **Diğer modüllere verdikleri:**

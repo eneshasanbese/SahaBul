@@ -28,6 +28,12 @@ abstract final class AppRoutes {
     if (hour != null) 'hour': '$hour',
   });
 
+  /// Girişten sonra [returnTo] adresi ilk ekranın üstünde açılır.
+  static String loginThen(String? returnTo) => _withQuery(login, {'returnTo': ?returnTo});
+
+  /// Kayıt tamamlanınca [returnTo] adresi ilk ekranın üstünde açılır.
+  static String registerThen(String? returnTo) => _withQuery(register, {'returnTo': ?returnTo});
+
   static String pitchReviews(int pitchId) => '$pitches/$pitchId/reviews';
   static String booking(int id) => '$bookings/$id';
   static String payment(int bookingId) => '$bookings/$bookingId/payment';

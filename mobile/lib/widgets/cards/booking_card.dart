@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'app_card.dart';
-import 'booking_summary.dart';
+import 'booking_card_body.dart';
 
 /// Rezervasyon kartı. [startsAt] Türkiye saatidir; [pitchLine] "saha adı · ilçe".
 class BookingCard extends StatelessWidget {
@@ -30,6 +30,6 @@ class BookingCard extends StatelessWidget {
   Widget build(BuildContext context) => AppCard(
     padding: const EdgeInsets.symmetric(horizontal: AppCard.side, vertical: 12),
     onTap: onTap,
-    BookingSummary(startsAt, businessName, pitchLine, price: price, tag: tag, trailing: trailing),
+    BookingCardBody(startsAt, businessName, pitchLine, price: price, tag: tag, trailing: trailing),
   );
 }

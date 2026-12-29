@@ -13,9 +13,9 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `AppRouter.openFromHome`, `Visitor`, `AppRoutes`, `screenBuilders`, `SessionProvider`, `RefreshOnReturn`, alt menüdeki "Bildirimler"
   - 05 → `PagedProvider`, `PagedList`, `ActionState`, `AppStrip`, `MainHeader` (`action`), `AppCard`, `StatusView`, `SkeletonBox`, `Formats`
-  - 07 → `SessionProvider.startState`, `FakeApi`, `TestApp`; 15 → `Formats.today()`
+  - 07 → `SessionProvider.startState`, `FakeApi`, `TestApp`
   - 08 → bildirim adresleri, telefon bildiriminin `data` alanları
-  - 13 → `badgeSources`, `MenuBadgeProvider.refresh()`
+  - 13 → `Formats.today()`, `badgeSources`, `MenuBadgeProvider.refresh()`
   - 13, 23, 25, 29 → bildirimin açtığı ekranlar
 - **Diğer modüllere verdikleri:** Yok
 

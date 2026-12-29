@@ -13,6 +13,12 @@ class FormErrors extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Eski yazıların hepsini siler; form gönderilirken çağrılır.
+  void replaceAll(Map<String, String> messages) {
+    _messages.clear();
+    addAll(messages);
+  }
+
   /// Alanın değeri değişince çağrılır.
   void clear(String field) {
     if (_messages.remove(field) != null) notifyListeners();

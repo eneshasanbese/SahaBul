@@ -15,13 +15,11 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider`, `RefreshOnReturn`
   - 05 → `FormBody`, `AppField`, `SelectField`, `FieldPair`, `CheckRow`, `MonthCalendar`, `RowCard`, `InfoBox`, `NoteText`, `StateBuilder`, `SheetFrame`, `showSelectSheet`, `AppStrip`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `Countdown.now`
   - 10 → `PUT …/prices`; 11 → çalışma saati adresleri ve hata kodları
-  - 13 → `FormAnchors`, `EditGuard`
+  - 13 → `FormAnchors`, `EditGuard`, `Formats.today()`
   - 14 → `PitchEditScreen`, `PitchProvider`, `PitchRepository`, `OwnerSuspendedView`, `SwitchRow`, `showBookingConflicts`
 - **Diğer modüllere verdikleri:**
   - `PriceField`, `PriceInput` → 20 (fiyat filtresi), 28 (kişi başı ücret)
-  - `Formats.today()` → bugünün tarihini kullanan ekranlar
 
 ## 3. Önce oku
 
@@ -40,7 +38,6 @@ Yollar `mobile/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
-| `lib/core/formats.dart` | değişecek | `today()` |
 | `lib/core/week_text.dart` | yeni | Gün adları, saat aralığı, değişiklik, kapanış ve çakışma yazıları |
 | `lib/core/price_input.dart` | yeni | Yazılan tutarı okuma ve alanda gösterme |
 | `lib/models/working_hours.dart` | yeni | 11'in cevabı |
@@ -69,7 +66,7 @@ Yollar `mobile/` altındadır:
 - **`OWNER_SUSPENDED`:** Yüklemede de kaydetmede de hata `PitchProvider.setError` ile bütün ekrana yazılır. Yoksa Bilgiler sekmesi eski veriyle açık kalır.
 - **`WorkingHours.at(tarih)`:** Seçilen tarihte geçerli saatler: başlangıcı o gün veya daha önce olan son `upcoming`, yoksa `current`. "Bugün"de `current`.
 - **`HoursForm`:** Yalnız değiştirilen günleri ve başlangıç tarihini tutar; diğer günler her zaman `at(tarih)`'ten okunur. Böylece tarih değişince ve saatler arkada yenilenince değiştirilmemiş günler kendiliğinden güncellenir. Gün, `at(tarih)`'teki değerinden farklıysa "Değişti"dir; form yalnız böyle bir gün varsa değişmiş sayılır.
-- **Başlangıç tarihi:** "Bugün" `null`'dır ve `null` gönderilir; takvimde bugüne dokunmak da `null` yapar. Takvimin bugünü `Formats.today()`'dir: `Countdown.now`'un Türkiye tarihi.
+- **Başlangıç tarihi:** "Bugün" `null`'dır ve `null` gönderilir; takvimde bugüne dokunmak da `null` yapar. Takvimin bugünü `Formats.today()`'dir.
 - **"Kaydet":** Hiçbir gün değişmemişse istek gönderilmez, "Değişiklikler kaydedildi." yine çıkar. Gönderilseydi o tarihe gereksiz bir kayıt eklenirdi; sonra daha erken bir tarihten yapılan değişiklik o tarihte eski saatlere dönerdi.
 - **Gün penceresi:** Sonucu gün saati ve "bütün günlere uygula" bilgisidir; istek göndermez. Anahtar kapatılıp açılınca pencerede seçilmiş saatler durur.
 
@@ -117,7 +114,7 @@ Günlerin çakışması telefonda hesaplanmaz; kural yalnız backend'dedir.
 
 Komutlar `mobile/` içinde çalıştırılır.
 
-1. `Formats.today`, `WeekText`, `PriceInput` ve testlerini yaz.
+1. `WeekText`, `PriceInput` ve testlerini yaz.
    - Kontrol: `flutter test test/core` → geçer
 2. Modeli, repository işlevlerini, `WorkingHoursProvider`'ı ve `updatePrices`'ı yaz.
    - Kontrol: `flutter analyze` → sorun yok

@@ -9,11 +9,11 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `15-pitch-hours-prices-screens.md`, `36-report-api.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `36-report-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider`, `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, alt menüdeki "Raporlar"
   - 05 → `MainHeader`, `FieldPair`, `SelectField`, `SectionTitle` (`trailing`), `NoteText`, `AppCard`, `MonthCalendar`, `DayRange`, `SheetFrame`, `showAppSheet`, `showSelectSheet`, `PrimaryButton`, `StateBuilder`, `StatusView`, `SkeletonBox`, `ContentWidth`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 15 → `Formats.today()`
+  - 07 → `FakeApi`, `TestApp`; 13 → `Formats.today()`
   - 36 → rapor adresi
 - **Diğer modüllere verdikleri:** Yok
 

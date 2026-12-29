@@ -7,16 +7,23 @@ import '../core/errors/app_error.dart';
 
 /// Backend'e JSON istekleri gönderir. Başarısız istek yalnız [AppError] fırlatır.
 class ApiClient {
-  ApiClient({required String baseUrl, required this._token, required this._onExpired})
-    : _dio = Dio(
-        BaseOptions(
-          baseUrl: baseUrl,
-          connectTimeout: const Duration(seconds: 15),
-          sendTimeout: const Duration(minutes: 3),
-          receiveTimeout: const Duration(minutes: 3),
-          headers: {HttpHeaders.acceptHeader: 'application/json'},
-        ),
-      );
+  /// [adapter] testlerde gerçek bağlantının yerini alır.
+  ApiClient({
+    required String baseUrl,
+    required this._token,
+    required this._onExpired,
+    HttpClientAdapter? adapter,
+  }) : _dio = Dio(
+         BaseOptions(
+           baseUrl: baseUrl,
+           connectTimeout: const Duration(seconds: 15),
+           sendTimeout: const Duration(minutes: 3),
+           receiveTimeout: const Duration(minutes: 3),
+           headers: {HttpHeaders.acceptHeader: 'application/json'},
+         ),
+       ) {
+    if (adapter != null) _dio.httpClientAdapter = adapter;
+  }
 
   final Dio _dio;
   final String? Function() _token;

@@ -16,12 +16,13 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `ApiClient`, `SessionProvider.updateUser`, `MenuBadgeProvider`, `AppShell`, `AppRoutes`, `screenBuilders`, `LoadProvider`, `RefreshOnReturn`
   - 05 → `FormBody`, alanlar, `StatusCard`, `InfoCard`, `AppTabs`, `SearchField`, `PagedProvider`, `PagedList`, pencereler, `AppStrip`, `ActionState`, `FormErrors`, `Formats`, `TurkishText`
-  - 07 → `SessionUser`, `FieldRules.phone`, `FakeApi`; Hesabım'daki "İşletmem" satırı bu ekranı açar
+  - 07 → `SessionUser`, `FieldRules.phone`, `Countdown.now`, `FakeApi`; Hesabım'daki "İşletmem" satırı bu ekranı açar
   - 09 → il ve ilçe listesi, işletme ve yönetici adresleri, hata kodları
   - 10 → işletme ayrıntısındaki `pitches`
 - **Diğer modüllere verdikleri:**
   - `ProvinceRepository` → 20
   - `Debouncer` → 20, 34
+  - `Formats.today()` → bugünün tarihini kullanan ekranlar
   - `FormAnchors` → 14, 15, 22, 28
   - `EditGuard` → 14, 15, 28
   - `PitchStatus` → 14
@@ -46,6 +47,7 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/business_rules.dart` | yeni | İşletme formunun alan kontrolleri |
+| `lib/core/formats.dart` | değişecek | `today()` |
 | `lib/core/debouncer.dart` | yeni | Yazma bitince çalışan 0,4 saniyelik bekleme |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/business`, `/account/business`, `/businesses` |
 | `lib/models/business.dart`, `business_summary.dart`, `business_detail.dart`, `province.dart`, `pitch_status.dart` | yeni | 09 ve 10'un cevapları |
@@ -62,6 +64,7 @@ Yollar `mobile/` altındadır:
 | `lib/app.dart`, `lib/main.dart` | değişecek | `ProvinceRepository`; `badgeSources`'un verilmesi |
 | `test/support/fake_api.dart`, `test_app.dart` | değişecek | 5. bölümdeki test desteği |
 | `test/support/gallery.dart` | değişecek | İşletme kartı |
+| `test/core/formats_test.dart` | değişecek | `today()` |
 | `test/core/business_rules_test.dart`, `test/providers/menu_badge_test.dart`, `test/screens/business/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
@@ -110,6 +113,7 @@ Yollar `mobile/` altındadır:
 
 - **`BusinessesProvider`:** Her sekme için ayrı `PagedProvider`. Sekme ilk seçildiğinde `load()`, sonraki seçilişlerinde `refresh()`. Ekrana dönünce yalnız açık sekme yenilenir. Kaydırma yeri 05'teki `PagedList` kuralına uyar.
 - **Arama:** `Debouncer` bekleyince Onaylı sekmesi `load()` ile yüklenir. Metnin boşlukları atılmış hâli değişmediyse istek gitmez. Sekme değişince arama metni kalır. "2 işletme bulundu" sayısı `totalItems`'tır; yalnız arama ve sonuç varken görünür.
+- **`Formats.today()`:** `Countdown.now`'un Türkiye tarihi; saati 00:00'dır. `submittedAt` ve `decidedAt` önce `Formats.turkey` ile çevrilir, kartta `Formats.date`, pencerenin notunda `Formats.dateAt` ile yazılır; ikisinin `today`'i budur.
 - **İşletme penceresi:** `showAppSheet` ve `SheetFrame`. `BusinessDetailProvider` pencereyle oluşur ve kapanır. İçeriği sekme değil, ayrıntıdaki `status` belirler; beklerken sekmenin pencere türü kullanılır. Pencere bir sonuçla kapanır:
 
   | Sonuç | Ekran ne yapar |
@@ -138,8 +142,8 @@ Yollar `mobile/` altındadır:
 
 Komutlar `mobile/` içinde çalıştırılır.
 
-1. Modelleri, üç repository'yi, `BusinessRules`, `Debouncer` ve testini yaz.
-   - Kontrol: `flutter test test/core/business_rules_test.dart` → geçer
+1. Modelleri, üç repository'yi, `Debouncer`'ı, `BusinessRules`'u, `Formats.today`'i ve son ikisinin testlerini yaz.
+   - Kontrol: `flutter test test/core` → geçer
 2. Test desteğini genişlet; `badgeSources`, `refresh()` ve `AppShell` değişikliğini yaz.
    - Kontrol: `flutter test test/providers test/core` → geçer
 3. `FormAnchors`, `EditGuard`, `BusinessProvider` ve İşletmem ekranını yaz, `screenBuilders`'a iki adresle ekle.
@@ -180,6 +184,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → bütün testler geçer
 - [ ] `business_rules_test` (FR-11): docs/05 Ekran 16'daki her hata yazısı; 850'li numara sabit hatta geçerli, cep telefonunda hatalıdır; 30 hane geçerli, 31 hane hatalıdır
+- [ ] `formats_test`: saat `2026-12-31T21:30:00Z` iken `today()` 1 Ocak 2027'dir; telefonun saat dilimi sonucu değiştirmez
 - [ ] `business_screen_test` (FR-11, 12, 68):
   - 204 → boş form; boş gönderme istek göndermez, beş hata yazar ve ilk alan görünür
   - Tür değişince numara kalır, hatası ve ipucu değişir
@@ -209,4 +214,4 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 - Çalışan İşletmem ve İşletmeler ekranları
 - Yöneticinin alt menüsünde bekleyen başvuru sayısı
-- Sonraki ekranların kullanacağı il ve ilçe listesi, arama beklemesi, ilk hatalı alana kaydırma, çıkış onayı ve rozet kaynakları
+- Sonraki ekranların kullanacağı il ve ilçe listesi, bugünün tarihi, arama beklemesi, ilk hatalı alana kaydırma, çıkış onayı ve rozet kaynakları

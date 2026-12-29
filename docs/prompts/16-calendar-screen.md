@@ -11,14 +11,14 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `12-calendar-api.md`, `14-pitch-screens.md`, `15-pitch-hours-prices-screens.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `12-calendar-api.md`, `13-business-screens.md`, `14-pitch-screens.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`replacesData`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `MainHeader`, `InnerHeader`, `AppTabs`, `DayPicker`, `InfoBox`, `StatusView`, `SkeletonBox`, `AppRow`, `AppField`, `PhoneField`, `FieldPair`, `SelectField`, `showAppSheet`, `SheetFrame`, `showSelectSheet`, `showConfirmSheet`, `AppStrip`, `ActionState`, `FormErrors`, `Formats`
   - 07 → `FieldRules.phone`, `SessionUser` (rol), `Countdown.now`, `FakeApi`, `TestApp`
   - 12 → takvim adresleri ve hata kodları
-  - 13 → "Takvimi aç" düğmesi yöneticinin takvimini açar
-  - 14 → `BookingConflict`, `showBookingConflicts`; 15 → `Formats.today()`
+  - 13 → `Formats.today()`; "Takvimi aç" düğmesi yöneticinin takvimini açar
+  - 14 → `BookingConflict`, `showBookingConflicts`
 - **Diğer modüllere verdikleri:**
   - Takvim'den açılan rezervasyon adresi ve dönünce yenilenen saatler → 23
 

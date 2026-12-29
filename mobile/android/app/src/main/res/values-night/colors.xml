@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Açılış görünümünün zemini (docs/05, Temalar); app_colors.dart'taki brandBackground ile aynıdır. -->
+    <color name="launch_background">#14301F</color>
+</resources>

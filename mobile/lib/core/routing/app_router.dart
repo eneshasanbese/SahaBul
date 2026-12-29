@@ -12,8 +12,9 @@ import 'screen_builders.dart';
 /// Yönlendirici yalnız o anki kişiye açık adresleri tanır. Kapalı veya
 /// tanınmayan adres, kişinin ilk ekranını açar.
 class AppRouter {
-  AppRouter(this._session, {this._screens = screenBuilders})
-    : _visitor = Visitor.of(_session.user) {
+  AppRouter(this._session, {Map<String, GoRouterWidgetBuilder>? screens})
+    : _screens = screens ?? screenBuilders,
+      _visitor = Visitor.of(_session.user) {
     _session.addListener(_onSessionChanged);
   }
 

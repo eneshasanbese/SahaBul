@@ -15,7 +15,7 @@
   - 04 → `ApiClient`, `AppError`, `AppRoutes.payment`, `AppRoutes.booking`, `screenBuilders`
   - 05 → `InnerHeader`, `InfoBox`, `BookingCard`, `SectionTitle`, `AppField`, `PasswordField`, `FieldPair`, `CheckRow`, `SelectionBar`, `StatusView`, `CenteredLine`, `SmallSpinner`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `FormErrors`, `Formats`
   - 07 → `Countdown`, `FakeApi`, `TestApp`
-  - 13 → `FormAnchors`
+  - 13 → `FormAnchors`, `Formats.today()`
   - 18 → ödeme, sonuç sorma ve saati bırakma adresleri
   - 21 → `SlotHold`, `BookingRepository`; saha sayfası bu ekranı `extra: SlotHold` ile açar ve dönünce saatleri yeniler
 - **Diğer modüllere verdikleri:** Kesinleşen rezervasyonun ayrıntısını açan geçiş → 23

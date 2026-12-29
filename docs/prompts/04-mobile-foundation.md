@@ -171,7 +171,7 @@ Değerler docs/05'in [Temalar](../05-ui-ux-guidelines.md#temalar) tablosundadır
 
 ### API istemcisi
 
-- `ApiClient(baseUrl, token, onExpired)`; `token` o anki anahtarı döndüren, `onExpired` `SessionProvider.expire`'a bağlanan işlevdir.
+- `ApiClient(baseUrl, token, onExpired, {adapter})`; `token` o anki anahtarı döndüren, `onExpired` `SessionProvider.expire`'a bağlanan işlevdir. `adapter`, dio'nun `HttpClientAdapter`'ıdır; yalnız testlerde verilir, uygulamada dio'nun kendi bağlantısı kullanılır.
 - Metotlar: `get(adres, {query})`, `post`, `put`, `patch`, `delete` (`{body}`). JSON'ı `Map` veya `List`, gövdesiz cevabı `null` döndürür. Fotoğraf için gövde `FormData` olabilir.
 - Süreler docs/03'ün [Mobil istekler](../03-technical-architecture.md#mobil-istekler) bölümündedir; istek gövdesinin gönderilmesi için de 3 dakika verilir.
 - Dışarıya `DioException` değil yalnız `AppError` çıkar:

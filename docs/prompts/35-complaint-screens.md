@@ -10,12 +10,12 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `15-pitch-hours-prices-screens.md`, `21-pitch-screen.md`, `25-review-screens.md`, `28-ad-list-screens.md`, `29-ad-detail-screen.md`, `33-complaint-api.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `21-pitch-screen.md`, `25-review-screens.md`, `28-ad-list-screens.md`, `29-ad-detail-screen.md`, `33-complaint-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, alt menüdeki "Şikâyetler"
   - 05 → `MainHeader`, `InnerHeader` (`trailing`), `AppTabs`, `FilterRow`, `FilterChips`, `OptionRow`, `ReviewCard`, `ReplyList`, `ReplyTile`, `QuoteBox`, `PlayerAdCard`, `InfoCard`, `InfoBox`, `NoteText`, `SectionTitle`, `StatusTag`, `AppCard`, `AppTextArea`, `PrimaryButton`, `SecondaryButtonPair`, `SheetFrame`, `showAppSheet`, `showSelectSheet`, `showConfirmSheet`, `AppStrip`, `PagedProvider` (`replace`, `removeAll`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `SmallSpinner`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 15 → `Formats.today()`
-  - 13 → `badgeSources`, `MenuBadgeProvider.refresh()`, karar akışı, bekleyip sonra dolan pencere
+  - 07 → `FakeApi`, `TestApp`
+  - 13 → `Formats.today()`, `badgeSources`, `MenuBadgeProvider.refresh()`, karar akışı, bekleyip sonra dolan pencere
   - 21 → `PitchReview`; 28 → `AdSummary`
   - 25 → `PitchReviewsScreen`, `PitchReviewsProvider`; 29 → `AdDetailScreen`, `AdDetailProvider`
   - 33 → sekiz adres, `complainable` ve `complained` alanları

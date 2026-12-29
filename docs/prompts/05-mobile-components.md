@@ -107,7 +107,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Cevap listesi | `ReplyList(replies, {required today})`; cevapta işletme etiketi ve `flag` yeri. Tek cevabı `ReplyTile(reply, {required today})` çizer; 35 onu çizgisiz kullanır |
 | | Alıntı kutusu | `QuoteBox(name, text)` |
 | | Rezervasyon kartı | `BookingCard(startsAt, businessName, pitchLine, {price, tag, trailing, onTap})` |
-| | İlan kartı | `PlayerAdCard(…BookingCard değerleri, positions)`; satırın değerleri mevki ve seviye yazısı, kalan yer, ücret. Kalan yeri 0 olan satır doludur |
+| | İlan kartı | `PlayerAdCard(startsAt, businessName, pitchLine, positions, {tag, trailing, onTap})`; rezervasyon kartının aksine tutar almaz. `positions`, `AdCardRow(position, level, openSpots, fee)` listesidir: mevki ve seviye yazısı, kalan yer, ücret. Kalan yeri 0 olan satır doludur |
 | | Durum kartı | `StatusCard(tag, text, {row})` |
 | | Kişi satırı | `PersonRow(name, {description, third, trailing})` |
 | `bars` | Şerit | `AppStrip.error(context, error, {text, required onRetry})` |
@@ -118,7 +118,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Seçenek satırı | `OptionRow(text, selected, onTap)` |
 | | Seçim penceresi | `showSelectSheet<T>(context, title, options, {selected, first, search, emptyText})` → seçilen değer veya `null`; `options`, `SelectOption(value, label)` listesini veren işlevdir: eldeki listeyi doğrudan, backend'den geleni `Future` olarak döndürür. `first` en üstte duran, arama alanına yazı yazılınca görünmeyen seçenektir |
 | | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
-| | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` |
+| | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` → `SheetDecision.reject`, `SheetDecision.approve` veya seçilmeden kapatılırsa `null`. `reject` ve `approve` düğmelerin yazısıdır; ikisi birlikte verilmezse düğme yoktur. Düğme pencereyi kapatır; onayı ve isteği ekran yapar |
 | | Çakışma penceresi | `showConflictSheet(context, title, text, conflicts)` → dokunulan rezervasyonun kimliği veya `null` |
 | `states` | Durum görünümü | `StatusView(icon, title, text, {button})` |
 | | İskelet | `SkeletonBox(width, height, radius)`, `SkeletonCard(kind)` |
@@ -164,7 +164,7 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
 | `phone("+905001112233")` | "+90 500 111 22 33" | `percent(57.5)` | "%58" |
 | `dayRange(a, b, {required today})` | "1–24 Aralık" | `countOf(184)` | "184'ü" |
 
-- **`today`:** Yılın yazılıp yazılmayacağı bugüne bağlıdır. Bugünün tarihi dışarıdan verilir, varsayılanı yoktur; unutulursa kod derlenmez.
+- **`today`:** Yılın yazılıp yazılmayacağı bugüne bağlıdır. Bugünün tarihi dışarıdan verilir, varsayılanı yoktur; unutulursa kod derlenmez. Bugünü veren `Formats.today()`'i 13 ekler.
 - **Yılın eki:** Son hane 1, 2, 7, 8 → "de"; 3, 4, 5 → "te"; 6, 9 → "da". Son hane 0 ise onlar basamağına bakılır: 10, 30, 90 → "da"; 20, 50, 80, 00 → "de"; 40, 60 → "ta"; 70 → "te". `dateSince`, `dateAt`'in sonuna "n beri" ekler. `dateUntil`'de yılın eki: 1, 3, 4, 5, 8 → "e"; 2, 7 → "ye"; 6 → "ya"; 9 → "a"; onlarda 10, 30, 40, 60, 90 → "a"; 20, 50 → "ye"; 70, 80, 00 → "e". Ekli saatte aynı kural dakikaya, dakika 00 ise saate uygulanır; 00:00 → "da".
 - **`DayRange(first, [last])`:** Ay takviminin seçimi. Tek gün seçiminde ve yalnız başlangıç seçiliyken `last` `null`'dır; `end` o zaman `first`'ü verir. `range` açıkken dokunma kuralı docs/05 Ekran 21'deki "Aralık seç" satırıdır; kural `DayRange.tap(gün)` içindedir, takvim durum tutmaz. İki `DayRange` aynı günlerle eşittir.
 - **`TurkishText`:** `searchKey(s)` backend'deki `TurkishText.searchKey` ile aynı sonucu verir. `lower` ve `upper`, Dart'ın çevirisinden önce I/ı ve İ/i harflerini kendisi değiştirir. `initials(ad)` ilk ve son sözcüğün ilk harfini büyük yazar; tek sözcükte tek harf. `possessive(ad)` "-ın" ekini ekler: son ünlüyü `lower` ile bulur, şapkalı ünlüyü şapkasız sayar; ünlü yoksa "'in" yazar.
@@ -207,8 +207,8 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
   | Pencere | Ana düğmenin 8 üstünde yazı | Aynı | Aynı |
 
   Yazılar docs/05'in 4. bölümündedir. Ekranın tanımadığı `ApiError` kodu sunucu hatası gibi gösterilir.
-- **`FormErrors`:** `of(alan)`, `set(alan, yazı)`, `addAll(eşleme)`, `clear(alan)`. Alanın değeri değişince o alanın hatası silinir; bunun için `onChanged` kullanılır. `controller` dinlenmez, çünkü imleç hareketinde de haber verir. `error` boş metinse alanın yalnız kenarı hata renginde olur; yazısı ortak olan alanlarda kullanılır.
-- **`AppStrip`:** `ScaffoldMessenger` ve yüzen `SnackBar` ile yazılır. `SnackBar.action` kullanılmaz; düğme içeriğin parçasıdır. Alt menü, `SelectionBar` ve `BottomBar`, `Scaffold.bottomNavigationBar`'da durduğu için şerit onların üstüne kendiliğinden çıkar. `above`, bilgi şeridinin üstünde duracağı düğmenin `GlobalKey`'idir.
+- **`FormErrors`:** `of(alan)`, `set(alan, yazı)`, `addAll(eşleme)`, `replaceAll(eşleme)`, `clear(alan)`. `replaceAll` eski yazıların hepsini siler; form yeniden gönderilirken kullanılır. Alanın değeri değişince o alanın hatası silinir; bunun için `onChanged` kullanılır. `controller` dinlenmez, çünkü imleç hareketinde de haber verir. `error` boş metinse alanın yalnız kenarı hata renginde olur; yazısı ortak olan alanlarda kullanılır.
+- **`AppStrip`:** `ScaffoldMessenger` ve yüzen `SnackBar` ile yazılır. Durumu 401 olan `ApiError`'da `AppStrip.error` hiçbir ekranda şerit çıkarmaz: oturum kapanmıştır, Giriş açılır ve nedenini oturum düşmesi şeridi yazar. `SnackBar.action` kullanılmaz; düğme içeriğin parçasıdır. Alt menü, `SelectionBar` ve `BottomBar`, `Scaffold.bottomNavigationBar`'da durduğu için şerit onların üstüne kendiliğinden çıkar. `above`, bilgi şeridinin üstünde duracağı düğmenin `GlobalKey`'idir.
 - **Pencereler:** `showModalBottomSheet` ile açılır: `useRootNavigator: true`, `isScrollControlled: true`, `enableDrag: false`. Yükseklik, ekranın %85'ini ve klavyenin üstünde kalan yeri aşmaz. `ActionState` sürerken `SheetFrame`'in `busy`'si `true`'dur; `PopScope` pencereyi kapattırmaz. Hazır pencerelerin hepsi `SheetFrame` ile çizilir; içeriği sonradan gelen pencere de onu kullanır, beklerken ve hatada seçim penceresindeki gibi görünür.
 
 ## 6. Adımlar
@@ -284,6 +284,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - 45 kayıtlık listede `remove`'dan sonra yenileme düşerse kaydırınca kalan 44 kaydın hepsi bir kez görünür; tek kayıt çıkınca boş durum
   - 65 kayıtlık listenin yüklü 40'ından `removeAll` ile 25'i çıkıp yenileme düşerse kaydırınca kalan 40 kaydın hepsi görünür. Listede olmayan kimlik toplamı düşürmez; tek yenileme gider
   - `loadMore` sürerken `replace` edilen kayıt, geç gelen cevaptan sonra da yenisidir; aynı sayfa yeniden istenebilir
+- [ ] `form_errors_test`: hata yalnız kendi alanı değişince silinir; `replaceAll` eski yazıları siler ve bir kez haber verir
 - [ ] `action_state_test`: çift dokunuş tek istek; hata yakalanır; kapandıktan sonra gelen cevap ve yeni `run` hata vermez
 - [ ] `states_test` (FR-64):
   - `StateBuilder` dört hâli çizer; bağlantı ve sunucu hatasının yazıları docs/05'teki gibidir; "Yeniden dene" yeniden yükler
@@ -292,6 +293,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Şerit alt menünün 12 üstünde, yanlardan 12 içeridedir; 1000 genişlikte 576 genişliktedir
   - 4 saniyede kalkar; yenisi eskisinin yerini alır; "Yeniden dene" şeridi kaldırıp işlemi yapar
   - `above` verilen bilgi şeridi, alt hareket çubuğu olan telefonda da düğmenin 12 üstündedir
+  - 401 hatasında şerit çıkmaz
 - [ ] `sheets_test`:
   - Pencere alt menüyü örter; karartılmış yere dokununca kapanır, istek sürerken dokunma ve geri tuşu kapatmaz
   - 320 × 640 ekranda 300 yükseklikte klavye açıkken taşma olmaz

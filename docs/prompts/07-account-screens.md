@@ -19,6 +19,7 @@
 - **Diğer modüllere verdikleri:**
   - `SessionUser`'ın ad, e-posta ve telefonu → adı gösteren ekranlar
   - `FieldRules` → ad, e-posta, telefon veya parola isteyen formlar (13, 16, 31)
+  - `FormProvider`, `StepFormProvider`, `FormSender` → form gönderen sonraki ekranlar
   - `Countdown` → 22'deki ödeme süresi
   - `AppRoutes.loginThen`, `registerThen` → 21
   - `FakeApi` → sonraki bütün ekran testleri
@@ -41,24 +42,30 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `android/app/src/main/res/values/colors.xml`, `values-night/colors.xml` | yeni | `launch_background`: Açılış zemininin açık ve karanlık rengi |
-| `android/app/src/main/res/values/styles.xml`, `values-night/styles.xml` | değişecek | `LaunchTheme`'in `windowBackground` değeri `@color/launch_background` |
+| `android/app/src/main/res/values/styles.xml`, `values-night/styles.xml` | değişecek | `LaunchTheme`'in `windowBackground` değeri `@color/launch_background`; artık kullanılmayan `drawable/launch_background.xml` ve `drawable-v21/launch_background.xml` silinir |
 | `lib/app.dart` | değişecek | `builder`'da `AppFrame`'in içine `SessionGate` |
 | `lib/core/routing/app_routes.dart` | değişecek | `loginThen`, `registerThen` |
 | `lib/core/routing/screen_builders.dart` | değişecek | 1, 2, 3 ve 5. ekranlar |
 | `lib/core/field_rules.dart` | yeni | Ad, e-posta, telefon, yeni parola ve kod kontrolü |
 | `lib/core/countdown.dart` | yeni | Saniyelik geri sayım |
+| `lib/core/form_provider.dart`, `step_form_provider.dart` | yeni | Formun gönderilmesi ve hataları; adımlı form |
 | `lib/models/session_user.dart` | değişecek | `fullName`, `email`, `phone`, `fromJson`; `UserRole`'e Türkçe ad |
+| `lib/models/registration_form.dart` | yeni | Kayıt formunun değerleri; ad ve e-postanın kenar boşluklarını atar |
 | `lib/repositories/auth_repository.dart`, `account_repository.dart` | yeni | 06'nın `/api/auth` ve `/api/account` adresleri |
 | `lib/providers/session_provider.dart` | değişecek | `start`, `startState`, `takeExpired` |
 | `lib/providers/login_provider.dart`, `register_provider.dart`, `password_reset_provider.dart`, `account_provider.dart` | yeni | Ekranların durumu |
 | `lib/widgets/session_gate.dart` | yeni | Oturum belli olana kadar açılış görünümü |
 | `lib/widgets/account/login_header.dart`, `splash_view.dart`, `brand_spinner.dart`, `profile_header.dart` | yeni | Giriş başlığı, Açılış görünümü, Yükleniyor işareti, Profil başı |
+| `lib/widgets/account/new_code_link.dart` | yeni | "Yeni kod iste" bağlantısı ve kalan süre; Kayıt ve Parola sıfırlama kullanır |
+| `lib/screens/form_sender.dart` | yeni | Form sayfalarının gönderme ve şerit davranışı |
 | `lib/screens/account/login_screen.dart`, `register_screen.dart`, `password_reset_screen.dart`, `account_screen.dart` | yeni | Dört ekran |
+| `lib/screens/account/step_scaffold.dart` | yeni | Adımlı formun sayfası: iç başlık, "1/2", ilerleme çizgisi, geri tuşu |
 | `lib/screens/account/account_sheets.dart` | yeni | Ad, telefon, parola ve tema pencereleri |
-| `test/support/fake_api.dart` | yeni | dio'ya verilen sahte `HttpClientAdapter` |
+| `test/support/fake_api.dart` | yeni | `ApiClient`'a `adapter` olarak verilen sahte `HttpClientAdapter` |
+| `test/support/form_tester.dart`, `test_clock.dart` | yeni | Alanı başlığıyla bulup dolduran ve hatasını okuyan yardımcı; `Countdown.now`'u testin saatine bağlayan yardımcı |
 | `test/support/test_app.dart` | değişecek | İsteğe bağlı `FakeApi` alır; ekran testleri `screens` olarak `screenBuilders`'ı verir |
 | `test/support/gallery.dart` | değişecek | Dört yeni bileşen |
-| `test/core/field_rules_test.dart`, `test/core/countdown_test.dart`, `test/screens/account/` | yeni | 9. bölümdeki testler |
+| `test/core/field_rules_test.dart`, `test/core/countdown_test.dart`, `test/models/session_user_test.dart`, `test/screens/account/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -77,7 +84,7 @@ Yollar `mobile/` altındadır:
 
 - **`SessionGate(child)`:** `initState`'te `start`'ı çağırır. `Started` olmadan `child`'ı (yönlendiriciyi) ağaca koymaz; böylece Giriş ekranı bir an görünüp kaybolmaz.
 - **`takeExpired()`:** `expired` değerini döndürür ve `false` yapar. Giriş ekranı ilk açıldığında bunu okur; `true` ise oturum düşmesi şeridini gösterir.
-- **`SessionUser`:** `AccountResponse`'un beş alanını tutar. Eşitlik bütün alanlara bakar. `fromJson` beklenmeyen veride `ServerError` fırlatır.
+- **`SessionUser`:** `AccountResponse`'un beş alanını tutar. Eşitlik bütün alanlara bakar; bilgiler aynıysa `updateUser` haber vermez. `fromJson` beklenmeyen veride `ServerError` fırlatır.
 - **`UserRole` adları:** docs/06'daki rol adları. Rol etiketi bunu yazar.
 
 ### Girişten sonra dönülecek adres
@@ -94,13 +101,24 @@ Yollar `mobile/` altındadır:
 
 Ekran, provider'ını oluştururken repository'yi `ApiClient`'tan üretir; bu iki repository uygulama genelinde durmaz.
 
+### Form gönderme
+
+- **`FormProvider`:** Bir `ActionState` ve bir `FormErrors` taşır, ikisinin değişikliğini kendi dinleyicilerine duyurur.
+  - `send(kontroller, istek)`: `kontroller`, alan adı → hata yazısı veya `null` eşlemesidir. Eski alan hatalarının hepsi silinir; hatalı alan varsa yazıları konur ve istek gönderilmez. İstek sürerken yeniden çağrılırsa bir şey yapmaz. Başarılıysa `true` döndürür.
+  - `ApiError`'ın `fieldErrors`'ı alanlara yazılır. Alt sınıf, koda özel alan hatasını `fieldErrorsOf(hata)` ile verir.
+  - `failure`: alanlara yazılmayan hata. Sayfa şeritte, pencere ana düğmenin üstünde gösterir.
+  - Form kapandıktan sonra gelen hata yok sayılır.
+- **`StepFormProvider(alan → adım)`:** `FormProvider`'dan türer; `step`, `openStep(adım)`, `back()`. Alan hatası gelince hatalı alanların en küçük adımını açar. `INVALID_CODE`'u `code` alanının hatası yapar.
+- **`FormSender`:** Form sayfalarının `State`'ine eklenen mixin. `send(form, istek, {errorText})` klavyeyi kapatır, isteği çalıştırır, `failure` varsa şeridi gösterir; `errorText` koda özel şerit yazısını verir. "Yeniden dene" formu alanlarda o an yazan değerlerle yeniden gönderir; ilk denemenin değerleri saklanmaz.
+- **`StepScaffold(form, titles, builder)`:** Adım değişince yeni adım en üstten başlar.
+
 ### Provider'lar
 
-İlk üç provider ve form pencereleri kendi `ActionState` ve `FormErrors`'ını taşır. Alanlar önce telefonda `FieldRules` ile kontrol edilir; hata varsa istek gönderilmez.
+İlk provider `FormProvider`'dan, sonraki ikisi `StepFormProvider`'dan türer; form pencerelerinin her biri kendi `FormProvider`'ını kullanır. Alanlar `FieldRules` ile kontrol edilir.
 
 | Provider | Tuttuğu durum | İşlemler |
 |---|---|---|
-| `LoginProvider` | — | `submit(email, password)` |
+| `LoginProvider` | — | `submit(email, password)`, `fieldChanged(alan)` |
 | `RegisterProvider` | adım (1–2), form, `Countdown` | `submit(form)`, `requestCode()`, `verify(code)`, `back()` |
 | `PasswordResetProvider` | adım (1–3), e-posta, kod, `Countdown` | `requestCode(email)`, `verify(code)`, `confirm(password)`, `back()` |
 | `AccountProvider` | çıkışın `ActionState`'i | `refresh()`, `changeName`, `changePhone`, `changePassword`, `logout()` |
@@ -117,7 +135,7 @@ Yazılar docs/05'tedir. Tabloda olmayan hatalarda 05'teki genel kural geçerlidi
 |---|---|---|
 | 1 | `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `ACCOUNT_UNVERIFIED`, `ACCOUNT_PASSIVE`, `ACCOUNT_SUSPENDED` | İki alan da hatalı; e-postanın `error`'ı boş metin, yazı parolanın altında. Alanlardan biri değişince ikisi de düzelir |
 | 2 | `EMAIL_ALREADY_REGISTERED`, `PHONE_ALREADY_REGISTERED` | `fieldErrors` alanlara yazılır. 2. adımda gelirse 1. adıma dönülür |
-| 2 | `EMAIL_NOT_SENT` | Bulunulan adımda kalınır; şerit "Kod gönderilemedi.", "Yeniden dene" aynı isteği gönderir |
+| 2 | `EMAIL_NOT_SENT` | Bulunulan adımda kalınır; şerit "Kod gönderilemedi.", "Yeniden dene" |
 | 2, 3 | `INVALID_CODE` | Kod alanı hatalı. Ekran 3'te 3. adımda gelirse 2. adıma dönülür |
 | 5 | `PHONE_ALREADY_REGISTERED`, `WRONG_CURRENT_PASSWORD` | `fieldErrors` penceredeki alana yazılır |
 | Hepsi | `VALIDATION_FAILED` | `fieldErrors` alanlara yazılır |
@@ -134,11 +152,11 @@ Komutlar `mobile/` içinde çalıştırılır.
    - Kontrol: `flutter test test/core/field_rules_test.dart test/core/countdown_test.dart` → geçer
 2. `SessionUser`'ı genişlet, iki repository'yi, `FakeApi`'yi ve `SessionProvider.start`'ı yaz.
    - Kontrol: `flutter analyze` → sorun yok; `flutter test` → önceki testler geçer
-3. Dört bileşeni ve `SessionGate`'i yaz, `app.dart`'a ve galeriye ekle. Android'in açılış rengini değiştir.
+3. Dört bileşeni ve `SessionGate`'i yaz, `app.dart`'a ve galeriye ekle. Android'in açılış rengini değiştir, şablonun açılış çizimlerini sil.
    - Kontrol: `flutter test test/screens/account/session_start_test.dart test/widgets/gallery_test.dart` → geçer
-4. Giriş ekranını ve `returnTo` desteğini yaz, `screenBuilders`'a ekle.
+4. `FormProvider`'ı, `FormSender`'ı, Giriş ekranını ve `returnTo` desteğini yaz, `screenBuilders`'a ekle.
    - Kontrol: `flutter test test/screens/account/login_screen_test.dart` → geçer
-5. Kayıt ve parola sıfırlama ekranlarını yaz.
+5. `StepFormProvider`'ı, `StepScaffold`'u, Kayıt ve parola sıfırlama ekranlarını yaz.
    - Kontrol: `flutter test test/screens/account/register_screen_test.dart test/screens/account/password_reset_screen_test.dart` → geçer
 6. Hesabım ekranını ve pencerelerini yaz.
    - Kontrol: `flutter test test/screens/account/account_screen_test.dart` → geçer
@@ -156,14 +174,14 @@ Komutlar `mobile/` içinde çalıştırılır.
 - **Parola değişti yazısı:** Parola sıfırlama `context.pop(true)` ile kapanır; onu açan Giriş ekranı sonucu bekleyip şeridi gösterir. Böylece `returnTo` da korunur.
 - **Geri tuşu:** Adımlı formda `PopScope(canPop: adım == 1)`; engellenen geri `provider.back()` çağırır. İç başlığın geri simgesi `Navigator.maybePop` çağırır, iki yol aynı davranır. İstek sürerken `back()` bir şey yapmaz.
 - **1. adıma dönüp yeniden göndermek:** 60 saniye dolmadıysa eldeki kod geçerlidir; geri sayım cevaptaki süreden sürer. Bilgi değiştiyse son gönderilen form geçerlidir.
-- **Yeni kod isteyince:** Kod alanı ve hatası temizlenir. İstek sürerken bağlantıya dokunulmaz.
+- **Yeni kod isteyince:** Kod alanı ve hatası temizlenir. İstek sürerken bağlantıya dokunulmaz; kod doğrulanırken de böyledir, yoksa yazılan kod silinir.
 - **Rol değişince:** Parçalı seçici yazılan alanları silmez.
 - **Kapanan ekranın girişi:** Ekran kapandıktan sonra gelen başarılı giriş cevabı oturum açmaz.
 - **Klavye:** Ana düğmeye basınca klavye kapanır; şerit ve hata yazısı görünür.
 - **Çıkışta bağlantı yok:** Oturum backend'de kapanmadan telefondan silinmez (FR-06). Ekranda kalınır, işlem hatası şeridi çıkar.
 - **Çıkışta 401:** Oturum zaten kapanmıştır; Giriş ekranı oturum düşmesi şeridiyle açılır.
 - **Hesabım yenilenirken onay gelirse:** `updateUser` onaylanmamış sahibi `owner` yapar; 04'teki kuralla menü değişir ve Takvim açılır.
-- **Hesabım yenilenemezse:** Eski bilgiler kalır, hata gösterilmez. Eski oturumun geç gelen cevabı yeni oturuma yazılmaz.
+- **Hesabım yenilenemezse:** Eski bilgiler kalır, hata gösterilmez. Eski oturumun geç gelen cevabı yeni oturuma yazılmaz; yenileme sürerken ad veya telefon değiştiyse eski cevap yeni bilgiyi ezmez.
 - **Durum çubuğu:** Giriş ve açılış kendi `AnnotatedRegion<SystemUiOverlayStyle>`'ını verir; diğer ekranlarda 04'teki ayar geçerlidir.
 - **Kısa ekran:** 320 × 480'de Giriş başlığı da içerikle kayar (`FormBody.header`).
 - **Android 12 ve üstü:** Açılış ekranının zemini, `windowBackground` tek renkse ondan alınır; bu yüzden çizim dosyası değil renk verilir.
@@ -181,7 +199,8 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → bütün testler geçer
 - [ ] `field_rules_test` (FR-01, 03): 7 karakter, harfsiz, rakamsız ve 73 baytlık parola hatalıdır; "şifre123" geçerlidir; `a@b`, boşluklu ve uzantısız e-posta hatalıdır
-- [ ] `countdown_test`: 45 saniye her saniye azalır, 0'da durur; saat 30 saniye ileri atlayınca kalan süre de atlar
+- [ ] `countdown_test`: 45 saniye her saniye azalır, 0'da durur, dolmamış saniye de sayılır; saat 30 saniye ileri atlayınca kalan süre de atlar
+- [ ] `session_user_test`: beş alan okunur; bilinmeyen rol ve eksik alan `ServerError` olur
 - [ ] `session_start_test` (FR-06):
   - Anahtar yoksa istek gitmeden Giriş açılır
   - Anahtar varken cevap gelene kadar açılış görünümü durur, Giriş ekranı hiç çizilmez; sonra rolün ilk ekranı açılır
@@ -190,14 +209,15 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `login_screen_test` (FR-05, 07):
   - Boş form istek göndermez, iki hata yazar
   - Beş hata kodunun her biri kendi yazısıyla görünür; iki alanın kenarı hata rengindedir, biri değişince ikisi de düzelir
-  - Bağlantı hatasında şerit çıkar; "Yeniden dene" aynı isteği gönderir; istek sürerken düğme ikinci istek göndermez
+  - Bağlantı hatasında şerit çıkar; "Yeniden dene" formu yeniden gönderir, alan değiştiyse yeni değerle; istek sürerken düğme ikinci istek göndermez
   - `returnTo` ile girişten sonra saha sayfası açılır, geri tuşu Saha arama'yı açar; "Kayıt ol" `returnTo`'yu taşır
 - [ ] `register_screen_test` (FR-01, 02, 03, 04):
   - Boş form dört alan hatası yazar; iki çakışma hatası birlikte görünür
   - İstek gövdesi 06'daki biçimdedir; doğrulamada parola da gider
   - `EMAIL_NOT_SENT` 1. adımda şerit çıkarır; "Yeniden dene" 2. adımı açar
   - Süre "Yeni kod iste (0:45)" gibi yazılır, bitince bağlantı açılır ve yeni istek gönderir
-  - Geri tuşu 1. adımı dolu alanlarla açar; doğrulama sürerken etkisizdir
+  - Geri tuşu 1. adımı dolu alanlarla açar; doğrulama sürerken geri tuşu ve "Yeni kod iste" etkisizdir, yazılan kod kalır
+  - Kısa ekranda kaydırılmış 1. adımdan sonra 2. adım en üstten başlar
   - 2. adımda telefon çakışması 1. adımı telefon hatasıyla açar
   - İşletme sahibi kaydı İşletmem'i, oyuncu kaydı Saha arama'yı açar
 - [ ] `password_reset_screen_test` (FR-05): üç adım; 3. adımda geçersiz kod 2. adımı hatayla açar; bitince Giriş ve "Parolan değişti…" şeridi
@@ -206,7 +226,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Ad ve telefon değişince pencere kapanır, ekrandaki bilgi değişir; dolu telefon ve yanlış mevcut parola pencerede alan hatası olur
   - Tema seçilince hemen uygulanır ve satırdaki değer değişir; çıkıştan sonra da geçerlidir
   - Çıkışta bağlantı yoksa oturum sürer ve şerit çıkar; başarılı çıkış şeritsiz Giriş açar ve anahtarı siler
-  - Pencere açıkken 401 gelirse pencere kapanır, Giriş ve oturum düşmesi şeridi görünür
+  - Pencere açıkken ve çıkışta 401 gelirse Giriş yalnız oturum düşmesi şeridiyle açılır; "Bir sorun oluştu" bir an bile görünmez
+  - Geç gelen yenileme cevabı, bu arada değişen adı ve yeni açılan oturumu ezmez
 - [ ] Dört ekran ve üç form penceresi 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda ve iki temada taşmaz (FR-65)
 - [ ] Durum çubuğunun simgeleri Giriş'te açık, açık temadaki Kayıt'ta koyu renktir
 - [ ] Telefonda: kayıt → e-postadaki kod → ilk ekran; uygulama kapatılıp açılınca oturum sürer; çıkıştan sonra açılınca Giriş gelir (FR-04, 06)
@@ -218,4 +239,4 @@ Komutlar `mobile/` içinde çalıştırılır.
 - Çalışan Giriş, Kayıt, Parola sıfırlama ve Hesabım ekranları
 - Uygulama kapatılınca süren, düşünce nedeni söylenen oturum
 - Seçilebilen tema
-- Sonraki ekranların kullanacağı alan kuralları, geri sayım ve sahte API
+- Sonraki ekranların kullanacağı alan kuralları, form gönderme kodu, geri sayım ve sahte API

@@ -11,11 +11,11 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `15-pitch-hours-prices-screens.md`, `16-calendar-screen.md`, `19-booking-management-api.md`, `21-pitch-screen.md`, `22-payment-screen.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `16-calendar-screen.md`, `19-booking-management-api.md`, `21-pitch-screen.md`, `22-payment-screen.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, `UserRole`
   - 05 → `MainHeader`, `InnerHeader`, `AppTabs`, `BookingCard`, `StatusTag`, `DetailTitle`, `SectionTitle`, `InfoCard`, `RowCard`, `AppRow`, `NoteText`, `InfoBox`, `AppTextArea`, `showConfirmSheet`, `AppStrip`, `PagedProvider`, `PagedList`, `StateBuilder`, `StatusView`, `SkeletonBox`, `SkeletonCard`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 13 → sekme başına liste düzeni; 15 → `Formats.today()`
+  - 07 → `FakeApi`, `TestApp`; 13 → sekme başına liste düzeni, `Formats.today()`
   - 19 → liste, ayrıntı ve iptal adresleri
   - 21 → `BookingRepository`, `MapLink`
 - **Bu ekranları açanlar:** 16 (Takvim'deki rezervasyon), 22 ("Rezervasyonu gör"); ikisinde de geçici ekranın yerine artık bu ekran açılır

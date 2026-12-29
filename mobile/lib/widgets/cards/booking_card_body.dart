@@ -7,8 +7,8 @@ import 'card_title.dart';
 import 'date_box.dart';
 
 /// Rezervasyon ve ilan kartının ortak içeriği: tarih kutusu, yer ve saat.
-class BookingSummary extends StatelessWidget {
-  const BookingSummary(
+class BookingCardBody extends StatelessWidget {
+  const BookingCardBody(
     this.startsAt,
     this.businessName,
     this.pitchLine, {

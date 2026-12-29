@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -15,12 +16,17 @@ abstract final class AppStrip {
   static const _gap = 12.0;
 
   /// İşlem hatası. [text] verilmezse hatanın kendi yazısı görünür.
+  ///
+  /// Oturum düştüyse (401) bir şey göstermez; Giriş açılır ve nedenini o yazar.
   static void error(
     BuildContext context,
     AppError error, {
     String? text,
     required VoidCallback onRetry,
-  }) => _show(context, text ?? error.shortText, onRetry: onRetry);
+  }) {
+    if (error is ApiError && error.status == HttpStatus.unauthorized) return;
+    _show(context, text ?? error.shortText, onRetry: onRetry);
+  }
 
   /// [above], şeridin üstünde duracağı düğmenin anahtarıdır.
   static void info(BuildContext context, String text, {GlobalKey? above}) =>

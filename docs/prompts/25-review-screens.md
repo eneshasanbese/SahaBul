@@ -11,11 +11,11 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `14-pitch-screens.md`, `15-pitch-hours-prices-screens.md`, `17-discovery-api.md`, `21-pitch-screen.md`, `23-booking-screens.md`, `24-review-api.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `14-pitch-screens.md`, `17-discovery-api.md`, `21-pitch-screen.md`, `23-booking-screens.md`, `24-review-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`replacesData`, `setData`, `refresh`), `SessionProvider`, `AppRoutes`, `screenBuilders`, `UserRole`
   - 05 → `InnerHeader`, `RatingSummary`, `ReviewCard`, `ReplyList`, `QuoteBox`, `Stars`, `InfoBox`, `NoteText`, `SectionTitle`, `AppTextArea`, `PrimaryButton`, `FormBody`, `SheetFrame`, `showAppSheet`, `AppStrip`, `PagedProvider` (`replace`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 14 → `OwnerSuspendedView`; 15 → `Formats.today()`
+  - 07 → `FakeApi`, `TestApp`; 13 → `Formats.today()`; 14 → `OwnerSuspendedView`
   - 17 → yorum listesi; 24 → değerlendirme ve cevap adresleri, rezervasyon cevaplarının yeni alanları
   - 21 → `PitchReview`
   - 23 → `BookingSummary`, `BookingDetail`, `BookingRepository`, `BookingDetailProvider`, ekranların oyuncu bölümü

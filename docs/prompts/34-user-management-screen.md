@@ -10,12 +10,12 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `15-pitch-hours-prices-screens.md`, `32-user-management-api.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `32-user-management-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, alt menüdeki "Kullanıcılar"
   - 05 → `MainHeader`, `SearchField`, `NoteText`, `AppCard`, `PersonRow`, `RoleTag`, `StatusTag`, `AppRow`, `InfoBox`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `StateBuilder`, `StatusView`, `SkeletonCard`, `PagedProvider` (`replace`), `PagedList`, `ActionState`, `Formats`
   - 07 → `UserRole`, `FakeApi`, `TestApp`
-  - 13 → `Debouncer`, karar akışı; 15 → `Formats.today()`
+  - 13 → `Debouncer`, karar akışı, `Formats.today()`
   - 32 → kullanıcı listesi, askıya alma ve yeniden açma adresleri
 - **Diğer modüllere verdikleri:** Yok
 

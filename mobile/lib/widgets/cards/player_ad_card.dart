@@ -4,11 +4,11 @@ import '../../core/formats.dart';
 import '../../core/theme/app_colors.dart';
 import '../layout/line.dart';
 import 'app_card.dart';
-import 'booking_summary.dart';
+import 'booking_card_body.dart';
 
 /// İlanda aranan oyuncu satırı; [openSpots] 0 ise satır doludur.
-class AdPosition {
-  const AdPosition(this.position, this.level, this.openSpots, this.fee);
+class AdCardRow {
+  const AdCardRow(this.position, this.level, this.openSpots, this.fee);
 
   final String position;
   final String level;
@@ -32,7 +32,7 @@ class PlayerAdCard extends StatelessWidget {
   final DateTime startsAt;
   final String businessName;
   final String pitchLine;
-  final List<AdPosition> positions;
+  final List<AdCardRow> positions;
   final Widget? tag;
   final Widget? trailing;
   final VoidCallback? onTap;
@@ -45,7 +45,7 @@ class PlayerAdCard extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
-          child: BookingSummary(startsAt, businessName, pitchLine, tag: tag, trailing: trailing),
+          child: BookingCardBody(startsAt, businessName, pitchLine, tag: tag, trailing: trailing),
         ),
         const Line(),
         Padding(
@@ -63,7 +63,7 @@ class PlayerAdCard extends StatelessWidget {
 class _PositionLine extends StatelessWidget {
   const _PositionLine(this.position);
 
-  final AdPosition position;
+  final AdCardRow position;
 
   @override
   Widget build(BuildContext context) {
