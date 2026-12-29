@@ -44,10 +44,12 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `config/SchedulingConfig.java` | yeni | `@EnableScheduling` |
 | `config/AdminInitializer.java` | yeni | İlk yöneticiyi oluşturan `ApplicationRunner` |
 | `validation/ValidEmail.java`, `ValidPhone.java`, `ValidPassword.java`, `SelfRegistrationRole.java` | yeni | Doğrulama anotasyonları |
-| `auth/OneTimeCodes.java` | yeni | `SecureRandom` ile 6 haneli kod üretir; baştaki sıfırlar korunur |
+| `auth/OneTimeCodes.java` | yeni | `SecureRandom` ile 6 haneli kod üretir; baştaki sıfırlar korunur. İstekteki kodun biçimi ve hata yazısı da buradadır |
+| `util/Emails.java` | yeni | `normalize(email)`: `trim()` ve `toLowerCase(Locale.ROOT)` |
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 11 adres |
 | `exception/ErrorCode.java` | değişecek | Yeni kodlar ve isteğe bağlı alan adı |
-| `exception/AppException.java`, `exception/GlobalExceptionHandler.java` | değişecek | Kodun alan adından `fieldErrors` satırı üretme |
+| `exception/AppException.java`, `exception/GlobalExceptionHandler.java` | değişecek | Kodun alan adından `fieldErrors` satırı üretme; `withFieldOf(ErrorCode)` ikinci kodun satırını da ekler |
+| `exception/MailDeliveryException.java` | yeni | E-posta gönderilemedi; cevaba doğrudan yazılmaz |
 | `repository/UserRepository.java`, `SessionRepository.java`, `VerificationCodeRepository.java`, `BusinessRepository.java` | değişecek | 5. bölümdeki sorgular |
 | `dto/account/` | yeni | İstek ve cevap `record`'ları |
 | `service/interfaces/` ve `service/impl/`: `IMailService` + `BrevoMailServiceImpl` | yeni | E-posta gönderimi; gönderilemezse `MailDeliveryException` |
@@ -55,8 +57,8 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `…/IRegistrationService` + `RegistrationServiceImpl` | yeni | Kayıt ve kod doğrulama |
 | `…/ILoginService` + `LoginServiceImpl` | yeni | Giriş ve kilit |
 | `…/IPasswordResetService` + `PasswordResetServiceImpl` | yeni | Üç adımlı sıfırlama |
-| `…/IAccountService` + `AccountServiceImpl` | yeni | Hesap bilgileri ve değişiklikleri |
-| `…/ISessionService` + `SessionServiceImpl` | değişecek | `open(User)`, `close(sessionId)`, `closeAll(userId)` |
+| `…/IAccountService` + `AccountServiceImpl` | yeni | Hesap bilgileri ve değişiklikleri; `toResponse(User)` → `AccountResponse` |
+| `…/ISessionService` + `SessionServiceImpl` | değişecek | `open(User)` → `SessionResponse`; `close(sessionId)`, `closeAll(userId)` |
 | `controller/interfaces/IAuthController.java`, `controller/impl/AuthControllerImpl.java` | yeni | `/api/auth/...` |
 | `controller/interfaces/IAccountController.java`, `controller/impl/AccountControllerImpl.java` | yeni | `/api/account...` |
 | `scheduler/CleanupTask.java` | yeni | Oturum ve kod temizliği |
@@ -70,6 +72,7 @@ Testler `backend/src/test/` altındadır:
 | `java/com/sahabul/account/RegistrationTest.java`, `LoginTest.java`, `PasswordResetTest.java`, `AccountTest.java` | yeni | API testleri |
 | `java/com/sahabul/account/AdminInitializerTest.java`, `CleanupTaskTest.java` | yeni | İlk yönetici ve temizlik |
 | `java/com/sahabul/account/BrevoMailServiceTest.java` | yeni | Yerel sahte sunucuya giden istek |
+| `java/com/sahabul/validation/AccountValidationTest.java`, `auth/OneTimeCodesTest.java`, `exception/ErrorCodeTest.java` | yeni | Spring açmayan unit testler: alan kuralları, kodun biçimi, indeksten hata kodu bulma |
 | `java/com/sahabul/exception/GlobalExceptionHandlerTest.java` | değişecek | Aynı e-posta artık `CONFLICT` değil `EMAIL_ALREADY_REGISTERED` döner |
 
 ## 5. Teknik sözleşme
@@ -186,7 +189,7 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
 ## 6. Adımlar
 
 1. `ErrorCode`, `AppException` ve `GlobalExceptionHandler`'ı genişlet, doğrulama anotasyonlarını yaz, `GlobalExceptionHandlerTest`'i güncelle.
-   - Kontrol: `backend/` içinde `./mvnw test -Dtest=GlobalExceptionHandlerTest` → geçer
+   - Kontrol: `backend/` içinde `./mvnw test -Dtest="GlobalExceptionHandlerTest,ErrorCodeTest,AccountValidationTest"` → geçer
 2. Test ayar dosyasını, `MailProperties`, `AdminProperties`, `PasswordConfig`, `IMailService` ve `BrevoMailServiceImpl`'i yaz.
    - Kontrol: `./mvnw test -Dtest=BrevoMailServiceTest` → geçer
 3. `AdminInitializer`'ı yaz.
@@ -224,11 +227,12 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
 - **Askıdaki hesap:** Durumu ne olursa olsun kayıtta `EMAIL_ALREADY_REGISTERED`, kod doğrulamada `INVALID_CODE` alır.
 - **Kod doğru, parola farklı:** `INVALID_CODE` döner; [nedeni docs/03'ün 6. bölümündedir](../03-technical-architecture.md#6-oturum). Pasif hesapta parola `pending_password_hash` ile karşılaştırılır.
 - **5 yanlış denemeden sonra:** Doğru kod da reddedilir; yeni kod sayıyı sıfırlar.
+- **Kilitli hesabın kaydı tamamlanırsa:** Kod ve parola doğru olduğu için kilit kalkar, yanlış deneme sayısı sıfırlanır.
 - **Sıfırlama kodunun iki kez kontrolü:** `verify` kodu tüketmez, `confirm` yeniden kontrol eder ve siler. Yanlış denemeler ikisinde ortak sayılır.
 - **Sıfırlama arka planda hata verirse:** Loga yazılır; kod ve e-posta adresi loga yazılmaz.
 - **Kısa parolalı eski istek:** Girişte FR-03 aranmaz; yanlış parola her zaman `INVALID_CREDENTIALS` alır.
 - **Zaman:** Kod ve kilit süreleri `Clock` bean'inden hesaplanır; kodun `createdAt` alanını service yazar.
-- **Render'da eksik değişken:** Tanımlanmamış değişkenin yerine `${ADMIN_EMAIL}` yazısı kalır ve backend açılmaz. Yönetici istenmiyorsa değişken boş değerle tanımlanır.
+- **Render'da eksik değişken:** Tanımlanmamış değişkenin yerine `${ADMIN_EMAIL}` yazısı kalır ve backend açılmaz. Yönetici istenmiyorsa değişken boş değerle tanımlanır. `main`'e gönderilen kod kendiliğinden yayınlandığı için dört değişken, kod gönderilmeden önce Render'a girilir.
 - **Testte gizli değer:** `resources/config/application.properties` asıl dosyayı ezer. Yoksa geliştiricinin `.env`'i testte yönetici oluşturur ve gerçek e-posta gönderebilir.
 
 ## 8. Sınırlar
@@ -252,18 +256,20 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
   - Doğru kod, farklı parola `INVALID_CODE` alır
   - Aynı telefonlu iki hesap aynı anda doğrulanınca biri 200, diğeri 409 alır
   - Pasif hesabın bilgileri kod doğrulanana kadar değişmez; doğrulanınca yeni rol, telefon ve parolayla açılır
-  - Askıdaki hesabın e-postasıyla kayıt 409 alır
+  - Pasif hesabın sahibi kendi eski telefonuyla da kaydolabilir
+  - Askıdaki hesabın e-postasıyla kayıt 409 alır; kod beklenirken askıya alınan hesap doğru kodla `INVALID_CODE` alır
+  - Giriş kilidi varken kayıt tamamlanırsa kilit kalkar
   - `ADMIN` ve `EMPLOYEE` rolü 400 alır; 73 baytlık parola "Parola çok uzun." alır
   - E-posta gönderilemezse `EMAIL_NOT_SENT` döner ve hemen ardından gelen kayıt yeni kod gönderir
 - [ ] `LoginTest` (FR-06, 07):
-  - 4 yanlış deneme `INVALID_CREDENTIALS`, 5. yanlış ve sonrasındaki doğru parola `ACCOUNT_LOCKED` alır; 15 dakika sonra giriş açılır
+  - 4 yanlış deneme `INVALID_CREDENTIALS`, 5. yanlış ve sonrasındaki doğru parola `ACCOUNT_LOCKED` alır; 15 dakika sonra giriş açılır ve yanlış denemeler baştan sayılır
   - Aynı anda gelen 8 yanlış denemenin 4'ü `INVALID_CREDENTIALS`, 4'ü `ACCOUNT_LOCKED` alır
   - Kayıtsız e-posta ile yanlış parolanın cevabı aynıdır
   - Doğrulanmamış, pasif ve askıdaki hesap doğru parolayla kendi kodunu, yanlış parolayla `INVALID_CREDENTIALS` alır
   - Çıkıştan sonra eski anahtar 401 alır
 - [ ] `PasswordResetTest` (FR-05):
   - Kayıtlı, kayıtsız ve doğrulanmamış e-postanın cevabı aynıdır; kod yalnız ilkine gider
-  - Yeni parolayla giriş yapılır, eski oturumlar 401 alır, giriş kilidi kalkar, kod ikinci kez kullanılamaz
+  - Yeni parolayla giriş yapılır, eski oturumlar 401 alır, başka kullanıcının oturumu açık kalır, giriş kilidi kalkar, kod ikinci kez kullanılamaz
   - Pasif ve askıdaki hesap sıfırlamadan sonra da giriş yapamaz
 - [ ] `AccountTest` (FR-08, 10):
   - Ad, telefon ve parola ayrı ayrı değişir; başka hesabın telefonu 409, kendi telefonu 200 alır
@@ -273,6 +279,7 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
   - Onaylı işletmesi olan sahipte `businessApproved` `true`, başvurusu bekleyen sahipte `false`'tur
 - [ ] `AdminInitializerTest` (FR-02): boş değerlerde yönetici oluşmaz; geçersiz parolada ve başka hesabın e-postasında `IllegalStateException`; ikinci çalışmada yeni yönetici oluşmaz, var olan değişmez
 - [ ] `CleanupTaskTest`: 30 günü geçen oturum ve süresi geçmiş kod silinir, diğerleri kalır
+- [ ] `AccountValidationTest`, `OneTimeCodesTest`, `ErrorCodeTest` (FR-01, 02, 03, 04): alan kuralları sınır değerleriyle; kod hep 6 hanedir; koda bağlı olmayan indeks `CONFLICT` verir
 - [ ] `BrevoMailServiceTest`: istek 5. bölümdeki biçimdedir; 401 cevabı ve 10 saniyede gelmeyen cevap `MailDeliveryException` olur
 - [ ] Gerçek Brevo anahtarıyla kayıt → kod gelen kutusuna veya spam klasörüne düşer (FR-04)
 - [ ] Yayındaki backend'de `ADMIN_EMAIL` ile giriş → `"role":"ADMIN"`
