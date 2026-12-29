@@ -103,6 +103,7 @@ Klasörler docs/03'ün 3. bölümündeki ağaçlardır. İçinde dosya olmayan h
 
   `flutter_localizations` Flutter SDK'sından alınır (`sdk: flutter`).
 - **Dil:** Uygulamanın tek dili `tr_TR`'dir; Flutter'ın kendi yazıları da ("Kopyala", "Yapıştır") Türkçe çıkar.
+- **Kod biçimi:** Kod satırı en çok 100 karakterdir (`analysis_options.yaml`, `formatter: page_width: 100`).
 
 ### Ortam değişkenleri
 

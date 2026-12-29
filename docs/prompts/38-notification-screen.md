@@ -23,7 +23,7 @@
 
 | Doküman | Bölüm |
 |---|---|
-| [docs/05](../05-ui-ux-guidelines.md) | 2. Alt menü, Ortak bileşenler (Ana başlık, Gün başlığı, Bildirim kartı, Okunmamış bildirim kartı, Rozet), Simgeler, 4. Ortak durumlar, Ekran 6 |
+| [docs/05](../05-ui-ux-guidelines.md) | 2. Alt menü, Sayfa düzeni, Ortak bileşenler (Ana başlık, Gün başlığı, Bildirim kartı, Okunmamış bildirim kartı, Rozet), Simgeler, 4. Ortak durumlar, Ekran 6 |
 | [docs/02](../02-functional-requirements.md) | FR-56 – FR-58 |
 | [docs/03](../03-technical-architecture.md) | 10. E-posta ve bildirim → Bildirim, 11. Ayarlar → Mobil |
 | [08](08-notification-api.md) | 5. Teknik sözleşme: API, Telefon bildirimi |
@@ -149,6 +149,7 @@ Bildirimin açtığı adres, listede de telefon bildiriminde de buradan bulunur:
 - **"Tümünü okundu say":** `ActionState`. Başarılı olunca yüklü kartların hepsi okunmuş, rozet 0 olur; sonra liste ve rozet yenilenir. Hata docs/05'teki işlem hatası şerididir.
 - **Bağlantı ne zaman görünür:** Liste doluyken rozetin sayısı 0'dan büyükse veya yüklü kartlardan biri okunmamışsa. Okunmamış bildirim henüz yüklenmemiş sayfada olabilir; sayı da gelmemiş olabilir.
 - **Gün başlığı:** `Formats.dayName(gün, today:)` "Bugün", "Dün" veya `Formats.date` döndürür. Başlık, günü önceki bildiriminkinden farklı olan kartın üstünde, onunla aynı liste öğesinde çizilir. Gün ve saat `Formats.turkey(createdAt)`'tan alınır.
+- **Boşluklar:** Parçaların arası docs/05'teki gibi 8'dir. Kartların arası `PagedList`'e `gap: 8` ile verilir; gün başlığı ile kartının arası liste öğesinin içindedir.
 - **`NotificationCard`:** Simgeyi `NotificationType`'tan seçer; başlık ve açıklama backend'den geldiği gibi yazılır. Okunmamış kartın ekran okuyucu yazısı "Okunmamış" ile başlar.
 - **Rozet:** `badgeSources`'ta `player`, `pendingOwner`, `owner` ve `employee`'ye `/notifications` → `unreadCount()` eklenir.
 

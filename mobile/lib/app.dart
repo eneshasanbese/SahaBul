@@ -9,6 +9,7 @@ import 'providers/menu_badge_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/api_client.dart';
+import 'widgets/layout/app_frame.dart';
 
 class SahaBulApp extends StatelessWidget {
   const SahaBulApp({
@@ -50,7 +51,7 @@ class SahaBulApp extends StatelessWidget {
         routerConfig: router.router,
         builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
           value: AppTheme.systemOverlay(Theme.of(context).brightness),
-          child: child!,
+          child: AppFrame(child: child!),
         ),
       ),
     ),

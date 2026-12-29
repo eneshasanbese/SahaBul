@@ -41,9 +41,10 @@ Yollar `mobile/` altındadır:
 | `lib/models/payment_card.dart`, `payment_result.dart` | yeni | İstek gövdesi ve cevap |
 | `lib/repositories/booking_repository.dart` | değişecek | `release`, `pay`, `paymentResult` |
 | `lib/providers/payment_provider.dart` | yeni | Ekranın adımı, geri sayım, ödeme ve sonucu sorma |
+| `lib/widgets/text/inner_header.dart` | değişecek | Geri simgesinin pasif ve görünmeyen hâli |
 | `lib/widgets/payment/test_card_row.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) test kartı satırı |
 | `lib/screens/payment/payment_screen.dart`, `payment_form.dart`, `test_cards_sheet.dart` | yeni | Ekran 10, form, Test kartları penceresi |
-| `test/support/gallery.dart` | değişecek | Test kartı satırı |
+| `test/support/gallery.dart` | değişecek | Test kartı satırı; iç başlığın pasif simgeli ve simgesiz hâli |
 | `test/core/request_id_test.dart`, `test/core/card_input_test.dart`, `test/screens/payment/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
@@ -99,6 +100,7 @@ Ekranla yaşar. Geri sayımı `hold.expiresAt`'e kalan tam saniyeyle başlatır.
 
 - **Açılış:** `state.extra` bir `SlotHold` değilse `context.go(AppRoutes.pitches)` ile Saha arama açılır. Ayırmayı sonradan okuyan adres yoktur (18).
 - **Yerleşim:** İç başlık ve test uyarısı `Scaffold` gövdesinin üstünde sabittir, altındaki form kayar. Seçim çubuğu `bottomNavigationBar`'dadır; klavye açılınca onun arkasında kalır. Form kaydırılınca klavye kapanır.
+- **Geri simgesi:** Ödeme isteği sürerken pasiftir; hangi sonuç görünümünde olmadığı docs/05 Ekran 10'daki tablodadır. `InnerHeader`'a bunun için `back` değeri eklenir: `normal` (verilmezse), `passive` (alan içi ipucu renginde, dokunulmaz), `none` (simge yok). `onBack` verilmez; dokununca telefonun geri tuşuyla aynı `PopScope` çalışır.
 - **Geri sayım:** `Countdown.label` ile yazılır; her saniye yalnız bu yazı yeniden çizilir.
 - **Form alanlarının `controller`'ları** ekranın `State`'indedir. Böylece sonuç sorulurken form kalksa da girilenler kaybolmaz.
 - **`PopScope`:** `canPop` yalnız `expired` adımında `true`'dur.
@@ -113,7 +115,7 @@ Komutlar `mobile/` içinde çalıştırılır.
    - Kontrol: `flutter test test/core/request_id_test.dart test/core/card_input_test.dart` → geçer
 2. Modelleri, repository metotlarını ve `PaymentProvider`'ı yaz.
    - Kontrol: `flutter analyze` → sorun yok
-3. Test kartı satırını yaz, galeriye ekle.
+3. Test kartı satırını ve `InnerHeader`'ın iki yeni hâlini yaz, galeriye ekle.
    - Kontrol: `flutter test test/widgets/gallery_test.dart` → geçer
 4. Formu, seçim çubuğunu ve Test kartları penceresini yaz; adresi `screenBuilders`'a ekle.
    - Kontrol: `flutter test test/screens/payment` → form ve ret testleri geçer
@@ -152,7 +154,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Hatalı alanların yazıları birlikte çıkar, istek gitmez; değişen alanın hatası kalkar (FR-32, FR-33)
   - Test kartına dokununca numara yazılır, hatası kalkar, pencere kapanır (FR-40)
 - [ ] `payment_screen_test`, ödeme:
-  - Gövde 18'deki biçimdedir; istek sürerken alanlar, düğme, "Test kartları" ve geri tuşu çalışmaz (FR-35)
+  - Gövde 18'deki biçimdedir; istek sürerken alanlar, düğme, "Test kartları" ve geri tuşu çalışmaz, geri simgesi pasif renktedir ve dokunulmaz (FR-35)
+  - Geri simgesi sonuç sorulurken, sonuç öğrenilemeyince ve ödeme alınınca yoktur; süre dolunca vardır
   - Başarıda "Rezervasyonun kesinleşti"; geri tuşu işlemez, "Rezervasyonu gör" `/bookings/40`'ı açar ve ondan geri basınca saha sayfası gelir; "Sahalara dön" aramayı açar (FR-36)
   - Üç ret nedeni kendi yazısını gösterir, alanlar dolu kalır, her denemenin kimliği farklıdır (FR-37)
   - `HOLD_EXPIRED`, `BOOKING_ALREADY_PAID` ve `VALIDATION_FAILED` 5. bölümdeki gibi görünür

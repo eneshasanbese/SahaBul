@@ -55,16 +55,16 @@ Yollar `mobile/` altındadır:
 - **Paketler:** Yeni paket yok.
 - **Ortam değişkenleri, migration, API:** Yok.
 - Görünümün ölçüsü, rengi ve yazısı docs/05'teki aynı adlı satırdadır; burada yalnız sınıflar ve davranış yazar.
-- Bileşenler model sınıfı değil düz değer alır (`String`, `num`, `DateTime`, işlev). Tarih ve parayı içinde `Formats` ile yazar.
+- Bileşenler model sınıfı değil düz değer alır (`String`, `num`, `DateTime`, işlev). `DateTime` veya tutarı sayı olarak alan bileşen onu içinde `Formats` ile yazar.
 
 ### Bileşenler
 
-Virgülle ayrılan bileşenler aynı sınıfın hâlleridir.
+Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdeki değerler adıyla verilir ve isteğe bağlıdır; `required` yazan zorunludur.
 
 | Klasör | Bileşen | Sınıf |
 |---|---|---|
 | `text` | Ana başlık | `MainHeader(title, {action})` |
-| | İç başlık | `InnerHeader(title, {step, trailing, onBack})` |
+| | İç başlık | `InnerHeader(title, {step, trailing, onBack})`; `onBack` verilmezse geri simgesi telefonun geri tuşu gibi çalışır (`Navigator.maybePop`). Ödeme'nin pasif ve simgesiz başlığını 22 ekler |
 | | İlerleme çizgisi | `StepLine(total, done)` |
 | | Sekme çubuğu | `AppTabs(labels, selected, onSelect)` |
 | | Ayrıntı başlığı | `DetailTitle(title, subtitle)` |
@@ -103,21 +103,21 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir.
 | | Puan satırı | `RatingLine(average, count)` |
 | | Yıldızlar | `Stars(filled, size)` |
 | | Puan özeti | `RatingSummary(average, count, {title})` |
-| | Yorum kartı | `ReviewCard(name, date, stars, text, replies, {flag, onReply})` |
-| | Cevap listesi | `ReplyList(replies)`; cevapta işletme etiketi ve `flag` yeri. Tek cevabı `ReplyTile(reply)` çizer; 35 onu çizgisiz kullanır |
+| | Yorum kartı | `ReviewCard(name, date, stars, text, replies, {required today, flag, onReply})` |
+| | Cevap listesi | `ReplyList(replies, {required today})`; cevapta işletme etiketi ve `flag` yeri. Tek cevabı `ReplyTile(reply, {required today})` çizer; 35 onu çizgisiz kullanır |
 | | Alıntı kutusu | `QuoteBox(name, text)` |
 | | Rezervasyon kartı | `BookingCard(startsAt, businessName, pitchLine, {price, tag, trailing, onTap})` |
 | | İlan kartı | `PlayerAdCard(…BookingCard değerleri, positions)`; satırın değerleri mevki ve seviye yazısı, kalan yer, ücret. Kalan yeri 0 olan satır doludur |
 | | Durum kartı | `StatusCard(tag, text, {row})` |
 | | Kişi satırı | `PersonRow(name, {description, third, trailing})` |
-| `bars` | Şerit | `AppStrip.error(context, error, {text, onRetry})` |
+| `bars` | Şerit | `AppStrip.error(context, error, {text, required onRetry})` |
 | | Bilgi şeridi | `AppStrip.info(context, text, {above})` |
-| | Seçim çubuğu | `SelectionBar(selection, price, button, {error})`; `selection` bir parçadır, 22'de geri sayım gösterir |
+| | Seçim çubuğu | `SelectionBar(selection, price, button, {error})`; `selection` bir parçadır, 22'de geri sayım gösterir. `price` hazır yazıdır: "1.500 TL", "kişi başı 150 TL" |
 | | Alt çubuk | `BottomBar(button)` |
-| `sheets` | Pencere, Kayan form penceresi | `showAppSheet<T>(context, builder)`; içeriği `SheetFrame(title, children, {link, under, footer, fullHeight})` çizer: `link` başlığın sağındaki bağlantı, `under` başlığın altındaki kaymayan not veya etiket, `footer` alttaki düğme. Kayan form penceresinde `fullHeight: true` |
+| `sheets` | Pencere, Kayan form penceresi | `showAppSheet<T>(context, builder)`; içeriği `SheetFrame(title, children, {link, under, footer, fullHeight, busy, error, gap, aboveSection, aboveChildren})` çizer: `link` başlığın sağındaki bağlantı, `under` başlığın altındaki kaymayan not veya etiket, `footer` alttaki düğme. Kayan form penceresinde `fullHeight: true`. İstek sürerken `busy: true` pencereyi kapattırmaz; `error`, `footer`'ın üstündeki hata yazısıdır. Boşluklar: `gap` parçaların arası (verilmezse 12), `aboveSection` bölüm başlığının üstündeki fazladan boşluk (9), `aboveChildren` parçaların üstü (6, `under` varsa `gap` kadar); karar penceresi docs/05'teki kendi ölçülerini verir |
 | | Seçenek satırı | `OptionRow(text, selected, onTap)` |
-| | Seçim penceresi | `showSelectSheet<T>(context, title, options, {selected, first, search, emptyText})` → seçilen değer veya `null`; `options` hazır liste veya listeyi getiren işlevdir. `first` en üstte duran, arama alanına yazı yazılınca görünmeyen seçenektir |
-| | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
+| | Seçim penceresi | `showSelectSheet<T>(context, title, options, {selected, first, search, emptyText})` → seçilen değer veya `null`; `options`, `SelectOption(value, label)` listesini veren işlevdir: eldeki listeyi doğrudan, backend'den geleni `Future` olarak döndürür. `first` en üstte duran, arama alanına yazı yazılınca görünmeyen seçenektir |
+| | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
 | | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` |
 | | Çakışma penceresi | `showConflictSheet(context, title, text, conflicts)` → dokunulan rezervasyonun kimliği veya `null` |
 | `states` | Durum görünümü | `StatusView(icon, title, text, {button})` |
@@ -153,17 +153,18 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
 
 | İşlev | Örnek | İşlev | Örnek |
 |---|---|---|---|
-| `date(d, {today})` | "20 Aralık", "20 Aralık 2025" | `time(d)` | "21:00" |
+| `date(d, {required today})` | "20 Aralık", "20 Aralık 2025" | `time(d)` | "21:00" |
 | `dayDate(d)` | "Cmt 26 Aralık" | `hourRange(23)` | "23:00–00:00" |
-| `dateAt(d, {today})` | "22 Aralık'ta", "20 Aralık 2025'te" | `money(1250.5)` | "1.250,50 TL" |
-| `dateUntil(d, {today})` | "29 Aralık'a kadar" | `dateSince(d, {today})` | "10 Eylül'den beri" |
+| `dateAt(d, {required today})` | "22 Aralık'ta", "20 Aralık 2025'te" | `money(1250.5)` | "1.250,50 TL" |
+| `dateUntil(d, {required today})` | "29 Aralık'a kadar" | `dateSince(d, {required today})` | "10 Eylül'den beri" |
 | `shortDate(d)` | "Cmt 26 Ara" | `moneyRange(1000, 1500)` | "1.000–1.500 TL" |
 | `timeAt(d)` | "18:07'de", "10:00'da" | `fee(150)`, `fee(0)` | "150 TL", "Ücretsiz" |
 | `shortDateTime(d)` | "Cmt 26 Ara, 21:00" | `rating(4)` | "4,0" |
 | `monthYear(d)` | "Ocak 2027" | `count(1204)` | "1.204" |
 | `phone("+905001112233")` | "+90 500 111 22 33" | `percent(57.5)` | "%58" |
-| `dayRange(a, b, {today})` | "1–24 Aralık" | `countOf(184)` | "184'ü" |
+| `dayRange(a, b, {required today})` | "1–24 Aralık" | `countOf(184)` | "184'ü" |
 
+- **`today`:** Yılın yazılıp yazılmayacağı bugüne bağlıdır. Bugünün tarihi dışarıdan verilir, varsayılanı yoktur; unutulursa kod derlenmez.
 - **Yılın eki:** Son hane 1, 2, 7, 8 → "de"; 3, 4, 5 → "te"; 6, 9 → "da". Son hane 0 ise onlar basamağına bakılır: 10, 30, 90 → "da"; 20, 50, 80, 00 → "de"; 40, 60 → "ta"; 70 → "te". `dateSince`, `dateAt`'in sonuna "n beri" ekler. `dateUntil`'de yılın eki: 1, 3, 4, 5, 8 → "e"; 2, 7 → "ye"; 6 → "ya"; 9 → "a"; onlarda 10, 30, 40, 60, 90 → "a"; 20, 50 → "ye"; 70, 80, 00 → "e". Ekli saatte aynı kural dakikaya, dakika 00 ise saate uygulanır; 00:00 → "da".
 - **`DayRange(first, [last])`:** Ay takviminin seçimi. Tek gün seçiminde ve yalnız başlangıç seçiliyken `last` `null`'dır; `end` o zaman `first`'ü verir. `range` açıkken dokunma kuralı docs/05 Ekran 21'deki "Aralık seç" satırıdır; kural `DayRange.tap(gün)` içindedir, takvim durum tutmaz. İki `DayRange` aynı günlerle eşittir.
 - **`TurkishText`:** `searchKey(s)` backend'deki `TurkishText.searchKey` ile aynı sonucu verir. `lower` ve `upper`, Dart'ın çevirisinden önce I/ı ve İ/i harflerini kendisi değiştirir. `initials(ad)` ilk ve son sözcüğün ilk harfini büyük yazar; tek sözcükte tek harf. `possessive(ad)` "-ın" ekini ekler: son ünlüyü `lower` ile bulur, şapkalı ünlüyü şapkasız sayar; ünlü yoksa "'in" yazar.
@@ -189,7 +190,7 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
   | `remove(id)`, `removeAll(kimlikler)` | Kayıtları listeden, listede olanların sayısını da toplamdan hemen çıkarır; sonra bir kez `refresh()` çağırır. Hiçbiri listede değilse bir şey yapmaz. Kayıt kalmazsa boş durum, devamı varsa `load()` |
   | `replace(kayıt)` | Aynı `idOf`'lu kaydı yerinde değiştirir; sıra ve toplam aynı kalır, istek gitmez. Süren isteği geçersiz sayar, `more` `idle` olur. Kayıt listede yoksa bir şey yapmaz |
 
-- **`PagedList<T>(provider, itemBuilder, {header})`:** `ListView.builder`. Son kart çizilince `loadMore()` çağırır; `failed` hâlinde kendiliğinden çağırmaz, "Yeniden dene" bekler. Kaydırma yeri `PageStorageKey` ile sekmeye ve provider'ın son `load()`'una bağlıdır: `load()`'la gelen liste en üstten başlar; `refresh()`'te, sekme değişince ve ekrana dönünce yer kalır.
+- **`PagedList<T>(provider, itemBuilder, {header, gap})`:** `ListView.builder`. `gap` kartların arasıdır, `header` ile ilk kartın arası da odur; verilmezse 10'dur. docs/05'in Sayfa düzeni'nde başka değeri olan ekran (Bildirimler) kendi değerini verir. Son kart çizilince `loadMore()` çağırır; `failed` hâlinde kendiliğinden çağırmaz, "Yeniden dene" bekler. Kaydırma yeri `PageStorageKey` ile sekmeye ve provider'ın son `load()`'una bağlıdır: `load()`'la gelen liste en üstten başlar; `refresh()`'te, sekme değişince ve ekrana dönünce yer kalır.
 
 ### Yorumdaki bayrağın yeri
 
@@ -208,7 +209,7 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
   Yazılar docs/05'in 4. bölümündedir. Ekranın tanımadığı `ApiError` kodu sunucu hatası gibi gösterilir.
 - **`FormErrors`:** `of(alan)`, `set(alan, yazı)`, `addAll(eşleme)`, `clear(alan)`. Alanın değeri değişince o alanın hatası silinir; bunun için `onChanged` kullanılır. `controller` dinlenmez, çünkü imleç hareketinde de haber verir. `error` boş metinse alanın yalnız kenarı hata renginde olur; yazısı ortak olan alanlarda kullanılır.
 - **`AppStrip`:** `ScaffoldMessenger` ve yüzen `SnackBar` ile yazılır. `SnackBar.action` kullanılmaz; düğme içeriğin parçasıdır. Alt menü, `SelectionBar` ve `BottomBar`, `Scaffold.bottomNavigationBar`'da durduğu için şerit onların üstüne kendiliğinden çıkar. `above`, bilgi şeridinin üstünde duracağı düğmenin `GlobalKey`'idir.
-- **Pencereler:** `showModalBottomSheet` ile açılır: `useRootNavigator: true`, `isScrollControlled: true`, `enableDrag: false`. Yükseklik, ekranın %85'ini ve klavyenin üstünde kalan yeri aşmaz. `ActionState` sürerken `PopScope` pencereyi kapattırmaz. Hazır pencerelerin hepsi `SheetFrame` ile çizilir; içeriği sonradan gelen pencere de onu kullanır, beklerken ve hatada seçim penceresindeki gibi görünür.
+- **Pencereler:** `showModalBottomSheet` ile açılır: `useRootNavigator: true`, `isScrollControlled: true`, `enableDrag: false`. Yükseklik, ekranın %85'ini ve klavyenin üstünde kalan yeri aşmaz. `ActionState` sürerken `SheetFrame`'in `busy`'si `true`'dur; `PopScope` pencereyi kapattırmaz. Hazır pencerelerin hepsi `SheetFrame` ile çizilir; içeriği sonradan gelen pencere de onu kullanır, beklerken ve hatada seçim penceresindeki gibi görünür.
 
 ## 6. Adımlar
 

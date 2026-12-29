@@ -436,7 +436,7 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 
 | Bileşen | Görünüm |
 |---|---|
-| Alt menü | 62 yükseklik, kart zemini, üstte 1 çizgi. Düğmeler eşit genişlikte; her birinde simge (21), 3 altında yazı (10, 600). Seçili düğme bağlantı renginde, diğerleri soluk yazı renginde. Düğmeler [Alt menü](#2-alt-menü) bölümündedir |
+| Alt menü | 62 yükseklik, kart zemini, üstte 1 çizgi. Düğmeler eşit genişlikte; her birinde simge (21), 3 altında yazı (10, 600). Yazı tek satırdır; düğmeye sığmazsa küçülür. Seçili düğme bağlantı renginde, diğerleri soluk yazı renginde. Düğmeler [Alt menü](#2-alt-menü) bölümündedir |
 | Rozet | Alt menü simgesinin sağ üstünde: simgenin sol kenarından 13 içeride başlar, üst kenarından 5 yukarı taşar; rozet renginde zemin, 8 köşe, içte yanlarda 5. Sayı 10, 700, rozet yazısı renginde |
 | Şerit | Bağlantı ve sunucu hatasında çıkar ([§4](#4-ortak-durumlar)). Alt menünün veya seçim çubuğunun 12 üstünde, ikisi de yoksa ekranın altından 12 yukarıda; yanlardan 12 içeride. En az 48 yükseklik, 12 köşe, şerit zemini; içte solda 16, sağda 8. Solda yazı (14, şerit yazısı renginde), sağda düğme (14, 700, şerit düğmesi renginde; 40 yükseklik, içte yanlarda 8). İçeriğin üstünde durur, sayfayla kaymaz. 4 saniye sonra kalkar; düğmeye dokununca hemen kalkar. Aynı anda bir şerit görünür; yenisi eskisinin yerini alır |
 | Bilgi şeridi | Şeridin düğmesiz hâli; başarılı işlemi veya oturumun kapandığını ([§4](#4-ortak-durumlar)) bildirir, 4 saniye sonra kalkar. Ekranın altında ana düğme, alt çubuk veya ikincil düğme çifti varsa onun 12 üstünde durur |

@@ -13,8 +13,8 @@ Yapay zekâ kod yazmadan önce kullanıcıya bir kez şunu sorar ve cevap gelmed
 
 | Uzak backend | Değer |
 |---|---|
-| Canlı adres (`API_BASE_URL`) | |
-| Backend kaynak kodu | |
+| Canlı adres (`API_BASE_URL`) | https://sahabul.onrender.com |
+| Backend kaynak kodu | https://github.com/eneshasanbese/SahaBul-Web |
 
 - Canlı adres boşsa veya çalışmıyorsa kullanıcıya söylenir, cevabı beklenir.
 - Adres, `<adres>/api/health` ile denenir. Uyuyan backend'in ilk cevabı 3 dakikayı bulabilir; bu süre dolmadan "çalışmıyor" denmez.
@@ -64,13 +64,13 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 02 | Backend | `02-backend-foundation.md` | Hata yönetimi, oturum filtresi, rol kontrolü, girişsiz adres listesi, sayfalama, Türkiye saati | — | FR-10 | Uygulandı |
 | 03 | Backend | `03-deployment.md` | Backend'in Render'da, veritabanının Neon'da yayına alınması | — | — | Yazıldı |
 | 04 | Mobil | `04-mobile-foundation.md` | Açık ve karanlık tema, simgeler, yönlendirme, role göre alt menü, API istemcisi, güvenli depo | — | FR-64, 74 | Yazıldı |
-| 05 | Mobil | `05-mobile-components.md` | Ortak bileşenler, yazım biçimleri, yükleniyor, hata ve boş durumları, ekran boyutları | — | FR-64, 65 | Yazıldı |
+| 05 | Mobil | `05-mobile-components.md` | Ortak bileşenler, yazım biçimleri, yükleniyor, hata ve boş durumları, ekran boyutları | — | FR-64, 65 | Uygulandı |
 
 ### Hesap
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 06 | Backend | `06-account-api.md` | Kayıt, e-posta kodu, giriş, çıkış, parola sıfırlama, hesap bilgileri, ilk yönetici, oturum ve kod temizliği | — | FR-01–08 | Yazıldı |
+| 06 | Backend | `06-account-api.md` | Kayıt, e-posta kodu, giriş, çıkış, parola sıfırlama, hesap bilgileri, ilk yönetici, oturum ve kod temizliği | — | FR-01–08 | Yazıldı; kodu hazır, gerçek e-posta denemesi yapılmadı |
 | 07 | Mobil | `07-account-screens.md` | Açılış, giriş, kayıt, parola sıfırlama, Hesabım, tema seçimi, oturumun sürmesi ve düşmesi | 1, 2, 3, 5 | FR-01–08, 74 | Yazıldı |
 | 08 | Backend | `08-notification-api.md` | Bildirim altyapısı: olaylar, iki dinleyici, FCM gönderimi, bildirim listesi ve okunmamış sayısı | — | FR-56–58 | Yazıldı |
 

@@ -263,10 +263,12 @@ Komutlar `mobile/` içinde çalıştırılır.
   - `AppScreen` 24 ekranın hepsini içerir; 27 adresin her birinin kime açık olduğu, 5. bölümden teste elle yazılan tabloyla aynıdır
   - Altı `Visitor` için 27 adresin her biri `go` ile, menüde olmayanlar `push` ile de denenir: açık adres açılır, kapalı adres ilk ekranı açar
   - `/unknown` ve `/pitches/abc` ilk ekranı açar
+  - Ayrıntı ekranı açıkken `push` ile kapalı adres açılınca hata çıkmaz, ilk ekran açılır
   - Alt menü yalnız menü ekranlarında görünür; her menü düğmesi kendi ekranını açar
   - `/pitches` → `push` saha → `push` ödeme → `pushReplacement` rezervasyon: geri tuşu önce sahayı, sonra Saha arama'yı açar
   - Oturum düşünce açık pencere kapanır, Giriş açılır, geri dönülecek ekran kalmaz, anahtar depodan silinir, `expired` `true` olur
   - Yeniden girişte menü ekranı baştan açılır
+  - Girişsiz kişi Saha arama'da gezdikten sonra oyuncu olarak girince ekran baştan açılır
   - `returnTo` saha sayfasıysa oyuncuda o sayfa sorgu bilgisiyle açılır, geri tuşu Saha arama'yı açar; sahipte Takvim açılır ve geri dönülecek ekran kalmaz
   - `businessApproved` değişince menü ve ilk ekran değişir
 - [ ] `api_client_test`; yerel bir `HttpServer` ile:
