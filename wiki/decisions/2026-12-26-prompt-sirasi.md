@@ -44,6 +44,7 @@ Kullanıcı dokümanların baştan sona okunup prompt'ların sıralı listesinin
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — ayrı prompt'lara bölünen 2. parça
 - [[acik-kararlar]] — prompt'lardan önce cevaplanacak sorular
 - [[2026-12-26-once-promptlar-sonra-kod]] — kodun bütün prompt'lardan sonra yazılması
+- [[2026-12-28-kod-asamasi-duzeni]] — sıranın uygulanma kuralları
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 12:05 — liste ve AGENTS.md isteği

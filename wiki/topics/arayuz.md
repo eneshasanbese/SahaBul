@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-28
+guncelleme: 2026-12-29
 tags: [arayuz]
 kaynak:
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
@@ -16,6 +16,7 @@ kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
 ---
 
 # Arayüz
@@ -60,8 +61,11 @@ Nihai hâli [arayüz dokümanındadır](../../docs/05-ui-ux-guidelines.md).
 - [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — bildirime dokununca açılan ekran
 - [[2026-12-28-saatler-uygulama-one-gelince-yenilenir]] — takvim ve saatlerin yenilendiği anlar
 - [[2026-12-28-mac-baslasa-da-odeme-alinir]] — ödeme beklerken başlayan maç
+- [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — bileşenlerin ve formların kod yazılırken netleşen ayrıntıları
 
 Durum (2026-12-28): beş parça da bitti, 24 ekran yazıldı. Hata yazıları, bildirim metinleri, eksik ölçüler, geçiş şeması, küçük telefon ve tablet düzeni de yazıldı. Dokümanlar prompt listesi için baştan okununca iki yazı eksiği bulundu; ikisi de tamamlandı. Saatlerin yenilenmesi de karara bağlandı, arayüzde açık soru kalmadı. Prompt'lar yazılırken eklenen küçük kurallar [[2026-12-26-prompt-sablonu-ve-listesi-oturumu|00–31]] ve [[2026-12-28-son-promptlar-oturumu|32–39]] oturumlarının özetlerindeki toplu karar sayfalarındadır.
+
+Kod (2026-12-29): ortak bileşenler ile Giriş, Kayıt, Parola sıfırlama ve Hesabım ekranları yazıldı.
 
 ## Bağlantılar
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 1. parçanın ve genel kararların oturumu
@@ -69,6 +73,7 @@ Durum (2026-12-28): beş parça da bitti, 24 ekran yazıldı. Hata yazıları, b
 - [[2026-12-25-oyuncu-ekranlari-oturumu]] — 3., 4. ve 5. parçanın oturumu
 - [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — iki adımlı davetin oturumu
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'ların oturumu
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — ortak bileşenlerin ve hesap ekranlarının kodu
 - [[acik-kararlar]] — yayında ve telefonda denenecekler
 
 ## Kaynaklar
@@ -85,3 +90,4 @@ Durum (2026-12-28): beş parça da bitti, 24 ekran yazıldı. Hata yazıları, b
 - Aynı oturum, 2026-12-26 18:48 – 2026-12-27 16:25 — 13–31 numaralı prompt'larda eklenen ekran kuralları
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 17:24 – 2026-12-28 00:01 — 32–39'da eklenen ekran kuralları
 - Aynı oturum, 2026-12-28 21:30 — saatlerin yenilenmesi ve başlamış maçın ödemesi
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:26 – 2026-12-29 10:48 — ortak bileşenler ve hesap ekranları

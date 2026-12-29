@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-28
+guncelleme: 2026-12-29
 tags: [acik-kararlar, yayinlama, arayuz, odeme]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -18,11 +18,20 @@ kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
 ---
 
 # Açık kararlar
 
 > Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
+
+## Zamanı gelen kontrol
+
+### Supabase seçeneği
+[[2026-12-19-supabase-kontrol-noktasi]] kararına göre giriş modülü yayına alınınca üç ölçüte bir kez bakılacak; üçü de sağlanırsa Supabase seçeneği kapanacak.
+- Telefondan kayıt ve giriş: kullanıcının denemesinde çalıştı.
+- Doğrulama kodunun e-postaya gelmesi: aynı denemede geldi.
+- Yetkisiz rolün reddedilmesi: canlıda denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
 
 ## Teslimden önce verilecek karar
 
@@ -37,22 +46,20 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 ### Render'ın kart şartı
 Ücretsiz planın kart isteyip istemediği konusunda kaynaklar çelişiyor. Hesap açılırken görülecek; isterse kart girilmeden kullanıcıya sorulacak.
 
-### Render uyanırken gelen cevap
-Render, uyuyan backend açılırken tarayıcıya bir bekleme sayfası gösteriyor. Mobil uygulamaya da JSON yerine bu sayfa gelirse uygulama sunucu hatası gösterir ve kullanıcı yeniden dener. Bunun yetip yetmediği yayına alınınca görülecek; [03 numaralı prompt](../../docs/prompts/03-deployment.md) bu durumda sorulmasını istiyor.
-
 ### Veritabanında Türkçe arama ve sıralama
 [Ad araması](../../docs/02-functional-requirements.md) (FR-22) Türkçe küçük harf kuralı ve Türk alfabesi sırası istiyor. `tr-x-icu` harf sırası seçildi ve yerel PostgreSQL'de çalıştı. Neon'un dokümanı bunu desteklediğini yazıyor; 03'ün kodu uygulanınca Neon'da denenecek.
 
-### Gerçek telefon, e-posta ve bildirim
-Prompt'lar yazılırken şunlar denenmedi, prompt'larda kabul kriteri olarak duruyor:
-- Uygulamanın telefonda açılması ve ekranların son görünümü
-- Backend'in Brevo ile e-posta göndermesi
+### Gerçek telefon ve bildirim
+Hesap ekranları telefonda denendi, kayıt kodu e-postayla geldi. Şunlar bu oturumlarda denenmedi:
+- 13 ve sonraki ekranların telefondaki görünümü
+- Telefon çevrilince ekranın dikey kalması ve büyük yazının en çok 1,3 kat büyümesi (05); testleri geçiyor, telefonda bakılmadı
 - Firebase'in gerçek telefona bildirim göndermesi (38)
 - Backend testlerinin Testcontainers (Docker) ile koşması
 - Uçtan uca senaryoların telefonda, yayındaki backend'le denenmesi ve APK'nın GitHub Releases'tan kurulması (39)
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
+- [[2026-12-19-supabase-kontrol-noktasi]] — zamanı gelen kontrol
 - [[2026-12-20-veri-modeli-24-tablo]] — bu listeden kapanan, tabloların denenmesi
 - [[arayuz]] — arayüz parçalarının konusu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
@@ -61,7 +68,7 @@ Prompt'lar yazılırken şunlar denenmedi, prompt'larda kabul kriteri olarak dur
 - [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan ödeme soruları
 - [[2026-12-25-isletme-ekranlari-kurallari]] — bu listeden kapanan başvuru, takvim ve giriş soruları
 - [[2026-12-26-yonetici-ekranlari-kurallari]] — bu listeden kapanan, oyuncu ve yöneticinin ilk ekranı sorusu
-- [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — bu listeden kapanan hata yazıları sorusu
+- [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — bu listeden kapanan hata yazıları ve uyanma cevabı soruları
 - [[2026-12-26-bildirim-metinleri]] — bu listeden kapanan bildirim metinleri sorusu
 - [[2026-12-26-ikinci-parca-olcu-ayrintilari]] — bu listeden kapanan on ölçü ayrıntısı
 - [[2026-12-26-prompt-sirasi]] — bu listeden kapanan, ekran başına prompt sorusu
@@ -98,3 +105,6 @@ Prompt'lar yazılırken şunlar denenmedi, prompt'larda kabul kriteri olarak dur
 - Aynı oturum, 2026-12-27 14:22 — davet sorusunun kapanması
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-28 00:01 — deponun herkese açılması ve 39'da denenmeyenler
 - Aynı oturum, 2026-12-28 21:30 — yenilenme ve ödeme sorularının kapanması
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-29 02:58 — telefonda bakılacak yön ve büyük yazı
+- Aynı oturum, 2026-12-29 10:20 — uyanma cevabı sorusunun kapanması, oturumsuz isteğin 401 dönmesi
+- Aynı oturum, 2026-12-29 10:38 ve 10:44 — telefonda açılış ve e-posta sorularının kapanması

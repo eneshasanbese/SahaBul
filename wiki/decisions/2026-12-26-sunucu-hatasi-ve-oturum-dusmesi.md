@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2026-12-29
 tags: [arayuz, mobil, oturum]
 kaynak:
   - wiki/raw/sessions/5a30863a-a04a-45b0-855e-549a8d9e5375.2026-12-26-2.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
 tarih: 2026-12-26
 karar_veren: kullanici
 yetkili_kaynak: docs/05-ui-ux-guidelines.md
@@ -39,16 +40,20 @@ Agent dokümana yazarken üç ayrıntı ekledi ve kullanıcıya bildirdi:
 - Ödeme isteğinde sunucu hatası da bağlantı kopması gibi işlenir, sonuç sorulur (FR-38).
 - Oturum düşünce önceki ekranlara geri dönülmez.
 
+Canlı denemede uyuyan backend 54 saniye sonra bekleme sayfası değil, normal JSON cevabı verdi; 3 dakikalık bekleme yetti.
+
 ## Bağlantılar
 - [[arayuz]] — arayüz kararlarının toplandığı konu
-- [[acik-kararlar]] — bu kararla kapanan hata yazıları sorusu
+- [[acik-kararlar]] — bu kararla kapanan hata yazıları ve uyanma cevabı soruları
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — aynı düzeni kullanan bağlantı hatası
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — uyuyan backend'in nedeni
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — oturumun hemen kapanabilmesi
 - [[2026-12-26-hesap-ve-oturum-ayrintilari]] — girişsiz sayfada oturumun kapanması
 - [[2026-12-26-teknik-altyapi-ayrintilari]] — 15 saniyelik bağlantı süresi
+- [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — oturum düşünce hata şeridinin çıkmaması
 
 ## Kaynaklar
 - Oturum `5a30863a-a04a-45b0-855e-549a8d9e5375`, 2026-12-26 00:15 — hata durumları önerisi
 - Aynı oturum, 2026-12-26 11:12 — kullanıcının cevabı: 3 dakika, uyanma yazısı yok, oturum düşmesi kabul
 - [Render SSS](https://render.com/docs/faq), 2026-12-26'da bakıldı — uyanmanın yaklaşık bir dakika sürmesi
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-29 10:20 — uyuyan backend'in cevabı

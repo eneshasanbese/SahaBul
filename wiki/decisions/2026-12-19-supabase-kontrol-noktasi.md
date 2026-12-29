@@ -37,6 +37,7 @@ Supabase yedek seçenekti, ama ne zaman ve neye göre geçileceği yazılı değ
 
 ## Bağlantılar
 - [[2026-12-18-backend-spring-boot]] — Supabase'i yedek yapan karar
+- [[acik-kararlar]] — zamanı gelen kontrol
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-19 10:35 — seçenekler ve ölçütler

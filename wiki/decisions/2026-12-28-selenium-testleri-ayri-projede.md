@@ -31,6 +31,7 @@ Bu projenin dokümanlarında ve prompt'larında değişiklik gerekmez.
 
 ## Bağlantılar
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — bu depodaki senaryo testleri
+- [[2026-12-28-kod-asamasi-duzeni]] — aynı projede yazılan backend
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 23:24 — testlerin başka projede yazılacağı

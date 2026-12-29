@@ -1,12 +1,13 @@
 ---
 tur: ders
 durum: tamamlandi
-guncelleme: 2026-12-28
+guncelleme: 2026-12-29
 tags: [pdd, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
 ---
 
 # Prompt yazılırken geçici projede denenir
@@ -29,17 +30,22 @@ kaynak:
 - Yatay tablette listeli ekranlar genişlik sınırını aşıyordu (05).
 - Uygulama öne gelince yenileme eklenince takvim penceresi eski saatlerle kapanıyordu (16).
 
+Kod aşamasında aynı yöntem sürdü: 04, 05 ve 07'de 270 kural bozuldu, 24'ü ilk seferde yakalanmadı. 22'si için test eklendi veya güçlendirildi. Kalan ikisinde bozulan satır gereksizdi, silindi.
+
 ## Kök neden
 Hataların çoğu tek bir prompt'ta değil, iki prompt'un veya bir kütüphanenin birleştiği yerdeydi.
 
-Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu.
+Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu. 07'den iki örnek:
+- "Yeni adım en üstten açılır" testi, içeriğin sığdığı bir ekranda koşuyordu; kaydırma yeri hiç fark etmiyordu.
+- Beklenti bir `ChangeNotifier` dinleyicisinin içindeydi; dinleyicideki hata yutulduğu için test düşmüyordu.
 
 ## Çözüm
 Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendirenler orada düzeltildi. Yakalanmayan her kural için test güçlendirildi.
 
 ## Önlem
 - Sıradaki prompt, önceki prompt'ların denemesinin üstüne kurulur; böylece birleşme hataları da görünür.
-- Testler geçince önemli kurallar bilerek bozulur; yakalanmayan kuralın testi güçlendirilir.
+- Testler geçince önemli kurallar bilerek bozulur; yakalanmayan kuralın testi güçlendirilir. Bozulan satır hiçbir şeyi değiştirmiyorsa gereksizdir, silinir.
+- Dinleyicide beklenti yazılmaz; bildirimler sayılır, sonuç dışarıda kontrol edilir.
 - Docker kapalıysa PostgreSQL geçici klasörden, ayrı bir portta çalıştırılır; kullanıcının veritabanına dokunulmaz.
 - Bütün ekranları ve bütün yetkileri birlikte sınayan test, tek ekranın testinin göremediği hatayı bulur.
 - Denenmeyen kısım raporda açıkça söylenir ve prompt'a kabul kriteri olarak yazılır.
@@ -60,3 +66,5 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - Aynı oturum, 2026-12-27 11:57 — geçici PostgreSQL
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 17:24, 18:52 ve 2026-12-28 00:01 — 32, 35 ve 39'da önceki prompt'larda bulunan hatalar
 - Aynı oturum, 2026-12-28 21:43 — takvim penceresi
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:45, 2026-12-29 02:58 ve 10:23 — 04, 05 ve 07'de bozulan kurallar
+- Aynı oturum, 2026-12-29 10:18 – 10:21 — kuralı sınamayan iki test

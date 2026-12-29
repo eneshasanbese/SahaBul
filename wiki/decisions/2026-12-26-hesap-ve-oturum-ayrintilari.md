@@ -50,6 +50,7 @@ Bu kararları agent prompt yazarken verdi ve "uymayan varsa söyle" diyerek bild
 - [[2026-12-24-hesap-ekranlari-kurallari]] — ekranların önceki kuralları
 - [[2026-12-26-giris-engeli-yazilari]] — girişi engellenen kişinin gördüğü yazılar
 - [[2026-12-26-sunucu-hatasi-ve-oturum-dusmesi]] — oturum düşünce açılan ekran
+- [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — formların gönderilmesi
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:14 — kapanan oturum ve son kullanım zamanı

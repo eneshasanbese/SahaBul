@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-28 · İçerik sayfası: 113
+Son güncelleme: 2026-12-29 · İçerik sayfası: 116
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -97,6 +97,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-28-saatler-uygulama-one-gelince-yenilenir]] — Takvim ve Saha sayfası uygulama öne gelince yenilenir, açık dururken yenilenmez.
 - [[2026-12-28-mac-baslasa-da-odeme-alinir]] — Maç başlasa da oyuncu 5 dakikası dolana kadar öder.
 - [[2026-12-28-selenium-testleri-ayri-projede]] — Selenium testleri ayrı SahaBul-Web projesinde, web üzerinde yazılır.
+- [[2026-12-28-kod-asamasi-duzeni]] — Mobil uzak backend'e bağlanır; canlıda ve telefonda denenmeyen prompt "Uygulandı" sayılmaz.
+- [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — Oturum düşünce şerit çıkmaz, "Yeniden dene" son değerleri gönderir, `today` zorunludur.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -106,7 +108,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[uygulamada-yazilan-dokuman-depoya-alinir]] — Depo dışında yazılan doküman karşılaştırılıp depoya alınınca iş biter.
 - [[prompt-yazarken-gecici-projede-denenir]] — Geçici projede deneme, okuyarak bulunamayan hataları yakalar; kuralı bozmak testi de sınar.
 - [[turkce-dil-ayari-kutuphaneyi-bozar]] — Dili Türkçe olan bilgisayarda "I" → "ı"; backend varsayılan dili sabitler.
-- [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, bozulmamış kod da koşulur.
+- [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, telefon denemesi adım adım kontrol edilir.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -120,6 +122,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları çizildi; oyuncu, işletme ve yönetici ekranlarının dokümanları depoya alındı; hata ve bildirim metinleri yazıldı.
 - [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — Prompt şablonu ve 40 maddelik liste belirlendi, 00–31 numaralı prompt'lar yazıldı.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07'nin mobil kodu yazıldı ve telefonda denendi.
 
 ## Not özetleri
 

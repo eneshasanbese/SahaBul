@@ -52,6 +52,7 @@ Bu kararları agent prompt yazarken verdi ve "uymayan varsa söyle" diyerek bild
 - [[acik-kararlar]] — yayında denenecekler
 - [[turkce-dil-ayari-kutuphaneyi-bozar]] — bildirim gönderirken çıkan sorun
 - [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — yeni telefon anahtarı ve APK
+- [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — kod yazılırken eklenen mobil ayrıntılar
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 12:48 — kurulum ve paketler
