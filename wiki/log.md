@@ -111,3 +111,7 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-30] ingest | telefonda yapılacaklar listesi
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (kullanıcının isteği; oturumun kararları işlenmedi)
 - Güncellenen: `wiki/topics/acik-kararlar.md` — telefon adımları "Telefonda yapılacaklar" altında prompt prompt toplandı, 23, 25 ve 28 eklendi; üçünün denenmeyenleri kendi başlıklarına yazıldı
+
+## [2026-12-30] ingest | 29'un telefon adımları
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (oturumun kararları işlenmedi)
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 29'un adımları ve denenmeyenleri eklendi, 28'deki "29 yazılana kadar" notları kaldırıldı

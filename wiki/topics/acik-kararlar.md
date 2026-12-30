@@ -50,7 +50,7 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
 3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
 4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
 
-Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–28 de yayında saha ister.
+Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–29 da yayında saha ister.
 
 ### 13 — İşletme ekranları ([13-business-screens.md](../../docs/prompts/13-business-screens.md))
 1. Yeni sahip hesabıyla kaydolup başvuru gönder: "İnceleniyor" görünür.
@@ -113,14 +113,25 @@ Denenmeyenler:
 
 ### 28 — İlan listesi ve ilan açma ekranları ([28-ad-list-screens.md](../../docs/prompts/28-ad-list-screens.md))
 Oyuncunun ödenmiş ve maçına 30 dakikadan çok kalmış bir rezervasyonu gerekir. İki oyuncu hesabı kullanılır.
-1. Birinci oyuncu rezervasyonun ayrıntısında "İlan açıp oyuncu ara"ya basar, iki satır doldurup "İlanı yayınla"ya basar: ilanın sayfası açılır (29 yazılana kadar geçici ekran). Geri basınca ayrıntıda "İlanım" satırı "Açık · … yer" yazar.
+1. Birinci oyuncu rezervasyonun ayrıntısında "İlan açıp oyuncu ara"ya basar, iki satır doldurup "İlanı yayınla"ya basar: ilanın sayfası açılır. Geri basınca ayrıntıda "İlanım" satırı "Açık · … yer" yazar.
 2. Birinci oyuncunun İlanlar > İlanlarım sekmesinde ilan "Açık" görünür, kendi "Tüm ilanlar"ında görünmez.
 3. İkinci oyuncu "Tüm ilanlar"da ilanı görür; uyan mevki ve seviye filtresinde kalır, uymayanda kalkar.
 4. Birinci oyuncu rezervasyonu iptal eder: pencerede açık ilanın kapanacağı yazar. Sonra ilan İlanlarım'da "Kapandı" olur, ikinci oyuncunun listesinden kalkar.
 
 Denenmeyenler:
 - İlan arama, ilanlarım, isteklerim ve ilan açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
-- İsteklerim'in dolu hâli: istek 29'daki ekrandan gönderilir, 29 ile birlikte denenir.
+- İsteklerim'in dolu hâli: istek 29'daki ekrandan gönderilir, 29'un adımlarında görülür.
+
+### 29 — İlan ayrıntısı ([29-ad-detail-screen.md](../../docs/prompts/29-ad-detail-screen.md))
+Birinci oyuncunun açık bir ilanı gerekir (28'in 1. adımı; 4. adımdaki iptalden önce veya yeni bir ilanla). Üç oyuncu hesabı kullanılır.
+1. İkinci oyuncu ilanı açar, bir satır seçip "İstek gönder"e basar: "İsteğin" bölümü "Cevap bekliyor" der. İlan, İlanlar > İsteklerim'de de görünür.
+2. Birinci oyuncu ilanında "İstekler (1)"i görür, "Kabul et"e basar: oyuncu "Katılanlar"a geçer, yeri dolar.
+3. Birinci oyuncu "Katılanlar"daki numaraya, ikinci oyuncu "İlan sahibi"ndeki telefon simgesine basar: ikisinde de arama uygulaması diğerinin numarasıyla açılır.
+4. İkinci oyuncu "Katılımdan vazgeç"i onaylar: numara iki tarafta da kalkar, yer boşalır. Birinci oyuncunun ekranı, çıkıp yeniden girince güncellenir.
+5. Üçüncü oyuncu "Tüm ilanlar"ı açık bırakır. Birinci oyuncu "İlanı kapat"ı onaylar. Üçüncü oyuncu listede duran karta basar: "Bu ilan artık yok" görünür.
+
+Denenmeyenler:
+- İlan ayrıntısı, istek gönderme, geri çekme, vazgeçme, kabul, ret, çıkarma ve kapatma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
 
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
@@ -128,7 +139,7 @@ Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmed
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-29, 31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
