@@ -82,6 +82,7 @@ const _names = {
   'Gelen istek kartı',
   'Davet kartı',
   'İşletme kartı',
+  'Kullanıcı kartı',
   'Durum kartı',
   'Kişi satırı',
   // pitch
@@ -125,8 +126,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 104 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(104));
+  test('FR-65: 105 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(105));
     expect(gallery.keys.toSet(), _names);
   });
 

@@ -6,6 +6,8 @@ import 'package:sahabul/models/calendar.dart';
 import 'package:sahabul/models/day_slots.dart';
 import 'package:sahabul/models/pitch_detail.dart';
 import 'package:sahabul/models/pitch_status.dart';
+import 'package:sahabul/models/session_user.dart';
+import 'package:sahabul/models/user_summary.dart';
 import 'package:sahabul/models/working_hours.dart';
 import 'package:sahabul/widgets/account/brand_spinner.dart';
 import 'package:sahabul/widgets/account/login_header.dart';
@@ -47,6 +49,7 @@ import 'package:sahabul/widgets/cards/row_card.dart';
 import 'package:sahabul/widgets/cards/stars.dart';
 import 'package:sahabul/widgets/cards/status_card.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
+import 'package:sahabul/widgets/cards/user_card.dart';
 import 'package:sahabul/widgets/cards/wanted_players_card.dart';
 import 'package:sahabul/widgets/fields/app_field.dart';
 import 'package:sahabul/widgets/fields/app_text_area.dart';
@@ -162,6 +165,16 @@ const _positions = [
 ];
 
 /// Dokunulan ve dokunulmayan kişi.
+UserSummary _user(AccountStatus status, {DateTime? suspendedAt}) => UserSummary(
+  id: 1,
+  fullName: longText,
+  email: longText,
+  role: UserRole.owner,
+  status: status,
+  suspendedAt: suspendedAt,
+  businessApproved: true,
+);
+
 const _invited = <InvitationCardPerson>[
   (
     name: longText,
@@ -379,6 +392,16 @@ final gallery = <String, GalleryItem>{
       longText,
       tag: StatusTag(longText, StatusTone.negative),
       onTap: _nothing,
+    ),
+  ),
+  'Kullanıcı kartı': GalleryItem(
+    (_) => Column(
+      spacing: 10,
+      children: [
+        UserCard(_user(AccountStatus.active), onTap: _nothing),
+        UserCard(_user(AccountStatus.active, suspendedAt: DateTime.utc(2026)), onTap: _nothing),
+        UserCard(_user(AccountStatus.unverified), onTap: _nothing),
+      ],
     ),
   ),
   'Durum kartı': GalleryItem(
