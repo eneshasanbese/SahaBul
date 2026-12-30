@@ -51,6 +51,18 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
+  testWidgets('FR-70: sahibin hesabı askıdayken hata şeridi çıkmaz', (tester) async {
+    await pumpScreen(tester, const Scaffold(body: _screen));
+    AppStrip.error(
+      screenContext(tester),
+      const ApiError(status: 403, code: 'OWNER_SUSPENDED'),
+      onRetry: () {},
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
   testWidgets('FR-65: 1000 genişlikte 576 genişlikte ve ortadadır', (tester) async {
     setScreen(tester, const Size(1000, 640));
     await pumpScreen(tester, const Scaffold(body: _screen));

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
+import 'package:sahabul/models/pitch_status.dart';
 import 'package:sahabul/widgets/account/brand_spinner.dart';
 import 'package:sahabul/widgets/account/login_header.dart';
 import 'package:sahabul/widgets/account/profile_header.dart';
@@ -9,6 +10,7 @@ import 'package:sahabul/widgets/account/splash_view.dart';
 import 'package:sahabul/widgets/bars/app_strip.dart';
 import 'package:sahabul/widgets/bars/bottom_bar.dart';
 import 'package:sahabul/widgets/bars/selection_bar.dart';
+import 'package:sahabul/widgets/business/business_card.dart';
 import 'package:sahabul/widgets/buttons/icon_link.dart';
 import 'package:sahabul/widgets/buttons/primary_button.dart';
 import 'package:sahabul/widgets/buttons/secondary_button.dart';
@@ -50,6 +52,9 @@ import 'package:sahabul/widgets/fields/row_form.dart';
 import 'package:sahabul/widgets/fields/search_field.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
+import 'package:sahabul/widgets/fields/switch_row.dart';
+import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
+import 'package:sahabul/widgets/pitch/photo_grid.dart';
 import 'package:sahabul/widgets/sheets/app_sheet.dart';
 import 'package:sahabul/widgets/sheets/confirm_sheet.dart';
 import 'package:sahabul/widgets/sheets/conflict_sheet.dart';
@@ -256,6 +261,15 @@ final gallery = <String, GalleryItem>{
       onTap: _nothing,
     ),
   ),
+  'İşletme kartı': GalleryItem(
+    (_) => const BusinessCard(
+      longText,
+      longText,
+      longText,
+      tag: StatusTag(longText, StatusTone.negative),
+      onTap: _nothing,
+    ),
+  ),
   'Durum kartı': GalleryItem(
     (_) => const StatusCard(
       StatusTag('Reddedildi', StatusTone.negative),
@@ -352,6 +366,31 @@ final gallery = <String, GalleryItem>{
     ),
   ),
   'Alt çubuk': GalleryItem.fullWidth((_) => const BottomBar(PrimaryButton(longText, _nothing))),
+  'Anahtar satırı': GalleryItem(
+    (_) => RowCard([
+      SwitchRow(icon: LucideIcons.showerHead, longText, true, (_) {}),
+      SwitchRow(longText, false, (_) {}),
+    ]),
+  ),
+  'Fotoğraf ızgarası': GalleryItem(
+    (_) => Column(
+      children: [
+        PhotoGrid(const ['a', 'b', 'c', 'd'], onTap: (_) {}, onAdd: _nothing),
+        PhotoGrid(const ['a'], onTap: (_) {}, onAdd: _nothing, uploading: true),
+      ],
+    ),
+  ),
+  'İşletme saha kartı': GalleryItem(
+    (_) => const BusinessPitchCard(
+      null,
+      longText,
+      longText,
+      averageRating: 4.7,
+      reviewCount: 12345678,
+      status: PitchStatus.hoursMissing,
+      onTap: _nothing,
+    ),
+  ),
   'Pencere': GalleryItem.opened(
     (context) => showAppSheet<void>(
       context,

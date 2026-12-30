@@ -89,6 +89,7 @@ void main() {
     expect(AppRoutes.newAd(5), '/bookings/5/new-ad');
     expect(AppRoutes.ad(5), '/ads/5');
     expect(AppRoutes.editPitch(5), '/my-pitches/5');
+    expect(AppRoutes.editPitch(9, tab: 'hours'), '/my-pitches/9?tab=hours');
     expect(AppRoutes.businessCalendar(5), '/businesses/5/calendar');
   });
 
