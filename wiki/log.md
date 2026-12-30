@@ -107,3 +107,7 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Kaynak: `wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl` (oturum sürerken alınan ikinci kopya, onayı da içerir; ilki `wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.jsonl`)
 - Yeni: `wiki/sources/sessions/2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu.md`, `wiki/decisions/2026-12-30-isletme-ekranlari-kod-ayrintilari.md`, `wiki/decisions/2026-12-30-oyuncu-ekranlari-kod-ayrintilari.md`
 - Güncellenen: içerik için kod aşaması düzeni kararı ve geçici projede deneme dersi; bağlantı için işletme ve saha ekranları, saha saatleri ve takvim, arama ve ödeme ayrıntıları kararları ile önceki mobil oturumun özeti; `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2026-12-30] ingest | telefonda yapılacaklar listesi
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (kullanıcının isteği; oturumun kararları işlenmedi)
+- Güncellenen: `wiki/topics/acik-kararlar.md` — telefon adımları "Telefonda yapılacaklar" altında prompt prompt toplandı, 23 ve 25 eklendi

@@ -28,15 +28,90 @@ kaynak:
 ## Kullanıcının yapacakları
 Son teslim 3 Ocak 2027 Pazar 23.59. Yapılan madde bu listeden silinir.
 
-1. **Güncel uygulamayı telefona kurmak.** 2026-12-30'da telefon bağlı görünmediği için 22'li sürüm kurulamadı, telefonda 21'li sürüm var. Kablo takılıp depo klasöründe çalıştırılır:
+1. **Mobil ekranları telefonda denemek:** aşağıdaki "Telefonda yapılacaklar". Uygulamayı kurmak ve deneme hesaplarını hazırlamak da oradadır.
+2. **Backend'i canlıda denemek:** aşağıdaki "Backend'in canlıda denenmesi" adımları.
+3. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
+4. **Deponun herkese açılmasına karar vermek:** "Depoyu herkese açmak"; teslimden önce.
+
+## Telefonda yapılacaklar
+Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı" olmaları için yalnız buradaki adımlar kaldı; kullanıcı bunları sonra kendisi deneyecek.
+
+- Bir prompt'un bütün adımları geçince RUNBOOK'taki satırı "Uygulandı" yapılır ve başlığı bu listeden silinir.
+- Çalışmayan adım, ne görüldüğüyle birlikte agent'a yazılır; prompt "Yazıldı" kalır.
+- Adımlar canlı veriyi değiştirir. Deneme işletmesi, deneme sahası ve test kartı kullanılır; parolaları kullanıcı yazar.
+- **⏳** işaretli adım henüz yazılmamış bir ekranı bekler; şimdi denenemez ve prompt'unu "Uygulandı" olmaktan alıkoyar.
+
+### Önce hazırlık
+1. Son sürüm telefona kurulur. Telefonda 21'li sürüm var. Kablo takılıp depo klasöründe çalıştırılır:
    ```powershell
    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r mobile\build\app\outputs\flutter-apk\app-debug.apk
    ```
-2. **Deneme hesaplarını ve sahasını hazırlamak.** İşletme sahibi başvurur, yönetici onaylar, sahip fotoğrafı, çalışma saatleri ve fiyatları girilmiş bir sahayı yayına alır. Bu, 13–15'in denemesidir; arama, saat seçimi ve ödeme ondan sonra denenir. Parolaları kullanıcı kendisi yazar.
-3. **Mobil ekranları denemek:** aşağıdaki "Mobil ekranların telefonda ve canlıda denenmesi" adımları.
-4. **Backend'i canlıda denemek:** aşağıdaki "Backend'in canlıda denenmesi" adımları.
-5. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
-6. **Deponun herkese açılmasına karar vermek:** "Depoyu herkese açmak"; teslimden önce.
+2. Dört ayrı e-posta hazırlanır: sahip, iki oyuncu, çalışan. Yöneticinin hesabı zaten var.
+3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
+4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
+
+Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–25 de yayında saha ister.
+
+### 13 — İşletme ekranları ([13-business-screens.md](../../docs/prompts/13-business-screens.md))
+1. Yeni sahip hesabıyla kaydolup başvuru gönder: "İnceleniyor" görünür.
+2. Yöneticiyle gir: İşletmeler simgesinde sayı vardır. Başvuruyu gerekçe yazarak reddet: kart kalkar, sayı azalır.
+3. Sahiple gir: gerekçe ve dolu form görünür. Bir bilgiyi düzeltip yeniden gönder.
+4. Sahibin uygulaması açıkken ikinci telefondan yönetici onaylasın; sahip uygulamadan çıkıp dönsün: Takvim açılır.
+
+### 14 — Saha ekranları ([14-pitch-screens.md](../../docs/prompts/14-pitch-screens.md))
+1. Sahip saha ekler; bir kamera fotoğrafı ve bir ekran görüntüsü yükler: ikisi de dik ve net görünür.
+2. Kapağı değiştir: Sahalar kartındaki fotoğraf da değişir.
+3. 15'in adımlarından sonra sahayı yayına al: "Yayında" yazar.
+4. ⏳ Çalışan aynı sahanın açıklamasını değiştirir (31'deki davet ekranını bekler).
+
+### 15 — Çalışma saatleri ve fiyatlar ([15-pitch-hours-prices-screens.md](../../docs/prompts/15-pitch-hours-prices-screens.md))
+1. Bir günün saatlerini "Bütün günlere uygula" ile kaydet.
+2. Dört fiyatı gir, birini Türkçe klavyeyle kuruşlu yaz (1250,50): uyarı kutusu kalkar.
+3. Bir günü ileri bir tarihten değiştir: üstte değişikliği bildiren kutu çıkar.
+4. ⏳ Çalışan cumayı ileri bir tarihten değiştirir (31'i bekler).
+
+### 16 — Takvim ([16-calendar-screen.md](../../docs/prompts/16-calendar-screen.md))
+1. Sahip boş saate telefon rezervasyonu girer: satırda müşterinin adı çıkar.
+2. Üç saati birden kapat, birini aç.
+3. Yönetici İşletmeler'den bu işletmenin takvimini açar: boş saatlerde artı simgesi yoktur, geri tuşu İşletmeler'e döner.
+4. ⏳ Çalışan, dolu saati içine alan bir aralığı kapatmayı dener: "Saatler kapatılamadı" penceresi çıkar (31'i bekler; şimdiden sahiple denenebilir).
+
+### 20 — Saha arama ([20-search-screen.md](../../docs/prompts/20-search-screen.md))
+1. Giriş yapmadan, sahanın ilini, yarını ve boş bir saati seçip ara: saha listede çıkar, karta dokununca Saha sayfası açılır.
+2. Oyuncuyla sahayı favoriye ekle: Favorilerim'de görünür. Çıkar: kalkar.
+3. Yeniden ekle, uçak modunu aç ve çıkarmayı dene: kart geri gelir. Uçak modunu kapat.
+
+### 21 — Saha sayfası ([21-pitch-screen.md](../../docs/prompts/21-pitch-screen.md))
+1. Giriş yapmadan saat seç, "Saati ayır"dan kaydol: aynı sahaya dönülür ve saat seçili gelir.
+2. "Yol tarifi"ne bas: harita sahanın adresiyle açılır.
+3. İki telefonda aynı saati seçip aynı anda "Saati ayır"a bas: biri Ödeme'yi, diğeri "Bu saat az önce doldu. Başka bir saat seç." yazısını görür.
+
+### 22 — Ödeme ([22-payment-screen.md](../../docs/prompts/22-payment-screen.md))
+1. Ekrandaki "Test kartları"ndan üç kartı dene: ikisi nedeniyle reddedilir, başarılı olan rezervasyonu kesinleştirir.
+2. "Öde"ye basar basmaz uçak modunu açıp kapat: ödemenin sonucu öğrenilir. Neon'da bu rezervasyonun tek ödeme satırı vardır.
+3. Kart alanlarına dokun: kayıtlı kart veya parola önerilmez, CVV'yi kaydetme sorusu çıkmaz.
+4. Yeni bir saat ayırıp "Saati bırak"a bas: Saha sayfasına dönülür, saat yeniden boştur.
+
+### 23 — Rezervasyon ekranları ([23-booking-screens.md](../../docs/prompts/23-booking-screens.md))
+1. Oyuncu, ödediği ve başlamasına 3 saatten çok kalan rezervasyonu Rezervasyon sekmesinde açıp iptal eder: iade tutarı ve tarihi çıkar, saat Saha sayfasında yeniden boştur.
+2. Yönetici İşletmeler'den açtığı takvimde bir oyuncunun rezervasyonuna dokunur, müşterinin numarasına basar: arama uygulaması açılır. Sonra gerekçeyle iptal eder: oyuncu gerekçeyi görür.
+3. ⏳ Çalışan aynısını Takvim'den yapar (31'i bekler; şimdiden sahiple denenebilir).
+4. ⏳ Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (31'i ve askıya alma ekranı 34'ü bekler).
+
+### 25 — Yorum ve değerlendirme ekranları ([25-review-screens.md](../../docs/prompts/25-review-screens.md))
+Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yakın boş saati ayırmak beklemeyi kısaltır.
+1. Oyuncu, Rezervasyon > Geçmiş'teki maçı açıp "Değerlendir"e basar; emojili bir yorum yazar: "Değerlendirmen" çıkar, puan saha sayfasındaki ortalamaya yansır.
+2. Sahip Sahalar'dan sahayı açıp "Yorumlar"a girer ve yoruma cevap yazar.
+3. Başka bir oyuncu hesabıyla (tercihen ikinci telefonda) saha sayfasından "Bütün yorumları gör"e bas: cevap işletme adı ve "İşletme" etiketiyle görünür.
+4. ⏳ Çalışan yorumları okur, "Cevap yaz"ı görmez (31'i bekler).
+
+### Durumu etkilemeyen iki bakış (05)
+Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
+- Telefonu yan çevir: ekran dikey kalır.
+- Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
+
+### Sırası gelince eklenecekler
+28, 29, 31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
@@ -62,10 +137,8 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 ### Veritabanında Türkçe arama ve sıralama
 [Ad araması](../../docs/02-functional-requirements.md) (FR-22) Türkçe küçük harf kuralı ve Türk alfabesi sırası istiyor. `tr-x-icu` harf sırası seçildi ve yerel PostgreSQL'de çalıştı. Neon'un dokümanı bunu desteklediğini yazıyor; 03'ün kodu uygulanınca Neon'da denenecek.
 
-### Gerçek telefon ve bildirim
-Hesap ekranları telefonda denendi, kayıt kodu e-postayla geldi. Şunlar bu oturumlarda denenmedi:
-- 13 ve sonraki ekranların telefondaki görünümü
-- Telefon çevrilince ekranın dikey kalması ve büyük yazının en çok 1,3 kat büyümesi (05); testleri geçiyor, telefonda bakılmadı
+### Bildirim, Docker ve uçtan uca deneme
+Ekranların telefondaki denemesi "Telefonda yapılacaklar"dadır. Onun dışında şunlar denenmedi:
 - Firebase'in gerçek telefona bildirim göndermesi (38)
 - Backend testlerinin Testcontainers (Docker) ile koşması
 - Uçtan uca senaryoların telefonda, yayındaki backend'le denenmesi ve APK'nın GitHub Releases'tan kurulması (39)
@@ -91,45 +164,7 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 1. Sahip, geçmiş bir haftanın raporunu açar; açık, dolu ve kapatılmış saatler takvimin aynı günlerindekilerle aynıdır.
 2. Ödenmiş bir maçın ve bir telefon rezervasyonunun tutarı gelirde doğru satıra yazılmıştır; iptal edilip iadesi yapılan maçın tutarı yoktur.
 
-**Yayın hattı:** Son commit'lerin GitHub'daki Actions sonucu yeşil mi, bakılacak; agent bunu bilgisayardan göremiyor.
-
-### Mobil ekranların telefonda ve canlıda denenmesi
-13–16 ve 20–22'nin kodu bitti ve testleri geçiyor; telefonda ve canlı girişle denenmedi. Kullanıcı sonra deneyecek; kaydetme adımları canlı veriyi değiştirdiği için deneme işletmesi ve sahası kullanılır. Çalışan başlık bu listeden silinir, prompt'unun durumu RUNBOOK'ta "Uygulandı" yapılır.
-
-**İşletme ve başvuru** ([13](../../docs/prompts/13-business-screens.md))
-1. Yeni işletme sahibi hesabı başvuru gönderir; "İnceleniyor" görünür.
-2. Yöneticinin İşletmeler simgesinde sayı görünür; yönetici başvuruyu gerekçeyle reddeder.
-3. Sahip gerekçeyi görür, düzeltip yeniden gönderir; yönetici onaylayınca sahipte Takvim açılır.
-
-**Saha ve fotoğraf** ([14](../../docs/prompts/14-pitch-screens.md))
-1. Sahip saha ekler; bir kamera fotoğrafı ve bir ekran görüntüsü yükler, ikisi de dik ve net görünür.
-2. Kapak değişince Sahalar kartındaki fotoğraf da değişir.
-
-**Çalışma saatleri ve fiyatlar** ([15](../../docs/prompts/15-pitch-hours-prices-screens.md))
-1. Bir günün saatleri "Bütün günlere uygula" ile kaydedilir.
-2. Dört fiyat girilir, biri Türkçe klavyeyle kuruşlu yazılır (1250,50); uyarı kutusu kalkar, saha yayına alınır.
-3. Bir gün ileri bir tarihten değiştirilir; üstte değişikliği bildiren kutu çıkar.
-
-**Takvim** ([16](../../docs/prompts/16-calendar-screen.md))
-1. Sahip boş saate telefon rezervasyonu girer; satırda müşterinin adı çıkar.
-2. Üç saat birden kapatılır, biri açılır; dolu saati içine alan aralıkta "Saatler kapatılamadı" penceresi çıkar.
-3. Yönetici, İşletmeler'den onaylı bir işletmenin takvimini açar; boş saatlerde artı simgesi yoktur, geri tuşu İşletmeler'e döner.
-
-**Saha arama ve saha sayfası** ([20](../../docs/prompts/20-search-screen.md), [21](../../docs/prompts/21-pitch-screen.md)); canlıda yayında saha olmalı, 2026-12-30'da liste boştu
-1. Yayındaki saha aramada, il ve ilçe filtresinde çıkar; favoriye eklenince Favorilerim'de görünür, çıkarılınca kalkar.
-2. Girişsiz kişi bir saat seçip "Saati ayır"dan kaydolur; aynı saat seçili gelir.
-3. "Yol tarifi" haritayı sahanın adresiyle açar.
-4. İki telefon aynı saati aynı anda ayırır; birinde "Bu saat az önce doldu" yazar.
-
-**Ödeme** ([22](../../docs/prompts/22-payment-screen.md)); yayında saha ister
-1. Üç test kartı kendi sonucunu verir; başarılı ödeme rezervasyonu kesinleştirir.
-2. "Öde"ye basar basmaz uçak modu açılıp kapatılır; ödemenin sonucu öğrenilir ve Neon'da tek ödeme satırı vardır.
-3. Kart alanlarında kayıtlı kart veya parola önerilmez, CVV'yi kaydetme sorusu çıkmaz.
-4. "Saati bırak" saha sayfasına döner ve saat yeniden boş görünür.
-
-**Henüz yazılmamış ekrana bağlı olanlar:** Takvimde rezervasyona dokunmak ve ödemeden sonraki "Rezervasyonu gör" geçici ekran açar; [23](../../docs/prompts/23-booking-screens.md) yazılınca denenir.
-
-**Çalışan hesabıyla:** Saha açıklamasını ve çalışma saatini değiştirmek, takvimi kullanmak. Davet ekranı (31) yazılınca denenir.
+**Yayın hattı:** Son commit'lerin GitHub'daki Actions sonucu yeşil mi, bakılacak; agent bunu bilgisayardan göremiyor. [03](../../docs/prompts/03-deployment.md)'ün "Uygulandı" olması için 9. bölümündeki pipeline maddeleri de denenir: `backend/` dışındaki değişiklik pipeline'ı başlatmaz, bir test düşünce yayındaki sürüm değişmez.
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
@@ -186,3 +221,4 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - Aynı oturum, 2026-12-29 10:38 ve 10:44 — telefonda açılış ve e-posta sorularının kapanması
 - Oturum `a1df5dde-47d6-4956-83e5-8b638aa58f8f`, 2026-12-30 — backend'in canlı denemelerinin sonraya bırakılması
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 — mobil ekranların telefon denemelerinin sonraya bırakılması
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 ve 19:57 — 23'ün denenmeyenleri; telefon adımlarının prompt prompt toplanması isteği
