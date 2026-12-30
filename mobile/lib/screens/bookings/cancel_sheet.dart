@@ -52,7 +52,12 @@ Future<bool> _showPlayerSheet(
     await onCancel();
     return true;
   },
-  extra: InfoBox('Ücretin tamamı, **${Formats.money(booking.price)}**, kartına iade edilir.'),
+  extra: InfoBox(
+    [
+      'Ücretin tamamı, **${Formats.money(booking.price)}**, kartına iade edilir.',
+      if (booking.ad != null) 'Açık ilanın kapanır; katılan oyunculara bildirim gider.',
+    ].join(' '),
+  ),
   errorText: _errorText,
 );
 

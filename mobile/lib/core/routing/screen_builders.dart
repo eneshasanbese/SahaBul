@@ -1,11 +1,14 @@
 import 'package:go_router/go_router.dart';
 
+import '../../models/booking_detail.dart';
 import '../../models/json_time.dart';
 import '../../models/slot_hold.dart';
 import '../../screens/account/account_screen.dart';
 import '../../screens/account/login_screen.dart';
 import '../../screens/account/password_reset_screen.dart';
 import '../../screens/account/register_screen.dart';
+import '../../screens/ads/ads_screen.dart';
+import '../../screens/ads/new_ad_screen.dart';
 import '../../screens/bookings/booking_detail_screen.dart';
 import '../../screens/bookings/bookings_screen.dart';
 import '../../screens/business/business_screen.dart';
@@ -36,6 +39,11 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
     final SlotHold hold => PaymentScreen(hold),
     _ => const PaymentLost(),
   },
+  r'/bookings/:bookingId(\d+)/new-ad': (_, state) => switch (state.extra) {
+    final BookingDetail booking => NewAdScreen(booking),
+    _ => const NewAdLost(),
+  },
+  AppRoutes.ads: (_, _) => const AdsScreen(),
   AppRoutes.account: (_, _) => const AccountScreen(),
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),

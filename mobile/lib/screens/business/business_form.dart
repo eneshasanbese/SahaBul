@@ -23,6 +23,7 @@ import '../../widgets/layout/form_body.dart';
 import '../../widgets/sheets/select_sheet.dart';
 import '../../widgets/text/body_text.dart';
 import '../form_sender.dart';
+import '../place_sheets.dart';
 
 /// Başvuru formu; onaylı işletmede bilgileri değiştirme formu.
 class BusinessForm extends StatefulWidget {
@@ -114,18 +115,7 @@ class _BusinessFormState extends State<BusinessForm> with FormSender {
   }
 
   Future<void> _selectProvince() async {
-    final provinces = context.read<ProvinceRepository>();
-    final selected = await showSelectSheet(
-      context,
-      'İl seç',
-      () async => [
-        for (final province in await provinces.all())
-          SelectOption(province.place, province.place.name),
-      ],
-      selected: _province,
-      search: 'İl ara',
-      emptyText: 'Eşleşen il yok.',
-    );
+    final selected = await showProvinceSheet(context, _province);
     if (selected == null || selected == _province || !mounted) return;
     _setPlace(selected, null);
   }

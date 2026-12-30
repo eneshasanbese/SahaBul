@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/formats.dart';
 import '../../core/theme/app_colors.dart';
-import '../layout/line.dart';
-import 'app_card.dart';
+import 'ad_card_frame.dart';
 import 'booking_card_body.dart';
+import 'position_text.dart';
 
 /// İlanda aranan oyuncu satırı; [openSpots] 0 ise satır doludur.
 class AdCardRow {
@@ -38,25 +38,10 @@ class PlayerAdCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => AppCard(
+  Widget build(BuildContext context) => AdCardFrame(
+    BookingCardBody(startsAt, businessName, pitchLine, tag: tag, trailing: trailing),
+    [for (final position in positions) _PositionLine(position)],
     onTap: onTap,
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: BookingCardBody(startsAt, businessName, pitchLine, tag: tag, trailing: trailing),
-        ),
-        const Line(),
-        Padding(
-          padding: const EdgeInsets.only(top: 9, bottom: 11),
-          child: Column(
-            spacing: 5,
-            children: [for (final position in positions) _PositionLine(position)],
-          ),
-        ),
-      ],
-    ),
   );
 }
 
@@ -69,31 +54,17 @@ class _PositionLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final full = position.openSpots == 0;
-    final color = full ? colors.hint : colors.text;
     return Row(
       spacing: 8,
       children: [
-        Expanded(
-          child: Text.rich(
-            TextSpan(
-              text: position.position,
-              children: [
-                TextSpan(
-                  text: ' · ${position.level}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w400,
-                    color: full ? colors.hint : colors.textMuted,
-                  ),
-                ),
-              ],
-            ),
-            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: color),
-          ),
-        ),
+        Expanded(child: PositionText(position.position, position.level, faded: full)),
         Text(
           full ? 'Doldu' : '${position.openSpots} yer · ${Formats.fee(position.fee)}',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color),
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: full ? colors.hint : colors.text,
+          ),
         ),
       ],
     );

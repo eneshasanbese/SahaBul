@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:provider/provider.dart';
 
 import '../../core/form_errors.dart';
 import '../../core/formats.dart';
@@ -7,7 +6,6 @@ import '../../core/hour_options.dart';
 import '../../core/price_input.dart';
 import '../../models/pitch_filter.dart';
 import '../../models/province.dart';
-import '../../repositories/province_repository.dart';
 import '../../widgets/buttons/primary_button.dart';
 import '../../widgets/fields/field_pair.dart';
 import '../../widgets/fields/price_field.dart';
@@ -18,6 +16,7 @@ import '../../widgets/sheets/app_sheet.dart';
 import '../../widgets/sheets/select_sheet.dart';
 import '../../widgets/sheets/sheet_frame.dart';
 import '../../widgets/text/text_link.dart';
+import '../place_sheets.dart';
 
 /// Yeni filtreyi, uygulanmadan kapatılırsa `null` döndürür (FR-22).
 Future<PitchFilter?> showFilterSheet(BuildContext context, PitchFilter filter) =>
@@ -81,18 +80,7 @@ class _FilterSheetState extends State<_FilterSheet> {
   }
 
   Future<void> _selectProvince() async {
-    final provinces = context.read<ProvinceRepository>();
-    final selected = await showSelectSheet(
-      context,
-      'İl seç',
-      () async => [
-        for (final province in await provinces.all())
-          SelectOption(province.place, province.place.name),
-      ],
-      selected: _province,
-      search: 'İl ara',
-      emptyText: 'Eşleşen il yok.',
-    );
+    final selected = await showProvinceSheet(context, _province);
     if (selected == null || selected == _province || !mounted) return;
     setState(() {
       _province = selected;
@@ -101,22 +89,7 @@ class _FilterSheetState extends State<_FilterSheet> {
   }
 
   Future<void> _selectDistrict() async {
-    final provinces = context.read<ProvinceRepository>();
-    // `null` ilçe "Bütün ilçeler"dir; pencerenin seçilmeden kapanmasından ayrılır.
-    final selected = await showSelectSheet<({Place? place})>(
-      context,
-      'İlçe seç',
-      () async => [
-        for (final province in await provinces.all())
-          if (province.place == _province)
-            for (final district in province.districts)
-              SelectOption((place: district), district.name),
-      ],
-      selected: (place: _district),
-      first: const SelectOption((place: null), 'Bütün ilçeler'),
-      search: 'İlçe ara',
-      emptyText: 'Eşleşen ilçe yok.',
-    );
+    final selected = await showDistrictFilterSheet(context, _province, _district);
     if (selected != null && mounted) setState(() => _district = selected.place);
   }
 

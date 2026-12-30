@@ -6,6 +6,7 @@ import '../../core/booking_text.dart';
 import '../../core/formats.dart';
 import '../../core/map_link.dart';
 import '../../core/routing/app_routes.dart';
+import '../../models/ad.dart';
 import '../../models/booking_detail.dart';
 import '../../widgets/bars/app_strip.dart';
 import '../../widgets/cards/app_row.dart';
@@ -57,6 +58,7 @@ List<Widget> playerSection(BuildContext context, BookingDetail booking, VoidCall
           onTap: () => _openMap(context, booking),
         ),
     ]),
+    if (_adRow(context, booking) case final row?) RowCard([row]),
     if (!booking.ended) NoteText(_cancelNote(booking)),
     if (booking.cancellable) CancelRow(onCancel),
     if (booking.reviewable)
@@ -66,6 +68,24 @@ List<Widget> playerSection(BuildContext context, BookingDetail booking, VoidCall
       PitchReviewCard(review, today: Formats.today()),
     ],
   ];
+}
+
+/// Açık ilana veya ilan açmaya götürür; ikisi de yoksa `null`.
+AppRow? _adRow(BuildContext context, BookingDetail booking) {
+  if (booking.ad case final ad?) {
+    return AppRow(
+      LucideIcons.users,
+      'İlanım',
+      value: ad.status == AdStatus.full ? 'Doldu' : 'Açık · ${ad.openCount} yer',
+      onTap: () => context.push(AppRoutes.ad(ad.id)),
+    );
+  }
+  if (!booking.adAllowed) return null;
+  return AppRow(
+    LucideIcons.users,
+    'İlan açıp oyuncu ara',
+    onTap: () => context.push(AppRoutes.newAd(booking.id), extra: booking),
+  );
 }
 
 String _cancelNote(BookingDetail booking) {

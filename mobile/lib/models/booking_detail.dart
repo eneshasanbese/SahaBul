@@ -1,4 +1,5 @@
 import '../core/errors/app_error.dart';
+import 'ad.dart';
 import 'json_time.dart';
 import 'pitch_review.dart';
 import 'session_user.dart';
@@ -23,6 +24,8 @@ class BookingDetail {
     required this.refund,
     required this.reviewable,
     required this.review,
+    required this.ad,
+    required this.adAllowed,
   });
 
   /// Beklenmeyen veride [ServerError] fırlatır.
@@ -47,6 +50,8 @@ class BookingDetail {
       'refund': final Object? refund,
       'reviewable': final bool reviewable,
       'review': final Object? review,
+      'ad': final Object? ad,
+      'adAllowed': final bool adAllowed,
     }) {
       return BookingDetail(
         id: id,
@@ -70,6 +75,8 @@ class BookingDetail {
         refund: refund == null ? null : BookingRefund.fromJson(refund),
         reviewable: reviewable,
         review: review == null ? null : PitchReview.fromJson(review),
+        ad: ad == null ? null : BookingAd.fromJson(ad),
+        adAllowed: adAllowed,
       );
     }
     throw const ServerError();
@@ -108,6 +115,29 @@ class BookingDetail {
 
   /// Oyuncunun yorumu; yazmadıysa veya kaldırıldıysa `null`, diğer rollerde hep `null`.
   final PitchReview? review;
+
+  /// Oyuncunun bu rezervasyon için açık veya dolmuş ilanı; yoksa `null`.
+  final BookingAd? ad;
+
+  /// Oyuncu bu rezervasyona şu an ilan açabilir (FR-48).
+  final bool adAllowed;
+}
+
+/// Rezervasyonun kapanmamış ilanı.
+class BookingAd {
+  const BookingAd({required this.id, required this.status, required this.openCount});
+
+  factory BookingAd.fromJson(Object json) => switch (json) {
+    {'id': final int id, 'status': final String status, 'openCount': final int openCount} =>
+      BookingAd(id: id, status: AdStatus.fromCode(status), openCount: openCount),
+    _ => throw const ServerError(),
+  };
+
+  final int id;
+  final AdStatus status;
+
+  /// Bütün satırlarda kalan yerlerin toplamı.
+  final int openCount;
 }
 
 /// Rezervasyonun müşterisi (FR-30).

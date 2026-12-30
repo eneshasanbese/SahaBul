@@ -1,4 +1,5 @@
 import '../core/errors/app_error.dart';
+import 'ad.dart';
 import 'json_time.dart';
 import 'session_user.dart';
 
@@ -26,6 +27,7 @@ class BookingSummary {
     required this.cancelledBy,
     required this.rating,
     required this.reviewable,
+    required this.adStatus,
   });
 
   /// Beklenmeyen veride [ServerError] fırlatır.
@@ -40,6 +42,7 @@ class BookingSummary {
       'cancelledByRole': final String? cancelledByRole,
       'rating': final int? rating,
       'reviewable': final bool reviewable,
+      'adStatus': final String? adStatus,
     } =>
       BookingSummary(
         id: id,
@@ -51,6 +54,7 @@ class BookingSummary {
         cancelledBy: cancelledByRole == null ? null : UserRole.fromCode(cancelledByRole),
         rating: rating,
         reviewable: reviewable,
+        adStatus: adStatus == null ? null : AdStatus.fromCode(adStatus),
       ),
     _ => throw const ServerError(),
   };
@@ -70,4 +74,7 @@ class BookingSummary {
 
   /// Oyuncunun değerlendirme hakkı var (FR-45).
   final bool reviewable;
+
+  /// Gelecek maçın açık veya dolmuş ilanının durumu; yoksa `null`.
+  final AdStatus? adStatus;
 }

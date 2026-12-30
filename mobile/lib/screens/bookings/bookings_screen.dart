@@ -7,6 +7,7 @@ import '../../core/booking_text.dart';
 import '../../core/formats.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../models/ad.dart';
 import '../../models/booking_summary.dart';
 import '../../models/session_user.dart';
 import '../../providers/bookings_provider.dart';
@@ -104,11 +105,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
     booking.businessName,
     '${booking.pitchName} · ${booking.districtName}',
     price: booking.price,
-    tag: switch (booking.cancelledBy) {
-      null => null,
-      UserRole.player => const StatusTag('Sen iptal ettin', StatusTone.neutral),
-      final role => StatusTag('${BookingText.canceller(role)} iptal etti', StatusTone.negative),
-    },
+    tag: _tag(booking),
     trailing: switch (booking.rating) {
       final rating? => Stars(rating, 12),
       null when booking.reviewable => const _ReviewHint(),
@@ -116,6 +113,16 @@ class _BookingsScreenState extends State<BookingsScreen> {
     },
     onTap: () => context.push(AppRoutes.booking(booking.id)),
   );
+
+  Widget? _tag(BookingSummary booking) => switch (booking.cancelledBy) {
+    UserRole.player => const StatusTag('Sen iptal ettin', StatusTone.neutral),
+    final role? => StatusTag('${BookingText.canceller(role)} iptal etti', StatusTone.negative),
+    null => switch (booking.adStatus) {
+      AdStatus.open => const StatusTag('İlan açık', StatusTone.positive),
+      AdStatus.full => const StatusTag('İlan doldu', StatusTone.neutral),
+      AdStatus.closed || null => null,
+    },
+  };
 }
 
 /// Değerlendirme hakkı olan maçın işareti; ayrı dokunulmaz, kart ayrıntıyı açar.
