@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -20,6 +18,7 @@ import '../../widgets/calendar/day_summary.dart';
 import '../../widgets/cards/info_box.dart';
 import '../../widgets/fields/day_picker.dart';
 import '../../widgets/layout/content_width.dart';
+import '../../widgets/layout/pinned_top.dart';
 import '../../widgets/refresh_on_return.dart';
 import '../../widgets/states/skeleton_box.dart';
 import '../../widgets/states/state_builder.dart';
@@ -131,39 +130,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
       backgroundColor: context.colors.listBackground,
       body: ListenableBuilder(
         listenable: _changes,
-        builder: (_, _) => LayoutBuilder(
-          builder: (_, constraints) => Column(
-            children: [
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: max(0, constraints.maxHeight - _minDayHeight),
-                ),
-                child: SingleChildScrollView(
-                  primary: false,
-                  child: Column(
-                    children: [
-                      _isAdmin
-                          ? InnerHeader(_business.businessName ?? 'Takvim')
-                          : const MainHeader('Takvim'),
-                      ..._aboveDay(),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                child: StateBuilder(
-                  _business,
-                  const _Skeleton(),
-                  _empty(),
-                  (_, business) => StateBuilder(
-                    _day,
-                    const _Skeleton(),
-                    const SizedBox.shrink(),
-                    (_, day) => _content(business, day),
-                  ),
-                ),
-              ),
-            ],
+        builder: (_, _) => PinnedTop(
+          minHeight: _minDayHeight,
+          top: [
+            _isAdmin ? InnerHeader(_business.businessName ?? 'Takvim') : const MainHeader('Takvim'),
+            ..._aboveDay(),
+          ],
+          child: StateBuilder(
+            _business,
+            const _Skeleton(),
+            _empty(),
+            (_, business) => StateBuilder(
+              _day,
+              const _Skeleton(),
+              const SizedBox.shrink(),
+              (_, day) => _content(business, day),
+            ),
           ),
         ),
       ),

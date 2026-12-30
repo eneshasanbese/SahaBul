@@ -47,8 +47,27 @@ class PagedData<T> {
 abstract class PagedProvider<T> extends LoadProvider<PagedData<T>> {
   static const _pageSize = 20;
 
-  /// Yüklü kayıtlar; liste gelmediyse veya boşsa `null`.
-  PagedData<T>? get _data => switch (state) {
+  final _hidden = <Object>{};
+
+  /// Gizlenen kayıtlar [state]'te yoktur; yenilenen listede olsalar da görünmezler.
+  @override
+  ViewState<PagedData<T>> get state => switch (super.state) {
+    DataState(:final data) when _hidden.isNotEmpty => _visible(data),
+    final state => state,
+  };
+
+  ViewState<PagedData<T>> _visible(PagedData<T> data) {
+    final items = [
+      for (final item in data.items)
+        if (!_hidden.contains(idOf(item))) item,
+    ];
+    if (items.isEmpty) return data.hasNext ? LoadingState() : EmptyState();
+    final hiddenCount = data.items.length - items.length;
+    return DataState(data._copyWith(items: items, totalItems: data.totalItems - hiddenCount));
+  }
+
+  /// Yüklü kayıtlar, gizlenenlerle birlikte; liste gelmediyse veya boşsa `null`.
+  PagedData<T>? get _data => switch (super.state) {
     DataState(:final data) => data,
     _ => null,
   };
@@ -104,6 +123,20 @@ abstract class PagedProvider<T> extends LoadProvider<PagedData<T>> {
     ignorePendingRequest();
     final items = [for (final old in data.items) idOf(old) == id ? item : old];
     changeState(DataState(data._copyWith(items: items, more: MoreStatus.idle)));
+  }
+
+  /// Kaydı, silme isteği sürerken listede göstermez.
+  @protected
+  void hide(Object id) {
+    _hidden.add(id);
+    changeState(super.state);
+  }
+
+  /// Kayıt hâlâ listedeyse eski yerinde yeniden görünür.
+  @protected
+  void unhide(Object id) {
+    _hidden.remove(id);
+    changeState(super.state);
   }
 
   Future<void> remove(Object id) => removeAll({id});
