@@ -17,7 +17,7 @@
   - 07 → `FakeApi`, `TestApp`
   - 13 → `Formats.today()`, `badgeSources`, `MenuBadgeProvider.refresh()`, karar akışı, bekleyip sonra dolan pencere
   - 21 → `PitchReview`; 28 → `AdSummary`
-  - 25 → `PitchReviewsScreen`, `PitchReviewsProvider`; 29 → `AdDetailScreen`, `AdDetailProvider`
+  - 25 → `PitchReviewsScreen`, `PitchReviewsProvider`, `PitchReviewCard` (`flag` ve cevap bayrağı bu prompt'ta eklenir); 29 → `AdDetailScreen`, `AdDetailProvider`
   - 33 → sekiz adres, `complainable` ve `complained` alanları
 - **Diğer modüllere verdikleri:** Yok
 
@@ -51,7 +51,8 @@ Yollar `mobile/` altındadır:
 | `test/support/gallery.dart` | değişecek | İki bayrağın boş ve dolu hâli; bayraklı yorum kartı; şikâyet kartı: etiketsiz ve iki etiketle |
 | `test/screens/pitch_page/`, `test/screens/bookings/`, `test/screens/reviews/`, `test/screens/ads/` | değişecek | Örnek yorum, cevap ve ilan gövdelerine iki yeni alan |
 | `test/screens/business/businesses_screen_test.dart`, `test/providers/menu_badge_test.dart` | değişecek | Yönetici girişinde `/api/admin/complaints/pending-count` da istenir |
-| `test/providers/pitch_reviews_provider_test.dart`, `test/screens/complaints/` | yeni | 9. bölümdeki testler |
+| `test/providers/pitch_reviews_provider_test.dart` | değişecek | 9. bölümdeki şikâyet testleri |
+| `test/screens/complaints/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 

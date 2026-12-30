@@ -14,14 +14,14 @@
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `14-pitch-screens.md`, `17-discovery-api.md`, `21-pitch-screen.md`, `23-booking-screens.md`, `24-review-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`replacesData`, `setData`, `refresh`), `SessionProvider`, `AppRoutes`, `screenBuilders`, `UserRole`
-  - 05 → `InnerHeader`, `RatingSummary`, `ReviewCard`, `ReplyList`, `QuoteBox`, `Stars`, `InfoBox`, `NoteText`, `SectionTitle`, `AppTextArea`, `PrimaryButton`, `FormBody`, `SheetFrame`, `showAppSheet`, `AppStrip`, `PagedProvider` (`replace`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 13 → `Formats.today()`; 14 → `OwnerSuspendedView`
+  - 05 → `InnerHeader`, `RatingSummary`, `ReviewCard`, `ReplyList`, `QuoteBox`, `Stars`, `InfoBox`, `NoteText`, `SectionTitle`, `AppTextArea`, `PrimaryButton`, `FormBody`, `SheetFrame`, `showAppSheet`, `AppStrip`, `PagedProvider` (`replace`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `FilledIcon`, `ReplyData`, `Formats`
+  - 07 → `FormProvider`, `FakeApi`, `TestApp`; 13 → `Formats.today()`; 14 → `OwnerSuspendedView`
   - 17 → yorum listesi; 24 → değerlendirme ve cevap adresleri, rezervasyon cevaplarının yeni alanları
-  - 21 → `PitchReview`
-  - 23 → `BookingSummary`, `BookingDetail`, `BookingRepository`, `BookingDetailProvider`, ekranların oyuncu bölümü
+  - 21 → `PitchReview`, Saha sayfasının yorum kartları ve "Saha şu an yayında değil" görünümü
+  - 23 → `BookingSummary`, `BookingDetail`, `BookingRepository`, `BookingDetailProvider`, `BookingText`, ekranların oyuncu bölümü
 - **Bu ekranı açanlar:** 14 ("Yorumlar" satırı) ve 21 (puan bağlantısı, "Bütün yorumları gör"); geçici ekranın yerine artık bu ekran açılır
 - **Diğer modüllere verdikleri:**
-  - `PitchReviewsScreen`, `PitchReviewsProvider` → 35
+  - `PitchReviewsScreen`, `PitchReviewsProvider`, `PitchReviewCard` → 35
   - `/pitches/:pitchId/reviews` → 38
 
 ## 3. Önce oku
@@ -48,12 +48,22 @@ Yollar `mobile/` altındadır:
 | `lib/providers/pitch_reviews_provider.dart` | yeni | Yorum listesi ve cevap |
 | `lib/providers/booking_detail_provider.dart` | değişecek | `review` |
 | `lib/widgets/fields/star_picker.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) Yıldız seçici |
+| `lib/widgets/pitch/pitch_review_card.dart` | yeni | `PitchReviewCard`: `PitchReview`'dan `ReviewCard` |
+| `lib/widgets/pitch/pitch_hidden_view.dart` | yeni | `PitchHiddenView`: "Saha şu an yayında değil" |
+| `lib/screens/pitch_page/pitch_page_screen.dart` | değişecek | Yukarıdaki iki ortak parçayı kullanır; görünümü değişmez |
 | `lib/screens/reviews/pitch_reviews_screen.dart`, `reply_sheet.dart` | yeni | Ekran 9, Cevap yaz penceresi |
 | `lib/screens/bookings/bookings_screen.dart`, `booking_detail_screen.dart`, `player_section.dart` | değişecek | Geçmiş kartının sağı, "Değerlendir" ve "Değerlendirmen" |
 | `lib/screens/bookings/review_sheet.dart` | yeni | Değerlendir penceresi |
 | `test/support/gallery.dart` | değişecek | Yıldız seçici: boş, seçili, hatalı |
-| `test/screens/reviews/` | yeni | 9. bölümdeki testler |
-| `test/screens/bookings/` | değişecek | 9. bölümdeki değerlendirme testleri |
+| `test/support/review_json.dart`, `review_screens.dart` | yeni | Backend'in yorum cevapları; Saha yorumları'nı açan yardımcılar |
+| `test/support/booking_json.dart`, `booking_screens.dart` | değişecek | Oynanmış rezervasyon; yıldıza dokunma |
+| `test/support/test_app.dart` | değişecek | Saha yorumları, başka ekranların testlerinde geçici ekrandır |
+| `test/models/pitch_reviews_test.dart` | yeni | Özet, yorumsuz saha, beklenmeyen veri |
+| `test/models/booking_test.dart` | değişecek | 24'ün alanları |
+| `test/providers/pitch_reviews_provider_test.dart` | yeni | Arkada yenilenirken gelen hatalar |
+| `test/screens/reviews/pitch_reviews_screen_test.dart`, `reviews_layout_test.dart` | yeni | 9. bölümdeki testler |
+| `test/screens/bookings/booking_review_test.dart` | yeni | 9. bölümdeki değerlendirme testleri |
+| `test/screens/bookings/bookings_screen_test.dart` | değişecek | Geçmiş kartının sağı |
 
 ## 5. Teknik sözleşme
 
@@ -65,23 +75,24 @@ Yollar `mobile/` altındadır:
 - **`PitchReviewsProvider(pitchId)`:** `PagedProvider<PitchReview>`; özeti (`businessName`, `pitchName`, `averageRating`, `reviewCount`) her sayfanın cevabından alır.
 - **`reply(reviewId, metin)`:** Dönen `ReviewResponse`'u `replace` ile kartın yerine koyar. Liste yeniden istenmez.
 - **"Cevap yaz":** Oturumdaki rol `player` veya `owner` ise `onReply` verilir. Sahibin yorumu kendi sahasında olup olmadığına telefonda bakılmaz; ekranı yalnız kendi sahasından açar.
+- **`PitchReviewCard(review, {today, onReply})`:** `PitchReview`'u `ReviewCard`'a çevirir; tarihleri Türkiye saatine çevirir. Saha sayfası, Saha yorumları ve Rezervasyon ayrıntısı bunu kullanır.
 - **Kendi görünümü olan hatalar:** `replacesData` ikisinde de `true` döner.
 
   | Kod | Görünüm |
   |---|---|
-  | `NOT_FOUND` | Ekran 8'deki "Saha şu an yayında değil" |
+  | `NOT_FOUND` | `PitchHiddenView`; Saha sayfası da bunu kullanır |
   | `OWNER_SUSPENDED` | `OwnerSuspendedView` |
 
 ### Değerlendirme
 
 - **Geçmiş kartı:** `rating` doluysa `trailing` `Stars(rating, 12)`, `reviewable` ise yıldız ve "Değerlendir" yazısıdır. İkisi de yoksa boştur. Yazının ayrı dokunma alanı yoktur; kart ayrıntıyı açar.
-- **Ayrıntı:** `reviewable` ise bilgi kutusu ve `FormBody.bottom`'da "Değerlendir"; `review` doluysa "Değerlendirmen" ve `flag`'siz, `onReply`'siz `ReviewCard`. Hakkı uygulama hesaplamaz.
-- **`BookingDetailProvider.review(puan, yorum)`:** `cancelBooking` ile aynı kalıptır: cevap `setData` ile yazılır, "zaten yapılmış" kodunda `detail(id)` okunup başarı sayılır. Ortak kısım tek özel metottur.
+- **Ayrıntı:** `reviewable` ise bilgi kutusu ve `FormBody.bottom`'da "Değerlendir"; `review` doluysa "Değerlendirmen" ve `onReply`'siz `PitchReviewCard`. Hakkı uygulama hesaplamaz.
+- **`BookingDetailProvider.review(puan, yorum)`:** `cancelBooking` ile aynı kalıptır: cevap `setData` ile yazılır, "zaten yapılmış" kodunda `detail(id)` okunup başarı sayılır. Ortak kısım, isteği ve "zaten yapılmış" kodunu alan tek özel metottur (`_change`).
 - **`StarPicker(label, value, onSelect, {error})`:** `value` `null` ise bütün yıldızlar boştur. Her yıldızın ekran okuyucu yazısı "1 puan" … "5 puan"dır.
 
 ### İki pencere
 
-`showAppSheet` ve `SheetFrame` ile yazılır; ana düğme `footer`'dadır. Metin alanlarının `controller`'ı pencerenin durumundadır (05). Baştaki ve sondaki boşluk atılır; eksik varsa istek gitmez ve eksiklerin hepsi birden yazar.
+`showAppSheet` ve `SheetFrame` ile yazılır; ana düğme `footer`'dadır. Kontroller ve istek 07'nin `FormProvider.send`'inden geçer; metin alanının `controller`'ı ve seçilen puan pencerenin durumundadır. Baştaki ve sondaki boşluk atılır; eksik varsa istek gitmez ve eksiklerin hepsi birden yazar.
 
 | Pencere | Cevap | Ne olur |
 |---|---|---|
@@ -145,13 +156,15 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Liste devamı yüklenirken gönderilen cevap kaybolmaz ve kalan sayfa yine gelir
   - İstek sürerken pencere geri tuşuyla ve dışına dokununca kapanmaz
 - [ ] `bookings_screen_test`: Geçmiş'te puan yıldızlarla, hak "Değerlendir" ile görünür; ikisi de olmayan kartın sağı boştur. Değerlendirip dönünce kartta puan çıkar (FR-45)
-- [ ] `booking_detail_screen_test`, değerlendirme (FR-45, FR-63):
+- [ ] `booking_review_test` (FR-45, FR-63):
   - Hak varsa bilgi kutusu ve altta düğme; değerlendirildiyse yorum kartı cevaplarıyla, "Cevap yaz" olmadan; kaldırıldıysa hiçbiri
   - Puan seçili gelmez, seçilen puan değiştirilebilir; istek puan ve kırpılmış yorumla gider, ayrıntı yeniden istenmez
   - İkisi de eksikse iki hata birden çıkar; tamamlananın hatası kalkar
   - `ALREADY_REVIEWED` yazısız kapanır ve "Değerlendirmen" görünür; sunucu hatasında puan ve metin kalır
   - İşletme ve yöneticide değerlendirme parçaları yoktur
-- [ ] Ekran, iki pencere ve değişen iki ekran 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adla, 500 karakterlik yorum ve cevapla, klavye açıkken ve iki temada taşmaz; yazılan satır klavyenin üstünde kalır (FR-65)
+- [ ] `pitch_reviews_test` ve `booking_test`: özet, puan, hak ve yorum okunur; eksik veya bozuk alan sunucu hatasıdır
+- [ ] `pitch_reviews_provider_test`: yenilemede `NOT_FOUND` ve `OWNER_SUSPENDED` eski yorumların yerine geçer; sunucu hatasında eski yorumlar kalır (FR-64, FR-70)
+- [ ] `reviews_layout_test`: ekran, iki pencere ve değişen iki ekran 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adla, 500 karakterlik yorum ve cevapla, klavye açıkken ve iki temada taşmaz; yazılan satır klavyenin üstünde kalır (FR-65)
 - [ ] Telefonda: oyuncu bitmiş maçını emojili bir yorumla değerlendirir; puan saha sayfasındaki ortalamaya yansır
 - [ ] Telefonda: sahip Sahalar'dan yoruma cevap yazar; başka oyuncunun telefonunda cevap işletme adı ve etiketiyle görünür. Çalışan yorumları okur, cevap yazamaz
 

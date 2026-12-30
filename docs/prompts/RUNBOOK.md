@@ -106,7 +106,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 24 | Backend | `24-review-api.md` | Değerlendirme ve cevap yazma | — | FR-45, 47 | Uygulandı |
-| 25 | Mobil | `25-review-screens.md` | Saha yorumları, cevap yazma, değerlendirme penceresi | 9, 11, 12 | FR-09, 45–47, 63 | Yazıldı |
+| 25 | Mobil | `25-review-screens.md` | Saha yorumları, cevap yazma, değerlendirme penceresi | 9, 11, 12 | FR-09, 45–47, 63 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Oyuncu ilanı
 
