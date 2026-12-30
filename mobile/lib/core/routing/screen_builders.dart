@@ -24,6 +24,7 @@ import '../../screens/pitch/pitches_screen.dart';
 import '../../screens/pitch_page/pitch_page_screen.dart';
 import '../../screens/reviews/pitch_reviews_screen.dart';
 import '../../screens/search/search_screen.dart';
+import '../../screens/users/users_screen.dart';
 import 'app_routes.dart';
 
 /// `AppScreen` adresi → ekran. Burada olmayan adres geçici ekran açar.
@@ -54,6 +55,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),
   AppRoutes.employees: (_, _) => const StaffScreen(),
   AppRoutes.businesses: (_, _) => const BusinessesScreen(),
+  AppRoutes.users: (_, _) => const UsersScreen(),
   AppRoutes.calendar: (_, _) => const CalendarScreen(),
   r'/businesses/:businessId(\d+)/calendar': (_, state) =>
       CalendarScreen(businessId: int.parse(state.pathParameters['businessId']!)),
