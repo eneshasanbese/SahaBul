@@ -54,6 +54,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-20-sikayet-nedeni-ve-sonucu]] — şikâyetin temel kuralları
 - [[2026-12-26-yonetici-ekranlari-kurallari]] — yönetici ekranlarının önceki kuralları
 - [[2026-12-27-degerlendirme-ve-ilan-ayrintilari]] — kapanan ilanın yerine yenisinin açılması
+- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — kullanıcı ekranının kod yazılırken netleşen ayrıntıları
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 17:24 — 32'nin kararları

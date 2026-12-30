@@ -47,6 +47,7 @@ Kullanıcı ayrıca gerekçe belirtmedi; sonunda bütün konularda agent'ın ön
 - [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — 39'un diğer ayrıntıları
 - [[2026-12-24-tema-yazi-tipi-ve-simgeler]] — simgenin rengi ve çizgisinin geldiği tasarım
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — telefonun bağlandığı yayındaki backend
+- [[2026-12-29-uygulama-ek-ayarsiz-canli-adrese-baglanir]] — APK'nın bağlandığı adres
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 23:24 — kullanıcının ilk cevapları ve sorusu

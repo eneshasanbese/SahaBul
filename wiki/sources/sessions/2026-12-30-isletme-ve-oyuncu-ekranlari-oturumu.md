@@ -49,7 +49,7 @@ Mobil uygulamaya başka bir hesapta kaldığı yerden devam etmek: önce 13 ve 1
 - Sıradaki mobil prompt [23](../../../docs/prompts/23-booking-screens.md); kullanıcı henüz başlatmadı.
 
 ## Bağlantılar
-- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — önceki mobil oturum
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — önceki mobil oturum; 23'ten sonra yine orada sürdü
 - [[arayuz]] — yazılan ekranların kuralları
 
 ## Kaynaklar

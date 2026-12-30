@@ -19,6 +19,7 @@ kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
 ---
 
 # Açık kararlar
@@ -176,6 +177,9 @@ Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmed
 ### Depoyu herkese açmak
 APK [[2026-12-27-teslim-ve-uctan-uca-deneme|GitHub Releases'tan verilecek]]. Herkesin indirebilmesi için deponun herkese açık olması gerekir; o zaman bütün geçmiş, wiki ve commit'lerdeki e-posta adresi de görünür. Agent geçmişte bilinen anahtar biçimlerini taradı, eşleşme çıkmadı. [39 numaralı prompt](../../docs/prompts/39-release.md) bu adımı proje sahibine bırakır.
 
+### Bulunamayan rezervasyonun yazısı
+[docs/05](../../docs/05-ui-ux-guidelines.md)'te, bulunamayan veya kişinin görme yetkisi olmayan rezervasyon için özel yazı yok. Rezervasyon ayrıntısı şimdilik genel hata görünümünü gösteriyor. Özel bir yazı istenip istenmediğine kullanıcı karar verecek.
+
 ## Doğrulanmamış bilgiler
 
 ### Render'ın bölgesi
@@ -241,6 +245,10 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme
 - [[2026-12-28-kod-asamasi-duzeni]] — telefon denemelerinin sona kalması
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — denenmeyen ekranların yazıldığı oturum
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bulunamayan rezervasyon sorusunun çıktığı ekranlar
+- [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — telefonda denenecek arama
+- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenecek çalışan ve kullanıcı ekranları
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — denenmeyen diğer ekranların yazıldığı oturum
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı

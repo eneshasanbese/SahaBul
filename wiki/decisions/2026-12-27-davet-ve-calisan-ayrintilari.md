@@ -47,6 +47,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-26-bildirim-okundu-kurali]] — bildirimlerin okunması
 - [[2026-12-27-davet-kabul-engelleri]] — kabul edemeyen kişinin gördüğü yazılar
 - [[2026-12-27-kodu-gitmeyen-davetli]] — e-postası gitmeyen kişi
+- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — kod yazılırken netleşen ayrıntılar
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-27 14:56 — 30'un kararları

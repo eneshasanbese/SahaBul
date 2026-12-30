@@ -1,17 +1,19 @@
 ---
 tur: kaynak
 durum: tamamlandi
-guncelleme: 2026-12-29
+guncelleme: 2026-12-31
 tags: [pdd, mobil, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
 oturum: 0a581563-d590-436a-a870-a1de28c9e175
 ajan: claude-code
 ---
 
-# Mobil temel ve hesap ekranları oturumu
+# Mobil temel, hesap ve 23–34 ekranları oturumu
 
-> Kod aşaması başladı; mobil uygulamanın temeli, ortak bileşenleri ve hesap ekranları yazılıp denendi.
+> Kod aşaması başladı; mobil temel ve hesap ekranları yazılıp denendi, sonra rezervasyondan kullanıcı yönetimine kadar olan ekranlar yazıldı.
 
 ## Amaç
 [RUNBOOK'taki](../../../docs/prompts/RUNBOOK.md) mobil prompt'ları sırayla uygulamak. Backend'i başka bir agent ayrı projede yazıyor.
@@ -22,8 +24,12 @@ ajan: claude-code
 - Uygulamanın API kodu canlı backend'e boş ve oturumsuz isteklerle denendi; hata kodları, alan adları ve yazılar uydu.
 - Kullanıcı kayıt, giriş, oturumun sürmesi, uçak modunda açılış, çıkış, parola sıfırlama ve tema değişimini kendi telefonunda denedi, hepsinin geçtiğini söyledi.
 - Kod yazarken çıkan kararlar prompt'lara işlendi.
-- 07'nin kodu ve prompt düzeltmeleri commit edilmedi.
-- Kayıt oturum sürerken alındı, 2026-12-29 10:50'ye kadar olan kısmı içerir.
+- 13 ve 14'ün ilk kodu burada yazıldı. 15, 16 ve 20–22 başka bir oturumda yazıldı: [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]].
+- Uygulama ek ayar olmadan canlı backend'e bağlanır oldu; telefonda düz `flutter run` ile denendi.
+- 23, 25, 28, 29, 31 ve 34'ün kodu ve testleri yazıldı. 1.600 test geçiyor, analiz temiz, APK derleniyor.
+- Bu altı prompt canlıda yalnız oturumsuz isteklerle denendi; hesapla ve telefonda denenmedi, listede "Yazıldı" duruyor.
+- Kullanıcı 34'e kadar olan işleri commit etti.
+- Kayıt oturum sürerken alındı, 2026-12-31 00:58'e kadar olan kısmı içerir.
 
 ## Önemli prompt'lar ve sonuçları
 | İstenen | Çıkan | Yapılan düzeltme |
@@ -35,24 +41,33 @@ ajan: claude-code
 | [07'yi](../../../docs/prompts/07-account-screens.md) yap, sonra dur | Dört hesap ekranı ve süren oturum | Canlıda ve telefonda denenmeden durum değişmedi |
 | Kararları işle, telefona kur | Güncel prompt'lar ve telefondaki uygulama | "Yeniden dene" kuralı için eksik test eklendi |
 | "Hepsi oluyor" | Agent 07'yi kapattı | Telefon kayıtları iki kriterin denenmediğini gösterince geri aldı; kullanıcı yeniden denedi |
+| Uygulama düz `flutter run` ile de açılsın | Koddaki varsayılan canlı adres | 04, 39, mimari ve RUNBOOK düzeltildi |
+| Telefonda yapılacakları prompt prompt kaydet, [25'e](../../../docs/prompts/25-review-screens.md) başla | Açık kararlarda telefon listesi; yorum ekranları | Aynı anda başlatılan iki test takıldı, kullanıcı tek tek çalıştırttı |
+| [28'e](../../../docs/prompts/28-ad-list-screens.md) başla | İlan listesi ve ilan açma | Testlerin bulduğu iki hata düzeltildi |
+| [29'a](../../../docs/prompts/29-ad-detail-screen.md) başla | İlan ayrıntısı | docs/05 ile prompt çelişti, kullanıcıya soruldu |
+| [31'e](../../../docs/prompts/31-employee-screens.md), sonra [34'e](../../../docs/prompts/34-user-management-screen.md) başla | Çalışanlar, davet ve Kullanıcılar ekranları | Boş listede kalan eski yazı düzeltildi |
 
 ## Kararlar
 - Kullanıcının verdiği: [[2026-12-28-kod-asamasi-duzeni]]
+- Kullanıcının verdiği: [[2026-12-29-uygulama-ek-ayarsiz-canli-adrese-baglanir]], [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]]
 - Agent'ın verip kullanıcının prompt'lara işlettiği: [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]]
+- Agent'ın verip kullanıcının özet olarak onayladığı: [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]], [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]]
 
 ## Sorunlar
 - Telefon denemesi eksikken 07 "Uygulandı" yapıldı: [[sonuc-kontrol-edilmeden-dogru-sayilmaz]].
-- Bozulan 270 kuralın 24'ü ilk seferde yakalanmadı: [[prompt-yazarken-gecici-projede-denenir]].
+- 04, 05 ve 07'de bozulan 270 kuralın 24'ü, 23–34'te bozulan 486 kuralın 16'sı ilk seferde yakalanmadı: [[prompt-yazarken-gecici-projede-denenir]].
+- Aynı anda çalışan iki `flutter test` önbellekte çakışıp takıldı: [[2026-12-28-kod-asamasi-duzeni]].
 - Uyuyan backend'in ilk cevabı 54 saniye sürdü, 30 saniyelik test süresi yetmedi. Deneme backend uyanıkken yinelendi.
 
 ## Açık konular
 - Supabase'e bir kez bakılacak zaman geldi; telefonda kalan denemeler: [[acik-kararlar]].
-- Sıradaki mobil prompt [13](../../../docs/prompts/13-business-screens.md); kullanıcı henüz başlatmadı.
+- Bulunamayan rezervasyonun yazısı: [[acik-kararlar]].
+- Sıradaki mobil prompt [35](../../../docs/prompts/35-complaint-screens.md); kullanıcı henüz başlatmadı.
 
 ## Bağlantılar
 - [[2026-12-28-son-promptlar-oturumu]] — önceki oturum, prompt aşamasının sonu
-- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — sonraki mobil oturum
+- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — arada yazılan 15, 16 ve 20–22'nin oturumu
 - [[arayuz]] — yazılan ekranların kuralları
 
 ## Kaynaklar
-- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:11 – 2026-12-29 10:50
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:11 – 2026-12-31 00:58

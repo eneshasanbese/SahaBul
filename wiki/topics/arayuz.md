@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-30
+guncelleme: 2026-12-31
 tags: [arayuz]
 kaynak:
   - wiki/raw/sessions/2fe311e0-54ae-48cc-8552-e1eefb569728.jsonl
@@ -18,6 +18,7 @@ kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
 ---
 
 # Arayüz
@@ -65,12 +66,17 @@ Nihai hâli [arayüz dokümanındadır](../../docs/05-ui-ux-guidelines.md).
 - [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — bileşenlerin ve formların kod yazılırken netleşen ayrıntıları
 - [[2026-12-30-isletme-ekranlari-kod-ayrintilari]] — saha, saat ve takvim ekranlarının kod yazılırken netleşen ayrıntıları
 - [[2026-12-30-oyuncu-ekranlari-kod-ayrintilari]] — arama, saha sayfası ve ödemenin kod yazılırken netleşen ayrıntıları
+- [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — "Katılanlar"da dokunulabilir numara
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — rezervasyon, yorum ve ilan ekranlarının kod yazılırken netleşen ayrıntıları
+- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — çalışan ve kullanıcı ekranlarının kod yazılırken netleşen ayrıntıları
 
 Durum (2026-12-28): beş parça da bitti, 24 ekran yazıldı. Hata yazıları, bildirim metinleri, eksik ölçüler, geçiş şeması, küçük telefon ve tablet düzeni de yazıldı. Dokümanlar prompt listesi için baştan okununca iki yazı eksiği bulundu; ikisi de tamamlandı. Saatlerin yenilenmesi de karara bağlandı, arayüzde açık soru kalmadı. Prompt'lar yazılırken eklenen küçük kurallar [[2026-12-26-prompt-sablonu-ve-listesi-oturumu|00–31]] ve [[2026-12-28-son-promptlar-oturumu|32–39]] oturumlarının özetlerindeki toplu karar sayfalarındadır.
 
 Kod (2026-12-29): ortak bileşenler ile Giriş, Kayıt, Parola sıfırlama ve Hesabım ekranları yazıldı.
 
 Kod (2026-12-30): işletme, saha, takvim, arama, saha sayfası ve ödeme ekranları yazıldı; telefonda denenmedi.
+
+Kod (2026-12-31): rezervasyon, yorum, ilan, çalışan ve kullanıcı ekranları yazıldı; telefonda denenmedi. Kalan ekranlar: şikâyet, rapor ve bildirimler.
 
 ## Bağlantılar
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 1. parçanın ve genel kararların oturumu
@@ -98,3 +104,4 @@ Kod (2026-12-30): işletme, saha, takvim, arama, saha sayfası ve ödeme ekranla
 - Aynı oturum, 2026-12-28 21:30 — saatlerin yenilenmesi ve başlamış maçın ödemesi
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:26 – 2026-12-29 10:48 — ortak bileşenler ve hesap ekranları
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 14:15 – 17:26 — işletme ve oyuncu ekranlarının kodu
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 18:39 – 2026-12-31 00:58 — rezervasyon, yorum, ilan, çalışan ve kullanıcı ekranlarının kodu

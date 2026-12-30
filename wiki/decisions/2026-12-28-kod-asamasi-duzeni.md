@@ -1,11 +1,12 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-30
+guncelleme: 2026-12-31
 tags: [pdd, calisma-duzeni, mobil]
 kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
 tarih: 2026-12-28
 karar_veren: kullanici
 yetkili_kaynak: gerekmez
@@ -23,6 +24,8 @@ Prompt'ların sırası ve durumu [RUNBOOK.md](../../docs/prompts/RUNBOOK.md) dos
 - **Sahte veri:** Yalnız testlerde kullanılır, uygulamaya konmaz.
 - **"Uygulandı" şartı:** API kullanan prompt canlıda denenmeden, telefon isteyen kriter telefonda geçmeden durum değişmez. Bu, sıradaki prompt'a geçmeyi engellemez.
 - **Telefon denemeleri** sona bırakıldı (2026-12-30); adımları [[acik-kararlar]] sayfasındadır.
+- **Telefon listesi:** Her prompt'un telefon adımları ve denenmeyenleri o sayfada kendi başlığının altına yazılır (2026-12-30).
+- **Testler:** Aynı anda iki `flutter test` başlatılmaz (2026-12-30). İkisi aynı önbellek klasörünü kullanınca çakıştı, testler takılı kaldı.
 - **Commit:** Kullanıcı yapar. Agent komutları prompt numarasına göre böler; her komut dosyaları ve mesajı birlikte taşır, doğrudan yapıştırılır.
 - **Rapor:** İş bitince agent kendi kararlarını, güncellediği dokümanları, güncellenmesi gerekenleri, denenmeyenleri ve kullanıcının yapacaklarını beş başlıkta yazar.
 - **Eksik API bilgisi:** Agent tahmin etmez, sorar.
@@ -41,6 +44,7 @@ Kullanıcı ayrıca gerekçe belirtmedi.
 ## Sonuçlar
 - 00, 04, 05 ve 07 bu düzenle bitti: [[2026-12-29-mobil-temel-ve-hesap-oturumu]].
 - 13–16 ve 20–22'nin kodu yazıldı: [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]].
+- 23, 25, 28, 29, 31 ve 34'ün kodu yazıldı: [[2026-12-29-mobil-temel-ve-hesap-oturumu]].
 - Telefon kriterinin nasıl kontrol edileceği ders oldu: [[sonuc-kontrol-edilmeden-dogru-sayilmaz]].
 
 ## Bağlantılar
@@ -50,6 +54,8 @@ Kullanıcı ayrıca gerekçe belirtmedi.
 - [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — bu aşamada çıkan ayrıntılar
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — telefon denemesinin kontrolü
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — düzenin sürdüğü oturum
+- [[2026-12-29-uygulama-ek-ayarsiz-canli-adrese-baglanir]] — uygulamanın uzak backend'e bağlanma yolu
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — düzenin başladığı ve sürdüğü oturum
 
 ## Kaynaklar
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:11 — kullanıcının başlangıç mesajı
@@ -57,3 +63,5 @@ Kullanıcı ayrıca gerekçe belirtmedi.
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 13:58 — raporun beş başlığı
 - Aynı oturum, 2026-12-30 14:21 — commit komutlarının biçimi
 - Aynı oturum, 2026-12-30 14:21, 16:05 ve 16:47 — telefon denemesinin sona kalması
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:56 ve 21:15 — telefon adımlarının ve denenmeyenlerin prompt prompt yazılması
+- Aynı oturum, 2026-12-30 20:51 — iki test koşusunun aynı anda başlatılmaması

@@ -123,3 +123,9 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-31] ingest | 34'ün telefon adımları
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (oturumun kararları işlenmedi)
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 34'ün adımları ve denenmeyenleri eklendi; 23'ün askıdaki sahip adımındaki "34'ü bekler" işareti kaldırıldı
+
+## [2026-12-31] ingest | 23, 25, 28, 29, 31 ve 34'ün kararları
+- Kaynak: `wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl` (oturum sürüyor, 00:58'e kadar)
+- Yeni: `wiki/decisions/2026-12-29-uygulama-ek-ayarsiz-canli-adrese-baglanir.md`, `wiki/decisions/2026-12-30-ilan-sahibi-numaraya-dokunarak-arar.md`, `wiki/decisions/2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari.md`, `wiki/decisions/2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-29-mobil-temel-ve-hesap-oturumu.md`, `wiki/decisions/2026-12-28-kod-asamasi-duzeni.md`, `wiki/lessons/prompt-yazarken-gecici-projede-denenir.md`, `wiki/topics/arayuz.md`, `wiki/topics/acik-kararlar.md` — bulunamayan rezervasyonun yazısı açık karar olarak eklendi
+- Yalnız bağlantı eklenen: sekiz karar sayfası ve `wiki/sources/sessions/2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu.md`

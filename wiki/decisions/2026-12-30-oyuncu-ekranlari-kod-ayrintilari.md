@@ -53,6 +53,7 @@ Kararları agent kod yazarken verdi ve her prompt'un sonunda bildirdi. Kullanıc
 - [[arayuz]] — arayüz kararlarının toplandığı konu
 - [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — aynı ekranların prompt yazılırken verilen kararları
 - [[2026-12-30-isletme-ekranlari-kod-ayrintilari]] — aynı oturumun işletme ekranları
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — sonraki oyuncu ekranlarının kod ayrıntıları
 
 ## Kaynaklar
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 15:56 — 20'nin kararları

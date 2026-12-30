@@ -63,6 +63,8 @@ Başka seçenek konuşulmadı.
 - [[2026-12-25-oyuncu-ekranlari-kurallari]] — ilan ekranlarının önceki kuralları
 - [[2026-12-27-suren-mac-yazisi]] — rezervasyondaki benzer yazı
 - [[2026-12-27-kullanici-ve-sikayet-ayrintilari]] — ilanı kaldırılan oyuncunun yeni ilanı
+- [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — ilan sahibinin oyuncuyu araması
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — kod yazılırken netleşen ayrıntılar
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-27 11:57 ve 12:17 — değerlendirme

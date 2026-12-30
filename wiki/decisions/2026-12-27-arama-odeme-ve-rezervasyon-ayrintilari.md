@@ -67,6 +67,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-26-bildirim-metinleri]] — iade bildiriminin metni
 - [[2026-12-27-suren-mac-yazisi]] — süren maçın iptal notu
 - [[2026-12-30-oyuncu-ekranlari-kod-ayrintilari]] — kod yazılırken netleşen ayrıntılar
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — rezervasyon ekranlarının kod yazılırken netleşen ayrıntıları
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 21:22 ve 22:14, 2026-12-27 02:42 — arama ve saha sayfası

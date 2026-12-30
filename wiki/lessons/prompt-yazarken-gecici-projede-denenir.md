@@ -1,7 +1,7 @@
 ---
 tur: ders
 durum: tamamlandi
-guncelleme: 2026-12-30
+guncelleme: 2026-12-31
 tags: [pdd, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
@@ -9,6 +9,7 @@ kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
 ---
 
 # Prompt yazılırken geçici projede denenir
@@ -34,6 +35,8 @@ kaynak:
 Kod aşamasında aynı yöntem sürdü: 04, 05 ve 07'de 270 kural bozuldu, 24'ü ilk seferde yakalanmadı. 22'si için test eklendi veya güçlendirildi. Kalan ikisinde bozulan satır gereksizdi, silindi.
 
 13–16 ve 20–22'de 353 kural daha bozuldu, 30'u ilk seferde yakalanmadı. 21'i için test güçlendirildi, 8'i gereksiz koddu ve silindi, biri backend'in cevabına göre sonucu değiştirmiyordu.
+
+23, 25, 28, 29, 31 ve 34'te 486 kural bozuldu, 16'sı ilk seferde yakalanmadı. 11'i için test eklendi veya güçlendirildi, 3'ü gereksiz koddu ve silindi, birini `flutter analyze` yakalıyor. Kalan biri, ekran kapanınca yapılan bellek temizliği; onu sınayan test yok.
 
 ## Kök neden
 Hataların çoğu tek bir prompt'ta değil, iki prompt'un veya bir kütüphanenin birleştiği yerdeydi.
@@ -62,6 +65,7 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - [[dokuman-tutarlilik-kontrolu]] — dokümanı okuyarak yapılan kontrol
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — deneme sonucunun kendisinin kontrolü
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'de aynı yöntem
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — 23–34'te aynı yöntem
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:14 — XML
@@ -75,3 +79,4 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:45, 2026-12-29 02:58 ve 10:23 — 04, 05 ve 07'de bozulan kurallar
 - Aynı oturum, 2026-12-29 10:18 – 10:21 — kuralı sınamayan iki test
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 14:15 – 17:26 — 13–16 ve 20–22'de bozulan kurallar
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 – 2026-12-31 00:53 — 23, 25, 28, 29, 31 ve 34'te bozulan kurallar
