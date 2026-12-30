@@ -78,6 +78,8 @@ const _names = {
   'Rezervasyon kartı',
   'İlan kartı',
   'İstek kartı',
+  'Aranan oyuncular kartı',
+  'Gelen istek kartı',
   'İşletme kartı',
   'Durum kartı',
   'Kişi satırı',
@@ -122,8 +124,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 101 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(101));
+  test('FR-65: 103 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(103));
     expect(gallery.keys.toSet(), _names);
   });
 

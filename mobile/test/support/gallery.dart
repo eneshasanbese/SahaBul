@@ -27,6 +27,7 @@ import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
 import 'package:sahabul/widgets/cards/card_subtitle.dart';
 import 'package:sahabul/widgets/cards/card_title.dart';
+import 'package:sahabul/widgets/cards/incoming_request_card.dart';
 import 'package:sahabul/widgets/cards/info_box.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
 import 'package:sahabul/widgets/cards/join_request_card.dart';
@@ -45,6 +46,7 @@ import 'package:sahabul/widgets/cards/row_card.dart';
 import 'package:sahabul/widgets/cards/stars.dart';
 import 'package:sahabul/widgets/cards/status_card.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
+import 'package:sahabul/widgets/cards/wanted_players_card.dart';
 import 'package:sahabul/widgets/fields/app_field.dart';
 import 'package:sahabul/widgets/fields/app_text_area.dart';
 import 'package:sahabul/widgets/fields/check_row.dart';
@@ -127,6 +129,8 @@ final _saturday = DateTime.utc(2026, 12, 26, 21);
 
 void _nothing() {}
 
+void _ignore(int _) {}
+
 final _flag = SizedBox.square(
   dimension: 40,
   child: Align(alignment: Alignment.topRight, child: Icon(LucideIcons.flag, size: 16)),
@@ -154,6 +158,12 @@ const _positions = [
   AdCardRow('Fark etmez', 'Başlangıç', 10, 12345678.5),
   AdCardRow('Forvet', 'İyi', 2, 0),
   AdCardRow('Kaleci', 'Orta', 0, 150),
+];
+
+const _wantedRows = [
+  WantedRow(longText, longText, 12345678.5, '10 yer', full: false),
+  WantedRow('Kaleci', 'Orta', 0, '1/2', full: false),
+  WantedRow(longText, 'Başlangıç', 12345678.5, 'Doldu', full: true),
 ];
 
 /// docs/05'teki adıyla her bileşen; yazıları bilerek uzundur.
@@ -320,6 +330,24 @@ final gallery = <String, GalleryItem>{
       'Başlangıç',
       const StatusTag('Maç iptal edildi', StatusTone.negative),
       onTap: _nothing,
+    ),
+  ),
+  'Aranan oyuncular kartı': GalleryItem(
+    (_) => const Column(
+      spacing: 12,
+      children: [
+        WantedPlayersCard(_wantedRows, selected: 0, onSelect: _ignore),
+        WantedPlayersCard(_wantedRows),
+      ],
+    ),
+  ),
+  'Gelen istek kartı': GalleryItem(
+    (_) => const Column(
+      spacing: 12,
+      children: [
+        IncomingRequestCard(longText, longText, onReject: _nothing, onAccept: _nothing),
+        IncomingRequestCard(longText, longText, onReject: _nothing, onAccept: null, note: longText),
+      ],
     ),
   ),
   'İşletme kartı': GalleryItem(

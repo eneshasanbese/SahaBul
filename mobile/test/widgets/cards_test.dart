@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/theme/app_colors.dart';
+import 'package:sahabul/widgets/buttons/secondary_button_pair.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
 import 'package:sahabul/widgets/cards/card_title.dart';
+import 'package:sahabul/widgets/cards/incoming_request_card.dart';
+import 'package:sahabul/widgets/cards/person_row.dart';
 import 'package:sahabul/widgets/cards/pitch_card.dart';
 import 'package:sahabul/widgets/cards/player_ad_card.dart';
 import 'package:sahabul/widgets/cards/rating_line.dart';
@@ -14,8 +17,11 @@ import 'package:sahabul/widgets/cards/reply_tile.dart';
 import 'package:sahabul/widgets/cards/review_card.dart';
 import 'package:sahabul/widgets/cards/stars.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
+import 'package:sahabul/widgets/cards/wanted_players_card.dart';
 import 'package:sahabul/widgets/filled_icon.dart';
+import 'package:sahabul/widgets/option_ring.dart';
 import 'package:sahabul/widgets/states/small_spinner.dart';
+import 'package:sahabul/widgets/text/note_text.dart';
 
 import '../support/screen.dart';
 
@@ -255,5 +261,66 @@ void main() {
     expect(find.byIcon(LucideIcons.chevronRight), findsOneWidget);
     await pumpComponent(tester, const RecordRow(LucideIcons.timer, 'Başlık', 'Açıklama'));
     expect(find.byIcon(LucideIcons.chevronRight), findsNothing);
+  });
+
+  group('aranan oyuncular kartı', () {
+    const rows = [
+      WantedRow('Forvet', 'İyi', 150, '2 yer', full: false),
+      WantedRow('Kaleci', 'Orta', 0, 'Doldu', full: true),
+    ];
+
+    Color? colorOf(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style!.color;
+
+    testWidgets('halkalı satır seçilir, dolu satır soluktur ve seçilmez', (tester) async {
+      final selected = <int>[];
+      await pumpComponent(tester, WantedPlayersCard(rows, selected: 0, onSelect: selected.add));
+      final colors = colorsOf(tester);
+      final rings = find.byType(OptionRing);
+      expect(tester.getSize(rings.first), const Size.square(21));
+      expect(tester.getRect(find.text('Forvet')).left - tester.getRect(rings.first).right, 12);
+      final borders = [
+        for (final box in tester.widgetList<Container>(
+          find.descendant(of: rings, matching: find.byType(Container)),
+        ))
+          ((box.decoration! as BoxDecoration).border! as Border).top,
+      ];
+      expect(
+        [for (final border in borders) (border.width, border.color)],
+        [(6.5, colors.link), (2.0, colors.border)],
+      );
+      for (final text in ['Kaleci', 'Orta · Ücretsiz', 'Doldu']) {
+        expect(colorOf(tester, text), colors.hint, reason: text);
+      }
+      expect(colorOf(tester, 'İyi · kişi başı 150 TL'), colors.textMuted);
+      expect(colorOf(tester, '2 yer'), colors.link);
+
+      await tester.tap(find.text('Kaleci'));
+      await tester.tap(find.text('Forvet'));
+      expect(selected, [0]);
+    });
+
+    testWidgets('halkasız satır da en az 58 yüksekliktedir', (tester) async {
+      await pumpComponent(tester, const Column(children: [WantedPlayersCard(rows)]));
+      expect(find.byType(OptionRing), findsNothing);
+      // İki satır, aralarındaki çizgi ve kartın iki kenarı.
+      expect(tester.getSize(find.byType(WantedPlayersCard)).height, 58 * 2 + 1 + 2);
+    });
+  });
+
+  testWidgets('gelen istek kartında parçaların arası 10', (tester) async {
+    await pumpComponent(
+      tester,
+      IncomingRequestCard(
+        'Can Su',
+        'Forvet · İyi için istek',
+        onReject: () {},
+        onAccept: null,
+        note: 'Not',
+      ),
+    );
+    final buttons = tester.getRect(find.byType(SecondaryButtonPair));
+    expect(buttons.top - tester.getRect(find.byType(PersonRow)).bottom, 10);
+    expect(tester.getRect(find.byType(NoteText)).top - buttons.bottom, 10);
   });
 }

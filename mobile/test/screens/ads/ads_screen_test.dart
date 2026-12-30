@@ -189,7 +189,7 @@ void main() {
       app.router.router.go(AppRoutes.ads);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byType(SkeletonCard), findsNWidgets(4));
+      expect(find.byType(SkeletonCard), findsNWidgets(3));
       expect(note(tester), isEmpty);
 
       held.offline();
