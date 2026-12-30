@@ -96,7 +96,7 @@ Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 2
 1. Oyuncu, ödediği ve başlamasına 3 saatten çok kalan rezervasyonu Rezervasyon sekmesinde açıp iptal eder: iade tutarı ve tarihi çıkar, saat Saha sayfasında yeniden boştur.
 2. Yönetici İşletmeler'den açtığı takvimde bir oyuncunun rezervasyonuna dokunur, müşterinin numarasına basar: arama uygulaması açılır. Sonra gerekçeyle iptal eder: oyuncu gerekçeyi görür.
 3. Çalışan aynısını Takvim'den yapar (önce 31'in 1. ve 2. adımı).
-4. ⏳ Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (askıya alma ekranı 34'ü bekler).
+4. Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (34'ün 3. adımında, sahip askıdayken).
 
 Denenmeyenler: liste, ayrıntı ve iki iptal, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, dört adres de 401 döndü.
 
@@ -145,13 +145,23 @@ Onaylı bir işletme, hesabı olmayan iki e-posta ve bir oyuncu gerekir.
 Denenmeyenler:
 - Davet, yeni kod, iptal, kabul ve çıkarma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: sahibin beş adresi ve oyuncunun kabulü 401, boş gövdeyle kod doğrulama ve kabul 400 döndü.
 
+### 34 — Kullanıcılar ekranı ([34-user-management-screen.md](../../docs/prompts/34-user-management-screen.md))
+Yönetici, açık ilanı olan bir oyuncu ve yayında sahası olan onaylı bir sahip gerekir. Oyuncu ile yönetici aynı anda açık olmalıdır (iki telefon veya telefon ile emülatör).
+1. Yönetici Kullanıcılar'da oyuncuyu e-postasıyla arar ve askıya alır: kartta "Askıda" yazar. Oyuncunun telefonundaki sıradaki işlem Giriş'i açar, oyuncu giriş yapamaz, ilanı İlanlar'dan kalkar.
+2. Yönetici hesabı yeniden açar: oyuncu giriş yapar, ilanı kapalı kalır.
+3. Yönetici onaylı sahibi askıya alır: sahası Saha arama'da görünmez, İşletmeler'de "Sahibi askıda" yazar. 23'ün 4. adımı da bu sırada yapılır.
+4. Yönetici sahibi yeniden açar: saha aramaya geri gelir.
+
+Denenmeyenler:
+- Liste, arama, askıya alma ve yeniden açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, üç adres de 401 döndü.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
