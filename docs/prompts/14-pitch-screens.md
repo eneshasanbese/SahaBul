@@ -13,11 +13,11 @@
 
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `10-pitch-api.md`, `13-business-screens.md`
 - **Diğer modüllerden kullandıkları:**
-  - 04 → `LoadProvider` (`setData`, `setError`, `replacesData`), `ApiClient`, `AppRoutes`, `screenBuilders`, `PlaceholderScreen`, `RefreshOnReturn`
+  - 04 → `LoadProvider` (`setData`, `setError`, `replacesData`), `AppError` (`hasCode`, `ownerSuspended`), `ApiClient`, `AppRoutes`, `screenBuilders`, `PlaceholderScreen`, `RefreshOnReturn`
   - 05 → `FormBody`, `AppTabs`, `StatusCard`, `RowCard`, `AppRow`, `PitchCard`, `RatingLine`, `StatusTag`, `StateBuilder`, alanlar, pencereler, `showConflictSheet`, `AppPhoto`, `AppStrip`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `SessionUser` (rol), `FakeApi`, `TestApp`
+  - 07 → `SessionUser` (rol), `FormProvider`, `FormSender`, `FakeApi`, `TestApp`
   - 10 → saha ve fotoğraf adresleri, hata kodları
-  - 13 → `PitchStatus`, `FormAnchors`, `EditGuard`
+  - 13 → `PitchStatus`, `PitchStatusTag`, `FormAnchors`, `EditGuard`, `FormSkeleton`
 - **Diğer modüllere verdikleri:**
   - `PitchProvider`, `PitchEditScreen`'in sekme yeri, `OwnerSuspendedView` → 15
   - `SwitchRow` → 15
@@ -52,9 +52,11 @@ Yollar `mobile/` altındadır:
 | `lib/widgets/pitch/photo_grid.dart`, `business_pitch_card.dart`, `owner_suspended_view.dart` | yeni | Fotoğraf ızgarası, İşletme saha kartı, askı görünümü |
 | `lib/widgets/sheets/booking_conflicts.dart` | yeni | Çakışma penceresini `BookingConflict` listesiyle açar, dokunulan rezervasyona gider |
 | `lib/screens/pitch/pitches_screen.dart` | yeni | Ekran 18 |
-| `lib/screens/pitch/pitch_edit_screen.dart`, `pitch_info_tab.dart`, `new_pitch_screen.dart`, `pitch_form.dart` | yeni | Ekran 19: çerçeve, Bilgiler sekmesi, yeni saha, ortak alanlar |
-| `test/support/gallery.dart` | değişecek | Üç bileşen |
-| `test/core/pitch_text_test.dart`, `test/services/photo_picker_test.dart`, `test/screens/pitch/` | yeni | 9. bölümdeki testler |
+| `lib/screens/pitch/pitch_edit_screen.dart`, `pitch_info_tab.dart`, `pitch_photos.dart`, `new_pitch_screen.dart`, `pitch_form.dart` | yeni | Ekran 19: çerçeve, Bilgiler sekmesi, onun Fotoğraflar bölümü, yeni saha, ortak alanlar |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Üç bileşen |
+| `test/support/pitch_json.dart`, `pitch_screen.dart` | yeni | 10'un örnek cevapları; Saha düzenle'yi açan test yardımcısı |
+| `test/core/app_router_test.dart` | değişecek | `editPitch`'in `tab`'ı |
+| `test/core/pitch_text_test.dart`, `test/models/pitch_test.dart`, `test/services/photo_picker_test.dart`, `test/screens/pitch/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -74,17 +76,18 @@ Yollar `mobile/` altındadır:
 | Provider | Tuttuğu durum | İşlemler |
 |---|---|---|
 | `PitchesProvider` | `LoadProvider<List<PitchSummary>>` | — |
-| `PitchProvider` | `LoadProvider<PitchDetail>`; kaydetme, yayın ve fotoğraf için ayrı `ActionState`; `uploading` | `update`, `publish`, `unpublish`, `addPhoto`, `makeCover`, `deletePhoto` |
-| `NewPitchProvider` | `ActionState` | `add(form)` → yeni sahanın kimliği |
+| `PitchProvider` | `LoadProvider<PitchDetail>`; yayın ve fotoğraf için ayrı `ActionState` (`publishing`, `photos`); `uploading` | `update`, `publish`, `unpublish`, `addPhoto`, `makeCover`, `deletePhoto` |
+| `NewPitchProvider` | Önceden var olan sahaların kimlikleri | `add(form)` → yeni sahanın kimliği |
 
 - `PitchProvider` üç sekmenin ortak verisidir ve ekranla yaşar; sekmeler onu paylaşır.
+- **Kaydetmenin durumu:** Provider'larda değil, `PitchForm`'un `FormProvider`'ındadır (07); `update` ve `add` hatayı fırlatır. Yayından kaldırmanın durumu onay penceresindedir.
 - **Fotoğraf sırası:** `photoIds` yalnız `load`, `refresh` ve fotoğraf işlemlerinin cevabından alınır. Kaydetme ve yayın cevabındaki `photoIds` yazılmaz; yoksa o sırada yüklenen fotoğraf kaybolur. Fotoğraf işlemi sürerken istenen `refresh()`, işlem bitince çalışır.
-- **`OWNER_SUSPENDED`:** İki provider'da da `replacesData` bu kodda `true` döner. Bir işlem bu kodu alırsa provider `setError` çağırır ve hatayı yine fırlatır. Ekran bu kodda şerit veya başarı yazısı göstermez, açık pencereyi kapatır. Hata görünümü `OwnerSuspendedView`'dır; "Yeniden dene" düğmesi yoktur.
+- **`OWNER_SUSPENDED`:** İki provider'da da `replacesData` bu kodda `true` döner. Bir işlem bu kodu alırsa provider `setError` çağırır ve hatayı yine fırlatır. Şeridi 05'teki `AppStrip` çıkarmaz; ekran başarı yazısı da göstermez ve açık pencereyi kapatır. Form ağaçtan kalkar; `EditGuard` sıfırlanır, çıkış onayı sorulmaz. Hata görünümü `OwnerSuspendedView`'dır; "Yeniden dene" düğmesi yoktur.
 
 ### Ekran 19'un çerçevesi
 
 - Başlık, sekme çubuğu ve seçili sekme. Sahipte üç, çalışanda iki sekme vardır. Yalnız seçili sekme ağaçtadır; sekmeden çıkınca formu silinir.
-- Ekranda tek `EditGuard` vardır; `text`'ini seçili sekme verir. Geri tuşu da sekme değiştirme de önce `canLeave`'e sorar.
+- Ekranda tek `EditGuard` vardır; `text`'i seçili sekmeye göre değişir. Geri tuşu da sekme değiştirme de önce `canLeave`'e sorar.
 - `hours` ve `prices` sekmelerinde 15'e kadar `PlaceholderScreen`'in içeriği durur.
 
 ### Form
@@ -99,9 +102,9 @@ Yollar `mobile/` altındadır:
 - **`PhotoPicker.pick()`:** `pickImage(source: gallery, maxWidth: 1280, maxHeight: 1280, imageQuality: 85)`; seçilmezse `null`.
 - **`PhotoPicker.prepare(bytes)`:** `compute` ile ayrı isolate'te çalışır.
   1. JPEG ise (ilk iki bayt `FF D8`) ve 1.000.000 baytı aşmıyorsa aynen döner.
-  2. Değilse `image` paketiyle açılır. Uzun kenarı 1280'i geçiyorsa küçültülür, saydamsa beyaz zemine konur.
+  2. Değilse `image` paketiyle açılır, yazılı yönüne çevrilir ve saydamsa beyaz zemine konur; uzun kenarı 1280'i geçiyorsa sonra küçültülür. Önce küçültülürse saydam yerlerin kenarı kararır.
   3. JPEG kalitesi 85, 70, 55 denenir. Yine büyükse kenarlar her seferinde dörtte üçüne iner.
-- Açılamayan dosyada ve seçicinin `PlatformException`'ında `UnreadablePhoto` fırlatır.
+- Açılamayan dosyada ve seçicinin `PlatformException`'ında `UnreadablePhoto` fırlatır. `PitchProvider.addPhoto`, hazırlarken gelen bu hatayı `INVALID_PHOTO` kodlu `ApiError`'a çevirir; ekran ikisine aynı yazıyı gösterir.
 - İki işlev de testte değiştirilebilen statik alanlardır (`Countdown.now` gibi).
 
 ### Hataların gösterilmesi
@@ -167,7 +170,9 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `photo_picker_test` (FR-15):
   - Saydam PNG beyaz zeminli JPEG olur; küçük JPEG'in baytları değişmez
   - 1000 × 2400 PNG 533 × 1280 JPEG olur; 1280 × 1280 gürültü resmi 1.000.000 baytın altına iner
+  - Saydam yerin kenarı küçülürken kararmaz; yönü yazan resim dik açılır
   - Boş ve bozuk dosya `UnreadablePhoto` fırlatır
+- [ ] `pitch_test`: 10'un cevapları okunur, beklenmeyen veri `ServerError`'dur
 - [ ] `pitches_screen_test` (FR-15, 17, 70):
   - Kartta ad, "Kapalı saha · 7'ye 7", puan ve durum etiketi görünür; dört durumun etiketi docs/05'teki gibidir
   - "Saha ekle" sahipte vardır, hata ve boş durumda da durur; çalışanda yoktur

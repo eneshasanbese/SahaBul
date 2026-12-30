@@ -97,7 +97,7 @@ Yollar `mobile/` altındadır:
 - **Kart fiyatı:** `slotPrice` doluysa saatli, değilse en düşük–en yüksek fiyat. Fotoğraf `photoUrl(coverPhotoId, thumbnail: true)`.
 - **Saha sayfasına geçiş:** `AppRoutes.pitch(id, {date, hour})`; ikisi yalnız Tüm sahalar sekmesinde ve filtrede seçiliyse verilir.
 - **Kalp:** Hata `AppStrip.error` ile gösterilir; "Yeniden dene" aynı sahayı yeniden çıkarır. Kalbin ekran okuyucu yazısı "Favorilerden çıkar", filtre düğmesininki "Filtrele".
-- **Klavye:** Liste kaydırılınca, sekme değişince, pencere veya saha açılınca kapanır.
+- **Klavye:** Sekme değişince, pencere veya saha açılınca kapanır; liste kaydırılınca `PagedList` kapatır.
 
 ### Filtrele penceresi
 

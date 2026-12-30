@@ -43,6 +43,7 @@ Yollar `mobile/` altındadır:
 | `assets/icons/star-filled.svg`, `heart-filled.svg`, `flag-filled.svg` | yeni | docs/05, Simgeler bölümündeki üç dosya |
 | `android/app/src/main/AndroidManifest.xml` | değişecek | `android:allowBackup="false"` |
 | `lib/main.dart` | değişecek | Nesneleri oluşturur, temayı okur, uygulamayı başlatır |
+| `lib/core/api_base_url.dart` | yeni | `apiBaseUrl`: backend adresi ve varsayılanı |
 | `lib/app.dart` | yeni | `SahaBulApp`: ortak provider'lar ve `MaterialApp.router` |
 | `lib/core/theme/app_colors.dart` | yeni | 33 renk, iki tema; `context.colors` |
 | `lib/core/theme/app_theme.dart` | yeni | Açık ve karanlık `ThemeData`, durum çubuğunun simge rengi |
@@ -59,6 +60,7 @@ Yollar `mobile/` altındadır:
 | `lib/screens/placeholder_screen.dart` | yeni | Ortada ekranın adı yazan geçici ekran |
 | `test/support/test_app.dart` | yeni | `TestApp({screens})`: sahte güvenli depoyla bütün uygulama. `screens` verilmezse eşleme boştur ve bütün adresler geçici ekran açar; bu prompt'un testleri sonraki ekranlardan etkilenmez |
 | `test/app_test.dart` | değişecek | Açılış testi artık "Giriş" yazısını arar |
+| `test/main_test.dart` | yeni | `main()`'in ek ayar olmadan açılması; başka testin saatinden etkilenmesin diye kendi dosyasındadır |
 | `test/core/`, `test/models/`, `test/services/`, `test/providers/`, `test/widgets/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
@@ -66,13 +68,14 @@ Yollar `mobile/` altındadır:
 - **Paketler:** Yeni paket yok.
 - **Migration:** Yok.
 - **API:** Yeni adres yok.
-- **Derleme değişkeni:** `API_BASE_URL`; sonunda `/` ve `/api` olmadan yazılır. Boşsa `main()` `StateError` fırlatır.
+- **Derleme değişkeni:** `API_BASE_URL`; sonunda `/` ve `/api` olmadan yazılır. `apiBaseUrl` onu `String.fromEnvironment` ile okur.
+  - **Varsayılan:** Yayındaki backend'in adresidir; `defaultValue` olarak yalnız `api_base_url.dart`'ta yazar. Uzak backend seçildiyse [RUNBOOK'taki](RUNBOOK.md#önce-sor-hangi-backend) canlı adres, kendi backend'imizse 03'te oluşan Render adresidir. Uygulama böylece düz `flutter run` ile ve her editörün Run düğmesiyle açılır.
+  - **Başka backend:** `--dart-define=API_BASE_URL=<adres>` verilirse o geçerlidir:
 
   | Nerede | Değer |
   |---|---|
   | Android emülatörü, yerel backend | `http://10.0.2.2:8080` |
   | USB ile bağlı telefon, yerel backend | `http://localhost:8080`; önce `adb reverse tcp:8080 tcp:8080` |
-  | Yayındaki backend | 03'te oluşan Render adresi; uzak backend seçildiyse [RUNBOOK'taki](RUNBOOK.md#önce-sor-hangi-backend) canlı adres |
 
 ### Renk adları
 
@@ -182,6 +185,7 @@ Değerler docs/05'in [Temalar](../05-ui-ux-guidelines.md#temalar) tablosundadır
   | `ApiError(status, code, fieldErrors, body)` | 500'den küçük hata kodu ve gövdede `code` var. `fieldErrors` alan → mesaj eşlemesidir; hatanın ek alanları `body`'den okunur |
   | `ServerError` | 500 ve üstü, `receiveTimeout`, JSON olmayan veya bozuk cevap (200 olsa da), `code` taşımayan hata cevabı |
 
+- `AppError.hasCode(kod)` yalnız kodu aynı olan `ApiError`'da `true`'dur. `AppError.ownerSuspended`, `hasCode('OWNER_SUSPENDED')`'dir (FR-70).
 - Anahtarla gönderilen istek 401 alırsa `onExpired(gönderilen anahtar)` çağrılır, `ApiError` yine fırlatılır.
 
 ### Veri durumları
@@ -198,7 +202,7 @@ Değerler docs/05'in [Temalar](../05-ui-ux-guidelines.md#temalar) tablosundadır
   | `replacesData(error)` | Alt sınıf değiştirebilir, varsayılanı `false`. `true` dönen hatada `refresh()` de eski veriyi bırakıp hata durumuna geçer |
 
 - **`RefreshOnReturn(onReturn, child)`:** Ekran alt menüyle veya geri tuşuyla yeniden görününce `onReturn`'ü çağırır. İlk açılışta ve üstündeki pencere kapanınca çağırmaz. Görünürlüğü `TickerMode.valuesOf(context).enabled` değerinden anlar.
-- **`PageResult<T>`:** `items`, `page`, `size`, `totalItems`, `hasNext`; `PageResult.fromJson(json, itemFromJson)`.
+- **`PageResult<T>`:** `items`, `page`, `size`, `totalItems`, `hasNext`; `PageResult.fromJson(json, itemFromJson)`. Beklenmeyen veride `ServerError` fırlatır.
 
 ## 6. Adımlar
 
@@ -217,7 +221,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 6. `app.dart` ve `main.dart`'ı yaz, `TestApp` ile kalan testleri ekle.
    - Kontrol: `flutter analyze` → sorun yok; `flutter test` → bütün testler geçer
 7. Uygulamayı telefonda veya emülatörde çalıştır.
-   - Kontrol: `flutter run --dart-define=API_BASE_URL=<5. bölümdeki değer>` → "Giriş" yazan geçici ekran açılır
+   - Kontrol: `flutter run` → "Giriş" yazan geçici ekran açılır
 
 ## 7. Uç durumlar
 
@@ -251,6 +255,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → bütün testler geçer
+- [ ] `main_test`: `API_BASE_URL` verilmeden `main()` hata vermez, ilk ekran açılır
 - [ ] `app_theme_test` (FR-74):
   - İki temada 33 rengin değeri docs/05'teki tabloyla aynıdır
   - Varsayılan yazının boyutu, satır yüksekliği, harf aralığı ve rengi 5. bölümdeki gibidir
@@ -277,7 +282,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Anahtarlı 401 `onExpired`'ı o anahtarla çağırır, anahtarsız 401 çağırmaz
   - 500, 502 HTML, 200 HTML, bozuk JSON, `code`'suz 404 ve süre aşımı → `ServerError`
   - Kapalı sunucu, çözülemeyen adres ve yarıda kopan bağlantı → `ConnectionError`
-- [ ] `page_result_test`: 02'deki sayfalı cevap okunur; boş `items` boş liste olur
+- [ ] `page_result_test`: 02'deki sayfalı cevap okunur; boş `items` boş liste olur; eksik alan ve liste olmayan `items` → `ServerError`
 - [ ] `session_provider_test`: eski anahtarla `expire` oturumu kapatmaz; depo hata verse de `open` ve `close` çalışır; oturum kapanınca menü rozetleri sıfırlanır
 - [ ] `load_provider_test` (FR-64): dört duruma geçiş; başarısız `refresh` eski veriyi korur, `replacesData` `true` ise hataya geçer; `setData`'dan sonra gelen eski `refresh` cevabı yok sayılır; `refresh` sürerken çağrılan ikinci `refresh` yeni istek gönderir ve onun cevabı kalır; hata durumunda `load` yeniden dener; eski isteğin geç cevabı ve kapandıktan sonra gelen cevap yok sayılır
 - [ ] `refresh_on_return_test`: alt menüyle ve geri tuşuyla dönünce birer kez çağrılır; ilk açılışta, pencere kapanınca ve tema değişince çağrılmaz
@@ -287,7 +292,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - 1000 genişlikte düğmeler ortadaki 600'de kalır
   - Rozet sayı 0 iken görünmez
 - [ ] `filled_icon_test`: üç simge verilen renkte çizilir
-- [ ] Uygulama telefonda veya emülatörde açılır; telefonun teması değişince renkler ve durum çubuğunun simgeleri değişir (FR-74)
+- [ ] Uygulama telefonda veya emülatörde düz `flutter run` ile açılır; telefonun teması değişince renkler ve durum çubuğunun simgeleri değişir (FR-74)
 
 ## 10. Çıktılar
 

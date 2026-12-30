@@ -15,6 +15,7 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider`, `RefreshOnReturn`
   - 05 → `FormBody`, `AppField`, `SelectField`, `FieldPair`, `CheckRow`, `MonthCalendar`, `RowCard`, `InfoBox`, `NoteText`, `StateBuilder`, `SheetFrame`, `showSelectSheet`, `AppStrip`, `ActionState`, `FormErrors`, `Formats`
+  - 07 → `FormProvider`, `FormSender`
   - 10 → `PUT …/prices`; 11 → çalışma saati adresleri ve hata kodları
   - 13 → `FormAnchors`, `EditGuard`, `Formats.today()`
   - 14 → `PitchEditScreen`, `PitchProvider`, `PitchRepository`, `OwnerSuspendedView`, `SwitchRow`, `showBookingConflicts`
@@ -94,7 +95,7 @@ Yollar `mobile/` altındadır:
 - **`PriceField(label, controller, {helper, error, onChanged})`:** İpucu "TL", ondalıklı sayı klavyesi, yalnız `0-9.,`. Yapıştırılan "1.500 TL" "1.500" olur.
 - **Değişiklik:** Alanlar yazı olarak değil tutar olarak karşılaştırılır; "1.500,00" kayıtlı 1500'den farklı değildir.
 - **Çiftin hatası:** Ortak yazı çiftin altında, `error: ''` hatalı alanlardadır. Alan değişince kalan hataya göre yazı yeniden bulunur: iki alan boşken biri dolarsa yazı diğerinin yazısına döner.
-- **`PitchProvider.updatePrices(prices)`:** Bilgiler sekmesindeki kaydetmeyle aynı `ActionState`'i kullanır; cevabı 14'teki `photoIds` kuralıyla yazar. Bilgi kutusu `pricesMissing`'e bakar, alanlara değil.
+- **`PitchProvider.updatePrices(prices)`:** Cevabı 14'teki `photoIds` kuralıyla yazar ve hatayı fırlatır; kaydetmenin durumu, Bilgiler'deki gibi sekmenin kendi `FormProvider`'ındadır (07). Bilgi kutusu `pricesMissing`'e bakar, alanlara değil.
 
 ### Hataların gösterilmesi
 

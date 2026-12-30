@@ -108,7 +108,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Alıntı kutusu | `QuoteBox(name, text)` |
 | | Rezervasyon kartı | `BookingCard(startsAt, businessName, pitchLine, {price, tag, trailing, onTap})` |
 | | İlan kartı | `PlayerAdCard(startsAt, businessName, pitchLine, positions, {tag, trailing, onTap})`; rezervasyon kartının aksine tutar almaz. `positions`, `AdCardRow(position, level, openSpots, fee)` listesidir: mevki ve seviye yazısı, kalan yer, ücret. Kalan yeri 0 olan satır doludur |
-| | Durum kartı | `StatusCard(tag, text, {row})` |
+| | Durum kartı | `StatusCard(tag, text, {row})`; `tag` bir widget'tır: `StatusTag` veya onu çizen bir etiket |
 | | Kişi satırı | `PersonRow(name, {description, third, trailing})` |
 | `bars` | Şerit | `AppStrip.error(context, error, {text, required onRetry})` |
 | | Bilgi şeridi | `AppStrip.info(context, text, {above})` |
@@ -117,7 +117,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | `sheets` | Pencere, Kayan form penceresi | `showAppSheet<T>(context, builder)`; içeriği `SheetFrame(title, children, {link, under, footer, fullHeight, busy, error, gap, aboveSection, aboveChildren})` çizer: `link` başlığın sağındaki bağlantı, `under` başlığın altındaki kaymayan not veya etiket, `footer` alttaki düğme. Kayan form penceresinde `fullHeight: true`. İstek sürerken `busy: true` pencereyi kapattırmaz; `error`, `footer`'ın üstündeki hata yazısıdır. Boşluklar: `gap` parçaların arası (verilmezse 12), `aboveSection` bölüm başlığının üstündeki fazladan boşluk (9), `aboveChildren` parçaların üstü (6, `under` varsa `gap` kadar); karar penceresi docs/05'teki kendi ölçülerini verir |
 | | Seçenek satırı | `OptionRow(text, selected, onTap)` |
 | | Seçim penceresi | `showSelectSheet<T>(context, title, options, {selected, first, search, emptyText})` → seçilen değer veya `null`; `options`, `SelectOption(value, label)` listesini veren işlevdir: eldeki listeyi doğrudan, backend'den geleni `Future` olarak döndürür. `first` en üstte duran, arama alanına yazı yazılınca görünmeyen seçenektir |
-| | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
+| | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Açıklaması olmayan pencerede `text` boştur ve yeri de kalmaz. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
 | | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` → `SheetDecision.reject`, `SheetDecision.approve` veya seçilmeden kapatılırsa `null`. `reject` ve `approve` düğmelerin yazısıdır; ikisi birlikte verilmezse düğme yoktur. Düğme pencereyi kapatır; onayı ve isteği ekran yapar |
 | | Çakışma penceresi | `showConflictSheet(context, title, text, conflicts)` → dokunulan rezervasyonun kimliği veya `null` |
 | `states` | Durum görünümü | `StatusView(icon, title, text, {button})` |
@@ -190,7 +190,7 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
   | `remove(id)`, `removeAll(kimlikler)` | Kayıtları listeden, listede olanların sayısını da toplamdan hemen çıkarır; sonra bir kez `refresh()` çağırır. Hiçbiri listede değilse bir şey yapmaz. Kayıt kalmazsa boş durum, devamı varsa `load()` |
   | `replace(kayıt)` | Aynı `idOf`'lu kaydı yerinde değiştirir; sıra ve toplam aynı kalır, istek gitmez. Süren isteği geçersiz sayar, `more` `idle` olur. Kayıt listede yoksa bir şey yapmaz |
 
-- **`PagedList<T>(provider, itemBuilder, {header, gap})`:** `ListView.builder`. `gap` kartların arasıdır, `header` ile ilk kartın arası da odur; verilmezse 10'dur. docs/05'in Sayfa düzeni'nde başka değeri olan ekran (Bildirimler) kendi değerini verir. Son kart çizilince `loadMore()` çağırır; `failed` hâlinde kendiliğinden çağırmaz, "Yeniden dene" bekler. Kaydırma yeri `PageStorageKey` ile sekmeye ve provider'ın son `load()`'una bağlıdır: `load()`'la gelen liste en üstten başlar; `refresh()`'te, sekme değişince ve ekrana dönünce yer kalır.
+- **`PagedList<T>(provider, itemBuilder, {header, gap, top})`:** `ListView.builder`. `gap` kartların arasıdır, `header` ile ilk kartın arası da odur; verilmezse 10'dur. docs/05'in Sayfa düzeni'nde başka değeri olan ekran (Bildirimler) kendi değerini verir. `top` listenin üstündeki boşluktur, verilmezse 16'dır; listenin üstünde yerinde duran bir parça (arama alanı) varsa `gap` kadar verilir. Liste kaydırılınca klavye kapanır. Son kart çizilince `loadMore()` çağırır; `failed` hâlinde kendiliğinden çağırmaz, "Yeniden dene" bekler. Kaydırma yeri `PageStorageKey` ile sekmeye ve provider'ın son `load()`'una bağlıdır: `load()`'la gelen liste en üstten başlar; `refresh()`'te, sekme değişince ve ekrana dönünce yer kalır.
 
 ### Yorumdaki bayrağın yeri
 
@@ -208,8 +208,8 @@ Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi),
 
   Yazılar docs/05'in 4. bölümündedir. Ekranın tanımadığı `ApiError` kodu sunucu hatası gibi gösterilir.
 - **`FormErrors`:** `of(alan)`, `set(alan, yazı)`, `addAll(eşleme)`, `replaceAll(eşleme)`, `clear(alan)`. `replaceAll` eski yazıların hepsini siler; form yeniden gönderilirken kullanılır. Alanın değeri değişince o alanın hatası silinir; bunun için `onChanged` kullanılır. `controller` dinlenmez, çünkü imleç hareketinde de haber verir. `error` boş metinse alanın yalnız kenarı hata renginde olur; yazısı ortak olan alanlarda kullanılır.
-- **`AppStrip`:** `ScaffoldMessenger` ve yüzen `SnackBar` ile yazılır. Durumu 401 olan `ApiError`'da `AppStrip.error` hiçbir ekranda şerit çıkarmaz: oturum kapanmıştır, Giriş açılır ve nedenini oturum düşmesi şeridi yazar. `SnackBar.action` kullanılmaz; düğme içeriğin parçasıdır. Alt menü, `SelectionBar` ve `BottomBar`, `Scaffold.bottomNavigationBar`'da durduğu için şerit onların üstüne kendiliğinden çıkar. `above`, bilgi şeridinin üstünde duracağı düğmenin `GlobalKey`'idir.
-- **Pencereler:** `showModalBottomSheet` ile açılır: `useRootNavigator: true`, `isScrollControlled: true`, `enableDrag: false`. Yükseklik, ekranın %85'ini ve klavyenin üstünde kalan yeri aşmaz. `ActionState` sürerken `SheetFrame`'in `busy`'si `true`'dur; `PopScope` pencereyi kapattırmaz. Hazır pencerelerin hepsi `SheetFrame` ile çizilir; içeriği sonradan gelen pencere de onu kullanır, beklerken ve hatada seçim penceresindeki gibi görünür.
+- **`AppStrip`:** `ScaffoldMessenger` ve yüzen `SnackBar` ile yazılır. Durumu 401 olan `ApiError`'da `AppStrip.error` hiçbir ekranda şerit çıkarmaz: oturum kapanmıştır, Giriş açılır ve nedenini oturum düşmesi şeridi yazar. `ownerSuspended` hatada da hiçbir ekranda şerit çıkmaz; ekran askı görünümüne geçer (FR-70). `SnackBar.action` kullanılmaz; düğme içeriğin parçasıdır. Alt menü, `SelectionBar` ve `BottomBar`, `Scaffold.bottomNavigationBar`'da durduğu için şerit onların üstüne kendiliğinden çıkar. `above`, bilgi şeridinin üstünde duracağı düğmenin `GlobalKey`'idir.
+- **Pencereler:** `showModalBottomSheet` ile açılır: `useRootNavigator: true`, `isScrollControlled: true`, `enableDrag: false`. Yükseklik, ekranın %85'ini ve klavyenin üstünde kalan yeri aşmaz. `ActionState` sürerken `SheetFrame`'in `busy`'si `true`'dur; `PopScope` pencereyi kapattırmaz. Hazır pencerelerin hepsi `SheetFrame` ile çizilir; içeriği sonradan gelen pencere de onu kullanır. Beklerken yükleniyor işaretini, hatada yazıyı `SheetMessage(child)` seçenek satırı yüksekliğinde ortalar; seçim penceresi de bunu kullanır. Başlık ile kayan parçalar iki ayrı kaydırma alanıdır; içeriği arayan test ikincisine bakar.
 
 ## 6. Adımlar
 
@@ -293,10 +293,10 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Şerit alt menünün 12 üstünde, yanlardan 12 içeridedir; 1000 genişlikte 576 genişliktedir
   - 4 saniyede kalkar; yenisi eskisinin yerini alır; "Yeniden dene" şeridi kaldırıp işlemi yapar
   - `above` verilen bilgi şeridi, alt hareket çubuğu olan telefonda da düğmenin 12 üstündedir
-  - 401 hatasında şerit çıkmaz
+  - 401 ve `OWNER_SUSPENDED` hatasında şerit çıkmaz
 - [ ] `sheets_test`:
   - Pencere alt menüyü örter; karartılmış yere dokununca kapanır, istek sürerken dokunma ve geri tuşu kapatmaz
-  - 320 × 640 ekranda 300 yükseklikte klavye açıkken taşma olmaz
+  - 320 × 640 ekranda 300 yükseklikte klavye açıkken taşma olmaz; 320 × 480 ekranda 80 kelimelik başlık kendi içinde kayar, içerik ve düğme görünür
   - Seçim penceresi seçili satır ortada açılır; "ığ" yazınca "Iğdır" bulunur, "ig" yazınca bulunmaz; pencere küçülmez
   - Oturum düşünce açık pencere kapanır
   - `onConfirm` `false` döndürünce onay penceresi açık kalır; listesi gelmeyen seçim penceresi "Yeniden dene" ile yükler

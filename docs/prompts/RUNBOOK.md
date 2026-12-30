@@ -8,14 +8,16 @@ Yapay zekâ kod yazmadan önce kullanıcıya bir kez şunu sorar ve cevap gelmed
 
 | Cevap | Ne yapılır |
 |---|---|
-| **Uzak backend** | Türü "Backend" olan prompt'lar ile [00 ve 39'un backend kısımları](#00-ve-39un-kısımları) uygulanmaz, bitmiş sayılır; yalnız API bilgisi için okunur. Mobil, aşağıdaki canlı adrese `API_BASE_URL` ile bağlanır |
-| **Kendi backend'imiz** | Bütün prompt'lar sırayla uygulanır |
+| **Uzak backend** | Türü "Backend" olan prompt'lar ile [00 ve 39'un backend kısımları](#00-ve-39un-kısımları) uygulanmaz, bitmiş sayılır; yalnız API bilgisi için okunur. Mobil, aşağıdaki canlı adrese ek ayar olmadan bağlanır |
+| **Kendi backend'imiz** | Bütün prompt'lar sırayla uygulanır. Mobilin varsayılan adresi, 03'te oluşan kendi yayın adresiyle değiştirilir |
 
 | Uzak backend | Değer |
 |---|---|
 | Canlı adres (`API_BASE_URL`) | https://sahabul.onrender.com |
 | Backend kaynak kodu | https://github.com/eneshasanbese/SahaBul-Web |
 
+- Canlı adres, uygulamadaki `API_BASE_URL`'nin varsayılan değeridir ve `mobile/lib/core/api_base_url.dart`'ta yazar. Uygulama düz `flutter run` ile veya editörün Run düğmesiyle ona bağlanır. Adres değişirse ikisi birlikte değiştirilir.
+- Kendi backend'ini kuran kişi o dosyadaki varsayılanı kendi yayın adresi yapar; yoksa uygulama bu uzak backend'e bağlanır. Yerel backend'i denerken dosya değişmez, adres [04'teki](04-mobile-foundation.md#5-teknik-sözleşme) gibi `--dart-define` ile verilir.
 - Canlı adres boşsa veya çalışmıyorsa kullanıcıya söylenir, cevabı beklenir.
 - Adres, `<adres>/api/health` ile denenir. Uyuyan backend'in ilk cevabı 3 dakikayı bulabilir; bu süre dolmadan "çalışmıyor" denmez.
 - Telefon bildirimi (38) için `google-services.json`, uzak backend'in bağlı olduğu Firebase projesinden alınır. Dosya yoksa uygulama yine çalışır, yalnız telefon bildirimi almaz.
@@ -72,18 +74,18 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 |---|---|---|---|---|---|---|
 | 06 | Backend | `06-account-api.md` | Kayıt, e-posta kodu, giriş, çıkış, parola sıfırlama, hesap bilgileri, ilk yönetici, oturum ve kod temizliği | — | FR-01–08 | Uygulandı |
 | 07 | Mobil | `07-account-screens.md` | Açılış, giriş, kayıt, parola sıfırlama, Hesabım, tema seçimi, oturumun sürmesi ve düşmesi | 1, 2, 3, 5 | FR-01–08, 74 | Uygulandı |
-| 08 | Backend | `08-notification-api.md` | Bildirim altyapısı: olaylar, iki dinleyici, FCM gönderimi, bildirim listesi ve okunmamış sayısı | — | FR-56–58 | Yazıldı; kodu hazır, Firebase anahtarıyla deneme yapılmadı |
+| 08 | Backend | `08-notification-api.md` | Bildirim altyapısı: olaylar, iki dinleyici, FCM gönderimi, bildirim listesi ve okunmamış sayısı | — | FR-56–58 | Uygulandı |
 
 ### İşletme ve saha
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 09 | Backend | `09-business-api.md` | İl ve ilçe listesi, işletme başvurusu, onay ve ret, işletme bilgileri, yöneticinin işletme listesi | — | FR-11, 12, 68, 75 | Uygulandı |
-| 10 | Backend | `10-pitch-api.md` | Saha bilgileri, fotoğraflar, fiyatlar, yayına alma ve kaldırma, saha durumu, ortalama puan | — | FR-15, 17, 19, 21, 46, 70 | Yazıldı |
-| 11 | Backend | `11-working-hours-api.md` | Çalışma saatleri ve geçmişi, bir günün saatlerinin ve fiyatlarının hesabı, çakışma kontrolü | — | FR-16, 18, 21, 25 | Yazıldı |
-| 12 | Backend | `12-calendar-api.md` | İşletme takvimi, saat kapatma ve açma, telefon rezervasyonu | — | FR-20, 21, 26, 27, 30, 69, 70 | Yazıldı |
-| 13 | Mobil | `13-business-screens.md` | İşletmem ve yöneticinin İşletmeler ekranı | 16, 22 | FR-11, 12, 68–70, 75 | Yazıldı |
-| 14 | Mobil | `14-pitch-screens.md` | Sahalar, saha ekleme, Saha düzenle'nin Bilgiler sekmesi, fotoğraflar, yayın durumu | 18, 19 | FR-15, 17, 21, 70 | Yazıldı |
+| 10 | Backend | `10-pitch-api.md` | Saha bilgileri, fotoğraflar, fiyatlar, yayına alma ve kaldırma, saha durumu, ortalama puan | — | FR-15, 17, 19, 21, 46, 70 | Uygulandı |
+| 11 | Backend | `11-working-hours-api.md` | Çalışma saatleri ve geçmişi, bir günün saatlerinin ve fiyatlarının hesabı, çakışma kontrolü | — | FR-16, 18, 21, 25 | Uygulandı |
+| 12 | Backend | `12-calendar-api.md` | İşletme takvimi, saat kapatma ve açma, telefon rezervasyonu | — | FR-20, 21, 26, 27, 30, 69, 70 | Uygulandı |
+| 13 | Mobil | `13-business-screens.md` | İşletmem ve yöneticinin İşletmeler ekranı | 16, 22 | FR-11, 12, 68–70, 75 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 14 | Mobil | `14-pitch-screens.md` | Sahalar, saha ekleme, Saha düzenle'nin Bilgiler sekmesi, fotoğraflar, yayın durumu | 18, 19 | FR-15, 17, 21, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 15 | Mobil | `15-pitch-hours-prices-screens.md` | Saha düzenle'nin Çalışma saatleri ve Fiyatlar sekmeleri | 19 | FR-16–19, 21 | Yazıldı |
 | 16 | Mobil | `16-calendar-screen.md` | Takvim | 17 | FR-18, 20, 21, 25–27, 30, 43, 69, 70 | Yazıldı |
 
@@ -91,9 +93,9 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 17 | Backend | `17-discovery-api.md` | Saha arama ve sıralama, saha sayfası, boş ve dolu saatler, yorumları okuma, favoriler | — | FR-09, 17, 18, 22–24, 26, 46 | Yazıldı |
-| 18 | Backend | `18-booking-payment-api.md` | Saat ayırma ve bırakma, test ödeme modülü, ödeme sonucunu sorma | — | FR-25–29, 32–39 | Yazıldı |
-| 19 | Backend | `19-booking-management-api.md` | Rezervasyon listesi ve ayrıntısı, oyuncu, işletme ve yönetici iptali, iade | — | FR-31, 41–44, 69 | Yazıldı |
+| 17 | Backend | `17-discovery-api.md` | Saha arama ve sıralama, saha sayfası, boş ve dolu saatler, yorumları okuma, favoriler | — | FR-09, 17, 18, 22–24, 26, 46 | Uygulandı |
+| 18 | Backend | `18-booking-payment-api.md` | Saat ayırma ve bırakma, test ödeme modülü, ödeme sonucunu sorma | — | FR-25–29, 32–39 | Uygulandı |
+| 19 | Backend | `19-booking-management-api.md` | Rezervasyon listesi ve ayrıntısı, oyuncu, işletme ve yönetici iptali, iade | — | FR-31, 41–44, 69 | Uygulandı |
 | 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Yazıldı |
 | 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Yazıldı |
 | 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Yazıldı |
@@ -103,14 +105,14 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 24 | Backend | `24-review-api.md` | Değerlendirme ve cevap yazma | — | FR-45, 47 | Yazıldı |
+| 24 | Backend | `24-review-api.md` | Değerlendirme ve cevap yazma | — | FR-45, 47 | Uygulandı |
 | 25 | Mobil | `25-review-screens.md` | Saha yorumları, cevap yazma, değerlendirme penceresi | 9, 11, 12 | FR-09, 45–47, 63 | Yazıldı |
 
 ### Oyuncu ilanı
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 26 | Backend | `26-player-ad-api.md` | İlan açma, listeleme, filtreleme, ayrıntı ve kapanma | — | FR-48–50, 55, 73 | Yazıldı |
+| 26 | Backend | `26-player-ad-api.md` | İlan açma, listeleme, filtreleme, ayrıntı ve kapanma | — | FR-48–50, 55, 73 | Uygulandı |
 | 27 | Backend | `27-join-request-api.md` | Katılma isteği, kabul ve ret, vazgeçme, çıkarma, telefon paylaşımı | — | FR-51–55, 72, 73 | Yazıldı |
 | 28 | Mobil | `28-ad-list-screens.md` | İlanlar ve İlan aç; rezervasyon ekranlarındaki ilan satırları | 11, 12, 13, 15 | FR-48–51, 53–55, 73 | Yazıldı |
 | 29 | Mobil | `29-ad-detail-screen.md` | İlan ayrıntısının katılan ve ilan sahibi görünümleri | 14 | FR-49, 51–55, 71, 72 | Yazıldı |

@@ -35,7 +35,7 @@ Tablodakiler ile Brevo ve FCM dışında dış servis kullanılmaz.
 
 ```text
 mobile/lib/
-  core/           tema, yönlendirme, hata türleri, ortak durum sınıfı
+  core/           tema, yönlendirme, hata türleri, ortak durum sınıfı, API adresi
   models/         API veri sınıfları
   services/       API istemcisi, güvenli depo, bildirim
   repositories/   backend çağrıları
@@ -300,7 +300,7 @@ ADMIN_PASSWORD=
 
 ### Mobil
 
-Android uygulama kimliği `com.sahabul`'dur. API adresi derlemede `--dart-define=API_BASE_URL=...` ile verilir. Tema seçimi (FR-74) de güvenli depoda tutulur ve çıkışta silinmez. Android'in uygulama verisini yedeklemesi kapalıdır; yedekten dönen güvenli depo kayıtları çözülemez. `google-services.json` depoya girmez, `mobile/android/app/` altına konur; yoksa uygulama yine derlenir ve çalışır, yalnız telefon bildirimi almaz.
+Android uygulama kimliği `com.sahabul`'dur. API adresinin varsayılanı yayındaki backend'dir ve `mobile/lib/core/api_base_url.dart`'ta yazar; uygulama bu yüzden ek ayar olmadan derlenir ve açılır. Başka bir backend için adres, derlemede `--dart-define=API_BASE_URL=...` ile verilir. Tema seçimi (FR-74) de güvenli depoda tutulur ve çıkışta silinmez. Android'in uygulama verisini yedeklemesi kapalıdır; yedekten dönen güvenli depo kayıtları çözülemez. `google-services.json` depoya girmez, `mobile/android/app/` altına konur; yoksa uygulama yine derlenir ve çalışır, yalnız telefon bildirimi almaz.
 
 Yayın derlemesi projenin kendi imza anahtarıyla imzalanır. Anahtar dosyası depo klasörünün dışında durur; yeri, takma adı ve parolaları depoya girmeyen `mobile/android/key.properties` dosyasındadır. Bu dosya yoksa derleme, Android'in hata ayıklama anahtarıyla imzalanır; öyle bir APK yayınlanmaz.
 

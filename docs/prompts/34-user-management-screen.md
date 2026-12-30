@@ -74,7 +74,7 @@ Başarılı işlemden sonra liste yeniden istenmez.
 
 - **Not:** `totalItems`, `Formats.count` ile; yalnız arama ve sonuç varken görünür.
 - **Boş durum:** Arama olup olmadığına göre iki görünümden biri; yazıları docs/05'tedir.
-- **Klavye:** Liste kaydırılınca ve pencere açılınca kapanır. Pencere açılmadan odak bırakılmazsa pencere kapanınca klavye geri gelir.
+- **Klavye:** Pencere açılınca kapanır; liste kaydırılınca `PagedList` kapatır. Pencere açılmadan odak bırakılmazsa pencere kapanınca klavye geri gelir.
 - **Ekrana dönme:** `refresh()`; arama kalır. Kaydırma yeri 05'teki `PagedList` kuralına uyar.
 
 ### Pencereler

@@ -215,10 +215,10 @@ Bitince kayıtlar silinmez; sunumda kullanılır. Yayında sahalar, gelecek bir 
    - Kontrol: `key.properties` yokken `mobile/android/` içinde `./gradlew :app:signingReport` → `release` için `Config: debug`; `flutter analyze` → sorun yok
 5. `README.md`'yi yaz.
    - Kontrol: Bağlantıların hepsi açılır
-6. İmza anahtarını üret, depo dışında ikinci bir yere de yedekle, `key.properties`'i yaz. `google-services.json` yerindeyken derle; `<adres>` yayındaki backend'in `https://` adresidir:
+6. İmza anahtarını üret, depo dışında ikinci bir yere de yedekle, `key.properties`'i yaz. `google-services.json` yerindeyken derle. APK, [04'teki](04-mobile-foundation.md) varsayılan adrese bağlanır; `mobile/lib/core/api_base_url.dart`'taki adresin yayındaki backend'inki olduğuna önce bak:
 
    ```bash
-   flutter build apk --release --dart-define=API_BASE_URL=<adres>
+   flutter build apk --release
    ```
 
    - Kontrol: `app-release.apk` 9. bölümdeki APK maddelerinden geçer

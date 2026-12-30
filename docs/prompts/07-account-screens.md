@@ -63,7 +63,8 @@ Yollar `mobile/` altındadır:
 | `lib/screens/account/account_sheets.dart` | yeni | Ad, telefon, parola ve tema pencereleri |
 | `test/support/fake_api.dart` | yeni | `ApiClient`'a `adapter` olarak verilen sahte `HttpClientAdapter` |
 | `test/support/form_tester.dart`, `test_clock.dart` | yeni | Alanı başlığıyla bulup dolduran ve hatasını okuyan yardımcı; `Countdown.now`'u testin saatine bağlayan yardımcı |
-| `test/support/test_app.dart` | değişecek | İsteğe bağlı `FakeApi` alır; ekran testleri `screens` olarak `screenBuilders`'ı verir |
+| `test/support/test_app.dart` | değişecek | İsteğe bağlı `FakeApi` alır; `screens` verilen testte adresler o ekranları açar |
+| `test/support/account_screens.dart` | yeni | `accountScreens`: `screenBuilders`'ın dört hesap ekranı. Hesap testleri `screens` olarak bunu verir; diğer adresler istek göndermeyen geçici ekran açar, sayılan istekler yalnız hesap ekranlarınındır |
 | `test/support/gallery.dart` | değişecek | Dört yeni bileşen |
 | `test/core/field_rules_test.dart`, `test/core/countdown_test.dart`, `test/models/session_user_test.dart`, `test/screens/account/` | yeni | 9. bölümdeki testler |
 
