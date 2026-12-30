@@ -47,6 +47,52 @@ class PitchInfo {
   int get hashCode => _fields.hashCode;
 }
 
+/// Sahanın dört fiyatı ve akşamın başlangıcı; birlikte kaydedilir (FR-17).
+@immutable
+class PitchPrices {
+  const PitchPrices({
+    required this.weekdayDay,
+    required this.weekdayEvening,
+    required this.weekendDay,
+    required this.weekendEvening,
+    required this.eveningStartHour,
+  });
+
+  /// Beklenmeyen veride [ServerError] fırlatır.
+  factory PitchPrices.fromJson(dynamic json) => switch (json) {
+    {
+      'weekdayDay': final num weekdayDay,
+      'weekdayEvening': final num weekdayEvening,
+      'weekendDay': final num weekendDay,
+      'weekendEvening': final num weekendEvening,
+      'eveningStartHour': final int eveningStartHour,
+    } =>
+      PitchPrices(
+        weekdayDay: weekdayDay,
+        weekdayEvening: weekdayEvening,
+        weekendDay: weekendDay,
+        weekendEvening: weekendEvening,
+        eveningStartHour: eveningStartHour,
+      ),
+    _ => throw const ServerError(),
+  };
+
+  final num weekdayDay;
+  final num weekdayEvening;
+  final num weekendDay;
+  final num weekendEvening;
+  final int eveningStartHour;
+
+  (num, num, num, num, int) get _fields =>
+      (weekdayDay, weekdayEvening, weekendDay, weekendEvening, eveningStartHour);
+
+  @override
+  bool operator ==(Object other) => other is PitchPrices && other._fields == _fields;
+
+  @override
+  int get hashCode => _fields.hashCode;
+}
+
 /// Saha düzenle'nin verisi; backend'in `PitchDetailResponse` cevabı.
 class PitchDetail {
   const PitchDetail({
@@ -55,6 +101,7 @@ class PitchDetail {
     required this.status,
     required this.hoursMissing,
     required this.pricesMissing,
+    required this.prices,
     required this.photoIds,
     required this.averageRating,
     required this.reviewCount,
@@ -73,6 +120,7 @@ class PitchDetail {
       'status': final String code,
       'hoursMissing': final bool hoursMissing,
       'pricesMissing': final bool pricesMissing,
+      'prices': final Object? prices,
       'photoIds': final List<dynamic> photoIds,
       'averageRating': final num? averageRating,
       'reviewCount': final int reviewCount,
@@ -91,6 +139,7 @@ class PitchDetail {
           status: status,
           hoursMissing: hoursMissing,
           pricesMissing: pricesMissing,
+          prices: prices == null ? null : PitchPrices.fromJson(prices),
           photoIds: readPhotoIds(photoIds),
           averageRating: averageRating,
           reviewCount: reviewCount,
@@ -113,6 +162,9 @@ class PitchDetail {
   final bool hoursMissing;
   final bool pricesMissing;
 
+  /// Fiyatlardan biri veya akşamın başlangıcı eksikse `null`.
+  final PitchPrices? prices;
+
   /// Gösterilme sırasıyla; ilki kapaktır.
   final List<int> photoIds;
 
@@ -126,6 +178,7 @@ class PitchDetail {
     status: status,
     hoursMissing: hoursMissing,
     pricesMissing: pricesMissing,
+    prices: prices,
     photoIds: photoIds,
     averageRating: averageRating,
     reviewCount: reviewCount,

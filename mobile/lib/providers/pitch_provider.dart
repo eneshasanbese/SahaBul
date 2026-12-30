@@ -53,6 +53,8 @@ class PitchProvider extends LoadProvider<PitchDetail> {
 
   Future<void> update(PitchInfo info) => _write(() => _pitches.update(id, info));
 
+  Future<void> updatePrices(PitchPrices prices) => _write(() => _pitches.updatePrices(id, prices));
+
   Future<bool> publish() => publishing.run(() => _write(() => _pitches.publish(id)));
 
   Future<void> unpublish() => _write(() => _pitches.unpublish(id));
@@ -86,7 +88,7 @@ class PitchProvider extends LoadProvider<PitchDetail> {
 
   /// Cevaptaki fotoğraflar yazılmaz; o sırada yüklenen fotoğraf kaybolurdu.
   Future<void> _write(Future<PitchDetail> Function() request) async {
-    final pitch = await _checkingOwner(request);
+    final pitch = await checkingOwner(request);
     setData(pitch.withPhotos(_data?.photoIds ?? pitch.photoIds));
   }
 
@@ -95,7 +97,7 @@ class PitchProvider extends LoadProvider<PitchDetail> {
     // Süren yenileme eski sırayı getirebilir; işlem bitince yeniden istenir.
     _refreshLater = refreshing;
     ignorePendingRequest();
-    final done = await photos.run(() async => _setPhotos(await _checkingOwner(request)));
+    final done = await photos.run(() async => _setPhotos(await checkingOwner(request)));
 
     // Fotoğraflar başka cihazdan değişmiş.
     final outdated = switch (photos.error) {
@@ -111,7 +113,8 @@ class PitchProvider extends LoadProvider<PitchDetail> {
     if (_data case final pitch?) setData(pitch.withPhotos(photoIds));
   }
 
-  Future<T> _checkingOwner<T>(Future<T> Function() request) async {
+  /// [request] sahibin askıda olduğunu bildirirse bütün sekmelerde askı görünür.
+  Future<T> checkingOwner<T>(Future<T> Function() request) async {
     try {
       return await request();
     } on AppError catch (error) {

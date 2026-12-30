@@ -3,8 +3,10 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import '../core/errors/app_error.dart';
+import '../models/json_time.dart';
 import '../models/pitch_detail.dart';
 import '../models/pitch_summary.dart';
+import '../models/working_hours.dart';
 import '../services/api_client.dart';
 
 /// İşletmenin sahaları (`/api/business/pitches`).
@@ -33,6 +35,37 @@ class PitchRepository {
 
   Future<PitchDetail> unpublish(int id) async =>
       PitchDetail.fromJson(await _api.post('$_path/$id/unpublish'));
+
+  Future<PitchDetail> updatePrices(int id, PitchPrices prices) async => PitchDetail.fromJson(
+    await _api.put(
+      '$_path/$id/prices',
+      body: {
+        'weekdayDay': prices.weekdayDay,
+        'weekdayEvening': prices.weekdayEvening,
+        'weekendDay': prices.weekendDay,
+        'weekendEvening': prices.weekendEvening,
+        'eveningStartHour': prices.eveningStartHour,
+      },
+    ),
+  );
+
+  Future<WorkingHours> workingHours(int id) async =>
+      WorkingHours.fromJson(await _api.get('$_path/$id/working-hours'));
+
+  /// [from] `null` ise değişiklik bugün başlar; bugünü backend belirler.
+  Future<WorkingHours> updateWorkingHours(int id, Week week, DateTime? from) async =>
+      WorkingHours.fromJson(
+        await _api.put(
+          '$_path/$id/working-hours',
+          body: {
+            'validFrom': from == null ? null : writeDate(from),
+            'days': [
+              for (final MapEntry(key: day, value: hours) in week.entries)
+                {'dayOfWeek': day, 'openHour': hours.open, 'closeHour': hours.close},
+            ],
+          },
+        ),
+      );
 
   /// Fotoğraf işlemleri, sahanın bütün fotoğraflarını yeni sırasıyla döndürür.
   Future<List<int>> addPhoto(int id, Uint8List jpeg) async => PitchDetail.readPhotoIds(

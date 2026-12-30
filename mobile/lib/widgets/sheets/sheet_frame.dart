@@ -20,6 +20,7 @@ class SheetFrame extends StatelessWidget {
     this.gap = 12,
     this.aboveSection = 9,
     this.aboveChildren,
+    this.aboveFooter = 16,
   });
 
   static const _side = 18.0;
@@ -56,6 +57,9 @@ class SheetFrame extends StatelessWidget {
 
   /// Başlık veya [under] ile parçalar arasındaki boşluk.
   final double? aboveChildren;
+
+  /// Parçalarla düğme veya hata yazısı arasındaki boşluk.
+  final double aboveFooter;
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +100,7 @@ class SheetFrame extends StatelessWidget {
               ),
               if (footer != null)
                 Padding(
-                  padding: EdgeInsets.fromLTRB(_side, 16, _side, bottom),
+                  padding: EdgeInsets.fromLTRB(_side, aboveFooter, _side, bottom),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: 8,

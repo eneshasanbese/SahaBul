@@ -109,9 +109,12 @@ abstract final class Formats {
     return "${Formats.time(time)}'${spoken == 0 ? 'da' : _atSuffixes.of(spoken)}";
   }
 
+  /// Tam saat: "09:00".
+  static String hour(int hour) => '${_twoDigits(hour)}:00';
+
   /// [hour] ile başlayan bir saat: "23:00–00:00".
   static String hourRange(int hour) =>
-      '${_twoDigits(hour)}:00–${_twoDigits((hour + 1) % Duration.hoursPerDay)}:00';
+      '${Formats.hour(hour)}–${Formats.hour((hour + 1) % Duration.hoursPerDay)}';
 
   /// "1.500 TL", "1.250,50 TL".
   static String money(num amount) => '${_amount(amount)} TL';
