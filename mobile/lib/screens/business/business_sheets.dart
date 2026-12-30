@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../core/errors/app_error.dart';
 import '../../core/errors/app_error_text.dart';
-import '../../core/form_errors.dart';
 import '../../core/formats.dart';
 import '../../core/view_state.dart';
 import '../../models/business.dart';
@@ -16,12 +14,11 @@ import '../../widgets/buttons/primary_button.dart';
 import '../../widgets/buttons/secondary_button.dart';
 import '../../widgets/buttons/secondary_button_pair.dart';
 import '../../widgets/cards/app_row.dart';
-import '../../widgets/cards/info_box.dart';
 import '../../widgets/cards/info_card.dart';
 import '../../widgets/cards/row_card.dart';
-import '../../widgets/fields/app_text_area.dart';
 import '../../widgets/sheets/app_sheet.dart';
 import '../../widgets/sheets/confirm_sheet.dart';
+import '../../widgets/sheets/reason_sheet.dart';
 import '../../widgets/sheets/sheet_frame.dart';
 import '../../widgets/sheets/sheet_message.dart';
 import '../../widgets/states/small_spinner.dart';
@@ -188,73 +185,12 @@ Future<bool> showRejectSheet(
   BuildContext context,
   String name,
   Future<void> Function(String reason) onReject,
-) {
-  final errors = FormErrors();
-  var reason = '';
-  return showConfirmSheet(
-    context,
-    'Başvuruyu reddet',
-    name,
-    'Reddet',
-    'Vazgeç',
-    () async {
-      if (reason.isEmpty) {
-        errors.set('reason', 'Gerekçeyi yaz.');
-        return false;
-      }
-      try {
-        await onReject(reason);
-        return true;
-      } on ApiError catch (error) {
-        if (!error.fieldErrors.containsKey('reason')) rethrow;
-        errors.addAll(error.fieldErrors);
-        return false;
-      }
-    },
-    extra: _ReasonField(errors, (text) {
-      errors.clear('reason');
-      reason = text.trim();
-    }),
-  );
-}
-
-/// Ret penceresinin gerekçe alanı ve açıklaması.
-class _ReasonField extends StatefulWidget {
-  const _ReasonField(this.errors, this.onChanged);
-
-  final FormErrors errors;
-  final ValueChanged<String> onChanged;
-
-  @override
-  State<_ReasonField> createState() => _ReasonFieldState();
-}
-
-class _ReasonFieldState extends State<_ReasonField> {
-  final _reason = TextEditingController();
-
-  @override
-  void dispose() {
-    _reason.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 12,
-    children: [
-      ListenableBuilder(
-        listenable: widget.errors,
-        builder: (_, _) => AppTextArea(
-          'Gerekçe',
-          _reason,
-          500,
-          hint: 'Neyi düzeltmesi gerekiyor?',
-          error: widget.errors.of('reason'),
-          onChanged: widget.onChanged,
-        ),
-      ),
-      const InfoBox('Gerekçeyi işletme sahibi görür. Başvurusunu düzeltip yeniden gönderebilir.'),
-    ],
-  );
-}
+) => showReasonSheet(
+  context,
+  'Başvuruyu reddet',
+  name,
+  'Reddet',
+  onReject,
+  hint: 'Neyi düzeltmesi gerekiyor?',
+  info: 'Gerekçeyi işletme sahibi görür. Başvurusunu düzeltip yeniden gönderebilir.',
+);

@@ -17,6 +17,9 @@ enum UserRole {
   final String label;
 
   static final _byCode = {for (final role in values) role.code: role};
+
+  /// Tanınmayan rolde [ServerError] fırlatır.
+  static UserRole fromCode(String code) => _byCode[code] ?? (throw const ServerError());
 }
 
 /// Oturumu açık olan kişi; backend'in `AccountResponse` cevabı.
@@ -39,15 +42,13 @@ class SessionUser {
       'role': final String code,
       'businessApproved': final bool businessApproved,
     }) {
-      if (UserRole._byCode[code] case final role?) {
-        return SessionUser(
-          fullName: fullName,
-          email: email,
-          phone: phone,
-          role: role,
-          businessApproved: businessApproved,
-        );
-      }
+      return SessionUser(
+        fullName: fullName,
+        email: email,
+        phone: phone,
+        role: UserRole.fromCode(code),
+        businessApproved: businessApproved,
+      );
     }
     throw const ServerError();
   }

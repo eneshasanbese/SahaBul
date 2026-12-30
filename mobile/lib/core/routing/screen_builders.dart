@@ -6,6 +6,8 @@ import '../../screens/account/account_screen.dart';
 import '../../screens/account/login_screen.dart';
 import '../../screens/account/password_reset_screen.dart';
 import '../../screens/account/register_screen.dart';
+import '../../screens/bookings/booking_detail_screen.dart';
+import '../../screens/bookings/bookings_screen.dart';
 import '../../screens/business/business_screen.dart';
 import '../../screens/business/businesses_screen.dart';
 import '../../screens/calendar/calendar_screen.dart';
@@ -24,6 +26,9 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.passwordReset: (_, _) => const PasswordResetScreen(),
   AppRoutes.pitches: (_, _) => const SearchScreen(),
   r'/pitches/:pitchId(\d+)': (_, state) => _pitchPage(state),
+  AppRoutes.bookings: (_, _) => const BookingsScreen(),
+  r'/bookings/:bookingId(\d+)': (_, state) =>
+      BookingDetailScreen(int.parse(state.pathParameters['bookingId']!)),
   r'/bookings/:bookingId(\d+)/payment': (_, state) => switch (state.extra) {
     final SlotHold hold => PaymentScreen(hold),
     _ => const PaymentLost(),

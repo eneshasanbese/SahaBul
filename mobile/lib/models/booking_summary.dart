@@ -1,0 +1,61 @@
+import '../core/errors/app_error.dart';
+import 'json_time.dart';
+import 'session_user.dart';
+
+/// Rezervasyonlarım'ın sekmeleri.
+enum BookingTab {
+  upcoming('UPCOMING'),
+  past('PAST'),
+  cancelled('CANCELLED');
+
+  const BookingTab(this.code);
+
+  /// Backend'deki adı.
+  final String code;
+}
+
+/// Oyuncunun listesindeki rezervasyon; backend'in `BookingCardResponse` cevabı.
+class BookingSummary {
+  const BookingSummary({
+    required this.id,
+    required this.businessName,
+    required this.pitchName,
+    required this.districtName,
+    required this.startsAt,
+    required this.price,
+    required this.cancelledBy,
+  });
+
+  /// Beklenmeyen veride [ServerError] fırlatır.
+  factory BookingSummary.fromJson(dynamic json) => switch (json) {
+    {
+      'id': final int id,
+      'businessName': final String businessName,
+      'pitchName': final String pitchName,
+      'districtName': final String districtName,
+      'startsAt': final String startsAt,
+      'price': final num price,
+      'cancelledByRole': final String? cancelledByRole,
+    } =>
+      BookingSummary(
+        id: id,
+        businessName: businessName,
+        pitchName: pitchName,
+        districtName: districtName,
+        startsAt: readTime(startsAt),
+        price: price,
+        cancelledBy: cancelledByRole == null ? null : UserRole.fromCode(cancelledByRole),
+      ),
+    _ => throw const ServerError(),
+  };
+
+  final int id;
+  final String businessName;
+  final String pitchName;
+  final String districtName;
+  final DateTime startsAt;
+  final num price;
+
+  /// İptal edilmediyse `null`.
+  final UserRole? cancelledBy;
+}
