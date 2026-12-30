@@ -7,6 +7,7 @@ import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
 import 'package:sahabul/widgets/cards/card_title.dart';
 import 'package:sahabul/widgets/cards/incoming_request_card.dart';
+import 'package:sahabul/widgets/cards/invitation_card.dart';
 import 'package:sahabul/widgets/cards/person_row.dart';
 import 'package:sahabul/widgets/cards/pitch_card.dart';
 import 'package:sahabul/widgets/cards/player_ad_card.dart';
@@ -19,6 +20,7 @@ import 'package:sahabul/widgets/cards/stars.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
 import 'package:sahabul/widgets/cards/wanted_players_card.dart';
 import 'package:sahabul/widgets/filled_icon.dart';
+import 'package:sahabul/widgets/layout/line.dart';
 import 'package:sahabul/widgets/option_ring.dart';
 import 'package:sahabul/widgets/states/small_spinner.dart';
 import 'package:sahabul/widgets/text/note_text.dart';
@@ -322,5 +324,34 @@ void main() {
     final buttons = tester.getRect(find.byType(SecondaryButtonPair));
     expect(buttons.top - tester.getRect(find.byType(PersonRow)).bottom, 10);
     expect(tester.getRect(find.byType(NoteText)).top - buttons.bottom, 10);
+  });
+
+  testWidgets('davet kartında kişi en az 56 yüksekliktedir; yalnız dokunulan kişide ok vardır', (
+    tester,
+  ) async {
+    final tapped = <String>[];
+    const tag = StatusTag('Bekliyor', StatusTone.neutral);
+    await pumpComponent(
+      tester,
+      Column(
+        children: [
+          InvitationCard('1 çalışan aranıyor', 'Kimse kabul etmedi', tag, [
+            (name: 'Selin Ak', email: 'selin@example.com', tag: tag, onTap: () => tapped.add('S')),
+            (name: 'Can Su', email: 'can@example.com', tag: tag, onTap: null),
+          ]),
+        ],
+      ),
+    );
+    expect(find.byIcon(LucideIcons.chevronRight), findsOneWidget);
+    final lines = find.descendant(of: find.byType(InvitationCard), matching: find.byType(Line));
+    expect(lines, findsNWidgets(2));
+    // Çizgiler kartın bir kenarından öbürüne uzar.
+    final card = tester.getRect(find.byType(InvitationCard));
+    expect(tester.getSize(lines.first).width, card.width - 2);
+    expect(card.bottom - 1 - tester.getRect(lines.last).bottom, greaterThanOrEqualTo(56));
+
+    await tester.tap(find.text('selin@example.com'));
+    await tester.tap(find.text('can@example.com'));
+    expect(tapped, ['S']);
   });
 }

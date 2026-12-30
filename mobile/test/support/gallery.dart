@@ -30,6 +30,7 @@ import 'package:sahabul/widgets/cards/card_title.dart';
 import 'package:sahabul/widgets/cards/incoming_request_card.dart';
 import 'package:sahabul/widgets/cards/info_box.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
+import 'package:sahabul/widgets/cards/invitation_card.dart';
 import 'package:sahabul/widgets/cards/join_request_card.dart';
 import 'package:sahabul/widgets/cards/person_row.dart';
 import 'package:sahabul/widgets/cards/pitch_card.dart';
@@ -158,6 +159,17 @@ const _positions = [
   AdCardRow('Fark etmez', 'Başlangıç', 10, 12345678.5),
   AdCardRow('Forvet', 'İyi', 2, 0),
   AdCardRow('Kaleci', 'Orta', 0, 150),
+];
+
+/// Dokunulan ve dokunulmayan kişi.
+const _invited = <InvitationCardPerson>[
+  (
+    name: longText,
+    email: longText,
+    tag: StatusTag('Kod kilitlendi', StatusTone.negative),
+    onTap: _nothing,
+  ),
+  (name: longText, email: longText, tag: StatusTag('Kabul etti', StatusTone.positive), onTap: null),
 ];
 
 const _wantedRows = [
@@ -347,6 +359,16 @@ final gallery = <String, GalleryItem>{
       children: [
         IncomingRequestCard(longText, longText, onReject: _nothing, onAccept: _nothing),
         IncomingRequestCard(longText, longText, onReject: _nothing, onAccept: null, note: longText),
+      ],
+    ),
+  ),
+  'Davet kartı': GalleryItem(
+    (_) => const Column(
+      spacing: 12,
+      children: [
+        InvitationCard(longText, longText, StatusTag('Açık', StatusTone.positive), _invited),
+        InvitationCard(longText, longText, StatusTag('Doldu', StatusTone.neutral), _invited),
+        InvitationCard(longText, longText, StatusTag('Süresi doldu', StatusTone.neutral), _invited),
       ],
     ),
   ),
