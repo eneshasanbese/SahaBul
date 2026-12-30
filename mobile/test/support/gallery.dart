@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
+import 'package:sahabul/models/calendar.dart';
 import 'package:sahabul/models/pitch_status.dart';
 import 'package:sahabul/models/working_hours.dart';
 import 'package:sahabul/widgets/account/brand_spinner.dart';
@@ -16,6 +17,9 @@ import 'package:sahabul/widgets/buttons/icon_link.dart';
 import 'package:sahabul/widgets/buttons/primary_button.dart';
 import 'package:sahabul/widgets/buttons/secondary_button.dart';
 import 'package:sahabul/widgets/buttons/secondary_button_pair.dart';
+import 'package:sahabul/widgets/calendar/day_summary.dart';
+import 'package:sahabul/widgets/calendar/slot_gap_note.dart';
+import 'package:sahabul/widgets/calendar/slot_row.dart';
 import 'package:sahabul/widgets/cards/app_card.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
@@ -400,6 +404,30 @@ final gallery = <String, GalleryItem>{
       DayHoursRow(longText, null, _nothing, changed: true),
     ]),
   ),
+  'Gün özeti': GalleryItem((_) => DaySummary(_saturday, '1.234 rezervasyon · 5.678 boş saat')),
+  'Saat satırı': GalleryItem(
+    (_) => Column(
+      spacing: 10,
+      children: [
+        for (final type in SlotType.values)
+          for (final started in [false, true])
+            for (final onTap in [_nothing, null])
+              SlotRow(
+                CalendarSlot(
+                  type,
+                  _saturday,
+                  started: started,
+                  customerName: longText,
+                  closedByName: longText,
+                  price: 12345678.5,
+                  holdExpiresAt: _saturday,
+                ),
+                onTap: onTap,
+              ),
+      ],
+    ),
+  ),
+  'Saat arası notu': GalleryItem((_) => const SlotGapNote('02:00–10:00 arası kapalı')),
   'Pencere': GalleryItem.opened(
     (context) => showAppSheet<void>(
       context,

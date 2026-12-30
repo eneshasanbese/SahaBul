@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/screens/business/business_screen.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
 import 'package:sahabul/widgets/cards/status_card.dart';
@@ -31,7 +30,7 @@ void main() {
 
   Future<void> start(WidgetTester tester, Size size) async {
     setScreen(tester, size);
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: screensWithoutCalendar);
     app.fakeApi.when('GET', '/api/provinces', 200, provincesJson);
     await app.pump(tester);
   }

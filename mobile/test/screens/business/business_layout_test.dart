@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/countdown.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/business/business_card.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/sheets/option_row.dart';
@@ -31,7 +30,7 @@ void main() {
           setSystemBars(tester, top: 24, bottom: 16);
           Countdown.now = () => DateTime.utc(2026, 12, 26, 9);
           addTearDown(() => Countdown.now = DateTime.now);
-          final app = TestApp(screens: screenBuilders);
+          final app = TestApp(screens: screensWithoutCalendar);
           app.fakeApi.when('GET', '/api/provinces', 200, provincesJson);
           await app.theme.select(theme);
           await app.pump(tester);

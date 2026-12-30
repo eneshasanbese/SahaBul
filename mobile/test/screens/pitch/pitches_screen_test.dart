@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/cards/app_photo.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
 import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
@@ -19,7 +18,7 @@ void main() {
 
   Future<void> start(WidgetTester tester, Visitor visitor) async {
     setScreen(tester, const Size(360, 1000));
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: screensWithoutCalendar);
     await app.pump(tester);
     await app.logIn(tester, visitor);
   }

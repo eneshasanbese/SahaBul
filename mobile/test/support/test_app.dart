@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sahabul/app.dart';
 import 'package:sahabul/core/routing/app_router.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
+import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/models/session_user.dart';
 import 'package:sahabul/providers/menu_badge_provider.dart';
 import 'package:sahabul/providers/session_provider.dart';
@@ -13,6 +14,13 @@ import 'package:sahabul/services/api_client.dart';
 import 'package:sahabul/services/secure_store.dart';
 
 import 'fake_api.dart';
+
+/// Takvim'in adresleri geçici ekran açar. Sahibin ve çalışanın ilk ekranı Takvim'dir;
+/// başka ekranı deneyen test onun isteklerini beklemez.
+final screensWithoutCalendar = {
+  for (final MapEntry(key: path, value: builder) in screenBuilders.entries)
+    if (!path.endsWith(AppRoutes.calendar)) path: builder,
+};
 
 /// Sahte güvenli depo ve sahte backend ile bütün uygulama. [screens] verilmezse
 /// bütün adresler geçici ekran açar, [badges] verilmezse rozet sayısı istenmez.

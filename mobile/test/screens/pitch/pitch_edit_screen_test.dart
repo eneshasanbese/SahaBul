@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/record_row.dart';
 import 'package:sahabul/widgets/cards/status_card.dart';
@@ -50,7 +49,7 @@ void main() {
 
   testWidgets('yüklenirken başlık "Saha düzenle", altında dört alanın iskeleti', (tester) async {
     setScreen(tester, const Size(360, 1400));
-    final app = TestApp(screens: screenBuilders);
+    final app = TestApp(screens: screensWithoutCalendar);
     await app.pump(tester);
     await app.logIn(tester, Visitor.owner);
     final held = app.fakeApi.hold();

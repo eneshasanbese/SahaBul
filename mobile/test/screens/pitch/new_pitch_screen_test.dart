@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
@@ -32,7 +31,7 @@ void main() {
     Size size = const Size(360, 1000),
   }) async {
     setScreen(tester, size);
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: screensWithoutCalendar);
     app.fakeApi.when('GET', '$_path/9/working-hours', 200, noHoursJson);
     await app.pump(tester);
     await app.logIn(tester, Visitor.owner);

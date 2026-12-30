@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/text/app_tabs.dart';
 
 import 'pitch_json.dart';
@@ -26,7 +25,7 @@ Future<TestApp> openPitch(
   Size size = const Size(360, 1400),
 }) async {
   setScreen(tester, size);
-  final app = TestApp(screens: screenBuilders);
+  final app = TestApp(screens: screensWithoutCalendar);
   await app.pump(tester);
   await app.logIn(tester, visitor);
   app.fakeApi

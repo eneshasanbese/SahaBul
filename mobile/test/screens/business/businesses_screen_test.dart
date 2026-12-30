@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/countdown.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/providers/menu_badge_provider.dart';
 import 'package:sahabul/widgets/app_badge.dart';
 import 'package:sahabul/widgets/business/business_card.dart';
@@ -39,7 +38,7 @@ void main() {
     setScreen(tester, size);
     Countdown.now = () => DateTime.utc(2026, 12, 26, 9);
     addTearDown(() => Countdown.now = DateTime.now);
-    app = TestApp(screens: screenBuilders, badges: badgeSources);
+    app = TestApp(screens: screensWithoutCalendar, badges: badgeSources);
     app.fakeApi.when('GET', '$_path/pending-count', 200, {'count': badge});
     await app.pump(tester);
     app.fakeApi.reply(200, pageJson(pending ?? [businessSummaryJson(1), businessSummaryJson(2)]));
@@ -660,7 +659,7 @@ void main() {
   });
 
   testWidgets('FR-10: oyuncu İşletmeler\'i açamaz', (tester) async {
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: screensWithoutCalendar);
     await app.pump(tester);
     await app.logIn(tester, Visitor.player);
     await app.go(tester, AppRoutes.businesses);

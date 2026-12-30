@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/services/photo_picker.dart';
 import 'package:sahabul/widgets/fields/month_calendar.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
@@ -33,7 +32,7 @@ void main() {
         Future<TestApp> start(WidgetTester tester, Visitor visitor) async {
           setScreen(tester, size, textScale: textScale);
           setSystemBars(tester, top: 24, bottom: 16);
-          final app = TestApp(screens: screenBuilders);
+          final app = TestApp(screens: screensWithoutCalendar);
           await app.theme.select(theme);
           await app.pump(tester);
           await app.logIn(tester, visitor);
