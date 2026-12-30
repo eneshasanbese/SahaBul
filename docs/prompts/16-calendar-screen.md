@@ -15,12 +15,14 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`replacesData`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `MainHeader`, `InnerHeader`, `AppTabs`, `DayPicker`, `InfoBox`, `StatusView`, `SkeletonBox`, `AppRow`, `AppField`, `PhoneField`, `FieldPair`, `SelectField`, `showAppSheet`, `SheetFrame`, `showSelectSheet`, `showConfirmSheet`, `AppStrip`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `FieldRules.phone`, `SessionUser` (rol), `Countdown.now`, `FakeApi`, `TestApp`
+  - 07 → `FormProvider`, `FieldRules.phone`, `SessionUser` (rol), `Countdown.now`, `FakeApi`, `TestApp`
   - 12 → takvim adresleri ve hata kodları
   - 13 → `Formats.today()`; "Takvimi aç" düğmesi yöneticinin takvimini açar
   - 14 → `BookingConflict`, `showBookingConflicts`
 - **Diğer modüllere verdikleri:**
   - Takvim'den açılan rezervasyon adresi ve dönünce yenilenen saatler → 23
+  - `SlotText` ("az önce doldu" ve "artık seçilemez" yazıları), `writeTime` → 21
+  - `screensWithoutCalendar`: sahip ve çalışanla başka ekranı deneyen testler
 
 ## 3. Önce oku
 
@@ -39,14 +41,21 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/routing/screen_builders.dart` | değişecek | `/calendar`, `/businesses/:businessId/calendar` |
-| `lib/models/calendar.dart` | yeni | 12'nin cevapları: `CalendarData`, `CalendarDay`, `CalendarSlot`, `SlotType` |
+| `lib/core/slot_text.dart` | yeni | Bir saatin pencerelerdeki adı, fiyatı ve seçilememe nedenleri |
+| `lib/core/field_rules.dart` | değişecek | `customerName` |
+| `lib/models/json_time.dart` | değişecek | `writeTime`: "2026-12-28T17:00:00Z" |
+| `lib/models/calendar.dart` | yeni | 12'nin cevapları: `CalendarData`, `CalendarPitch`, `CalendarDay`, `CalendarSlot`, `SlotType` |
 | `lib/repositories/calendar_repository.dart` | yeni | 12'nin altı adresi |
 | `lib/providers/calendar_provider.dart`, `calendar_day_provider.dart` | yeni | İşletmenin sahaları; seçili saha ve günün saatleri |
+| `lib/widgets/text/note_text.dart` | değişecek | `textAlign` |
 | `lib/widgets/calendar/day_summary.dart`, `slot_row.dart`, `slot_gap_note.dart` | yeni | Gün özeti, Saat satırı, Saat arası notu |
 | `lib/screens/calendar/calendar_screen.dart`, `slot_list.dart` | yeni | Ekran 17 ve kayan saat listesi |
-| `lib/screens/calendar/slot_sheet.dart`, `phone_booking_sheet.dart`, `close_slots_sheet.dart` | yeni | Saat penceresi, Telefon rezervasyonu, Saati kapat |
-| `test/support/gallery.dart` | değişecek | Üç bileşen; saat satırının beş türü, başlamış ve başlamamış hâli |
-| `test/models/calendar_test.dart`, `test/screens/calendar/calendar_screen_test.dart` | yeni | 9. bölümdeki testler |
+| `lib/screens/calendar/slot_sheet.dart`, `phone_booking_sheet.dart`, `close_slots_sheet.dart`, `reopen_slot_sheet.dart` | yeni | Saat penceresi, Telefon rezervasyonu, Saati kapat, Saat açılsın mı? |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Üç bileşen; saat satırının beş türü, başlamış ve başlamamış hâli |
+| `test/support/calendar_json.dart`, `calendar_screen.dart` | yeni | 12'nin cevaplarının örnekleri; `openCalendar` |
+| `test/support/test_app.dart` | değişecek | `screensWithoutCalendar`: Takvim'in adresleri geçici ekran açar |
+| `test/support/pitch_screen.dart`, `test/screens/business/*`, `test/screens/pitch/*` | değişecek | `screenBuilders` yerine `screensWithoutCalendar`; yoksa sahibin ve çalışanın ilk ekranı Takvim'in istekleri bu testlere karışır |
+| `test/models/calendar_test.dart`, `test/screens/calendar/calendar_screen_test.dart`, `calendar_layout_test.dart` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -67,13 +76,15 @@ Saatler `Formats.turkey` ile Türkiye saatine çevrilir. Saatin geçip geçmedi�
 
 ### Provider'lar
 
-- **`CalendarProvider(businessId)`:** `LoadProvider<CalendarData>`. `businessId` `null` ise `/api/business/calendar`, doluysa yöneticinin adresi istenir. Sahası olmayan işletme boş durumdur.
-- **`CalendarDayProvider`:** `LoadProvider<CalendarDay>`; seçili sahayı ve günü tutar. Sahalar gelince ilk sahayla başlar.
+- **`CalendarProvider(businessId)`:** `LoadProvider<CalendarData>`. `businessId` `null` ise `/api/business/calendar`, doluysa yöneticinin adresi istenir. Sahası olmayan işletme boş durumdur; işletme adı (`businessName`) o durumda da okunur.
+- **`CalendarDayProvider`:** `LoadProvider<CalendarDay>`; seçili sahayı ve günü tutar. Sahalar gelince ilk sahayla başlar. Sahalar gelmeden seçilen gün saklanır, istek sahalar gelince gider.
 
   | İşlem | Ne yapar |
   |---|---|
   | `select({pitch, day})` | Sahayı veya günü değiştirip `load()` çağırır; saha değişince gün, gün değişince saha korunur |
-  | `afterChange()` | İşlemden sonra `refresh()` çağırır. Bu yenileme başarısız olursa eski saatler kalmaz: `replacesData`, başarılı bir cevap gelene kadar `true` döner. `afterChange()` sürerken gelen `refresh()` yeni istek göndermez, onun bitmesini bekler |
+  | `close`, `reopen`, `addPhoneBooking` | İsteği gönderir, ardından `afterChange()`'i bekler; hatayı fırlatır. `OWNER_SUSPENDED`'da `CalendarProvider`'ı da yeniler |
+  | `afterChange()` | İşlemden sonra `refresh()` çağırır. Bu yenileme başarısız olursa eski saatler kalmaz: `replacesData`, başarılı bir cevap gelene kadar `true` döner; işlemden önce gönderilmiş isteğin cevabı sayılmaz. `afterChange()` sürerken gelen `refresh()` yeni istek göndermez, onun bitmesini bekler |
+  | `afterSheet()` | Pencere kapanınca çağrılır; son işlem başarısız olduysa `afterChange()` çağırır |
 
 - **"Bugün" `null`'dır:** `date` gönderilmez, günü backend belirler. İlk cevap gelene kadar gün seçici `Formats.today()` ile, sonra cevaptaki `today` ile çizilir.
 - **`DATE_OUT_OF_RANGE`:** Seçili gün "Bugün"e döner ve istek bir kez yinelenir.
@@ -83,13 +94,14 @@ Saatler `Formats.turkey` ile Türkiye saatine çevrilir. Saatin geçip geçmedi�
 - **Yetki:** İşlem yapılabilmesi için kişi yönetici değildir ve `ownerSuspended` `false`'tur. Artı simgesi, boş ve kapalı saate dokunma ve bilgi kutusunun ikinci cümlesi buna bağlıdır.
 - **Yenileme:** `RefreshOnReturn` ve `AppLifecycleListener.onResume` iki provider'ı birden `refresh()` ile yeniler. Zamanlı sorgu yoktur.
 - **Hatanın yeri:** `CalendarProvider` hatasında başlığın altını, `CalendarDayProvider` hatasında gün seçicinin altını hata görünümü kaplar.
-- **Kaydırma:** Saat listesi `load()` sonrası ilk çiziminde `current` satırını `Scrollable.ensureVisible` ile üste getirir. `refresh()` sonrası kaydırmaz.
+- **Kaydırma:** Saat listesi `load()` sonrası ilk çiziminde `current` satırını üste getirir. `refresh()` sonrası kaydırmaz.
+- **Kısa ekran:** 320 × 480'de askı kutusu varken ve pencerede klavye açıkken üst parçalar ekrana sığmaz. Başlıktan gün seçiciye kadar olan parçalar `LayoutBuilder` ile kalan yükseklikten 160 eksiğine sınırlanır ve kendi içinde kayar; 160, gün özetine ve saatlere kalır.
 
 ### Pencereler
 
 - Saat penceresi yalnız seçilen satırı döndürür; ikinci pencereyi ekran açar.
-- İstek ve ardından gelen `afterChange()` aynı `ActionState.run` içindedir. Saatler yenilenmeden pencere kapanmaz; bu sürede geri tuşu da kapatmaz.
-- Hatalı bir denemeden sonra pencere elle kapatılırsa `afterChange()` çağrılır.
+- Telefon rezervasyonu `FormProvider`, Saati kapat `ActionState`, Saat açılsın mı? `showConfirmSheet` ile çalışır. İstek ve ardından gelen `afterChange()` aynı işlemin içindedir. Saatler yenilenmeden pencere kapanmaz; bu sürede geri tuşu da kapatmaz.
+- Pencere kapanınca `afterSheet()` çağrılır.
 - Müşterinin adı baştaki ve sondaki boşluk atılarak, telefonu `+90…` biçiminde gönderilir. Ad uzunluğu ve telefon önce telefonda kontrol edilir.
 - **Bitiş seç:** 1'den `span(başlangıç)`'a kadar her saat bir seçenektir; gönderilen `hourCount` budur.
 

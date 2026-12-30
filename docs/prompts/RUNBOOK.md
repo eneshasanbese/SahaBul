@@ -87,7 +87,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 13 | Mobil | `13-business-screens.md` | İşletmem ve yöneticinin İşletmeler ekranı | 16, 22 | FR-11, 12, 68–70, 75 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 14 | Mobil | `14-pitch-screens.md` | Sahalar, saha ekleme, Saha düzenle'nin Bilgiler sekmesi, fotoğraflar, yayın durumu | 18, 19 | FR-15, 17, 21, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 15 | Mobil | `15-pitch-hours-prices-screens.md` | Saha düzenle'nin Çalışma saatleri ve Fiyatlar sekmeleri | 19 | FR-16–19, 21 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 16 | Mobil | `16-calendar-screen.md` | Takvim | 17 | FR-18, 20, 21, 25–27, 30, 43, 69, 70 | Yazıldı |
+| 16 | Mobil | `16-calendar-screen.md` | Takvim | 17 | FR-18, 20, 21, 25–27, 30, 43, 69, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Saha gezme ve rezervasyon
 
@@ -121,14 +121,14 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 30 | Backend | `30-employee-api.md` | Çalışan daveti, kontenjan, daveti kabul etme, çalışan çıkarma | — | FR-13, 14, 66, 67, 70 | Yazıldı |
+| 30 | Backend | `30-employee-api.md` | Çalışan daveti, kontenjan, daveti kabul etme, çalışan çıkarma | — | FR-13, 14, 66, 67, 70 | Uygulandı |
 | 31 | Mobil | `31-employee-screens.md` | Daveti kabul et ve Çalışanlar | 4, 20 | FR-01, 03, 13, 14, 66, 67, 70 | Yazıldı |
 
 ### Yönetim
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 32 | Backend | `32-user-management-api.md` | Kullanıcı listesi ve arama, askıya alma ve yeniden açma | — | FR-61, 70, 71 | Yazıldı |
+| 32 | Backend | `32-user-management-api.md` | Kullanıcı listesi ve arama, askıya alma ve yeniden açma | — | FR-61, 70, 71 | Uygulandı |
 | 33 | Backend | `33-complaint-api.md` | Şikâyet etme, şikâyetleri sonuçlandırma, içerik kaldırma | — | FR-62, 63, 75 | Yazıldı |
 | 34 | Mobil | `34-user-management-screen.md` | Kullanıcılar | 23 | FR-61, 70, 71 | Yazıldı |
 | 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Yazıldı |
