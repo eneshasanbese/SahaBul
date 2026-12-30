@@ -16,14 +16,16 @@ import 'package:sahabul/services/secure_store.dart';
 import 'fake_api.dart';
 
 const bookingDetailPath = r'/bookings/:bookingId(\d+)';
+const pitchReviewsPath = r'/pitches/:pitchId(\d+)/reviews';
 
-/// Saha arama, Takvim ve Rezervasyon ayrıntısı geçici ekrandır. İlk ikisi oyuncunun,
-/// sahibin ve çalışanın ilk ekranıdır, üçüncüsü başka ekranlardan açılır; başka ekranı
-/// deneyen test onların isteklerini beklemez.
+/// Saha arama, Takvim, Rezervasyon ayrıntısı ve Saha yorumları geçici ekrandır. İlk
+/// ikisi oyuncunun, sahibin ve çalışanın ilk ekranıdır, diğerleri başka ekranlardan
+/// açılır; başka ekranı deneyen test onların isteklerini beklemez.
 final screensWithoutHomes = {
   for (final MapEntry(key: path, value: builder) in screenBuilders.entries)
     if (path != AppRoutes.pitches &&
         path != bookingDetailPath &&
+        path != pitchReviewsPath &&
         !path.endsWith(AppRoutes.calendar))
       path: builder,
 };

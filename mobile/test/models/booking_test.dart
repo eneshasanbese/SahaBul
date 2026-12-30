@@ -5,6 +5,7 @@ import 'package:sahabul/models/booking_summary.dart';
 import 'package:sahabul/models/session_user.dart';
 
 import '../support/booking_json.dart';
+import '../support/review_json.dart';
 
 void main() {
   test('listedeki rezervasyon okunur', () {
@@ -28,6 +29,17 @@ void main() {
     expect(booking.refund, isNull);
   });
 
+  test('puan, değerlendirme hakkı ve yorum okunur', () {
+    final rated = BookingSummary.fromJson(bookingCardJson(7, {'rating': 3}));
+    expect((rated.rating, rated.reviewable), (3, false));
+    final waiting = BookingSummary.fromJson(bookingCardJson(7, {'reviewable': true}));
+    expect((waiting.rating, waiting.reviewable), (null, true));
+
+    final booking = BookingDetail.fromJson(playerBookingJson({'review': reviewJson(12)}));
+    expect((booking.review!.id, booking.reviewable), (12, false));
+    expect(BookingDetail.fromJson(playerBookingJson({'reviewable': true})).reviewable, isTrue);
+  });
+
   test('beklenmeyen veri sunucu hatasıdır', () {
     final wrongCards = [
       null,
@@ -35,6 +47,8 @@ void main() {
       bookingCardJson(7)..remove('cancelledByRole'),
       bookingCardJson(7, {'cancelledByRole': 'GUEST'}),
       bookingCardJson(7, {'startsAt': 'dün'}),
+      bookingCardJson(7)..remove('reviewable'),
+      bookingCardJson(7, {'rating': '4'}),
     ];
     for (final json in wrongCards) {
       expect(() => BookingSummary.fromJson(json), throwsA(isA<ServerError>()), reason: '$json');
@@ -46,6 +60,8 @@ void main() {
       playerBookingJson({'status': 'HELD'}),
       playerBookingJson({'source': 'WEB'}),
       playerBookingJson({'refund': <String, dynamic>{}}),
+      playerBookingJson()..remove('reviewable'),
+      playerBookingJson({'review': <String, dynamic>{}}),
       // İptal edilmiş ama iptal bilgisi yok.
       playerBookingJson({'status': 'CANCELLED'}),
       playerBookingJson({'status': 'CANCELLED', 'cancellation': cancellationJson(role: 'GUEST')}),

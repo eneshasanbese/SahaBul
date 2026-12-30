@@ -58,6 +58,7 @@ import 'package:sahabul/widgets/fields/phone_field.dart';
 import 'package:sahabul/widgets/fields/row_form.dart';
 import 'package:sahabul/widgets/fields/search_field.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
+import 'package:sahabul/widgets/fields/star_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
 import 'package:sahabul/widgets/payment/test_card_row.dart';
@@ -338,6 +339,15 @@ final gallery = <String, GalleryItem>{
   'Pasif alan': GalleryItem((_) => AppField('Ad', _controller(longText), enabled: false)),
   'Metin alanı': GalleryItem(
     (_) => AppTextArea(longText, _controller(longText), 500, helper: longText),
+  ),
+  'Yıldız seçici': GalleryItem(
+    (_) => Column(
+      children: [
+        StarPicker(longText, null, (_) {}),
+        StarPicker('Puanın', 3, (_) {}),
+        StarPicker('Puanın', null, (_) {}, error: longText),
+      ],
+    ),
   ),
   'Parola alanı': GalleryItem(
     (_) => PasswordField('Parola', _controller(longText), error: longText),

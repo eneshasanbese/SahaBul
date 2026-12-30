@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
+import 'package:sahabul/widgets/cards/stars.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
 import 'package:sahabul/widgets/states/skeleton_card.dart';
 import 'package:sahabul/widgets/states/status_view.dart';
@@ -11,6 +12,7 @@ import '../../support/booking_json.dart';
 import '../../support/booking_screens.dart';
 import '../../support/business_json.dart';
 import '../../support/form_tester.dart';
+import '../../support/review_json.dart';
 import '../../support/test_app.dart';
 
 void main() {
@@ -124,6 +126,62 @@ void main() {
           ('Yönetici iptal etti', StatusTone.negative),
         ],
       );
+    });
+  });
+
+  group('FR-45: geçmiş maçın puanı', () {
+    Finder inCard(String name, Finder part) =>
+        find.descendant(of: find.widgetWithText(BookingCard, name), matching: part);
+
+    testWidgets('puan yıldızla, hak "Değerlendir" ile görünür; ikisi de yoksa sağ boştur', (
+      tester,
+    ) async {
+      await open(tester);
+      await openTab(tester, 'Geçmiş', [
+        bookingCardJson(1, {'rating': 3}),
+        bookingCardJson(2, {'reviewable': true}),
+        bookingCardJson(3),
+      ]);
+      final stars = tester.widget<Stars>(inCard('İşletme 1', find.byType(Stars)));
+      expect((stars.filled, stars.size), (3, 12));
+      expect(inCard('İşletme 1', find.text('Değerlendir')), findsNothing);
+      expect(inCard('İşletme 2', find.text('Değerlendir')), findsOneWidget);
+      expect(inCard('İşletme 2', find.byType(Stars)), findsNothing);
+      final empty = tester.widget<BookingCard>(find.widgetWithText(BookingCard, 'İşletme 3'));
+      expect(empty.trailing, isNull);
+    });
+
+    testWidgets('"Değerlendir" yazısı ayrıntıyı açar; değerlendirip dönünce puan çıkar', (
+      tester,
+    ) async {
+      await open(tester);
+      await openTab(tester, 'Geçmiş', [
+        bookingCardJson(40, {'reviewable': true}),
+      ]);
+      app.fakeApi.reply(200, pastBookingJson({'reviewable': true}));
+      await tester.tap(find.text('Değerlendir'));
+      await tester.pumpAndSettle();
+      expect(app.location, '/bookings/40');
+
+      await tester.submit('Değerlendir');
+      await tester.tapStar(5);
+      await tester.enter('Yorumun', 'Güzel');
+      app.fakeApi.reply(
+        201,
+        pastBookingJson({
+          'review': reviewJson(12, {'rating': 5}),
+        }),
+      );
+      await tester.submit('Gönder');
+      app.fakeApi.reply(
+        200,
+        pageJson([
+          bookingCardJson(40, {'rating': 5}),
+        ]),
+      );
+      await app.back(tester);
+      expect(app.fakeApi.requests.last.query['tab'], 'PAST');
+      expect(tester.widget<Stars>(find.byType(Stars)).filled, 5);
     });
   });
 

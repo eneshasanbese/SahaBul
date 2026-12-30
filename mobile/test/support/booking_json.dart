@@ -42,6 +42,16 @@ Map<String, dynamic> playerBookingJson([Map<String, dynamic> changes = const {}]
   ...changes,
 };
 
+/// Oynanmış hâli.
+Map<String, dynamic> pastBookingJson([Map<String, dynamic> changes = const {}]) =>
+    playerBookingJson({
+      'started': true,
+      'ended': true,
+      'cancellable': false,
+      'adAllowed': false,
+      ...changes,
+    });
+
 /// İptal edilmiş hâli. Türkiye'de 26 Aralık'ta iptal ve iade edilmiştir.
 Map<String, dynamic> cancelledBookingJson({String role = 'EMPLOYEE', String? reason}) =>
     playerBookingJson({

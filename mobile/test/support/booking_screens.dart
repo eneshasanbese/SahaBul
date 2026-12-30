@@ -6,6 +6,7 @@ import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
 import 'package:sahabul/widgets/cards/status_tag.dart';
+import 'package:sahabul/widgets/fields/star_picker.dart';
 
 import 'screen.dart';
 import 'test_app.dart';
@@ -13,6 +14,7 @@ import 'test_app.dart';
 const bookingsPath = '/api/bookings';
 const bookingPath = '/api/bookings/40';
 const cancelPath = '$bookingPath/cancel';
+const reviewPath = '$bookingPath/review';
 const staffCancelPath = '$bookingPath/staff-cancel';
 const cancelRow = 'Rezervasyonu iptal et';
 const cancelButton = 'İptal et';
@@ -65,6 +67,13 @@ extension BookingTester on WidgetTester {
   ];
 
   List<String> get rows => [for (final row in widgetList<AppRow>(find.byType(AppRow))) row.text];
+
+  StarPicker get starPicker => widget<StarPicker>(find.byType(StarPicker));
+
+  Future<void> tapStar(int star) async {
+    await tap(find.bySemanticsLabel('$star puan'));
+    await pump();
+  }
 
   Future<void> tapRow(String label) async {
     await ensureVisible(find.widgetWithText(AppRow, label));

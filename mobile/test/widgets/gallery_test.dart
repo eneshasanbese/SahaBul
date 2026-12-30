@@ -34,6 +34,7 @@ const _names = {
   'Hatalı alan',
   'Pasif alan',
   'Metin alanı',
+  'Yıldız seçici',
   'Parola alanı',
   'Telefon alanı',
   'Kod alanı',
@@ -120,8 +121,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 99 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(99));
+  test('FR-65: 100 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(100));
     expect(gallery.keys.toSet(), _names);
   });
 
