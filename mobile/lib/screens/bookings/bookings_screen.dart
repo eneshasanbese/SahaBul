@@ -13,7 +13,9 @@ import '../../providers/bookings_provider.dart';
 import '../../repositories/booking_repository.dart';
 import '../../services/api_client.dart';
 import '../../widgets/cards/booking_card.dart';
+import '../../widgets/cards/stars.dart';
 import '../../widgets/cards/status_tag.dart';
+import '../../widgets/filled_icon.dart';
 import '../../widgets/refresh_on_return.dart';
 import '../../widgets/states/paged_list.dart';
 import '../../widgets/states/skeleton_card.dart';
@@ -107,7 +109,30 @@ class _BookingsScreenState extends State<BookingsScreen> {
       UserRole.player => const StatusTag('Sen iptal ettin', StatusTone.neutral),
       final role => StatusTag('${BookingText.canceller(role)} iptal etti', StatusTone.negative),
     },
+    trailing: switch (booking.rating) {
+      final rating? => Stars(rating, 12),
+      null when booking.reviewable => const _ReviewHint(),
+      null => null,
+    },
     onTap: () => context.push(AppRoutes.booking(booking.id)),
+  );
+}
+
+/// Değerlendirme hakkı olan maçın işareti; ayrı dokunulmaz, kart ayrıntıyı açar.
+class _ReviewHint extends StatelessWidget {
+  const _ReviewHint();
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 4,
+    children: [
+      FilledIcon(FilledIconType.star, size: 14, color: context.colors.link),
+      Text(
+        'Değerlendir',
+        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.colors.link),
+      ),
+    ],
   );
 }
 

@@ -11,7 +11,6 @@ import '../../core/routing/app_routes.dart';
 import '../../core/view_state.dart';
 import '../../models/day_slots.dart';
 import '../../models/pitch_page.dart';
-import '../../models/pitch_review.dart';
 import '../../providers/day_slots_provider.dart';
 import '../../providers/pitch_page_provider.dart';
 import '../../providers/session_provider.dart';
@@ -24,8 +23,6 @@ import '../../widgets/bars/bottom_panel.dart';
 import '../../widgets/bars/selection_bar.dart';
 import '../../widgets/buttons/primary_button.dart';
 import '../../widgets/cards/rating_summary.dart';
-import '../../widgets/cards/reply_tile.dart';
-import '../../widgets/cards/review_card.dart';
 import '../../widgets/fields/error_text.dart';
 import '../../widgets/layout/content_width.dart';
 import '../../widgets/layout/part_spacing.dart';
@@ -33,13 +30,14 @@ import '../../widgets/pitch/address_card.dart';
 import '../../widgets/pitch/favorite_button.dart';
 import '../../widgets/pitch/feature_tag.dart';
 import '../../widgets/pitch/photo_header.dart';
+import '../../widgets/pitch/pitch_hidden_view.dart';
+import '../../widgets/pitch/pitch_review_card.dart';
 import '../../widgets/pitch/price_card.dart';
 import '../../widgets/pitch/rating_link.dart';
 import '../../widgets/refresh_on_return.dart';
 import '../../widgets/states/error_view.dart';
 import '../../widgets/states/skeleton_box.dart';
 import '../../widgets/states/skeleton_card.dart';
-import '../../widgets/states/status_view.dart';
 import '../../widgets/text/centered_line.dart';
 import '../../widgets/text/detail_title.dart';
 import '../../widgets/text/inner_header.dart';
@@ -176,13 +174,7 @@ class _PitchPageScreenState extends State<PitchPageScreen> {
 
   Widget _body() {
     if (_notPublished) {
-      return _withoutPhoto(
-        const StatusView(
-          LucideIcons.landPlot,
-          'Saha şu an yayında değil',
-          'Başka bir saha seçebilirsin.',
-        ),
-      );
+      return _withoutPhoto(const PitchHiddenView());
     }
     return switch (_page.state) {
       LoadingState() || EmptyState() => const _Skeleton(),
@@ -310,30 +302,13 @@ class _PitchPageScreenState extends State<PitchPageScreen> {
     const SectionTitle('Yorumlar'),
     if (pitch.averageRating case final average?) ...[
       RatingSummary(average, pitch.reviewCount),
-      for (final review in pitch.latestReviews) _reviewCard(review),
+      for (final review in pitch.latestReviews) PitchReviewCard(review, today: _slots.today),
       CenteredLine(
         link: TextLink('Bütün yorumları gör (${Formats.count(pitch.reviewCount)})', _openReviews),
       ),
     ] else
       const NoteText('Henüz yorum yok.'),
   ];
-
-  Widget _reviewCard(PitchReview review) => ReviewCard(
-    review.authorName,
-    Formats.turkey(review.createdAt),
-    review.rating,
-    review.comment,
-    [
-      for (final reply in review.replies)
-        ReplyData(
-          reply.authorName,
-          Formats.turkey(reply.createdAt),
-          reply.text,
-          isBusiness: reply.byBusiness,
-        ),
-    ],
-    today: _slots.today,
-  );
 }
 
 /// Fotoğraf alanının, başlığın ve iki kartın iskeleti; geri düğmesi çalışır.

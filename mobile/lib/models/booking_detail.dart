@@ -1,5 +1,6 @@
 import '../core/errors/app_error.dart';
 import 'json_time.dart';
+import 'pitch_review.dart';
 import 'session_user.dart';
 
 /// Tek rezervasyon; backend'in `BookingDetailResponse` cevabı.
@@ -20,6 +21,8 @@ class BookingDetail {
     required this.customer,
     required this.cancellation,
     required this.refund,
+    required this.reviewable,
+    required this.review,
   });
 
   /// Beklenmeyen veride [ServerError] fırlatır.
@@ -42,6 +45,8 @@ class BookingDetail {
       'customer': final Object? customer,
       'cancellation': final Object? cancellation,
       'refund': final Object? refund,
+      'reviewable': final bool reviewable,
+      'review': final Object? review,
     }) {
       return BookingDetail(
         id: id,
@@ -63,6 +68,8 @@ class BookingDetail {
             ? BookingCancellation.fromJson(cancellation, named: customer != null)
             : null,
         refund: refund == null ? null : BookingRefund.fromJson(refund),
+        reviewable: reviewable,
+        review: review == null ? null : PitchReview.fromJson(review),
       );
     }
     throw const ServerError();
@@ -95,6 +102,12 @@ class BookingDetail {
 
   /// Yalnız oyuncuda ve iptal edildiyse doludur (FR-44).
   final BookingRefund? refund;
+
+  /// Oyuncunun değerlendirme hakkı var (FR-45).
+  final bool reviewable;
+
+  /// Oyuncunun yorumu; yazmadıysa veya kaldırıldıysa `null`, diğer rollerde hep `null`.
+  final PitchReview? review;
 }
 
 /// Rezervasyonun müşterisi (FR-30).

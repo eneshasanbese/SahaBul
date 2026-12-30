@@ -9,8 +9,10 @@ import '../../core/routing/app_routes.dart';
 import '../../models/booking_detail.dart';
 import '../../widgets/bars/app_strip.dart';
 import '../../widgets/cards/app_row.dart';
+import '../../widgets/cards/info_box.dart';
 import '../../widgets/cards/info_card.dart';
 import '../../widgets/cards/row_card.dart';
+import '../../widgets/pitch/pitch_review_card.dart';
 import '../../widgets/text/note_text.dart';
 import '../../widgets/text/section_title.dart';
 import 'booking_info_card.dart';
@@ -57,6 +59,12 @@ List<Widget> playerSection(BuildContext context, BookingDetail booking, VoidCall
     ]),
     if (!booking.ended) NoteText(_cancelNote(booking)),
     if (booking.cancellable) CancelRow(onCancel),
+    if (booking.reviewable)
+      const InfoBox('Maç nasıldı? Puanın ve yorumun diğer oyunculara yol gösterir.'),
+    if (booking.review case final review?) ...[
+      const SectionTitle('Değerlendirmen'),
+      PitchReviewCard(review, today: Formats.today()),
+    ],
   ];
 }
 

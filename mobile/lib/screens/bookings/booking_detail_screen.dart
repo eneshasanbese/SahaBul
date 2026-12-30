@@ -6,6 +6,7 @@ import '../../models/booking_detail.dart';
 import '../../providers/booking_detail_provider.dart';
 import '../../repositories/booking_repository.dart';
 import '../../services/api_client.dart';
+import '../../widgets/buttons/primary_button.dart';
 import '../../widgets/cards/status_tag.dart';
 import '../../widgets/layout/form_body.dart';
 import '../../widgets/layout/part_spacing.dart';
@@ -17,6 +18,7 @@ import '../../widgets/text/detail_title.dart';
 import '../../widgets/text/inner_header.dart';
 import 'cancel_sheet.dart';
 import 'player_section.dart';
+import 'review_sheet.dart';
 import 'staff_section.dart';
 
 /// Ekran 12: Rezervasyon ayrıntısı.
@@ -60,7 +62,15 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               _booking,
               const _Skeleton(),
               const SizedBox.shrink(),
-              (context, booking) => FormBody(_parts(context, booking)),
+              (context, booking) => FormBody(
+                _parts(context, booking),
+                bottom: booking.reviewable
+                    ? PrimaryButton(
+                        'Değerlendir',
+                        () => showReviewSheet(context, _booking, booking),
+                      )
+                    : null,
+              ),
             ),
           ),
         ],

@@ -24,6 +24,8 @@ class BookingSummary {
     required this.startsAt,
     required this.price,
     required this.cancelledBy,
+    required this.rating,
+    required this.reviewable,
   });
 
   /// Beklenmeyen veride [ServerError] fırlatır.
@@ -36,6 +38,8 @@ class BookingSummary {
       'startsAt': final String startsAt,
       'price': final num price,
       'cancelledByRole': final String? cancelledByRole,
+      'rating': final int? rating,
+      'reviewable': final bool reviewable,
     } =>
       BookingSummary(
         id: id,
@@ -45,6 +49,8 @@ class BookingSummary {
         startsAt: readTime(startsAt),
         price: price,
         cancelledBy: cancelledByRole == null ? null : UserRole.fromCode(cancelledByRole),
+        rating: rating,
+        reviewable: reviewable,
       ),
     _ => throw const ServerError(),
   };
@@ -58,4 +64,10 @@ class BookingSummary {
 
   /// İptal edilmediyse `null`.
   final UserRole? cancelledBy;
+
+  /// Oyuncunun verdiği puan; değerlendirmediyse veya yorumu kaldırıldıysa `null`.
+  final int? rating;
+
+  /// Oyuncunun değerlendirme hakkı var (FR-45).
+  final bool reviewable;
 }

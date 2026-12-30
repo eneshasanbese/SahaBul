@@ -47,6 +47,11 @@ class BookingRepository {
   Future<BookingDetail> cancel(int id) async =>
       BookingDetail.fromJson(await _api.post('$_path/$id/cancel'));
 
+  /// Oyuncunun değerlendirmesi (FR-45).
+  Future<BookingDetail> review(int id, int rating, String comment) async => BookingDetail.fromJson(
+    await _api.post('$_path/$id/review', body: {'rating': rating, 'comment': comment}),
+  );
+
   /// İşletmenin veya yöneticinin iptali (FR-42).
   Future<BookingDetail> staffCancel(int id, String reason) async =>
       BookingDetail.fromJson(await _api.post('$_path/$id/staff-cancel', body: {'reason': reason}));

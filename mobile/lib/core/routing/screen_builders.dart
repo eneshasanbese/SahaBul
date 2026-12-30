@@ -16,6 +16,7 @@ import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
 import '../../screens/pitch/pitches_screen.dart';
 import '../../screens/pitch_page/pitch_page_screen.dart';
+import '../../screens/reviews/pitch_reviews_screen.dart';
 import '../../screens/search/search_screen.dart';
 import 'app_routes.dart';
 
@@ -26,6 +27,8 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.passwordReset: (_, _) => const PasswordResetScreen(),
   AppRoutes.pitches: (_, _) => const SearchScreen(),
   r'/pitches/:pitchId(\d+)': (_, state) => _pitchPage(state),
+  r'/pitches/:pitchId(\d+)/reviews': (_, state) =>
+      PitchReviewsScreen(int.parse(state.pathParameters['pitchId']!)),
   AppRoutes.bookings: (_, _) => const BookingsScreen(),
   r'/bookings/:bookingId(\d+)': (_, state) =>
       BookingDetailScreen(int.parse(state.pathParameters['bookingId']!)),
