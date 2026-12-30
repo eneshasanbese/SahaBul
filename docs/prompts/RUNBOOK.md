@@ -122,7 +122,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 30 | Backend | `30-employee-api.md` | Çalışan daveti, kontenjan, daveti kabul etme, çalışan çıkarma | — | FR-13, 14, 66, 67, 70 | Uygulandı |
-| 31 | Mobil | `31-employee-screens.md` | Daveti kabul et ve Çalışanlar | 4, 20 | FR-01, 03, 13, 14, 66, 67, 70 | Yazıldı |
+| 31 | Mobil | `31-employee-screens.md` | Daveti kabul et ve Çalışanlar | 4, 20 | FR-01, 03, 13, 14, 66, 67, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Yönetim
 

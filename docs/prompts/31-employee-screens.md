@@ -15,7 +15,7 @@
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `FormBody`, `InnerHeader`, `StepLine`, `CodeField`, `PhoneField`, `PasswordField`, `RowForm`, `PersonRow`, `RecordRow`, `AppRow`, `InfoBox`, `StatusTag`, `BottomBar`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `StateBuilder`, `StatusView`, `SkeletonBox`, `ActionState`, `FormErrors`, `Formats`, `TurkishText`
-  - 07 → `SessionProvider` (`open`, `expire`), `AuthRepository.login`, `LoginProvider`, `FieldRules`, `FakeApi`, `TestApp`
+  - 07 → `SessionProvider` (`open`, `expire`), `AuthRepository.login`, `LoginProvider`, `FieldRules`, `FormProvider`, `StepFormProvider`, `StepScaffold`, `FakeApi`, `TestApp`, `FormTester`
   - 13 → `FormAnchors`, `Formats.today()`
   - 30 → sekiz adresli davet ve çalışan API'si
 - **Bu ekranları açanlar:** Giriş'teki "Davet kodum var", Hesabım'daki "Çalışan davetini kabul et" ve "Çalışanlar" (07); geçici ekranların yerine artık bu ekranlar açılır
@@ -39,17 +39,23 @@ Yollar `mobile/` altındadır:
 |---|---|---|
 | `lib/app.dart` | değişecek | `PendingInvitation` uygulama genelinde `Provider` olur |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/invitation`, `/account/employees` |
+| `lib/core/field_rules.dart` | değişecek | `emailKey(email)`: kırpılmış, küçük harfli e-posta |
 | `lib/models/staff.dart`, `invitation.dart` | yeni | `Staff`, `Employee`, `StaffInvitation`, `InvitationRecipient`, `NewInvitation`; `InvitationStep`, `InvitationBlocker` ve enum'lar |
 | `lib/repositories/staff_repository.dart`, `invitation_repository.dart` | yeni | 30'un sahip ve davet edilen kişi adresleri |
+| `lib/repositories/auth_repository.dart` | değişecek | Oturum cevabını okuyan `readSession`; daveti kabul de kullanır |
 | `lib/providers/pending_invitation.dart` | yeni | Girişe giden davetlinin e-postası ve kodu |
 | `lib/providers/invitation_provider.dart`, `staff_provider.dart` | yeni | İki ekranın durumu |
 | `lib/providers/login_provider.dart` | değişecek | Davetlinin girişinden sonra Daveti kabul et |
 | `lib/screens/account/login_screen.dart` | değişecek | "Davet kodum var"dan dönünce e-postanın dolması |
 | `lib/widgets/cards/invitation_card.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) Davet kartı |
+| `lib/widgets/cards/invitation_tags.dart` | yeni | `invitationTag`, `recipientTag` |
 | `lib/screens/account/invitation_screen.dart`, `invitation_result_views.dart` | yeni | Adımlar; engel listesi ve durum görünümleri |
 | `lib/screens/business/staff_screen.dart`, `invite_sheet.dart`, `recipient_sheet.dart` | yeni | Çalışanlar, davet formu, kişi penceresi |
+| `lib/screens/business/invite_form.dart`, `invite_row.dart` | yeni | Davet formunun durumu ve bir kişisi |
 | `test/support/gallery.dart` | değişecek | Davet kartı: açık, dolu, süresi dolmuş; dokunulan ve dokunulmayan kişiyle |
-| `test/providers/pending_invitation_test.dart`, `test/screens/account/invitation_screen_test.dart`, `test/screens/business/staff_screen_test.dart` | yeni | 9. bölümdeki testler |
+| `test/widgets/gallery_test.dart`, `cards_test.dart` | değişecek | Davet kartı |
+| `test/support/invitation_screen.dart`, `staff_screen.dart`, `staff_json.dart` | yeni | Ekranları açan yardımcılar, örnek cevaplar |
+| `test/models/staff_test.dart`, `test/providers/pending_invitation_test.dart`, `test/screens/account/invitation_screen_test.dart`, `invitation_login_test.dart`, `invitation_layout_test.dart`, `test/screens/business/staff_screen_test.dart`, `invite_sheet_test.dart`, `staff_layout_test.dart` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -60,7 +66,7 @@ Yollar `mobile/` altındadır:
 
 Ekran açılırken oturum varsa oyuncunun tek adımı, yoksa iki adım çizilir; seçim ekran kapanana kadar değişmez.
 
-`InvitationProvider`: adım (1–2), `asksPhone`, e-posta, kod, sonuç, `ActionState`, `FormErrors`.
+`InvitationProvider`, 07'deki `StepFormProvider`'dır: adım (1–2), `asksPhone`, e-posta, kod, sonuç. Sonuç `InvitationRefused(refusal)` veya `InvitationBlocked(blockers)`'tır.
 
 | İşlem | İstek | Başarılıysa |
 |---|---|---|
@@ -82,7 +88,7 @@ Ekran açılırken oturum varsa oyuncunun tek adımı, yoksa iki adım çizilir;
 
 ### Girişe gidip dönme
 
-`PendingInvitation`: `keep(email, code)`, `email`, `belongsTo(email)`, `take(email)`, `clear()`. E-postalar kırpılıp küçük harfe çevrilerek karşılaştırılır. `take` kodu yalnız e-posta tutuyorsa verir, her durumda siler.
+`PendingInvitation`: `keep(email, code)`, `email`, `belongsTo(email)`, `take(email)`, `clear()`. E-postalar `FieldRules.emailKey` ile karşılaştırılır. `take` kodu yalnız e-posta tutuyorsa verir, her durumda siler.
 
 1. "Önce giriş yap" görünümündeki "Giriş yap", `keep` çağırır ve ekranı `true` ile kapatır.
 2. Giriş, `true` ile dönen `push`'tan sonra e-postayı doldurur, parolayı boşaltır. Başka yolla dönülürse alanlara dokunmaz.
@@ -105,7 +111,7 @@ Ekran açılırken oturum varsa oyuncunun tek adımı, yoksa iki adım çizilir;
 
 - **`InvitationCard(title, description, tag, people)`:** Kişinin değerleri ad, e-posta, etiket ve `onTap`; `onTap` yalnız `WAITING`, `NOT_SENT` ve `LOCKED`'dadır, `null` ise ok çizilmez.
 - **Kişi eksi simgesinin** ekran okuyucu yazısı "<çalışanın adı> çıkar"dır.
-- **Kişi penceresi:** "Yeni kod gönder" sürerken satırda küçük yükleniyor işareti döner, pencere kapanmaz. Şerit pencere kapandıktan sonra çıkar. "Daveti iptal et" önce pencereyi kapatır, sonra onay penceresini açar.
+- **Kişi penceresi:** "Yeni kod gönder" sürerken satırda küçük yükleniyor işareti döner, pencere kapanmaz ve iptal seçilemez. Şerit pencere kapandıktan sonra çıkar. "Daveti iptal et" önce pencereyi kapatır, sonra onay penceresini açar.
 
 | İşlem | Kod | Ne olur |
 |---|---|---|
@@ -116,11 +122,12 @@ Ekran açılırken oturum varsa oyuncunun tek adımı, yoksa iki adım çizilir;
 
 ### Davet formu
 
-- **Satır:** Ad ve e-posta `controller`'ları, `FormErrors` ve `FormAnchors` tek nesnededir; [28'deki `AdRow`](28-ad-list-screens.md) kalıbı. Silinen satır hatasını da götürür.
+- **Durum** `InviteForm`'dadır (`FormProvider`): aranan sayı, satırlar, gönderme, kodu gitmeyen kişi sayısı.
+- **Satır:** Ad ve e-posta `controller`'ları, `FormErrors` ve `FormAnchors` tek nesnededir (`InviteRow`); [28'deki `AdRow`](28-ad-list-screens.md) kalıbı. Silinen satır hatasını da götürür.
 - **Sayı alanı** yalnız rakam ve en çok 2 hane alır. Kişi eklenince alanın hatası silinir.
-- **Telefonda denetlenenler:** docs/05'teki tablonun "zaten işletmenin çalışanı" dışındaki bütün satırları. Yinelenen e-postanın yazısı ikinci satırdadır; karşılaştırma `PendingInvitation`'daki gibidir. Hata varsa istek gitmez, pencere ilk hatalı alana kayar.
+- **Telefonda denetlenenler:** docs/05'teki tablonun "zaten işletmenin çalışanı" dışındaki bütün satırları. Yinelenen e-postanın yazısı ikinci satırdadır; karşılaştırma `FieldRules.emailKey` iledir. Hata varsa istek gitmez, pencere ilk hatalı alana kayar.
 - **Gönderme:** Ad ve e-posta kırpılır. İstek sürerken form `AbsorbPointer` ile dokunmaya kapalıdır, pencere kapanmaz.
-- **Hata:** `fieldErrors`'taki `people[1].email` gönderilen sıradaki satıra yazılır. `INVITATION_NOT_SENT` ana düğmenin üstünde docs/05'teki yazıyı gösterir; kod hiç kimseye gitmemiştir.
+- **Hata:** `fieldErrors`'taki `people[1].email` gönderilen sıradaki satıra yazılır; ekranda karşılığı olmayan alan hatası sunucu hatası gibi düğmenin üstünde yazar. `INVITATION_NOT_SENT` ana düğmenin üstünde docs/05'teki yazıyı gösterir; kod hiç kimseye gitmemiştir.
 - **Bazı kodlar gitmediyse:** Cevap yine 201'dir. Pencere kapanır; cevaptaki ilk davetin `NOT_SENT` kişileri sayılır, 0 değilse docs/05'teki bilgi şeridi çıkar.
 - **Cevabı gelmeyen davet:** Bağlantı veya sunucu hatasında davet kaydedilmiş olabilir. Pencere açılırken görünen davetlerin kimlikleri saklanır. Böyle bir hatadan sonraki denemede önce liste istenir: önceden olmayan, aynı sayıda çalışan arayan ve aynı e-postalara giden davet varsa yeni istek gönderilmez, pencere başarı gibi kapanır. Bu davette e-postalar hâlâ gidiyor olabilir; `NOT_SENT` kişi olsa da şerit çıkmaz, etiket yeter.
 - Hata alındıktan sonra pencere gönderilmeden kapatılırsa `refresh()` çağrılır; hiç hata alınmadıysa çağrılmaz.
@@ -132,7 +139,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 1. Modelleri, iki repository'yi ve `PendingInvitation`'ı yaz.
    - Kontrol: `flutter test test/providers/pending_invitation_test.dart` → geçer
 2. Daveti kabul et ekranını sonuç görünümleriyle yaz, `screenBuilders`'a ekle.
-   - Kontrol: `flutter test test/screens/account/invitation_screen_test.dart` → girişe gidip dönme dışındaki testler geçer
+   - Kontrol: `flutter test test/screens/account/invitation_screen_test.dart` → geçer
 3. Giriş ekranını ve `LoginProvider`'ı değiştir.
    - Kontrol: `flutter test test/screens/account` → 07'nin testleri dahil geçer
 4. Davet kartını yaz, galeriye ekle.
@@ -172,7 +179,9 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Boş ve hatalı alanda istek gitmez; kayıtlı telefon 2. adımda alanın altında yazar (FR-01)
   - `INVALID_CODE` iki adımda da 1. adımı hatalı kod alanıyla gösterir; e-posta silinmez
   - Beş ret kodu ve `INVITATION_FULL`, iki adımda da docs/05'teki görünümü açar; "Tamam" ve geri Giriş'e döner, e-posta alanı boş kalır (FR-66, FR-70)
-- [ ] `invitation_screen_test`, girişe gidip dönme (FR-67):
+- [ ] `staff_test`: tanınmayan enum değeri ve eksik alan `ServerError`'dur
+- [ ] `cards_test`: davet kartında yalnız dokunulan kişide ok vardır
+- [ ] `invitation_login_test`, girişe gidip dönme (FR-67):
   - E-posta Giriş'te, kod girişten sonra dolu gelir; adreste kod yoktur. Yanlış paroladan sonraki doğru girişte de böyledir
   - Başka hesapla girilince o hesabın ilk ekranı açılır; kod sonraki girişlerde de görünmez
   - Kod bir kez dolar; ekran kapanıp açılınca alan boştur
@@ -180,16 +189,16 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `invitation_screen_test`, oyuncu (FR-67):
   - Adım sayısı, ilerleme çizgisi ve e-posta alanı yoktur; kabulden sonra Giriş ve "Oturumun kapandı. Yeniden giriş yap." görünür
   - Beş engel türü yazısı, simgesi, işletmesi, sahası ve saatiyle sırasını koruyarak listelenir; "Tamam" Hesabım'a döner, rol değişmez
-- [ ] `invitation_screen_test`, cevap gelmezse: girişsizde bağlantı ve sunucu hatasından sonra `ALREADY_WORKING` alan yeniden deneme girişle sonuçlanır, parola tutmazsa neden yazar; önceki deneme hata almadıysa giriş denenmez. Oyuncuda 401 Giriş'i açar. İstek sürerken geri tuşu çalışmaz
+- [ ] `invitation_screen_test`, cevap gelmezse: girişsizde bağlantı ve sunucu hatasından sonra `ALREADY_WORKING` alan yeniden deneme girişle sonuçlanır, parola tutmazsa neden yazar; önceki deneme cevap aldıysa veya yeniden deneme başka kodla reddedilirse giriş denenmez. Oyuncuda 401 Giriş'i açar. İstek sürerken geri tuşu çalışmaz
 - [ ] `staff_screen_test`, liste (FR-13, FR-14):
   - Üç davet durumu ve yedi kişi durumu doğru yazı ve tonla çizilir; yalnız bekleyen, kodu gitmeyen ve kilitlenen kişiye dokunulur
   - "1 kişi kabul etti · 29 Aralık'a kadar", "Kimse kabul etmedi · 17 Eylül'de bitti", yıl değişince "3 Ocak 2027'ye kadar"; dolan davette bitiş yazmaz
   - Çalışan yokken başlıkta sayı yoktur ve not görünür; davet yokken "Davetler" yoktur. Boş, yükleniyor ve iki hata durumu docs/05'teki gibidir (FR-64)
-- [ ] `staff_screen_test`, davet formu (FR-13):
+- [ ] `invite_sheet_test`, davet formu (FR-13):
   - İki kişilik istek kırpılmış değerlerle gider; kart listenin başına gelir, şerit çıkmaz
   - Ekran 20'nin tablosundaki her yazı; yalnız harfi farklı e-posta da yinelenmiş sayılır
   - 10. kişiden sonra "Kişi ekle", tek satırda silme düğmesi yoktur; silinen satırın hatası kalmaz
-  - `people[1].email` hatası 2. kişide yazar; `INVITATION_NOT_SENT` pencereyi açık bırakır
+  - `people[1].email` hatası 2. kişide yazar; `INVITATION_NOT_SENT` pencereyi açık bırakır, yeniden denemede liste istenmez
   - İki kişiden birine kod gitmeyince pencere kapanır, yalnız o kişi "Kod gitmedi" olur ve "1 kişiye kod gönderilemedi." yazar; önceki davetin gitmeyen kişisi sayılmaz. Yeni kod gidince etiket "Bekliyor"a döner
   - Bağlantı ve sunucu hatasından sonra davet kaydedilmişse ikinci istek gitmez, kaydedilmemişse gider; önceden açılmış, başka kişiye giden veya başka sayıda çalışan arayan davet bu davet sayılmaz
 - [ ] `staff_screen_test`, kişi ve çalışan:
@@ -197,7 +206,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - `INVITATION_CHANGED` yeni kodda ve iptalde pencereyi kapatır, listeyi yeniler, "Davetin durumu değişti." yazar
   - İptal ve çıkarma onaylanmadan istek gitmez; çıkarılan çalışan listeden kalkar (FR-14)
   - İstek sürerken üç pencere de kapanmaz
-- [ ] İki ekran ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 50 karakterlik ad ve 75 karakterlik e-postayla, klavye açıkken ve iki temada taşmaz (FR-65)
+- [ ] `invitation_layout_test` ve `staff_layout_test`: iki ekran ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 50 karakterlik ad ve 75 karakterlik e-postayla, klavye açıkken ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: sahip iki kişiyi bir kişilik davetle çağırır; hesabı olmayan kişi e-postasına gelen kodla katılır ve Takvim'i görür, ikinci kişi "Kontenjan doldu" görür (FR-66)
 - [ ] Telefonda: açık ilanı olan oyuncu engeli görür; ilanı kapatınca kabul eder, yeniden giriş yapınca Takvim açılır
 - [ ] Telefonda: sahip çalışanı çıkarınca çalışanın telefonunda sıradaki işlem Giriş'i açar (FR-14)
