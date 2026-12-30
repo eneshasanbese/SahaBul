@@ -45,8 +45,11 @@ Future<TestApp> startCalendar(WidgetTester tester, Visitor visitor) async {
   Countdown.now = () => DateTime.utc(2026, 12, 26, 14, 30);
   addTearDown(() => Countdown.now = DateTime.now);
   final app = TestApp(
-    // Yöneticinin ilk ekranı İşletmeler'dir; onun istekleri beklenmez.
-    screens: {...screenBuilders}..remove(AppRoutes.businesses),
+    // Yöneticinin ilk ekranı İşletmeler'dir, dolu saat Rezervasyon ayrıntısını açar;
+    // onların istekleri beklenmez.
+    screens: {...screenBuilders}
+      ..remove(AppRoutes.businesses)
+      ..remove(bookingDetailPath),
   );
   await app.pump(tester);
   return app;
