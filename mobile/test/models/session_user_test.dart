@@ -49,6 +49,12 @@ void main() {
     }
   });
 
+  test('onaylanan sahibin yalnız onayı değişir', () {
+    final pending = SessionUser.fromJson(accountJson(Visitor.pendingOwner));
+    final approved = {...accountJson(Visitor.pendingOwner), 'businessApproved': true};
+    expect(pending.approved(), SessionUser.fromJson(approved));
+  });
+
   test('rolün Türkçe adı docs/06 ile aynıdır', () {
     expect(
       [for (final role in UserRole.values) role.label],

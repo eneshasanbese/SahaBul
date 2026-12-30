@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/screens/account/login_screen.dart';
 import 'package:sahabul/widgets/fields/code_field.dart';
 
+import '../../support/account_screens.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
@@ -20,7 +20,7 @@ void main() {
   Future<void> open(WidgetTester tester) async {
     setScreen(tester, const Size(360, 740));
     useTestClock(tester);
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: accountScreens);
     await app.pump(tester);
     await app.push(tester, AppRoutes.loginThen(_pitch));
     await tester.tap(find.text('Parolamı unuttum'));

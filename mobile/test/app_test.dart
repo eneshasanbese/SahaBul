@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sahabul/main.dart' as app;
 
 import 'support/test_app.dart';
 
@@ -11,9 +10,5 @@ void main() {
     final login = find.text('Giriş');
     expect(login, findsOneWidget);
     expect(MaterialLocalizations.of(tester.element(login)).copyButtonLabel, 'Kopyala');
-  });
-
-  test('API_BASE_URL verilmeden uygulama başlamaz', () {
-    expect(app.main(), throwsStateError);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sahabul/core/countdown.dart';
 import 'package:sahabul/core/formats.dart';
 
 import '../support/spoken_suffix.dart';
@@ -171,5 +172,17 @@ void main() {
     expect(Formats.turkey(instant.toLocal()), DateTime.utc(2027));
     expect(Formats.time(Formats.turkey(instant)), '00:00');
     expect(Formats.date(Formats.turkey(instant), today: DateTime.utc(2027, 5)), '1 Ocak');
+  });
+
+  test('bugün, Türkiye tarihidir', () {
+    addTearDown(() => Countdown.now = DateTime.now);
+    final newYear = DateTime.parse('2026-12-31T21:30:00Z');
+
+    Countdown.now = () => newYear;
+    expect(Formats.today(), DateTime.utc(2027));
+    Countdown.now = () => newYear.toLocal();
+    expect(Formats.today(), DateTime.utc(2027));
+    Countdown.now = () => newYear.subtract(const Duration(hours: 1));
+    expect(Formats.today(), DateTime.utc(2026, 12, 31));
   });
 }

@@ -174,6 +174,25 @@ void main() {
       }
     });
 
+    testWidgets('kısa ekranda çok uzun başlık kendi içinde kayar, düğme görünür', (tester) async {
+      final context = await pumpBlank(tester, size: const Size(320, 480));
+      final title = List.filled(80, 'uzun').join(' ');
+      unawaited(
+        showAppSheet<void>(
+          context,
+          (_) => SheetFrame(title, const [Text('içerik')], footer: PrimaryButton('Kaydet', () {})),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(PrimaryButton).hitTestable(), findsOneWidget);
+      expect(find.text('içerik').hitTestable(), findsOneWidget);
+
+      final top = tester.getTopLeft(find.text(title));
+      await tester.dragFrom(top + const Offset(20, 20), const Offset(0, -60));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text(title)).dy, lessThan(top.dy));
+    });
+
     testWidgets('hata yazısı düğmenin 8 üstünde, son alanın 16 altındadır', (tester) async {
       final context = await pumpBlank(tester);
       const last = SizedBox(key: ValueKey('son'), height: 60);
@@ -203,6 +222,9 @@ void main() {
       for (var i = 100; i < 139; i++) SelectOption(i, 'İl $i'),
     ];
 
+    // Başlık da kendi içinde kayabilir; satırlar son kayan alandadır.
+    final rows = find.descendant(of: sheet, matching: find.byType(SingleChildScrollView)).last;
+
     testWidgets('seçili satır ortada açılır, dokunulan değer döner', (tester) async {
       final context = await pumpBlank(tester);
       final result = showSelectSheet<int>(
@@ -213,9 +235,7 @@ void main() {
         search: 'İl ara',
       );
       await tester.pumpAndSettle();
-      final list = tester.getRect(
-        find.descendant(of: sheet, matching: find.byType(SingleChildScrollView)),
-      );
+      final list = tester.getRect(rows);
       final row = find.widgetWithText(OptionRow, 'Iğdır');
       expect(tester.getCenter(row).dy, moreOrLessEquals(list.center.dy, epsilon: 1));
       expect(tester.widget<OptionRow>(row).selected, isTrue);
@@ -232,7 +252,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester
-            .state<ScrollableState>(find.descendant(of: sheet, matching: find.byType(Scrollable)))
+            .state<ScrollableState>(find.descendant(of: rows, matching: find.byType(Scrollable)))
             .position
             .pixels,
         0,

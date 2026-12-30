@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/screens/account/account_screen.dart';
 import 'package:sahabul/screens/account/login_screen.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/sheets/option_row.dart';
 import 'package:sahabul/widgets/sheets/sheet_frame.dart';
 
+import '../../support/account_screens.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
@@ -24,7 +24,7 @@ void main() {
     Map<String, dynamic>? account,
   }) async {
     setScreen(tester, const Size(360, 740));
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: accountScreens);
     await app.pump(tester);
     await app.logIn(tester, visitor);
     app.fakeApi.reply(200, account ?? accountJson(visitor));
@@ -124,7 +124,7 @@ void main() {
 
     testWidgets('onaylanan sahibin menüsü değişir, Takvim açılır', (tester) async {
       setScreen(tester, const Size(360, 740));
-      app = TestApp(screens: screenBuilders);
+      app = TestApp(screens: accountScreens);
       await app.pump(tester);
       await app.logIn(tester, Visitor.pendingOwner);
       app.fakeApi.reply(200, accountJson(Visitor.owner));

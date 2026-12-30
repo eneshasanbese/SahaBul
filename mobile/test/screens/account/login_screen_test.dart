@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/screens/account/login_screen.dart';
 import 'package:sahabul/screens/account/register_screen.dart';
 import 'package:sahabul/widgets/buttons/secondary_button_pair.dart';
 
+import '../../support/account_screens.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
@@ -18,7 +18,7 @@ void main() {
 
   Future<void> open(WidgetTester tester, {String? returnTo}) async {
     setScreen(tester, const Size(360, 640));
-    app = TestApp(screens: screenBuilders);
+    app = TestApp(screens: accountScreens);
     await app.pump(tester);
     if (returnTo == null) return;
     await app.go(tester, AppRoutes.pitches);

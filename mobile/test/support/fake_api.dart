@@ -9,8 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Backend yerine cevap veren `HttpClientAdapter`.
 ///
-/// Cevaplar hazırlandıkları sırayla verilir. Hazırlanmış cevap yokken gelen
-/// istek testi düşürür.
+/// Cevaplar hazırlandıkları sırayla verilir; [when] ile verilenler sıraya girmez.
+/// Hazırlanmış cevap yokken gelen istek testi düşürür.
 class FakeApi extends _Answers implements HttpClientAdapter {
   FakeApi() {
     addTearDown(() => expect(_unexpected, isEmpty, reason: 'Cevabı hazırlanmamış istek'));
@@ -18,6 +18,7 @@ class FakeApi extends _Answers implements HttpClientAdapter {
 
   final requests = <FakeRequest>[];
   final _answers = Queue<Future<_Answer>>();
+  final _standing = <String, _Answer>{};
   final _unexpected = <FakeRequest>[];
 
   /// Sıradaki isteği, dönen nesneye cevap verilene kadar bekletir.
@@ -26,6 +27,10 @@ class FakeApi extends _Answers implements HttpClientAdapter {
     _answers.add(held._answer.future);
     return held;
   }
+
+  /// Bu isteğe her seferinde verilecek cevap; sonraki çağrı öncekinin yerini alır.
+  void when(String method, String path, int status, [Object? body]) =>
+      _standing['$method $path'] = (status: status, body: body);
 
   @override
   void _add(_Answer answer) => _answers.add(Future.value(answer));
@@ -39,13 +44,12 @@ class FakeApi extends _Answers implements HttpClientAdapter {
     final request = FakeRequest(
       options.method,
       options.path,
+      options.queryParameters,
       options.data,
       options.headers[HttpHeaders.authorizationHeader] as String?,
     );
     requests.add(request);
-    if (_answers.isEmpty) _unexpected.add(request);
-
-    final answer = _answers.isEmpty ? null : await _answers.removeFirst();
+    final answer = await _answerOf(request);
     if (answer == null) {
       throw DioException.connectionError(requestOptions: options, reason: 'bağlantı yok');
     }
@@ -56,6 +60,13 @@ class FakeApi extends _Answers implements HttpClientAdapter {
         HttpHeaders.contentTypeHeader: ['application/json'],
       },
     );
+  }
+
+  FutureOr<_Answer> _answerOf(FakeRequest request) {
+    if (_standing['$request'] case final answer?) return answer;
+    if (_answers.isNotEmpty) return _answers.removeFirst();
+    _unexpected.add(request);
+    return null;
   }
 
   @override
@@ -73,10 +84,11 @@ class HeldReply extends _Answers {
 }
 
 class FakeRequest {
-  const FakeRequest(this.method, this.path, this.body, this.authorization);
+  const FakeRequest(this.method, this.path, this.query, this.body, this.authorization);
 
   final String method;
   final String path;
+  final Map<String, dynamic> query;
   final Object? body;
   final String? authorization;
 

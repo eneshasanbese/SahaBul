@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sahabul/core/errors/app_error.dart';
 import 'package:sahabul/models/page_result.dart';
 
 void main() {
@@ -32,5 +33,22 @@ void main() {
 
     expect(page.items, isEmpty);
     expect(page.hasNext, isFalse);
+  });
+
+  test('beklenmeyen veri sunucu hatasıdır', () {
+    final page = {'items': <dynamic>[], 'page': 0, 'size': 20, 'totalItems': 0, 'hasNext': false};
+    for (final json in <dynamic>[
+      null,
+      <dynamic>[],
+      {...page, 'items': null},
+      {...page, 'totalItems': '0'},
+      {...page, 'hasNext': null},
+    ]) {
+      expect(
+        () => PageResult.fromJson(json, (item) => item),
+        throwsA(isA<ServerError>()),
+        reason: '$json',
+      );
+    }
   });
 }

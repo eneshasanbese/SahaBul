@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -14,14 +15,16 @@ import 'package:sahabul/services/secure_store.dart';
 import 'fake_api.dart';
 
 /// Sahte güvenli depo ve sahte backend ile bütün uygulama. [screens] verilmezse
-/// bütün adresler geçici ekran açar.
+/// bütün adresler geçici ekran açar, [badges] verilmezse rozet sayısı istenmez.
 class TestApp {
   TestApp({
     Map<String, GoRouterWidgetBuilder> screens = const {},
     Map<String, String> stored = const {},
+    BadgeSources badges = const {},
     FakeApi? fakeApi,
   }) : fakeApi = fakeApi ?? FakeApi() {
     FlutterSecureStorage.setMockInitialValues({...stored});
+    this.badges = MenuBadgeProvider(session, api, sources: badges);
     router = AppRouter(session, screens: screens);
   }
 
@@ -31,7 +34,7 @@ class TestApp {
   final store = const SecureStore();
   late final session = SessionProvider(store);
   late final theme = ThemeProvider(store);
-  late final badges = MenuBadgeProvider(session);
+  late final MenuBadgeProvider badges;
   late final AppRouter router;
   late final api = ApiClient(
     baseUrl: 'http://test',
@@ -63,6 +66,21 @@ class TestApp {
 
   Future<void> push(WidgetTester tester, String location) async {
     router.router.push(location);
+    await tester.pumpAndSettle();
+  }
+
+  /// Uygulama arkaya gider ve yeniden öne gelir.
+  Future<void> reopen(WidgetTester tester) async {
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
     await tester.pumpAndSettle();
   }
 

@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/providers/session_provider.dart';
 import 'package:sahabul/screens/account/login_screen.dart';
 import 'package:sahabul/widgets/account/splash_view.dart';
 
+import '../../support/account_screens.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
@@ -14,10 +14,10 @@ const _expiredText = 'Oturumun kapandı. Yeniden giriş yap.';
 
 void main() {
   TestApp appWithToken() =>
-      TestApp(screens: screenBuilders, stored: {'session_token': TestApp.sessionToken});
+      TestApp(screens: accountScreens, stored: {'session_token': TestApp.sessionToken});
 
   testWidgets('FR-06: anahtar yoksa istek gitmeden Giriş açılır', (tester) async {
-    final app = TestApp(screens: screenBuilders);
+    final app = TestApp(screens: accountScreens);
     await app.pump(tester);
 
     expect(find.byType(LoginScreen), findsOneWidget);

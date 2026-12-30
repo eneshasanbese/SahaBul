@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
-import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/cards/app_row.dart';
 
+import '../../support/account_screens.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
@@ -22,7 +22,7 @@ void main() {
             setScreen(tester, size, textScale: textScale);
             setSystemBars(tester, top: 24, bottom: 16);
             useTestClock(tester);
-            final app = TestApp(screens: screenBuilders);
+            final app = TestApp(screens: accountScreens);
             await app.theme.select(theme);
             await app.pump(tester);
 
