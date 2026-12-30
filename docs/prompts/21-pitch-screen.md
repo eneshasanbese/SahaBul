@@ -16,7 +16,7 @@
   - 04 → `LoadProvider` (`replacesData`, `setData`, `setError`, `cancel`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `InnerHeader`, `DetailTitle`, `DayPicker`, `InfoBox`, `SelectionBar`, `RatingSummary`, `ReviewCard`, `CenteredLine`, `AppRow`, `AppPhoto`, `SkeletonBox`, `SkeletonCard`, `StatusView`, `SmallSpinner`, `SheetFrame`, `showAppSheet`, `AppStrip`, `Formats`
   - 07 → `AppRoutes.loginThen`, `registerThen`, `Countdown.now`, `FakeApi`, `TestApp`
-  - 13 → `Formats.today()`; 14 → `PitchText`, `ApiClient.photoUrl`
+  - 13 → `Formats.today()`; 14 → `PitchText`, `PitchPrices`, `ApiClient.photoUrl`; 16 → `SlotText` (dolan ve seçilemeyen saatin yazısı)
   - 17 → saha, saat ve favori adresleri; 18 → `POST /api/bookings`
   - 20 → `DiscoveryRepository`, `FavoriteRepository`, `AppRoutes.pitch(id, {date, hour})`
 - **Diğer modüllere verdikleri:**
@@ -42,14 +42,18 @@ Yollar `mobile/` altındadır:
 |---|---|---|
 | `lib/core/map_link.dart` | yeni | Adresi harita uygulamasında açma |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/pitches/:pitchId`; `date` ve `hour` okunur |
+| `lib/core/errors/app_error.dart` | değişecek | `AppError.notFound`: hata kodu `NOT_FOUND` mu |
 | `lib/models/pitch_page.dart`, `pitch_review.dart`, `day_slots.dart`, `slot_hold.dart` | yeni | 17 ve 18'in cevapları |
 | `lib/repositories/discovery_repository.dart`, `favorite_repository.dart` | değişecek | `pitch`, `slots`; `add` |
 | `lib/repositories/booking_repository.dart` | yeni | `hold` |
 | `lib/providers/pitch_page_provider.dart`, `day_slots_provider.dart` | yeni | Saha ve favori; seçili gün, saatler ve ayırma |
-| `lib/widgets/pitch/photo_header.dart`, `rating_link.dart`, `feature_tag.dart`, `address_card.dart`, `price_card.dart`, `slot_grid.dart`, `lib/widgets/text/body_text.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) yedi bileşen |
+| `lib/widgets/pitch/photo_header.dart`, `rating_link.dart`, `feature_tag.dart`, `address_card.dart`, `price_card.dart`, `slot_grid.dart`, `lib/widgets/text/plain_text.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) yedi bileşen; "Düz yazı" `PlainText`'tir, `BodyText` 05'in "Açıklama"sıdır |
+| `lib/widgets/pitch/favorite_button.dart` | yeni | Fotoğraf alanındaki ve iç başlıktaki kalp |
 | `lib/screens/pitch_page/pitch_page_screen.dart`, `slot_section.dart`, `login_sheet.dart` | yeni | Ekran 8, "Saat seç" bölümü, Giriş yap penceresi |
 | `test/support/gallery.dart` | değişecek | Yedi bileşen; fotoğrafsız ve beş fotoğraflı alan, üç tür saat kutusu |
-| `test/core/map_link_test.dart`, `test/screens/pitch_page/` | yeni | 9. bölümdeki testler |
+| `test/support/pitch_page_screen.dart` | yeni | Örnek cevaplar, sayfayı açma, saate ve güne dokunma |
+| `test/support/fake_api.dart` | değişecek | `answerInOrder`: `when` ile verilen cevabı kaldırır |
+| `test/core/map_link_test.dart`; `test/screens/pitch_page/` altında `pitch_page_screen_test.dart`, `pitch_slots_test.dart`, `pitch_hold_test.dart`, `pitch_page_layout_test.dart` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -69,8 +73,8 @@ Oyuncunun ayırmasını sonradan okuyan adres yoktur (18). Bu yüzden cevap Öde
 
 - **`PitchPageProvider(id)`:** `LoadProvider<PitchPage>`. `toggleFavorite()`:
   - Kalp hemen değişir. İstek sürerken yeniden dokunulursa istekler sırayla gider ve son dokunuş kazanır; durum zaten isteneni gösteriyorsa istek gitmez.
-  - Hata olursa kalp, backend'in bildiği son hâle döner ve hata ekrana verilir.
-  - İstekten önce başlamış yenilemenin cevabı kalbi değiştirmez.
+  - Hata olursa kalp, backend'in bildiği son hâle döner ve hata fırlatılır. O sırada yeniden dokunulup vazgeçildiyse hata gösterilmez; yapılamayan iş kalmamıştır.
+  - İstekten önce başlamış veya istek sürerken gelen yenilemenin cevabı kalbi değiştirmez.
 - **`DaySlotsProvider(pitchId, {date, hour})`:** `LoadProvider<DaySlots>`; günü, seçili saati, ayırmanın sürdüğünü ve seçim çubuğunun hata yazısını tutar.
 
   | Üye | Ne yapar |
@@ -78,9 +82,9 @@ Oyuncunun ayırmasını sonradan okuyan adres yoktur (18). Bu yüzden cevap Öde
   | `selected` | Seçili saat; yalnız o saat listede ve boşsa vardır. Boş değilse seçim unutulur, saat sonradan boşalınca kendiliğinden seçilmez |
   | `selectDay(gün)` | Seçimi ve hata yazısını siler, `load()` çağırır |
   | `toggle(saat)` | Seçer, seçiliyse kaldırır; hata yazısını siler |
-  | `hold(saat)` | Verilen saati ayırır; `SlotHold` veya ekranın göstereceği hatayı döndürür |
+  | `hold(saat)` | Verilen saati ayırır ve `SlotHold` döndürür. Saat dolduysa veya seçilemiyorsa `holdError`'ı yazıp `null` döner, diğer hataları fırlatır. O sırada süren yenilemenin cevabını yok sayar |
 
-- **"Bugün" `null`'dır:** `date` gönderilmez. Gün seçici ilk cevaba kadar `Formats.today()`, sonra cevaptaki `today` ile çizilir.
+- **"Bugün" `null`'dır:** `date` gönderilmez. Adresten gelen gün ilk istekte gönderilir; cevaptaki `today` ile aynıysa o da `null` olur. Gün seçici ilk cevaba kadar `Formats.today()`, sonra cevaptaki `today` ile çizilir.
 - **`DATE_OUT_OF_RANGE`:** Gün "Bugün"e döner, gelen saat unutulur, istek bir kez yinelenir.
 
 ### Hataların gösterilmesi
@@ -97,7 +101,8 @@ Yazılar docs/05 Ekran 8'dedir. Tabloda olmayan hatalarda 05'teki genel kural ge
 
 ### Ekran
 
-- **Seçim çubuğu** `Scaffold.bottomNavigationBar`'dadır; saat seçiliyse veya hata yazısı varsa çizilir. Şerit onun üstünde çıkar.
+- **Seçim çubuğu** `Scaffold.bottomNavigationBar`'dadır; saat seçiliyse veya hata yazısı varsa çizilir. Saatler sahadan önce gelirse sahayı bekler. Şerit onun üstünde çıkar.
+- **Fotoğraf alanı** durum çubuğunun arkasına uzar; yüksekliği ve düğmelerin yeri durum çubuğunun altından ölçülür.
 - **İç başlık:** `ScrollController` 230'u geçince sayfanın üstüne çizilir; içerik kaymaz.
 - **Saat bölümünün yüksekliği:** Son çizilen saat kutularının yüksekliği tutulur; yükleniyor işareti ve hata satırı en az bu yüksekliktedir.
 - **Giriş yap penceresi:** Seçilen gün ve saatle `AppRoutes.loginThen(AppRoutes.pitch(id, date:, hour:))` veya `registerThen` adresini `push` ile açar. Gün, saatin Türkiye tarihidir. Girişten vazgeçilirse sayfa ve seçim yerinde durur.
@@ -135,10 +140,11 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 - **Provider'ın dinleyicisi:** `late final` alanın kurulduğu satırda `addListener` ve `load()` çağrılırsa dinleyici henüz kurulmamış alana erişir ve uygulama donar. Dinleyici `initState`'te eklenir.
 - **Aramadan gelen saat dolmuşsa:** Gün seçili gelir, saat seçilmez, hata yazısı çıkmaz.
-- **Adresteki `date` veya `hour` bozuksa:** Yok sayılır; "Bugün" açılır.
+- **Adresteki `date` bozuksa veya yoksa:** `hour` da yok sayılır; "Bugün" açılır, saat seçilmez. Yalnız `hour` bozuksa gün seçili gelir.
 - **Günler hızlı değişirse:** Yalnız son seçilen günün cevabı yazılır.
 - **Ayırma sürerken uygulama öne gelirse:** Yenileme, oyuncunun kendi ayırdığı saati dolu getirir ve seçimi düşürürdü; bu yüzden yapılmaz.
 - **Ayırmanın cevabı kaybolursa:** Saat ayrılmış olabilir. Oyuncu internetini açıp uygulamaya dönünce saatler yenilenir, saat ona da dolu görünür ve seçimi kalkar. "Yeniden dene" yine o saati gönderir ve güvenlidir; backend eski ayırmayı bırakıp saati yeniden ayırır (18).
+- **Ayırma sürerken önceki hatanın şeridi hâlâ duruyorsa:** "Yeniden dene" ikinci istek göndermez.
 - **Dolan saatin yenilemesi başarısız olursa:** Saat yine dolu görünür, çünkü ekranda elle işaretlenmiştir.
 - **İki telefondan aynı anda ayırma:** `CONFLICT` genel sunucu hatası gibi gösterilir.
 - **Gece yarısı geçerse:** "Bugün" seçiliyken yenileme yeni günü getirir; gün seçici de kayar.
@@ -166,7 +172,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - 404: açılışta, dönüşte, öne gelince, favoriye eklerken ve ayırırken "Saha şu an yayında değil"; geri simgesi önceki ekrana döner
   - Dönüşte bağlantı yoksa eski bilgi kalır
 - [ ] `pitch_page_screen_test`, favori (FR-24): kalp hemen değişir; hatada geri döner ve şerit çıkar; üç hızlı dokunuşta istekler üst üste binmez ve son durum doğrudur
-- [ ] `pitch_page_screen_test`, saatler:
+- [ ] `pitch_slots_test`, saatler:
   - Bugünde `date` gönderilmez, başka günde gönderilir; 15 gün vardır (FR-26)
   - Dolu saate dokunulmaz; seçili saate yeniden dokununca ve gün değişince seçim kalkar (FR-25)
   - 23:00 seçilince "23:00–00:00", 00:00 seçilince o günün tarihi ve backend'in verdiği fiyat yazar (FR-18)
@@ -174,14 +180,14 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Kapalı gün ve saati kalmamış bugün doğru yazıyı gösterir
   - Adresteki gün ve saat seçili gelir; saat doluysa yalnız gün seçilir ve saat sonradan boşalınca seçilmez; geçmiş gün "Bugün"e döner
   - Gün değişirken "Yorumlar" başlığı yerinden oynamaz; geç gelen eski gün yazılmaz; saatler gelmezse sayfanın kalanı durur
-- [ ] `pitch_page_screen_test`, ayırma:
+- [ ] `pitch_hold_test`, ayırma:
   - Gövde 18'deki biçimdedir; istek sürerken saat, gün, düğme ve geri tuşu çalışmaz
   - Başarıda `/bookings/40/payment` açılır, `extra`'daki `expiresAt` 300 saniye sonrasıdır; dönünce saatler yenilenir, gün kalır, saat seçili değildir (FR-28)
   - `SLOT_TAKEN` ve `SLOT_NOT_BOOKABLE` yazıları çıkar; saatler yenilenemese de saat dolu görünür; başka saate dokununca yazı kalkar (FR-27)
   - Bağlantı hatasında seçim kalır, şerit seçim çubuğunun üstündedir
   - Ayırma sürerken öne gelinirse saatler istenmez ve seçim kalır. Bağlantı hatasından sonra öne gelinip saat dolu görünse de "Yeniden dene" aynı saati ayırır
-- [ ] `pitch_page_screen_test`, girişsiz (FR-09): pencere açılır, `/api/bookings` istenmez; giriş ve kayıt adresi günü ve saati taşır; oyuncu girişinden sonra aynı saat seçilidir, geri tuşu Saha arama'yı açar; vazgeçince seçim kalır
-- [ ] Ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, 24 saatle ve iki temada taşmaz; son satır seçim çubuğunun altında kalmaz (FR-65)
+- [ ] `pitch_hold_test`, girişsiz (FR-09): pencere açılır, `/api/bookings` istenmez; giriş ve kayıt adresi günü ve saati taşır; oyuncu girişinden sonra aynı saat seçilidir, geri tuşu Saha arama'yı açar; vazgeçince seçim kalır
+- [ ] `pitch_page_layout_test`: ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, 24 saatle ve iki temada taşmaz; son satır seçim çubuğunun altında kalmaz (FR-65)
 - [ ] Telefonda: girişsiz kişi saat seçer, kaydolur ve seçtiği saate döner; "Yol tarifi" harita uygulamasını sahanın adresiyle açar
 - [ ] İki telefonda aynı saat açıkken ikisi de "Saati ayır"a basar; biri geçici ödeme ekranını, diğeri "Bu saat az önce doldu. Başka bir saat seç." yazısını görür (FR-27)
 

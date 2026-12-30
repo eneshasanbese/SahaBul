@@ -15,13 +15,14 @@
   - 04 → `SessionProvider`, `AppRoutes`, `screenBuilders`, `RefreshOnReturn`
   - 05 → `MainHeader`, `AppTabs`, `SearchField`, `FilterChips`, `PitchCard`, `RatingLine`, `SelectField`, `FieldPair`, `SegmentedPicker`, `showAppSheet`, `SheetFrame`, `showSelectSheet`, `StatusView`, `SkeletonCard`, `AppStrip`, `PagedProvider`, `PagedList`, `Formats`
   - 07 → `Countdown.now`, `FakeApi`, `TestApp`
-  - 13 → `ProvinceRepository`, `Debouncer`, sekme başına liste düzeni
+  - 13 → `ProvinceRepository`, `Debouncer`, `FormErrors`, `FormAnchors`, sekme başına liste düzeni
   - 14 → `ApiClient.photoUrl`; 15 → `PriceField`, `PriceInput`, `Formats.hour`
+  - 16 → `CalendarScreen`; kısa ekran düzeni `PinnedTop`'a taşınır
   - 17 → arama ve favori adresleri
 - **Diğer modüllere verdikleri:**
-  - `AppRoutes.pitch(id, {date, hour})` → 21
   - `DiscoveryRepository`, `FavoriteRepository` → 21, 25
-  - `HourOptions` (seçilebilir günler ve saatler) → 28
+  - `HourOptions` (seçilebilir günler ve saatler), `PinnedTop` → 28
+  - `screensWithoutHomes`: oyuncu, sahip ve çalışanla başka ekranı deneyen testler
 
 ## 3. Önce oku
 
@@ -39,15 +40,20 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/hour_options.dart` | yeni | Seçilebilir günler ve saatler |
-| `lib/core/routing/app_routes.dart` | değişecek | `pitch(id, {date, hour})` |
+| `lib/core/paged_provider.dart` | değişecek | `hide(id)`, `unhide(id)`: silinmesi süren kayıt |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/pitches` |
 | `lib/models/pitch_card_data.dart`, `pitch_filter.dart` | yeni | 17'nin `PitchCardResponse`'u; filtre, etiketleri ve istek parametreleri |
 | `lib/repositories/discovery_repository.dart`, `favorite_repository.dart` | yeni | `search`; `list`, `remove` |
 | `lib/providers/pitch_search_provider.dart`, `favorites_provider.dart` | yeni | İki sekmenin listesi |
+| `lib/widgets/layout/pinned_top.dart` | yeni | Üstte duran parçalar ve altındaki liste; kısa ekranda liste en az verilen yüksekliktedir |
+| `lib/screens/calendar/calendar_screen.dart` | değişecek | `PinnedTop` kullanır; görünüm değişmez |
 | `lib/widgets/pitch/favorite_pitch_card.dart` | yeni | Favori saha kartı ve Görünmeyen favori kartı |
 | `lib/screens/search/search_screen.dart`, `filter_sheet.dart` | yeni | Ekran 7 ve Filtrele penceresi |
-| `test/support/gallery.dart` | değişecek | İki kart |
-| `test/models/pitch_filter_test.dart`, `test/screens/search/` | yeni | 9. bölümdeki testler |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | İki kart |
+| `test/support/pitch_card_json.dart`, `search_screen.dart` | yeni | `PitchCardResponse` örneği; `openSearch` ve ekrana dokunan yardımcılar |
+| `test/support/test_app.dart` ve onu kullanan testler | değişecek | 16'nın `screensWithoutCalendar`'ı `screensWithoutHomes` olur ve Saha arama'yı da geçici ekran yapar; yoksa oyuncunun ilk ekranının istekleri başka testlere karışır |
+| `test/models/pitch_filter_test.dart` | yeni | 9. bölümdeki testler |
+| `test/screens/search/search_screen_test.dart`, `filter_sheet_test.dart`, `favorites_test.dart`, `search_layout_test.dart` | yeni | 9. bölümdeki liste, filtre, favori ve taşma testleri |
 
 ## 5. Teknik sözleşme
 
@@ -84,11 +90,11 @@ Yollar `mobile/` altındadır:
   | `apply(filtre, metin)` | Filtreyi ve o anki arama metnini birlikte uygular, tek `load()` çağırır |
 
 - **`FavoritesProvider`:** `PagedProvider<PitchCardData>`. `removeFavorite(id)`:
-  1. Kart hemen gizlenir; istek gönderilir.
-  2. Başarılıysa `remove(id)` çağrılır.
-  3. Başarısızsa kart eski yerinde yeniden görünür, hata ekrana döner.
+  1. `hide(id)` kartı hemen gizler; istek gönderilir.
+  2. Başarılıysa `unhide(id)` ve `remove(id)` çağrılır; yenileme beklenmez.
+  3. Başarısızsa `unhide(id)` kartı eski yerinde yeniden gösterir, hata ekrana fırlatılır.
 
-  Silinmesi süren kart, bu sırada gelen yenilemede listede olsa da gizli kalır. Görünen kart kalmazsa boş durum, devamı varsa iskelet çizilir.
+  Gizleme `PagedProvider.state`'tedir; `remove`, `refresh` ve `loadMore` gizlenenleri de içeren listeyle çalışır. Yoksa ilk kartın silinmesi, silinmesi süren ikinciyi listeden düşürür ve isteği başarısız olunca geri getiremez. Silinmesi süren kart, bu sırada gelen yenilemede listede olsa da gizli kalır. Görünen kart kalmazsa boş durum, devamı varsa iskelet çizilir.
 
 ### Ekran
 
@@ -96,7 +102,7 @@ Yollar `mobile/` altındadır:
 - **Sonuç sayısı:** `totalItems`; yalnız arama veya filtre ve sonuç varken görünür.
 - **Kart fiyatı:** `slotPrice` doluysa saatli, değilse en düşük–en yüksek fiyat. Fotoğraf `photoUrl(coverPhotoId, thumbnail: true)`.
 - **Saha sayfasına geçiş:** `AppRoutes.pitch(id, {date, hour})`; ikisi yalnız Tüm sahalar sekmesinde ve filtrede seçiliyse verilir.
-- **Kalp:** Hata `AppStrip.error` ile gösterilir; "Yeniden dene" aynı sahayı yeniden çıkarır. Kalbin ekran okuyucu yazısı "Favorilerden çıkar", filtre düğmesininki "Filtrele".
+- **Kalp:** Hata `AppStrip.error` ile gösterilir; "Yeniden dene" aynı sahayı yeniden çıkarır. Kalbin ekran okuyucu yazısı "Favorilerden çıkar" (`Semantics(container: true)`; yoksa dokunulmayan kartta kartın yazılarına karışır), filtre düğmesininki "Filtrele".
 - **Klavye:** Sekme değişince, pencere veya saha açılınca kapanır; liste kaydırılınca `PagedList` kapatır.
 
 ### Filtrele penceresi
@@ -104,7 +110,7 @@ Yollar `mobile/` altındadır:
 - `showAppSheet<PitchFilter>` ile açılır; ekrandaki filtrenin kopyasıyla başlar. "Sahaları göster" yeni filtreyi döndürür. Başka yolla kapanırsa ekrandaki filtre değişmez; "Temizle" de yalnız penceredeki alanları boşaltır.
 - "Bütün ilçeler", `showSelectSheet`'in `first` seçeneğidir.
 - Aynı il yeniden seçilirse ilçe kalır. İl değişince tarih ve saat kalır.
-- Hata yazısı, o alan çiftinde bir şey değişince silinir. İki çiftin hatası birlikte görünebilir.
+- Hata yazısı, o alan çiftinde bir şey değişince silinir. İki çiftin hatası birlikte görünebilir. Hatalı ilk çift `FormAnchors` ile görünür yere kayar.
 - Fiyatlar `PriceInput.parse` ile okunur; `empty` ve `zero` filtre değildir, `invalid` hatadır.
 
 ## 6. Adımlar
@@ -132,7 +138,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - **İki kalbe art arda dokunulursa:** İki istek de gider; birinin yenilemesi diğer kartı geri getirmez.
 - **Silmenin cevabı kaybolursa:** Kart geri gelir; yeniden denemek güvenlidir (17).
 - **Görünmeyen saha:** Üç fiyatı `null`'dır; fiyat satırı çizilmez, karta dokunulmaz, kalbi çalışır.
-- **Kısa ekran ve klavye:** 320 × 480'de klavye açıkken başlık, sekmeler, arama alanı ve etiketler ekrana sığmaz. Üst parçalar `LayoutBuilder` ile kalan yükseklikten 120 eksiğine sınırlanır ve kendi içinde kayar; durum görünümü de kayabilir olmalıdır.
+- **Kısa ekran ve klavye:** 320 × 480'de klavye açıkken başlık, sekmeler, arama alanı ve etiketler ekrana sığmaz. `PinnedTop` üst parçaları kalan yükseklikten 120 eksiğine sınırlar; bunlar kendi içinde kayar; durum görünümü de kayabilir olmalıdır.
 - **Uzun işletme adı:** Favori kartında ad, kalbin altına girmeden kesilir.
 - **Çıkış yapılınca:** Giriş ekranı açılır ve menüdeki ekranlar kapanır; arama, filtre ve favoriler sonraki kişiye kalmaz. Ayrıca temizleme yazılmaz.
 
@@ -151,14 +157,14 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Etiket yazıları Ekran 7'deki gibidir; yalnız en az, yalnız en çok, ikisi, ikisi aynı ve kuruşlu fiyat dahil
   - İl etiketi kalkınca `query`'de `provinceId`, `districtId`, `date` ve `hour` yoktur
   - Cumartesi 14:30'da ilk saat 15:00, 15 gün vardır; 23:10'da ilk gün pazardır; tam 21:00'de 21:00 başlamıştır
-- [ ] `search_screen_test`, liste:
+- [ ] `search_screen_test`:
   - Girişsizde sekme yoktur ve `/api/favorites` istenmez (FR-09)
   - Kartta fiyat aralığı, tek fiyat, puan ve "Henüz puan yok" doğru yazılır (FR-17)
   - 0,4 saniye dolmadan istek gitmez; yalnız boşluk yazılınca hiç gitmez; "1.234 saha bulundu" yazar, sonuç yoksa yazmaz
   - İkinci sayfa kaydırınca gelir; gelmezse "Devamı yüklenemedi." çıkar ve kendiliğinden yeniden istenmez
   - Saha sayfasından dönünce iskelet çıkmaz, kaydırma yeri kalır; yenilenemezse eski liste kalır. Arama değişince liste en üstten başlar
   - Yükleme, bağlantı hatası ve boş durumda arama alanı yerinde kalır (FR-64)
-- [ ] `search_screen_test`, filtre (FR-22):
+- [ ] `filter_sheet_test` (FR-22):
   - İl seçilmeden ilçe, tarih ve saat açılmaz
   - Bütün alanlar doluyken istek parametreleri 17'deki gibidir, dört etiket ve düğmede "4" görünür, kartta "21:00 · 1.500 TL" yazar
   - Karta dokununca adres `/pitches/1?date=2026-12-26&hour=21`'dir; dönünce filtre durur
@@ -166,12 +172,12 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Başlamış saat pencere açılırken, tarih değişince ve "Sahaları göster"e basınca boşalır; 22:50'de seçilen 23:00, 23:01'de uygulanırsa pencere açık kalır
   - Pencere karartılmış yerden kapatılınca filtre değişmez; "Temizle" sonrası istek parametresizdir
   - Arama beklerken etikete dokununca metin ve filtre tek istekte gider
-- [ ] `search_screen_test`, favoriler (FR-24):
+- [ ] `favorites_test` (FR-24):
   - Kart cevap beklenmeden kalkar; bağlantı hatasında eski yerine döner ve şerit çıkar; "Yeniden dene" kaldırır
   - İki kart art arda çıkarılırken ilkinin yenilemesi ikinciyi geri getirmez; son kart çıkınca boş durum görünür
   - Görünmeyen sahada "Şu an yayında değil" yazar, fiyat yoktur, karta dokununca bir şey açılmaz
   - Tüm sahalar'da tarih ve saat seçiliyken favoriden açılan adres `/pitches/1`'dir
-- [ ] Ekran ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, dört etiketle, klavye açıkken ve iki temada taşmaz; arama alanı klavyenin üstünde kalır (FR-65)
+- [ ] `search_layout_test`: ekran ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, dört etiketle, klavye açıkken ve iki temada taşmaz; arama alanı klavyenin üstünde kalır (FR-65)
 - [ ] Telefonda: girişsiz kişi İstanbul'da yarın 21:00'de boş saha arar ve kartı açar; oyuncu favorisini çıkarır, uçak modunda çıkarmayı dener ve kart geri gelir
 
 ## 10. Çıktılar
