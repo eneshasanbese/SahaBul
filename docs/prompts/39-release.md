@@ -35,6 +35,7 @@
 | `backend/src/test/java/com/sahabul/release/AuthorizationTableTest.java` | yeni | Yetki tablosu, her rolün parola sıfırlaması |
 | `backend/src/test/java/com/sahabul/release/OwnershipTest.java` | yeni | Başkasının kaydına yapılan istekler |
 | `backend/src/test/java/com/sahabul/release/ScenarioTest.java` | yeni | Altı uçtan uca senaryo |
+| `backend/src/test/java/com/sahabul/support/FakeMailService.java` | değişecek | Kod, e-postadaki "kodun" sözcüğünden sonra aranır |
 | `mobile/test/all_screens_test.dart` | yeni | Bütün ekranlar, roller, durumlar ve boyutlar |
 | `mobile/test/support/all_api.dart` | yeni | Uygulamanın bütün `GET` adreslerine cevap veren sahte backend |
 | `mobile/tool/app_icon.dart`, `mobile/test/app_icon_test.dart` | yeni | Android 7 simgelerini çizen betik ve testi |
@@ -60,7 +61,7 @@
   |---|---|
   | Girişsiz, izin yok | 401 |
   | Rol, izin yok | 403 ve `ACCESS_DENIED` |
-  | İzin var | 401 veya `ACCESS_DENIED` dışında herhangi bir cevap |
+  | İzin var | 401, `ACCESS_DENIED` ve 5xx dışında herhangi bir cevap |
 
 - "Oturum kapalıyken" yazan hücreler denenmez. Bunun yerine dört rolün her biri, oturumu kapalıyken parolasını sıfırlar ve yeni parolayla girer; eski oturumu 401 alır.
 - Davet kabulünün girişsiz adresleri oturuma bakmaz (30). Bu satırda oyuncunun izni ve diğer rollerin yasağı `POST /api/invitations/accept-as-player` ile denenir.
@@ -72,9 +73,9 @@
 
   | Kim | Beklenen |
   |---|---|
-  | B işletmesinin sahibi ve çalışanı; saha, takvim, rezervasyon, yorum ve şikâyet | 403 |
+  | B işletmesinin sahibi ve çalışanı; saha, takvim, rezervasyon, yorum ve şikâyet. Başlamış maçın iptalinde de cevap budur | 403 |
   | B işletmesinin sahibi; davet ve çalışan kaydı | 404 |
-  | Başka oyuncu; rezervasyon, ayırma, ödeme, ilan, istek | 404 |
+  | Başka oyuncu; rezervasyon, ayırma, ödeme, ilan, istek. Başkasının rezervasyonuna ilan açma da denenir; kimliği adreste değil gövdededir | 404 |
   | İlana istek göndermiş oyuncu; ilanı kapatma, isteği kabul veya ret | 404 |
   | İlan sahibi; oyuncunun isteğini geri çekme, onun yerine vazgeçme | 404 |
   | İlan sahibi; kendi ilanına istek | 403 |
@@ -235,6 +236,7 @@ Bitince kayıtlar silinmez; sunumda kullanılır. Yayında sahalar, gelecek bir 
 - **Oturumu bitiren istekler:** Çıkış ve parola değiştirme de tablodadır; her hücre yeni oturumla denenir.
 - **Reddin nedeni:** Kapanmış ilan yabancıya zaten 404 verir; sahiplik kontrolü olmasa da cevap aynı kalır. Bu yüzden başkasının ilanını kapatma, kapanan ilanı da görebilen kişiyle, istek göndermiş oyuncuyla denenir.
 - **Askı ve oturum:** Askıdaki hesap, oturumu kapanmamış olsa da 401 alır. Oturumun gerçekten kapandığı, hesap yeniden açılınca eski oturumun geçmemesinden anlaşılır.
+- **Sıfırlama e-postası:** Arka planda gönderilir (06); test, kodu okumadan önce e-postanın gelmesini bekler.
 - **Koddaki sayı:** E-postadaki kod "kodun" sözcüğünden sonra aranır; test verisindeki altı haneli başka sayılar karışmaz.
 - **Rolün ilk ekranı:** Oturum açılınca hemen istek gönderir. `AllApi`'nin kipi oturumdan önce seçilir; yoksa bu ekranın durumları hiç denenmemiş olur.
 - **Ödeme ve İlan aç:** Verisini `extra` ile alır (22, 28); testte `SlotHold` ve `BookingDetail` verilerek açılır.
