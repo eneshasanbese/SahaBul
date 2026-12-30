@@ -125,7 +125,7 @@ Ekran, provider'ını oluştururken repository'yi `ApiClient`'tan üretir; bu ik
 | `AccountProvider` | çıkışın `ActionState`'i | `refresh()`, `changeName`, `changePhone`, `changePassword`, `logout()` |
 
 - **`FieldRules`:** `name`, `email`, `phone`, `newPassword`, `code`; hata yazısını veya `null` döndürür. Kurallar 06'daki doğrulama tablosuyla aynıdır: harf `\p{L}` (`unicode: true`), üst sınır `utf8.encode(parola).length`.
-- **`Countdown`:** `start(saniye)`, `seconds`, `label` ("0:45", "4:32"). Bitiş zamanını tutar, her saniye haber verir; uygulama arka planda kalsa da kalan süre doğrudur. Saati değiştirilebilen `Countdown.now` işlevinden okur (varsayılanı `DateTime.now`).
+- **`Countdown`:** `start(saniye)`, `startUntil(bitiş)`, `seconds`, `label` ("0:45", "4:32"). Bitiş zamanını tutar, her saniye haber verir; uygulama arka planda kalsa da kalan süre doğrudur. Saati değiştirilebilen `Countdown.now` işlevinden okur (varsayılanı `DateTime.now`).
 - **Yeni kod:** Kayıtta `requestCode()` aynı formla `register`'ı yeniden çağırır; süre cevaptaki `resendAfterSeconds`'tır. Parola sıfırlamada cevap süre taşımaz, 60 saniye başlatılır.
 
 ### Hataların gösterilmesi

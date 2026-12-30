@@ -10,12 +10,13 @@
 
 ## 2. Ön koşullar ve ilişkiler
 
-- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `18-booking-payment-api.md`, `21-pitch-screen.md`
+- **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `18-booking-payment-api.md`, `20-search-screen.md`, `21-pitch-screen.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `ApiClient`, `AppError`, `AppRoutes.payment`, `AppRoutes.booking`, `screenBuilders`
-  - 05 → `InnerHeader`, `InfoBox`, `BookingCard`, `SectionTitle`, `AppField`, `PasswordField`, `FieldPair`, `CheckRow`, `SelectionBar`, `StatusView`, `CenteredLine`, `SmallSpinner`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `FormErrors`, `Formats`
+  - 05 → `InnerHeader`, `InfoBox`, `BookingCard`, `SectionTitle`, `AppField`, `PasswordField`, `FieldPair`, `CheckRow`, `SelectionBar`, `StatusView`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `FormErrors`, `Formats`
   - 07 → `Countdown`, `FakeApi`, `TestApp`
   - 13 → `FormAnchors`, `Formats.today()`
+  - 20 → `PinnedTop`
   - 18 → ödeme, sonuç sorma ve saati bırakma adresleri
   - 21 → `SlotHold`, `BookingRepository`; saha sayfası bu ekranı `extra: SlotHold` ile açar ve dönünce saatleri yeniler
 - **Diğer modüllere verdikleri:** Kesinleşen rezervasyonun ayrıntısını açan geçiş → 23
@@ -37,15 +38,19 @@ Yollar `mobile/` altındadır:
 |---|---|---|
 | `lib/core/request_id.dart` | yeni | Ödeme denemesinin UUID'si |
 | `lib/core/card_input.dart` | yeni | `DigitFormatter`, `CardRules` |
+| `lib/core/countdown.dart` | değişecek | `startUntil(bitiş)` |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/bookings/:bookingId/payment` |
 | `lib/models/payment_card.dart`, `payment_result.dart` | yeni | İstek gövdesi ve cevap |
 | `lib/repositories/booking_repository.dart` | değişecek | `release`, `pay`, `paymentResult` |
 | `lib/providers/payment_provider.dart` | yeni | Ekranın adımı, geri sayım, ödeme ve sonucu sorma |
 | `lib/widgets/text/inner_header.dart` | değişecek | Geri simgesinin pasif ve görünmeyen hâli |
+| `lib/widgets/states/status_view.dart` | değişecek | Yükleniyor işaretli hâli ve düğmenin altındaki bağlantı |
+| `lib/widgets/fields/password_field.dart` | değişecek | Alan pasifken göster simgesi de pasif |
 | `lib/widgets/payment/test_card_row.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) test kartı satırı |
 | `lib/screens/payment/payment_screen.dart`, `payment_form.dart`, `test_cards_sheet.dart` | yeni | Ekran 10, form, Test kartları penceresi |
-| `test/support/gallery.dart` | değişecek | Test kartı satırı; iç başlığın pasif simgeli ve simgesiz hâli |
-| `test/core/request_id_test.dart`, `test/core/card_input_test.dart`, `test/screens/payment/` | yeni | 9. bölümdeki testler |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Test kartı satırı; iç başlığın pasif simgeli ve simgesiz hâli; bekleyen durum görünümü |
+| `test/support/payment_screen.dart` | yeni | Saati saha sayfasından ayırıp Ödeme'yi açan yardımcı |
+| `test/core/request_id_test.dart`, `test/core/card_input_test.dart`, `test/screens/payment/` | yeni | 9. bölümdeki testler: `payment_form_test`, `payment_pay_test`, `payment_result_test`, `payment_exit_test`, `payment_layout_test` |
 
 ## 5. Teknik sözleşme
 
@@ -55,13 +60,14 @@ Yollar `mobile/` altındadır:
 
 ### Kart alanları
 
-- **`DigitFormatter`:** Rakam olmayanı atar, ayracı kendisi koyar: kart numarası 16 rakam, dörderli; son kullanma 4 rakam, `AA/YY`; CVV 3 rakam. Ayraç, sonraki rakam yazılınca gelir. İmleç, solundaki rakam sayısına göre yerinde kalır.
+- **`DigitFormatter`:** Rakam olmayanı atar, ayracı kendisi koyar: kart numarası 16 rakam, dörderli; son kullanma 4 rakam, `AA/YY`; CVV 3 rakam. Ayraç, sonraki rakam yazılınca gelir. İmleç, solundaki rakam sayısına göre yerinde kalır. Dolu alanda araya yazılan rakam yok sayılır, sondakini silmez.
 - **`CardRules`:** `holder`, `number` (16 rakam ve Luhn), `expiry(değer, bugün)`, `cvv`; hata yazısını veya `null` döndürür. Bugün `Formats.today()`'dir; içinde bulunulan ay geçerlidir.
+- **`DigitFormatter.cardNumber`, `.expiry`, `.cvv`** alanların hazır biçimleridir.
 - Dört alan da `secret`'tır (05). İstek gövdesine isim baştaki ve sondaki boşluklar atılarak, kart numarası boşluksuz yazılır.
 
 ### `PaymentProvider(hold)`
 
-Ekranla yaşar. Geri sayımı `hold.expiresAt`'e kalan tam saniyeyle başlatır.
+Ekranla yaşar. Geri sayım `hold.expiresAt`'e kadar sürer (`Countdown.startUntil`); saniyeye yuvarlanırsa süre ekranda erken biter.
 
 | Adım | Görünüm | Geri tuşu |
 |---|---|---|
@@ -71,25 +77,28 @@ Ekranla yaşar. Geri sayımı `hold.expiresAt`'e kalan tam saniyeyle başlatır.
 | `expired` | "Süre doldu" | Saha sayfasına döner |
 | `paid` | "Rezervasyonun kesinleşti" | İşlemez |
 
-- **`pay(kart)`:** Her çağrıda yeni `requestId` üretir. İstek sürerken ikinci çağrı yok sayılır.
+`pay` ve `askAgain`, formda kalındıysa nedenini (`PaymentProblem`: `fields`, `acceptance`, `notTaken`), görünüm değiştiyse `null` döndürür. Ekran buna göre hatalı alana kaydırır veya şeridi gösterir.
+
+- **`pay(kart)`:** Önce alanları ve gerekiyorsa onay kutusunu kontrol eder; hata varsa istek gitmez. Her istekte yeni `requestId` üretir. İstek sürerken ikinci çağrı yok sayılır.
 
   | Cevap | Ne olur |
   |---|---|
   | 200 `SUCCEEDED` | `paid` |
   | 200 `DECLINED` | `form`; nedenin yazısı kart numarasının altında. Tanınmayan neden `CARD_DECLINED` sayılır |
-  | `ConnectionError`, `ServerError` | `ask()` |
+  | `ConnectionError`, `ServerError` | `asking`; sonuç sorulur |
   | `BOOKING_ALREADY_PAID` | `paid` |
   | `HOLD_EXPIRED` | `expired` |
   | `NON_REFUNDABLE_NOT_ACCEPTED` | `form`; bilgi ve onay kutusu çıkar, `FormAnchors.show` onay kutusuna kaydırır |
-  | `VALIDATION_FAILED` | `form`; `fieldErrors` alanlara yazılır |
+  | `fieldErrors`'ta formdaki bir alan var | `form`; alanlara yazılır |
+  | 401 | Adım değişmez, şerit çıkmaz; Giriş açılır |
   | Diğer `ApiError` | `form`; "Ödeme alınmadı." şeridi |
 
-- **`ask()`:** Sonucu son denemenin `requestId`'siyle sorar. "Yeniden sor" da bunu çağırır.
+- **Sonucu sorma:** Son denemenin `requestId`'siyle sorulur. "Yeniden sor" `askAgain()`'i çağırır; o da aynı kimliği kullanır.
 
   | Cevap | Ne olur |
   |---|---|
   | 200 | `pay` gibi |
-  | 404 | `form`; "Ödeme alınmadı." şeridi |
+  | 404 ve diğer `ApiError` | `pay` gibi; 404'te "Ödeme alınmadı." şeridi |
   | `ConnectionError`, `ServerError` | 3 saniye sonra yeniden sorulur; ilk sorudan 30 saniye geçtiyse `unknown` |
 
 - **Süre dolmuşsa:** `form`'a dönmesi gereken her durumda `expired` olur ve şerit çıkmaz.
@@ -99,10 +108,11 @@ Ekranla yaşar. Geri sayımı `hold.expiresAt`'e kalan tam saniyeyle başlatır.
 ### Ekran
 
 - **Açılış:** `state.extra` bir `SlotHold` değilse `context.go(AppRoutes.pitches)` ile Saha arama açılır. Ayırmayı sonradan okuyan adres yoktur (18).
-- **Yerleşim:** İç başlık ve test uyarısı `Scaffold` gövdesinin üstünde sabittir, altındaki form kayar. Seçim çubuğu `bottomNavigationBar`'dadır; klavye açılınca onun arkasında kalır. Form kaydırılınca klavye kapanır.
+- **Yerleşim:** İç başlık ve test uyarısı `Scaffold` gövdesinin üstünde sabittir, altındaki form kayar. Bunu `PinnedTop` (20) sağlar: kısa ekranda ve klavye açıkken forma en az 120 yükseklik kalır, sığmayan üst parçalar kendi içinde kayar. Seçim çubuğu `bottomNavigationBar`'dadır; klavye açılınca onun arkasında kalır. Form kaydırılınca klavye kapanır.
 - **Geri simgesi:** Ödeme isteği sürerken pasiftir; hangi sonuç görünümünde olmadığı docs/05 Ekran 10'daki tablodadır. `InnerHeader`'a bunun için `back` değeri eklenir: `normal` (verilmezse), `passive` (alan içi ipucu renginde, dokunulmaz), `none` (simge yok). `onBack` verilmez; dokununca telefonun geri tuşuyla aynı `PopScope` çalışır.
 - **Geri sayım:** `Countdown.label` ile yazılır; her saniye yalnız bu yazı yeniden çizilir.
-- **Form alanlarının `controller`'ları** ekranın `State`'indedir. Böylece sonuç sorulurken form kalksa da girilenler kaybolmaz.
+- **Form alanlarının `controller`'ları ve onay kutusu** `PaymentInputs`'tadır, o da ekranın `State`'indedir. Böylece sonuç sorulurken form kalksa da girilenler kaybolmaz.
+- **Alan çiftinin hataları** alt alta iki satır yazılır; sayfa iki alanın hatasında da çiftin tamamına kayar.
 - **`PopScope`:** `canPop` yalnız `expired` adımında `true`'dur.
 - **Açık pencere:** Adım `form`'dan çıkınca ekran, açtığı pencereyi kapatır. Bırakma isteği sürüyorsa kapatmaz; o pencere cevap gelince kendisi kapanır.
 - **Geçişler:** "Saati bırak" ve "Saha sayfasına dön" `context.pop()`; "Rezervasyonu gör" `context.pushReplacement(AppRoutes.booking(id))`; "Sahalara dön" `context.go(AppRoutes.pitches)`.
@@ -149,26 +159,26 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
 - [ ] `request_id_test`: 2000 kimlik sürüm 4 biçimindedir ve hepsi farklıdır
 - [ ] `card_input_test` (FR-33): gruplama, yapıştırma, ayraç silme ve ortaya yazmada imleç; üç test kartı Luhn'a uyar, son hanesi değişen uymaz; bu ay geçerli, geçen ay ve `13/30` geçersizdir
-- [ ] `payment_screen_test`, form:
+- [ ] `payment_form_test`:
   - Bütün parçalar Ekran 10'daki sıra ve yazıyla çizilir; kartta "saha adı · ilçe" yazar; test uyarısı kayınca da görünür (FR-40)
   - Hatalı alanların yazıları birlikte çıkar, istek gitmez; değişen alanın hatası kalkar (FR-32, FR-33)
   - Test kartına dokununca numara yazılır, hatası kalkar, pencere kapanır (FR-40)
-- [ ] `payment_screen_test`, ödeme:
+- [ ] `payment_pay_test`, ödeme:
   - Gövde 18'deki biçimdedir; istek sürerken alanlar, düğme, "Test kartları" ve geri tuşu çalışmaz, geri simgesi pasif renktedir ve dokunulmaz (FR-35)
   - Geri simgesi sonuç sorulurken, sonuç öğrenilemeyince ve ödeme alınınca yoktur; süre dolunca vardır
   - Başarıda "Rezervasyonun kesinleşti"; geri tuşu işlemez, "Rezervasyonu gör" `/bookings/40`'ı açar ve ondan geri basınca saha sayfası gelir; "Sahalara dön" aramayı açar (FR-36)
   - Üç ret nedeni kendi yazısını gösterir, alanlar dolu kalır, her denemenin kimliği farklıdır (FR-37)
   - `HOLD_EXPIRED`, `BOOKING_ALREADY_PAID` ve `VALIDATION_FAILED` 5. bölümdeki gibi görünür
   - `NON_REFUNDABLE_NOT_ACCEPTED`: 320 × 480 ekranda onay kutusu görünen yere gelir; işaretlenmeden istek gitmez, işaretlenince `nonRefundableAccepted: true` gider (FR-29)
-- [ ] `payment_screen_test`, süre (FR-28): 28 saniye sonra "4:32"; bitince "Süre doldu"; maç başlasa da süre dolana kadar form kalır ve ödenir; dönünce saatler yenilenir ve onay sorulmaz. Ödeme sürerken biterse sonuç beklenir: başarıda kesinleşir, rette "Süre doldu"
-- [ ] `payment_screen_test`, sonuç (FR-38):
+- [ ] `payment_pay_test`, süre (FR-28): 28 saniye sonra "4:32"; bitince "Süre doldu"; maç başlasa da süre dolana kadar form kalır ve ödenir; dönünce saatler yenilenir ve onay sorulmaz. Ödeme sürerken biterse sonuç beklenir: başarıda kesinleşir, rette "Süre doldu"
+- [ ] `payment_result_test` (FR-38):
   - Bağlantı hatasında ve 500'de sonuç aynı kimlikle sorulur; geri tuşu işlemez, ikinci ödeme isteği gitmez
   - Bağlantı gelince başarı, ret ve 404 doğru görünümü açar; 404'ten sonra "Yeniden dene" yeni kimlikle öder
   - 30 saniye öğrenilemezse "Ödemenin sonucu öğrenilemedi"; süre dolsa da değişmez, "Yeniden sor" aynı kimliği kullanır
   - Sorarken 401 gelirse Giriş açılır, istek yinelenmez
-- [ ] `payment_screen_test`, çıkış (FR-28): vazgeçince istek gitmez; bırakınca saha sayfası açılır ve saatler yenilenir; bağlantı hatasında pencere açık kalır; `BOOKING_ALREADY_PAID` "Rezervasyonun kesinleşti"yi açar; pencere açıkken veya bırakırken süre dolarsa yalnız pencere kapanır, Ödeme iki kez kapanmaz
-- [ ] `payment_screen_test`: `extra` yoksa Saha arama açılır; hesap ve tema değişince form ve süre kalır
-- [ ] Ekran, pencereleri ve sonuç görünümleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, klavye açıkken ve iki temada taşmaz; yazılan alan klavyenin ve uyarının arkasında kalmaz (FR-65)
+- [ ] `payment_exit_test` (FR-28): vazgeçince istek gitmez; bırakınca saha sayfası açılır ve saatler yenilenir; bağlantı hatasında pencere açık kalır; `BOOKING_ALREADY_PAID` "Rezervasyonun kesinleşti"yi açar; pencere açıkken veya bırakırken süre dolarsa yalnız pencere kapanır, Ödeme iki kez kapanmaz
+- [ ] `payment_form_test`: `extra` yoksa Saha arama açılır; hesap ve tema değişince form ve süre kalır
+- [ ] `payment_layout_test`: ekran, pencereleri ve sonuç görünümleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, klavye açıkken ve iki temada taşmaz; yazılan alan klavyenin ve uyarının arkasında kalmaz (FR-65)
 - [ ] Telefonda: üç test kartı doğru sonucu verir; "Öde"ye basar basmaz uçak modu açılıp kapatılınca sonuç öğrenilir ve Neon'da tek ödeme satırı vardır
 - [ ] Telefonda: kart alanlarında kayıtlı kart veya parola önerilmez, CVV'yi kaydetme sorusu çıkmaz
 

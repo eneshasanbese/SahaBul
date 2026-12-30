@@ -166,6 +166,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `map_link_test`: Android ve iOS adresi doğrudur; Türkçe harf ve boşluk bozulmaz; `launchUrl` hata fırlatırsa `false` döner (FR-23)
 - [ ] `pitch_page_screen_test`, sayfa:
   - Bütün parçalar Ekran 8'deki sıra ve yazıyla çizilir; olmayan özellik, açıklama ve fotoğraf için boş yer kalmaz (FR-15, FR-17)
+  - Fotoğraf sayısı kadar nokta vardır, görünen fotoğrafınki beyazdır; tek fotoğrafta da bir nokta görünür (FR-15)
   - Puan bağlantısı ve "Bütün yorumları gör (38)" → `/pitches/4/reviews`; yorum yoksa "Henüz yorum yok." (FR-46)
   - Girişsizde kalp yoktur (FR-09); kayınca iç başlık çıkar, oyuncuda kalbi de vardır
   - Yükleme, bağlantı ve sunucu hatası docs/05'teki gibidir (FR-64)

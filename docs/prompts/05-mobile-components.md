@@ -64,7 +64,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | Klasör | Bileşen | Sınıf |
 |---|---|---|
 | `text` | Ana başlık | `MainHeader(title, {action})` |
-| | İç başlık | `InnerHeader(title, {step, trailing, onBack})`; `onBack` verilmezse geri simgesi telefonun geri tuşu gibi çalışır (`Navigator.maybePop`). Ödeme'nin pasif ve simgesiz başlığını 22 ekler |
+| | İç başlık | `InnerHeader(title, {step, trailing, onBack})`; `onBack` verilmezse geri simgesi telefonun geri tuşu gibi çalışır (`Navigator.maybePop`). Ödeme'nin pasif ve simgesiz başlığını (`back`) 22 ekler |
 | | İlerleme çizgisi | `StepLine(total, done)` |
 | | Sekme çubuğu | `AppTabs(labels, selected, onSelect)` |
 | | Ayrıntı başlığı | `DetailTitle(title, subtitle)` |
@@ -78,7 +78,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Simgeli bağlantı | `IconLink(icon, text, onTap)` |
 | `fields` | Alan, Hatalı alan, Pasif alan | `AppField(label, controller, {hint, helper, error, onChanged, keyboard, formatters, enabled, secret})`; `secret` kart alanları içindir |
 | | Metin alanı | `AppTextArea(label, controller, maxLength, {hint, helper, error, onChanged})` |
-| | Parola alanı | `PasswordField(…AppField değerleri)` |
+| | Parola alanı | `PasswordField(…AppField değerleri)`; `enabled: false` iken göster simgesi de dokunulmaz |
 | | Telefon alanı | `PhoneField(controller, {label, hint, prefix, error, onChanged})`; değeri `phone` ile `+90` ve 10 hane olarak okunur. `prefix: false` "+90" yazısını ve çizgisini kaldırır (Ekran 16) |
 | | Kod alanı, Hatalı kod alanı | `CodeField(controller, {error, onChanged})` |
 | | Alan çifti | `FieldPair(first, second, {helper, error})` |
@@ -120,7 +120,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Açıklaması olmayan pencerede `text` boştur ve yeri de kalmaz. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
 | | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` → `SheetDecision.reject`, `SheetDecision.approve` veya seçilmeden kapatılırsa `null`. `reject` ve `approve` düğmelerin yazısıdır; ikisi birlikte verilmezse düğme yoktur. Düğme pencereyi kapatır; onayı ve isteği ekran yapar |
 | | Çakışma penceresi | `showConflictSheet(context, title, text, conflicts)` → dokunulan rezervasyonun kimliği veya `null` |
-| `states` | Durum görünümü | `StatusView(icon, title, text, {button})` |
+| `states` | Durum görünümü | `StatusView(icon, title, text, {button, link})`; `StatusView.waiting(title, text)` simgenin yerinde küçük yükleniyor işareti gösterir. `link` ve `waiting` 22 ile gelir |
 | | İskelet | `SkeletonBox(width, height, radius)`, `SkeletonCard(kind)` |
 | | Küçük yükleniyor işareti | `SmallSpinner({onPrimary})` |
 

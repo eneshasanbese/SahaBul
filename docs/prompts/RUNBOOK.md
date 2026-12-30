@@ -98,7 +98,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 19 | Backend | `19-booking-management-api.md` | Rezervasyon listesi ve ayrıntısı, oyuncu, işletme ve yönetici iptali, iade | — | FR-31, 41–44, 69 | Uygulandı |
 | 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Yazıldı |
+| 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Yazıldı |
 
 ### Yorum
@@ -137,7 +137,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
-| 36 | Backend | `36-report-api.md` | Doluluk ve gelir hesabı | — | FR-59, 60 | Yazıldı |
+| 36 | Backend | `36-report-api.md` | Doluluk ve gelir hesabı | — | FR-59, 60 | Uygulandı |
 | 37 | Mobil | `37-report-screen.md` | Raporlar | 21 | FR-59, 60 | Yazıldı |
 | 38 | Mobil | `38-notification-screen.md` | Bildirimler, telefon bildirimi, okunmamış rozeti, bildirimden ekran açma | 6 | FR-56–58 | Yazıldı |
 | 39 | Backend + mobil | `39-release.md` | Yetki tablosunun bütünüyle sınanması, bütün ekranların durum ve boyut kontrolü, uçtan uca senaryolar, uygulama simgesi, imzalı Android kurulum dosyası (APK), README | — | FR-10, 64, 65 | Yazıldı |
