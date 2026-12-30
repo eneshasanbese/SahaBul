@@ -60,6 +60,7 @@ import 'package:sahabul/widgets/fields/search_field.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
+import 'package:sahabul/widgets/payment/test_card_row.dart';
 import 'package:sahabul/widgets/pitch/address_card.dart';
 import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
 import 'package:sahabul/widgets/pitch/day_hours_row.dart';
@@ -165,6 +166,12 @@ final gallery = <String, GalleryItem>{
       trailing: Icon(LucideIcons.flag, size: 22),
       onBack: _nothing,
     ),
+  ),
+  'İç başlık, pasif geri': GalleryItem.fullWidth(
+    (_) => const InnerHeader(longText, back: HeaderBack.passive),
+  ),
+  'İç başlık, simgesiz': GalleryItem.fullWidth(
+    (_) => const InnerHeader(longText, back: HeaderBack.none),
   ),
   'İlerleme çizgisi': GalleryItem.fullWidth((_) => const StepLine(3, 2)),
   'Sekme çubuğu': GalleryItem.fullWidth(
@@ -515,6 +522,7 @@ final gallery = <String, GalleryItem>{
       ),
     ),
   ),
+  'Test kartı satırı': GalleryItem((_) => const TestCardRow(longText, longText, _nothing)),
   'Seçenek satırı': GalleryItem((_) => const OptionRow(longText, true, _nothing)),
   'Seçim penceresi': GalleryItem.opened(
     (context) => showSelectSheet<int>(
@@ -570,8 +578,10 @@ final gallery = <String, GalleryItem>{
       longText,
       longText,
       button: PrimaryButton('Yeniden dene', _nothing),
+      link: TextLink(longText, _nothing),
     ),
   ),
+  'Bekleyen durum görünümü': GalleryItem((_) => const StatusView.waiting(longText, longText)),
   'İskelet': GalleryItem(
     (_) => Column(
       children: [

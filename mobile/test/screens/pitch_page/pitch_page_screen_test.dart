@@ -22,6 +22,14 @@ import '../../support/screen.dart';
 
 const _notPublished = 'Saha şu an yayında değil';
 
+/// Fotoğraf alanındaki noktalar; görünen fotoğrafınki `true`.
+List<bool> _dots(WidgetTester tester) => [
+  for (final box in tester.widgetList<Container>(
+    find.descendant(of: find.byType(PhotoHeader), matching: find.byType(Container)),
+  ))
+    (box.decoration! as BoxDecoration).color == Colors.white,
+];
+
 void main() {
   group('Sayfa', () {
     testWidgets('saha ve saatler birlikte istenir', (tester) async {
@@ -145,21 +153,26 @@ void main() {
     ) async {
       await openPitchPage(tester);
 
-      List<bool> dots() => [
-        for (final box in tester.widgetList<Container>(
-          find.descendant(of: find.byType(PhotoHeader), matching: find.byType(Container)),
-        ))
-          (box.decoration! as BoxDecoration).color == Colors.white,
-      ];
       expect(tester.widget<PhotoHeader>(find.byType(PhotoHeader)).photoUrls, [
         'http://test/api/photos/31',
         'http://test/api/photos/28',
       ]);
-      expect(dots(), [true, false]);
+      expect(_dots(tester), [true, false]);
 
       await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
       await tester.pumpAndSettle();
-      expect(dots(), [false, true]);
+      expect(_dots(tester), [false, true]);
+    });
+
+    testWidgets('tek fotoğrafta da bir nokta görünür', (tester) async {
+      await openPitchPage(
+        tester,
+        pitch: pitchPageJson({
+          'photoIds': [31],
+        }),
+      );
+
+      expect(_dots(tester), [true]);
     });
 
     testWidgets('FR-46: puan bağlantısı ve "Bütün yorumları gör" yorumları açar', (tester) async {

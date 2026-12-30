@@ -11,6 +11,8 @@ const _names = {
   // text
   'Ana başlık',
   'İç başlık',
+  'İç başlık, pasif geri',
+  'İç başlık, simgesiz',
   'İlerleme çizgisi',
   'Sekme çubuğu',
   'Ayrıntı başlığı',
@@ -99,6 +101,7 @@ const _names = {
   // sheets
   'Pencere',
   'Kayan form penceresi',
+  'Test kartı satırı',
   'Seçenek satırı',
   'Seçim penceresi',
   'Onay penceresi',
@@ -106,6 +109,7 @@ const _names = {
   'Çakışma penceresi',
   // states
   'Durum görünümü',
+  'Bekleyen durum görünümü',
   'İskelet',
   'Küçük yükleniyor işareti',
   // account
@@ -116,8 +120,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 95 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(95));
+  test('FR-65: 99 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(99));
     expect(gallery.keys.toSet(), _names);
   });
 
