@@ -25,10 +25,12 @@ const showPitches = 'Sahaları göster';
 void setTime(int hour, [int minute = 0]) =>
     Countdown.now = () => DateTime.utc(2026, 12, 26, hour - 3, minute);
 
+void resetTime() => Countdown.now = DateTime.now;
+
 /// Saha arama dışındaki ekranlar geçici ekrandır. Saat 14.30'dur.
 TestApp searchApp() {
   setTime(14, 30);
-  addTearDown(() => Countdown.now = DateTime.now);
+  addTearDown(resetTime);
   final app = TestApp(screens: {AppRoutes.pitches: screenBuilders[AppRoutes.pitches]!});
   app.fakeApi.when('GET', '/api/provinces', 200, provincesJson);
   return app;

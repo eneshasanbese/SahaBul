@@ -12,6 +12,7 @@ import 'package:sahabul/widgets/text/detail_title.dart';
 import 'package:sahabul/widgets/text/note_text.dart';
 import 'package:sahabul/widgets/text/section_title.dart';
 
+import '../../support/ad_screens.dart';
 import '../../support/booking_json.dart';
 import '../../support/booking_screens.dart';
 import '../../support/form_tester.dart';
@@ -42,7 +43,7 @@ void main() {
       expect(tester.info, [
         [('Tarih', 'Pzt 28 Aralık'), ('Saat', '21:00–22:00'), ('Tutar', '1.500 TL')],
       ]);
-      expect(tester.rows, [pitchRow, mapRow, cancelRow]);
+      expect(tester.rows, [pitchRow, mapRow, openAdRow, cancelRow]);
       expect(row(tester, mapRow).kind, AppRowKind.external);
       expect(row(tester, cancelRow).kind, AppRowKind.danger);
       expect(notes(tester), ['Maça 3 saat kalana kadar iptal edersen ücretin tamamı iade edilir.']);
@@ -54,18 +55,18 @@ void main() {
       ('maç sürüyorsa', true, 'Maç oynanıyor, artık iptal edilemez.'),
     ]) {
       testWidgets('$name iptal satırı yoktur, nedeni yazar', (tester) async {
-        await openBooking(tester, playerBookingJson({'cancellable': false, 'started': started}));
+        await openBooking(
+          tester,
+          playerBookingJson({'cancellable': false, 'started': started, 'adAllowed': !started}),
+        );
         expect(tester.status.$1, 'Kesinleşti');
-        expect(tester.rows, [pitchRow, mapRow]);
+        expect(tester.rows, [pitchRow, mapRow, if (!started) openAdRow]);
         expect(notes(tester), [note]);
       });
     }
 
     testWidgets('oynandı: yalnız bilgiler ve saha sayfası', (tester) async {
-      await openBooking(
-        tester,
-        playerBookingJson({'cancellable': false, 'started': true, 'ended': true}),
-      );
+      await openBooking(tester, pastBookingJson());
       expect(tester.status, ('Oynandı', StatusTone.neutral));
       expect(tester.info.single, hasLength(3));
       expect(tester.rows, [pitchRow]);
@@ -82,7 +83,7 @@ void main() {
       final tag = tester.getRect(find.byType(StatusTag));
       final title = tester.getRect(find.byType(DetailTitle));
       final info = tester.getRect(find.byType(InfoCard));
-      final [links, cancel] = [
+      final [links, ad, cancel] = [
         for (final element in find.byType(RowCard).evaluate())
           tester.getRect(find.byWidget(element.widget)),
       ];
@@ -90,7 +91,8 @@ void main() {
       expect(title.top - tag.bottom, 6);
       expect(info.top - title.bottom, 13);
       expect(links.top - info.bottom, 13);
-      expect(note.top - links.bottom, 13);
+      expect(ad.top - links.bottom, 13);
+      expect(note.top - ad.bottom, 13);
       expect(cancel.top - note.bottom, 13);
     });
   });

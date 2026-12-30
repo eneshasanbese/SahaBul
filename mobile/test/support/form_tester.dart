@@ -44,10 +44,12 @@ extension FormTester on WidgetTester {
     description: 'ana düğme "$label"',
   );
 
-  Finder _inside(String label, Type type) => find.descendant(
-    of: find.ancestor(of: find.text(label), matching: find.byType(LabeledField)),
-    matching: find.byType(type),
-  );
+  /// Başlığı [label] olan alan.
+  Finder fieldOf(String label) =>
+      find.ancestor(of: find.text(label), matching: find.byType(LabeledField));
+
+  Finder _inside(String label, Type type) =>
+      find.descendant(of: fieldOf(label), matching: find.byType(type));
 }
 
 /// Ekranda görünen şeridin içindeki yazı.

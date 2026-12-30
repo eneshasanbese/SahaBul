@@ -29,6 +29,7 @@ import 'package:sahabul/widgets/cards/card_subtitle.dart';
 import 'package:sahabul/widgets/cards/card_title.dart';
 import 'package:sahabul/widgets/cards/info_box.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
+import 'package:sahabul/widgets/cards/join_request_card.dart';
 import 'package:sahabul/widgets/cards/person_row.dart';
 import 'package:sahabul/widgets/cards/pitch_card.dart';
 import 'package:sahabul/widgets/cards/player_ad_card.dart';
@@ -307,6 +308,17 @@ final gallery = <String, GalleryItem>{
       longText,
       _positions,
       tag: const StatusTag('Cevap bekliyor', StatusTone.neutral),
+      onTap: _nothing,
+    ),
+  ),
+  'İstek kartı': GalleryItem(
+    (_) => JoinRequestCard(
+      _saturday,
+      longText,
+      longText,
+      longText,
+      'Başlangıç',
+      const StatusTag('Maç iptal edildi', StatusTone.negative),
       onTap: _nothing,
     ),
   ),

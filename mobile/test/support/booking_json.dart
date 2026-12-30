@@ -57,6 +57,7 @@ Map<String, dynamic> cancelledBookingJson({String role = 'EMPLOYEE', String? rea
     playerBookingJson({
       'status': 'CANCELLED',
       'cancellable': false,
+      'adAllowed': false,
       'cancellation': cancellationJson(role: role, reason: reason),
       'refund': {'amount': 1500, 'refundedAt': '2026-12-26T18:51:46Z'},
     });
@@ -70,7 +71,7 @@ Map<String, dynamic> cancellationJson({
 
 /// Aynı rezervasyonun işletmeye ve yöneticiye giden cevabı.
 Map<String, dynamic> staffBookingJson([Map<String, dynamic> changes = const {}]) =>
-    playerBookingJson({'customer': customerJson, ...changes});
+    playerBookingJson({'customer': customerJson, 'adAllowed': false, ...changes});
 
 const customerJson = {'fullName': 'Örnek Müşteri', 'phone': '+905550000009', 'enteredByName': null};
 

@@ -185,6 +185,27 @@ void main() {
     });
   });
 
+  testWidgets('FR-55: gelecek maçın açık ve dolmuş ilanı etikette yazar', (tester) async {
+    await open(
+      tester,
+      upcoming: [
+        bookingCardJson(1, {'adStatus': 'OPEN'}),
+        bookingCardJson(2, {'adStatus': 'FULL'}),
+        bookingCardJson(3),
+      ],
+    );
+    expect(
+      [
+        for (final card in tester.widgetList<BookingCard>(find.byType(BookingCard)))
+          switch (card.tag) {
+            final StatusTag tag => (tag.text, tag.tone),
+            _ => null,
+          },
+      ],
+      [('İlan açık', StatusTone.positive), ('İlan doldu', StatusTone.neutral), null],
+    );
+  });
+
   group('FR-64: durumlar', () {
     testWidgets('yüklenirken dört kart iskeleti durur, sekmeler yerinde kalır', (tester) async {
       await open(tester);

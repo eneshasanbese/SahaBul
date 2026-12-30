@@ -17,6 +17,7 @@ import 'fake_api.dart';
 
 const bookingDetailPath = r'/bookings/:bookingId(\d+)';
 const pitchReviewsPath = r'/pitches/:pitchId(\d+)/reviews';
+const newAdPath = r'/bookings/:bookingId(\d+)/new-ad';
 
 /// Saha arama, Takvim, Rezervasyon ayrıntısı ve Saha yorumları geçici ekrandır. İlk
 /// ikisi oyuncunun, sahibin ve çalışanın ilk ekranıdır, diğerleri başka ekranlardan
