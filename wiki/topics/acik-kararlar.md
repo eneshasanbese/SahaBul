@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-30
+guncelleme: 2026-12-31
 tags: [acik-kararlar, yayinlama, arayuz, odeme]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -46,11 +46,11 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
    ```powershell
    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r mobile\build\app\outputs\flutter-apk\app-debug.apk
    ```
-2. Dört ayrı e-posta hazırlanır: sahip, iki oyuncu, çalışan. Yöneticinin hesabı zaten var.
+2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var. 29 üçüncü bir oyuncu da ister.
 3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
 4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
 
-Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–29 da yayında saha ister.
+Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–29 da yayında saha ister. 31'in ilk iki adımı için onaylı işletme yeter; 14, 15, 16, 23 ve 25'in çalışan adımları için önce onlar yapılır.
 
 ### 13 — İşletme ekranları ([13-business-screens.md](../../docs/prompts/13-business-screens.md))
 1. Yeni sahip hesabıyla kaydolup başvuru gönder: "İnceleniyor" görünür.
@@ -62,19 +62,19 @@ Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 2
 1. Sahip saha ekler; bir kamera fotoğrafı ve bir ekran görüntüsü yükler: ikisi de dik ve net görünür.
 2. Kapağı değiştir: Sahalar kartındaki fotoğraf da değişir.
 3. 15'in adımlarından sonra sahayı yayına al: "Yayında" yazar.
-4. ⏳ Çalışan aynı sahanın açıklamasını değiştirir (31'deki davet ekranını bekler).
+4. Çalışan aynı sahanın açıklamasını değiştirir (önce 31'in 1. ve 2. adımı).
 
 ### 15 — Çalışma saatleri ve fiyatlar ([15-pitch-hours-prices-screens.md](../../docs/prompts/15-pitch-hours-prices-screens.md))
 1. Bir günün saatlerini "Bütün günlere uygula" ile kaydet.
 2. Dört fiyatı gir, birini Türkçe klavyeyle kuruşlu yaz (1250,50): uyarı kutusu kalkar.
 3. Bir günü ileri bir tarihten değiştir: üstte değişikliği bildiren kutu çıkar.
-4. ⏳ Çalışan cumayı ileri bir tarihten değiştirir (31'i bekler).
+4. Çalışan cumayı ileri bir tarihten değiştirir (önce 31'in 1. ve 2. adımı).
 
 ### 16 — Takvim ([16-calendar-screen.md](../../docs/prompts/16-calendar-screen.md))
 1. Sahip boş saate telefon rezervasyonu girer: satırda müşterinin adı çıkar.
 2. Üç saati birden kapat, birini aç.
 3. Yönetici İşletmeler'den bu işletmenin takvimini açar: boş saatlerde artı simgesi yoktur, geri tuşu İşletmeler'e döner.
-4. ⏳ Çalışan, dolu saati içine alan bir aralığı kapatmayı dener: "Saatler kapatılamadı" penceresi çıkar (31'i bekler; şimdiden sahiple denenebilir).
+4. Çalışan, dolu saati içine alan bir aralığı kapatmayı dener: "Saatler kapatılamadı" penceresi çıkar (önce 31'in 1. ve 2. adımı).
 
 ### 20 — Saha arama ([20-search-screen.md](../../docs/prompts/20-search-screen.md))
 1. Giriş yapmadan, sahanın ilini, yarını ve boş bir saati seçip ara: saha listede çıkar, karta dokununca Saha sayfası açılır.
@@ -95,8 +95,8 @@ Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 2
 ### 23 — Rezervasyon ekranları ([23-booking-screens.md](../../docs/prompts/23-booking-screens.md))
 1. Oyuncu, ödediği ve başlamasına 3 saatten çok kalan rezervasyonu Rezervasyon sekmesinde açıp iptal eder: iade tutarı ve tarihi çıkar, saat Saha sayfasında yeniden boştur.
 2. Yönetici İşletmeler'den açtığı takvimde bir oyuncunun rezervasyonuna dokunur, müşterinin numarasına basar: arama uygulaması açılır. Sonra gerekçeyle iptal eder: oyuncu gerekçeyi görür.
-3. ⏳ Çalışan aynısını Takvim'den yapar (31'i bekler; şimdiden sahiple denenebilir).
-4. ⏳ Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (31'i ve askıya alma ekranı 34'ü bekler).
+3. Çalışan aynısını Takvim'den yapar (önce 31'in 1. ve 2. adımı).
+4. ⏳ Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (askıya alma ekranı 34'ü bekler).
 
 Denenmeyenler: liste, ayrıntı ve iki iptal, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, dört adres de 401 döndü.
 
@@ -105,7 +105,7 @@ Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yak
 1. Oyuncu, Rezervasyon > Geçmiş'teki maçı açıp "Değerlendir"e basar; emojili bir yorum yazar: "Değerlendirmen" çıkar, puan saha sayfasındaki ortalamaya yansır.
 2. Sahip Sahalar'dan sahayı açıp "Yorumlar"a girer ve yoruma cevap yazar.
 3. Başka bir oyuncu hesabıyla (tercihen ikinci telefonda) saha sayfasından "Bütün yorumları gör"e bas: cevap işletme adı ve "İşletme" etiketiyle görünür.
-4. ⏳ Çalışan yorumları okur, "Cevap yaz"ı görmez (31'i bekler).
+4. Çalışan yorumları okur, "Cevap yaz"ı görmez (önce 31'in 1. ve 2. adımı).
 
 Denenmeyenler:
 - Yorum okuma, değerlendirme ve cevap, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: olmayan sahanın yorumları 404, değerlendirme ve cevap 401 döndü.
@@ -133,13 +133,25 @@ Birinci oyuncunun açık bir ilanı gerekir (28'in 1. adımı; 4. adımdaki ipta
 Denenmeyenler:
 - İlan ayrıntısı, istek gönderme, geri çekme, vazgeçme, kabul, ret, çıkarma ve kapatma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
 
+### 31 — Davet ve çalışan ekranları ([31-employee-screens.md](../../docs/prompts/31-employee-screens.md))
+Onaylı bir işletme, hesabı olmayan iki e-posta ve bir oyuncu gerekir.
+1. Sahip Hesabım > Çalışanlar'dan "Çalışan davet et"i açar, aranan sayıya 1 yazıp hesabı olmayan iki kişiyi davet eder: davet kartı çıkar, ikisi de "Bekliyor"dur.
+2. Birinci kişi Giriş'teki "Davet kodum var"dan e-postasına gelen kodla katılır: Takvim açılır.
+3. İkinci kişi kendi koduyla dener: "Kontenjan doldu" görür. Sahibin ekranında davet "Doldu", ikinci kişi "Geçersiz" olur.
+4. Sahip, açık ilanı olan bir oyuncuyu davet eder. Oyuncu Hesabım > "Çalışan davetini kabul et"te kodu yazar: "Daveti henüz kabul edemezsin." ve ilanı görür.
+5. Oyuncu ilanı kapatır, listede çıkan diğer kayıtları da bitirir (gelecek rezervasyonunu iptal eder) ve daveti kabul eder: Giriş açılır, yeniden girince Takvim gelir.
+6. Çalışanın telefonunda uygulama açıkken sahip onu çıkarır: çalışanın sıradaki işlemi Giriş'i açar. 14, 15, 16, 23 ve 25'in çalışan adımları bundan önce yapılır.
+
+Denenmeyenler:
+- Davet, yeni kod, iptal, kabul ve çıkarma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: sahibin beş adresi ve oyuncunun kabulü 401, boş gövdeyle kod doğrulama ve kabul 400 döndü.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 

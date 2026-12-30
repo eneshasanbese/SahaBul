@@ -115,3 +115,7 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-30] ingest | 29'un telefon adımları
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (oturumun kararları işlenmedi)
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 29'un adımları ve denenmeyenleri eklendi, 28'deki "29 yazılana kadar" notları kaldırıldı
+
+## [2026-12-31] ingest | 31'in telefon adımları
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (oturumun kararları işlenmedi)
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 31'in adımları ve denenmeyenleri eklendi; 14, 15, 16, 23 ve 25'in çalışan adımlarındaki "31'i bekler" işaretleri kaldırıldı
