@@ -42,25 +42,28 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 |---|---|---|
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 8 adres |
 | `exception/ErrorCode.java` | değişecek | `COMPLAINT_ALREADY_RESOLVED` |
-| `repository/ComplaintRepository.java` | yeni | 5. bölümdeki sorgular |
+| `repository/ComplaintRepository.java` | değişecek | 5. bölümdeki sorgular |
 | `repository/`: `ReviewRepository`, `ReviewReplyRepository` | değişecek | 5. bölümdeki sorgular |
 | `dto/complaint/` | yeni | İstek ve cevap `record`'ları, `ComplaintType`, `ComplaintStatus` |
 | `dto/discovery/`: `ReviewResponse` ve cevap satırı; `dto/ad/AdDetailResponse` | değişecek | `complainable`, `complained` |
 | `service/impl/ComplaintRule.java` | yeni | Görülen içeriği kişinin şikâyet edip edemeyeceği |
 | `service/interfaces/IBusinessAccessService.java`, `service/impl/BusinessAccessServiceImpl.java` | değişecek | `canManage` |
+| `service/impl/BusinessServiceImpl.java` | değişecek | `approvedBusinessId`'nin hatası transaction'ı geri aldırmaz |
 | `service/interfaces/` ve `service/impl/`: `IReviewService`, `IAdService` ve `...Impl`'leri | değişecek | Şikâyet alanları; `IAdService.card(ilan)` |
 | `service/impl/`: `ReviewWritingServiceImpl`, `BookingServiceImpl`, `DiscoveryServiceImpl` | değişecek | Yorumu okurken kullanıcıyı da verir |
 | `service/interfaces/` ve `service/impl/`: `IComplaintService` + `ComplaintServiceImpl` | yeni | Şikâyet etme |
 | `…/IComplaintAdminService` + `ComplaintAdminServiceImpl` | yeni | Liste, sayı, ayrıntı, ret, kaldırma |
 | `controller/interfaces/` ve `controller/impl/`: `IComplaintController`, `IComplaintAdminController` ve `...Impl`'leri | yeni | 5. bölümdeki adresler |
 
-Testler `backend/src/test/java/com/sahabul/complaint/` altındadır:
+Testler `backend/src/test/java/com/sahabul/complaint/` altındadır; yolu `../` ile başlayanlar onun yanındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
 | `ComplaintTest.java` | yeni | Şikâyet etme, yetki, doğrulama, şikâyet alanları |
 | `ComplaintAdminTest.java` | yeni | Liste, ayrıntı, ret, kaldırma |
 | `ComplaintRaceTest.java` | yeni | Aynı anda gelen işlemler |
+| `../support/TestComplaints.java` | yeni | Yeni bir oyuncunun bekleyen şikâyetini kaydeder |
+| `../discovery/PitchPageTest.java` | değişecek | Yorumun beklenen JSON'una iki şikâyet alanı |
 
 ## 5. Teknik sözleşme
 
@@ -111,7 +114,7 @@ Tek transaction'dadır, sırayla:
 - Bayrak `complained` ise dolu, `complainable` ise boş çizilir; ikisi de `false` ise yoktur. Girişsiz kişide ve yöneticide ikisi de `false`'tur.
 - Alanlar `ReviewResponse` dönen her adreste aynı kuralla dolar: saha yorumları, saha sayfası, rezervasyon ayrıntısı ve cevap yazma.
 - Bir sayfadaki yorumların ve cevaplarının şikâyetleri tek sorguyla okunur.
-- `IBusinessAccessService.canManage(user, pitchId)`, `requirePitch`'in `true` veya `false` dönen hâlidir; sahip ve çalışan dışındaki rolde `false`'tur. Aynı sınıfın `requirePitch` metodunu çağırıp `ForbiddenException`'ı yakalar. Hata başka bean'den yakalansaydı Spring transaction'ı geri alınacak diye işaretler, istek 500 alırdı.
+- `IBusinessAccessService.canManage(user, pitchId)`, `requirePitch`'in `true` veya `false` dönen hâlidir; sahip ve çalışan dışındaki rolde `false`'tur. Aynı sınıfın `requirePitch` metodunu çağırıp `ForbiddenException`'ı yakalar. Hata başka bean'den yakalansaydı Spring transaction'ı geri alınacak diye işaretler, istek 500 alırdı. Onaysız sahibin hatası `IBusinessService.approvedBusinessId`'den geçer; bu metoda `noRollbackFor = ForbiddenException.class` yazılır.
 
 ### Yönetim
 
@@ -246,8 +249,8 @@ Kapananların hepsi `CONTENT_REMOVED` ve aynı `resolved_at` değerini alır. Ka
   - Cevap kaldırılınca yorum, puanı ve diğer cevap kalır; onların şikâyetleri bekler
   - Bekleyen ve kabul edilmiş isteği olan ilan kaldırılınca neden `REMOVED`, istekler `DROPPED` ve `ACCEPTED` olur. "İlan kapandı" yalnız bekleyene gider; kabul edilen, telefonu görmeyi sürdürür. Aynı rezervasyona yeni ilan açılır
   - Dolmuş ilan kaldırılınca `CLOSED` olur. Sahibinin kapattığı ilanda yalnız neden değişir. Maçına 20 dakika kalmış ilanda neden değişir, istek düşer. Son ikisinde yeni bildirim gitmez
-  - Ret yalnız o şikâyeti kapatır, içerik durur; şikâyet eden yeniden şikâyet edince yeni kayıt oluşmaz, başkası edebilir. Sonuçlanmış şikâyette ret ve kaldırma 409 alır, sonuç değişmez
-  - Liste sorgusu sayısı 6 ve 18 şikâyette aynıdır
+  - Ret yalnız o şikâyeti kapatır, içerik durur; şikâyet eden yeniden şikâyet edince yeni kayıt oluşmaz, başkası edebilir. Sonuçlanmış şikâyette, yorumu kaldırılmış olsa da, ret ve kaldırma 409 alır; sonuç değişmez
+  - Liste sorgusu sayısı 6 ve 18 şikâyette aynıdır; her içerik ayrı işletmededir, yoksa eksik okuma fark edilmez
 - [ ] `ComplaintRaceTest` (FR-62, 63); son üç madde 8–10 tekrar:
   - Test, yorumu veya ilanı bir transaction'da kilitler; istek beklemeli, transaction bitince sonuçlanmalıdır:
     - Kilit altında kaldırılan yoruma, cevaba ve ilana gelen şikâyet 404 alır, kayıt oluşmaz

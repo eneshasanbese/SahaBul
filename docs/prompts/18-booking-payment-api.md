@@ -62,6 +62,12 @@ Testler `backend/src/test/java/com/sahabul/booking/` altındadır:
 | `PaymentTest.java` | yeni | Kart kontrolü, sonuçlar, süre, 3 saat onayı, tekrar gelen istek, bildirimler |
 | `PaymentLogTest.java` | yeni | Kart bilgisinin loga ve cevaba yazılmaması |
 | `CancellationRuleTest.java` | yeni | 3 saat sınırı |
+| `TestCardsTest.java` | yeni | Test kartlarının sonuçları |
+| `ValidCardNumberTest.java` | yeni | 16 rakam ve Luhn |
+| `PaymentRequestTest.java` | yeni | İsteğin metninde kart bilgisi olmaması |
+| `BookingEventsTest.java` | yeni | İki bildirimin alıcısı, hedefi ve metni |
+
+Son beşi Spring açmaz.
 
 ## 5. Teknik sözleşme
 
@@ -191,6 +197,9 @@ Süresi dolan ayırma testte `hold_expires_at` geçmişe çekilerek kurulur.
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 4 yeni adresi de denetler (FR-10)
 - [ ] `CancellationRuleTest`: Tam 3 saat kala `true`, bir saniye sonra `false` (FR-29, 41)
+- [ ] `TestCardsTest`, `ValidCardNumberTest`: Üç test kartı ve başka kart doğru sonucu verir; eksik, fazla, boşluklu, harfli ve Luhn'a uymayan numara reddedilir (FR-33, 36, 37)
+- [ ] `PaymentRequestTest`: `toString()` yalnız `requestId`'yi yazar (FR-39)
+- [ ] `BookingEventsTest`: Oyuncuya giden metinde işletmenin adı da yazar, işletmeye gidende yazmaz (FR-58)
 - [ ] `HoldTest`:
   - Boş saat 201, 300 saniye ve o saatin fiyatıyla ayrılır; sonraki fiyat değişikliği kaydı değiştirmez (FR-19, 28)
   - Dolu ve kapalı saat `SLOT_TAKEN`; süresi dolmuş ayırmanın saati yeniden ayrılır (FR-27, 28)
@@ -199,9 +208,9 @@ Süresi dolan ayırma testte `hold_expires_at` geçmişe çekilerek kurulur.
   - Aynı saate aynı anda gelen 8 oyuncudan yalnız biri 201 alır (FR-27)
   - Aynı oyuncunun iki sahaya aynı anda gelen isteklerinden sonra tek ayırması vardır
   - Aynı anda gelen ayırma ve yayından kaldırmadan yalnız biri olur
-  - Bırakılan saat hemen boşalır; ikinci bırakma 204, ödenmiş rezervasyonu bırakma `BOOKING_ALREADY_PAID` alır
+  - Bırakılan saat hemen boşalır; ikinci bırakma ve iptal edilmiş rezervasyonu bırakma 204, ödenmiş rezervasyonu bırakma `BOOKING_ALREADY_PAID` alır
   - Aynı anda gelen ödeme ve bırakmadan yalnız biri olur
-  - Oyuncunun satırını kilitleyip rolünü çalışan yapan bir transaction sürerken gelen ayırma bekler, sonra 401 alır ve kayıt oluşmaz
+  - Oyuncunun satırını kilitleyip rolünü çalışan yapan bir transaction sürerken gelen ayırma bekler, sonra 401 alır ve kayıt oluşmaz; oyuncu o sırada askıya alınırsa da böyledir
   - Başka oyuncunun kaydı 404; sahip, çalışan ve yönetici 403, girişsiz istek 401 alır (FR-10)
 - [ ] `PaymentTest`:
   - Üç test kartı ve test kartı olmayan geçerli numara doğru sonucu verir. Retten sonra başka kartla ödenir (FR-36, 37)

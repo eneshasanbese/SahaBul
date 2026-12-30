@@ -22,6 +22,7 @@
   - 26, 27 → `AdRule`, `PlayerAdRepository`, `JoinRequestRepository`
 - **Diğer modüllere verdikleri:**
   - 31 → 5. bölümdeki API ve kodlar
+  - 32, 33 ve sonrası → testte `TestInvitations`
   - 38 → rolü değişen kişinin süzülmüş bildirim listesi
 
 ## 3. Önce oku
@@ -46,23 +47,28 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `enums/NotificationType.java` | değişecek | Her tür, alıcısının rollerini verir |
 | `repository/`: `InvitationRepository`, `InvitationRecipientRepository`, `EmployeeRepository`, `UserRepository`, `VerificationCodeRepository`, `BookingRepository`, `PlayerAdRepository`, `JoinRequestRepository`, `NotificationRepository`, `SessionRepository` | değişecek | 5. bölümdeki sorgular |
 | `validation/OptionalPhone.java` | yeni | Boş (`null`) olabilen, doluysa `@ValidPhone` kuralına uyan telefon |
+| `validation/ValidPhone.java` | değişecek | Hata yazısı sabit olur; `OptionalPhone` ve service de kullanır |
 | `dto/staff/` | yeni | İstek ve cevap `record`'ları |
 | `service/interfaces/` ve `service/impl/`: `IStaffService` + `StaffServiceImpl` | yeni | Sahibin beş işlemi |
 | `…/IInvitationService` + `InvitationServiceImpl` | yeni | Kodun doğrulanması ve davetin kabulü |
 | `service/impl/InvitationMails.java` | yeni | Davet e-postalarının metni ve aynı anda gönderimi; gönderilebilenleri döndürür |
 | `…/INotificationService` + `NotificationServiceImpl` | değişecek | Role ve işe başlama anına göre süzme |
 | `controller/interfaces/` ve `controller/impl/`: `IStaffController` + `StaffControllerImpl`, `IInvitationController` + `InvitationControllerImpl` | yeni | 5. bölümdeki 8 adres |
-| `controller/impl/NotificationControllerImpl.java` | değişecek | Service'e `CurrentUser` verir |
 
 Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
+| `support/TestInvitations.java` | yeni | Kodu bilinen daveti kaydeder; sonraki modüller de kullanır |
+| `support/FakeMailService.java` | değişecek | Yalnız bir adrese hata verme, gönderimi bekletme, "gitmedi" sayılan e-postanın kodu |
 | `staff/StaffInvitationTest.java` | yeni | Davet, alan hataları, gönderilemeyen kodlar, yeni kod, iptal, durumlar, yetki |
 | `staff/InvitationAcceptTest.java` | yeni | Doğrulama, kabul, kabul edemeyen hesaplar, kontenjan, yarışlar |
 | `staff/InvitationBlockerTest.java` | yeni | Oyuncunun engelleri |
 | `staff/EmployeeRemovalTest.java` | yeni | Çıkarma, pasif hesap, oyuncuya dönüş |
 | `notification/RoleNotificationTest.java` | yeni | Rolü değişen kişinin bildirimleri |
+| `notification/NotificationApiTest.java` | değişecek | Üç rolü deneyen test, bildirimi o rolün türüyle kaydeder |
+| `enums/NotificationTypeTest.java` | değişecek | Her rolün bildirim türleri |
+| `validation/OptionalPhoneTest.java` | yeni | Boş, doğru ve yanlış telefon |
 
 ## 5. Teknik sözleşme
 
@@ -288,13 +294,15 @@ Süreler `MutableClock` ile ileri alınır; kod `FakeMailService`'teki e-postada
   - Engeller bitince kabul geçer
   - Aynı anda gelen kabul, saat ayırma ve istek göndermeden sonra çalışanın etkin ayırması veya isteği kalmaz (8 tekrar)
 - [ ] `EmployeeRemovalTest` (FR-14):
-  - Çıkarılan çalışanın oturumu hemen 401 alır. Davetle açılan hesap giriş yapamaz; eski kodu çalışmaz, davette yeri dolu kalır
+  - Çıkarılan çalışanın oturumu, oyuncuya dönse de hemen 401 alır. Davetle açılan hesap giriş yapamaz; eski kodu çalışmaz, davette yeri dolu kalır
   - Pasif hesap yeni davette `SET_PASSWORD` alır; adı ve telefonu değişmeden açılır. Önceki işletmenin ikinci çıkarma isteği bu hesabı etkilemez
   - Oyuncudan gelen çalışan çıkarılınca eski rezervasyonlarıyla oyuncu olur. Pasifken oyuncu olarak kaydolup yeniden çalışan olan hesap da oyuncuya döner
 - [ ] `RoleNotificationTest` (FR-57):
   - Oyuncu çalışan olunca hem eski hem çalışırken gelen oyuncu bildirimleri listede ve sayıda görünmez; "tümünü okundu say" onları okunmuş yapmaz. Çıkarılınca okunmamış olarak görünürler
   - İkinci işletmede işe başlayan kişi ilk işletmenin bildirimlerini görmez
-  - Çalışana oyuncu türünde telefon bildirimi gitmez, işletme türünde gider
+  - Çalışana oyuncu türünde telefon bildirimi gitmez, işletme türünde gider; oyuncunun telefonuna işletme türü gitmez
+- [ ] `NotificationTypeTest` (FR-57): çalışan 2, sahip 4, oyuncu kalan 10 türü alır; yönetici hiçbirini almaz
+- [ ] `OptionalPhoneTest` (FR-67): `null` ve cep telefonu geçer; boş metin ve başka numara geçmez
 - [ ] Yayındaki backend'de proje sahibi kendi ikinci e-postasını davet eder → e-posta gelir, içindeki kod kabul edilir
 
 ## 10. Çıktılar

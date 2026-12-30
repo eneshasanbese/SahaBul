@@ -20,7 +20,8 @@
   - 10, 17 → `TestBusinesses`
   - 18 → `UserRepository.lockActivePlayer`
   - 19 → `BOOKING_ALREADY_CANCELLED`, iptal metotları
-  - 26 → `IAdService`, `IAdClosingService`, `AdRule`, `AdPositions`, `AdDetailResponse`, `PlayerAdRepository`, `AdPositionRepository`, `JoinRequestRepository`
+  - 24 → `ReviewRule`: maçın süresi ve bitişi
+  - 26 → `IAdService`, `IAdClosingService`, `AdRule`, `AdPositions`, `AdDetailResponse`, `PlayerAdRepository`, `AdPositionRepository`, `JoinRequestRepository`; testte `TestAds`
 - **Diğer modüllere verdikleri:**
   - 28, 29 → 5. bölümdeki API ve alanlar
   - 30, 32 → `JoinRequestRepository`, `AdRule.status(istek, now)`
@@ -58,7 +59,10 @@ Testler `backend/src/test/java/com/sahabul/ad/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
-| `AdRuleTest.java` | değişecek | 1 saat sınırı |
+| `../support/TestAds.java` | değişecek | Verilen oyuncunun isteğini kaydeden metot |
+| `../exception/ErrorCodeTest.java` | değişecek | İstek indeksinin kodu |
+| `AdRuleTest.java` | değişecek | 1 saat sınırı, isteğin geçerli durumu |
+| `JoinRequestEventsTest.java` | yeni | Altı bildirimin alıcısı, hedefi ve metni; Spring açmaz |
 | `JoinRequestTest.java` | yeni | Gönderme, kabul, ret, geri çekme, telefon, yetki |
 | `ParticipationTest.java` | yeni | Dolma, vazgeçme, çıkarma, süre sınırları |
 | `JoinRequestClosingTest.java` | yeni | İlan kapanınca istekler ve bildirimler |
@@ -114,7 +118,7 @@ Yedi adres de yalnız oyuncuya açıktır. İşlemlerin hepsi ilanın güncel ay
 | `status` | İsteğin geçerli durumu (`AdRule.status`): maça 30 dakikadan az kalmış `PENDING`, `DROPPED` döner |
 | `matchCancelled` | Rezervasyon iptal edildiyse `true`; istek `ACCEPTED` kalır |
 | `ownerPhone` | Yalnız istek `ACCEPTED` iken dolu |
-| `requests` | Yalnız ilan sahibinde: cevap bekleyen istekler, geliş sırasıyla. Telefon taşımaz |
+| `requests` | Yalnız ilan sahibinde: geçerli durumu `PENDING` olan istekler, geliş sırasıyla. Telefon taşımaz |
 | `participants` | Yalnız ilan sahibinde: `ACCEPTED` istekler, telefonlarıyla. İlan kapansa da kalır |
 | `totalRequestCount` | Yalnız ilan sahibinde: ilana gelmiş bütün istekler; Ekran 14'teki iki "istek yok" yazısını ayırır |
 | `closeReason` | Artık yalnız ilan sahibinde dolu |
@@ -207,12 +211,14 @@ Geri çekme bildirim doğurmaz.
 Süre durumları [26'daki](26-player-ad-api.md#9-testler-ve-kabul-kriterleri) gibi `MutableClock` ile kurulur.
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 7 yeni adresi de denetler (FR-10)
-- [ ] `AdRuleTest` (FR-54): maça tam 1 saat varken `lastHour` `false`, bir saniye az kalınca `true`
+- [ ] `AdRuleTest` (FR-54, 55): maça tam 1 saat varken `lastHour` `false`, bir saniye az kalınca ve maç başlayınca `true`. `PENDING` istek maça tam 30 dakika varken bekler, bir saniye az kalınca `DROPPED` sayılır; diğer durumlar değişmez
+- [ ] `ErrorCodeTest` (FR-51): `uk_join_requests_ad_id_player_id` ihlali `ALREADY_REQUESTED` verir
+- [ ] `JoinRequestEventsTest` (FR-58): her bildirimin türü, başlığı, alıcısı, hedefi ve açıklaması doğrudur; `AD_CANCELLED` başlığı maçın iptal edilip edilmediğine göre değişir
 - [ ] `JoinRequestTest`:
   - İstek gönderilir, ilan sahibi geliş sırasıyla görür, kabul veya reddeder; her adımda doğru kişiye tek bildirim gider (FR-51, 52, 58)
   - Telefonlar yalnız kabulden sonra ve yalnız iki tarafa görünür; bekleyen istekte, başka oyuncuda, vazgeçince ve çıkarılınca hiçbir cevapta yoktur (FR-53)
   - Reddedilen, geri çeken, vazgeçen ve çıkarılan oyuncu yeniden gönderince `ALREADY_REQUESTED` alır; aynı anda gelen 8 aynı istekten biri 201 alır ve tek bildirim vardır
-  - Kendi ilanı 403; başka ilanın satırı ve olmayan ilan 404 alır. İsteği başkası değiştiremez, ilan sahibi isteği geri çekemez (404). Sahip, çalışan ve yönetici 7 adreste 403, girişsiz istek 401 alır
+  - Satırsız istek 400; kendi ilanı 403; başka ilanın satırı, olmayan satır ve olmayan ilan 404 alır. İsteği başkası değiştiremez, ilan sahibi isteği geri çekemez (404). Sahip, çalışan ve yönetici 7 adreste 403, girişsiz istek 401 alır
   - Beş işlem de iki kez gönderilince ikisi de 200, bildirim tektir; ters geçişlerin hepsi `JOIN_REQUEST_CHANGED` alır ve kayıt değişmez
   - Aynı anda gelen kabul ve geri çekmeden yalnız biri işlenir (8 tekrar)
   - Oyuncunun satırını kilitleyip rolünü çalışan yapan bir transaction sürerken gelen gönderme bekler, sonra 401 alır
@@ -222,11 +228,12 @@ Süre durumları [26'daki](26-player-ad-api.md#9-testler-ve-kabul-kriterleri) gi
   - Son yere aynı anda gelen iki kabulden biri işlenir
   - Maça 61 dakika varken vazgeçilir; 59 dakika varken vazgeçme ve çıkarma `LAST_HOUR` alır, gönderme, geri çekme ve kabul çalışır
   - Maça 59 dakika varken yalnız `lastHour`, maç başlayınca `started`, bitince `ended` da `true` olur
-  - Maça 29 dakika varken istek `DROPPED` görünür, kayıtta `PENDING` kalır; bildirim gitmez
+  - Maça 29 dakika varken istek `DROPPED` görünür, kayıtta `PENDING` kalır; bildirim gitmez. Gönderme 404, geri çekme, kabul ve ret `JOIN_REQUEST_CHANGED` alır; kabul edilmiş oyuncu ilanı ve telefonu görmeyi sürdürür
 - [ ] `JoinRequestClosingTest` (FR-55, 58):
   - Sahibi kapatınca bekleyen düşer ve "İlan kapandı" alır; kabul edilen katılımını, telefonu ve ilanı görmeyi sürdürür, bildirim almaz, vazgeçebilir; ilan yeniden açılmaz. Çıkarma `AD_CLOSED` alır
   - Oyuncunun ve işletmenin iptalinde bekleyen ve kabul edilen "Maç iptal edildi" alır; reddedilen, geri çeken, çıkarılan ve ilan sahibi almaz. Kabul edilen `matchCancelled` `true` görür, vazgeçemez
-  - Önceden kapatılmış ilanın kabul edilen oyuncusu iptalde haber alır, önceden düşen oyuncusu almaz
+  - Önceden kapatılmış ilanın kabul edilen oyuncusu iptalde haber alır, önceden düşen oyuncusu almaz; ilanın `close_reason` değeri değişmez
+  - Kapanmış ilanı, isteği hangi durumda olursa olsun gönderen görür ve `closeReason` ona null döner; isteği olmayan 404 alır
   - Maça 20 dakika kala iptalde yalnız kabul edilen haber alır
   - İlanı kilitleyip kapatan bir transaction sürerken gelen kabul ve gönderme bekler, sonra 409 ve 404 alır
   - Aynı anda gelen kapatma, kabul ve gönderme ile iptal ve kabulden sonra `PENDING` istek kalmaz, hiçbiri 500 almaz (8 tekrar)

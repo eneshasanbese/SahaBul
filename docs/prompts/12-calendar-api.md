@@ -49,10 +49,13 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `service/interfaces/ICalendarService.java`, `service/impl/CalendarServiceImpl.java` | yeni | Takvim, kapatma, açma, telefon rezervasyonu |
 | `controller/interfaces/ICalendarController.java`, `controller/impl/CalendarControllerImpl.java` | yeni | 5. bölümdeki adresler |
 
-Testler `backend/src/test/java/com/sahabul/calendar/` altındadır:
+Testler `backend/src/test/java/com/sahabul/` altındadır; yalnız adı yazılanlar `calendar/` klasöründedir:
 
 | Yol | Durum | İçerik |
 |---|---|---|
+| `support/TestBusinesses.java` | değişecek | Kapalı saat ekleyen `addClosure` |
+| `support/MutableClock.java` | değişecek | Saati verilen ana getiren `set` |
+| `exception/ErrorCodeTest.java` | değişecek | Rezervasyon indeksinin kodu |
 | `CalendarDayTest.java` | yeni | Günün saatleri, sınırlar |
 | `ClosureTest.java` | yeni | Kapatma ve açma |
 | `PhoneBookingTest.java` | yeni | Telefon rezervasyonu, aynı anda gelen istekler |
@@ -150,8 +153,9 @@ Saatler `startsAt`'e göre tek listede toplanır; sonraki adım öncekinin üst�
 | `IBusinessAccessService.calendarBusinessId(user)` | `businessId` gibi; sahip askıdaysa da işletmeyi döndürür |
 | `IBusinessAccessService.requireCalendar(user, pitchId)` | Saha yoksa `NOT_FOUND`. Yöneticiye her saha açıktır; diğerlerinde saha `calendarBusinessId`'nin değilse `ACCESS_DENIED` |
 | `ISlotService.lockBookable(pitchId, startsAt)` | Sahayı `IPitchScheduleService.lock` ile kilitler. Saat çalışma saatlerinde değilse, başladıysa veya 14. günden sonraysa `SLOT_NOT_BOOKABLE`; kapalıysa veya etkin rezervasyonu varsa `SLOT_TAKEN`. Uygunsa `OpenSlot` döndürür |
+| `ISlotService.requireSelectable(hours, startsAt)` | `lockBookable`'ın dolu saate bakmayan kısmı: yalnız `SLOT_NOT_BOOKABLE` fırlatır. Kapatma her saatini bununla kontrol eder |
 
-`ISlotService` açık bir transaction ister (`Propagation.MANDATORY`). `IPitchScheduleService`'e eklenmez: `IPitchHoursService` onu kullandığı için iki sınıf birbirine bağlanırdı.
+14 gün sınırı `ISlotService.DAYS_AHEAD` sabitidir; takvim ve 17 de onu kullanır. `ISlotService` açık bir transaction ister (`Propagation.MANDATORY`). `IPitchScheduleService`'e eklenmez: `IPitchHoursService` onu kullandığı için iki sınıf birbirine bağlanırdı.
 
 ### Sorgular
 
@@ -199,6 +203,7 @@ Saatler `startsAt`'e göre tek listede toplanır; sonraki adım öncekinin üst�
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 6 yeni adresi de denetler (FR-10)
+- [ ] `ErrorCodeTest`: `uk_bookings_pitch_id_starts_at` indeksi `SLOT_TAKEN` kodunu verir (FR-27)
 - [ ] `CalendarDayTest`:
   - Saati girilmemiş sahada `hoursEntered` `false` ve liste boştur; saatleri yarın başlayan sahada bugün `true` ve liste boştur
   - Uygulama rezervasyonu, telefon rezervasyonu, süresi dolmamış ayırma, kapalı ve boş saat doğru tür ve alanlarla, saat sırasıyla gelir; süresi dolmuş ayırma `FREE`'dir (FR-30)
@@ -208,7 +213,8 @@ Saatler `startsAt`'e göre tek listede toplanır; sonraki adım öncekinin üst�
   - Dolu ve boş günün sorgu sayısı aynıdır
 - [ ] `ClosureTest` (FR-20, 21):
   - Dört saatten ikisinde rezervasyon ve süren ayırma varsa 409 ile ikisi listelenir, hiçbir saat kapanmaz
-  - Aralıktaki kapalı saatin kapatanı aynı kalır, diğerleri kapanır
+  - Aralıktaki kapalı saatin kapatanı aynı kalır, diğerleri kapanır; kapalı saati yeniden kapatmak hata vermez
+  - O sırada sahanın kilidini tutan işlemin rezervasyonu da çakışma sayılır
   - Başlamış saat ve çalışma saati dışındaki saat kapanmaz, başlamış kapalı saat açılmaz: 409 `SLOT_NOT_BOOKABLE`
   - Açılan saat `FREE` olur; ikinci açma isteği ve başka sahanın adresiyle açma 404 alır
 - [ ] `PhoneBookingTest` (FR-26, 27, 30):

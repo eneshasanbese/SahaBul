@@ -22,6 +22,7 @@
   - 19 → `BookingServiceImpl`, `BookingCardResponse`, `BookingDetailResponse`, `CancellationServiceImpl`'deki ortak iptal metodu, `BOOKING_ALREADY_CANCELLED`
 - **Diğer modüllere verdikleri:**
   - 27, 32, 33 → `IAdClosingService.close`, `PlayerAdRepository`, `AdRule`
+  - 27, 32, 33 → testte `TestAds`
   - 27 → `AdPositions`, `JoinRequestRepository`, `AdDetailResponse`'a eklenecek alanlar
   - 28, 29 → 5. bölümdeki API ve alanlar
 
@@ -44,7 +45,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 |---|---|---|
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 5 adres |
 | `exception/ErrorCode.java` | değişecek | 5. bölümdeki 2 kod |
-| `repository/`: `PlayerAdRepository`, `AdPositionRepository`, `JoinRequestRepository` | yeni | 5. bölümdeki sorgular |
+| `repository/`: `PlayerAdRepository`, `AdPositionRepository`, `JoinRequestRepository` | değişecek | 5. bölümdeki sorgular |
 | `dto/ad/` | yeni | İstek ve cevap `record`'ları |
 | `dto/booking/`: `BookingCardResponse`, `BookingDetailResponse` | değişecek | 5. bölümdeki alanlar |
 | `service/schedule/AdRule.java` | yeni | 30 dakika sınırı ve ilanın geçerli durumu |
@@ -58,10 +59,13 @@ Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
+| `support/TestAds.java` | yeni | İlanı, satırlarını ve katılma isteklerini kaydeder; sonraki modüller de kullanır |
 | `ad/AdRuleTest.java` | yeni | 30 dakika sınırı |
 | `ad/AdOpeningTest.java` | yeni | Açma, doğrulama, yetki, rezervasyon alanları |
 | `ad/AdClosingTest.java` | yeni | Kapatma, süre, rezervasyon iptali |
 | `ad/AdListTest.java` | yeni | Arama, filtre, sıra, ilanlarım, ayrıntı |
+| `exception/ErrorCodeTest.java` | değişecek | İlan indeksinin kodu |
+| `booking/`: `BookingListTest.java`, `BookingDetailTest.java` | değişecek | Cevabın tamamını denetleyen testlere yeni alanlar |
 
 ## 5. Teknik sözleşme
 
@@ -115,6 +119,7 @@ Beş adres de yalnız oyuncuya açıktır.
 | `note` | Baştaki ve sondaki boşluk atılır; boşsa null | — |
 | | En çok 500 karakter | "Not en çok 500 karakter olabilir." |
 | `positions` | En az 1, en çok 5 satır | "En az bir oyuncu satırı ekle.", "Bir ilanda en çok 5 satır olur." |
+| | Satırın kendisi null olamaz | "En az bir oyuncu satırı ekle." |
 | `positions[0].position`, `level` | Zorunlu | "Mevki seç.", "Seviye seç." |
 | `positions[0].neededCount`, `feePerPerson` | Zorunlu, sınırları Ekran 15'te | Ekran 15'teki yazılar |
 
@@ -163,6 +168,7 @@ Satır hatasında `fieldErrors.field` satırın sırasını taşır: `positions[
   - Verilen kimliklerin ilanları ve oyuncunun ilanları (sayfalı); saha, işletme ve ilçeyle birlikte
   - Ayrıntı: il ve ilan sahibiyle birlikte
   - Verilen rezervasyonların süresi geçmemiş `OPEN` ve `FULL` ilanları
+  - Rezervasyonun kapanmamış ilanı var mı
   - `lockOwn(id, playerId)` ve rezervasyonun açık veya dolmuş ilanı, `PESSIMISTIC_WRITE`
 - `AdPositionRepository`: verilen ilanların satırları, `id` sırasıyla
 - `JoinRequestRepository`: satır başına `ACCEPTED`, ilan başına `PENDING` sayısı
@@ -207,14 +213,15 @@ Satır hatasında `fieldErrors.field` satırın sırasını taşır: `positions[
 `starts_at` tam saat olmak zorundadır; "maça 29 dakika kala" gibi durumlar maç taşınarak değil, `MutableClock` ileri alınarak kurulur. İstek satırları bu prompt'ta doğrudan veritabanına eklenir.
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 5 yeni adresi de denetler (FR-10)
-- [ ] `AdRuleTest` (FR-55): maça tam 30 dakika varken açık, 30 dakikadan bir saniye az kalınca kapalı
+- [ ] `AdRuleTest` (FR-55): maça tam 30 dakika varken açık, 30 dakikadan bir saniye az kalınca kapalı; süresi olsa da kapatılmış ilan kapalı
+- [ ] `ErrorCodeTest` (FR-48): `uk_player_ads_booking_id` ihlali `AD_ALREADY_OPEN` verir
 - [ ] `AdOpeningTest` (FR-48, 49):
   - Üç satırlı ilan açılır; satırlar gönderildiği sırada döner, ücret 0 olabilir, notun boşlukları atılır, yalnız boşluk not null'dur
-  - Eksik rezervasyon, satırsız ve 6 satırlı ilan; boş satır alanları; 0 ve 11 kişi; eksi, 3 kuruş haneli ve 9 haneli ücret; 501 karakterlik not 400 alır. Alan adları satırın sırasını taşır. 5 satır, 10 kişi ve 500 Türkçe karakterlik not kabul edilir
+  - Eksik rezervasyon, satırsız ve 6 satırlı ilan; boş satır alanları; 0 ve 11 kişi; eksi, 3 kuruş haneli ve 9 haneli ücret; 501 karakterlik not 400 alır. Tanınmayan mevki `INVALID_REQUEST` alır. Alan adları satırın sırasını taşır. 5 satır, 10 kişi ve 500 Türkçe karakterlik not kabul edilir
   - Başkasının, telefonla girilmiş, ayrılmış ve süresi dolmuş rezervasyon 404; iptal edilmiş 409; oynanmış ve maçına 29 dakika kalmış 422 alır; 31 dakika kalmış açılır
   - Aynı anda gelen 8 istekten biri 201, diğerleri `AD_ALREADY_OPEN` alır; tek ilan ve yalnız onun satırları vardır. Dolmuş ilan varken de 409'dur; kapatılınca yenisi açılır
   - Oyuncunun satırını kilitleyip `suspended_at` yazan bir transaction sürerken gelen açma bekler, sonra 401 alır; ilan kaydı oluşmaz
-  - Kartta `adStatus`, ayrıntıda `ad` ve `adAllowed` ilan açılınca, dolunca, kapanınca ve süresi geçince doğrudur; `openCount` yalnız kabul edilenlerle azalır. Sahip, çalışan ve yöneticide `ad` null, `adAllowed` `false`'tur
+  - Kartta `adStatus`, ayrıntıda `ad` ve `adAllowed` ilan açılınca, dolunca, kapanınca ve süresi geçince doğrudur; `openCount` yalnız kabul edilenlerle azalır. İptal edilmiş rezervasyonda `adAllowed` `false`'tur. Sahip, çalışan ve yöneticide `ad` null, `adAllowed` `false`'tur
   - Sahip, çalışan ve yönetici 5 adreste 403, girişsiz istek 401 alır
 - [ ] `AdClosingTest` (FR-55):
   - Sahibi açık ve dolmuş ilanı kapatır; başkası 404 alır. Kapanan ilanı sahibi görür, başkası 404 alır
@@ -225,10 +232,11 @@ Satır hatasında `fieldErrors.field` satırın sırasını taşır: `positions[
 - [ ] `AdListTest` (FR-50, 73):
   - Aramada kendi, dolmuş, kapanmış ve maçına 29 dakika kalmış ilan yoktur; 31 dakika kalmış vardır. Sıra, sayfa ve `totalItems` doğrudur
   - İl, ilçe, gün (00:00 ve 23:00 maçları), mevki ve seviye tek tek ve birlikte süzer. `ANY` satırı her mevkiye uyar. Kaleci · Orta ve Forvet · İyi satırlı ilan "Forvet, Orta" ile çıkmaz
+  - Tanınmayan mevki, seviye ve gün `INVALID_REQUEST`, 51 kayıtlık sayfa `VALIDATION_FAILED` alır
   - Son yeri dolan satır filtreye uymaz; ilanın diğer satırı uymaya devam eder ve kartta dolu satır `openCount` 0 ile görünür
   - Saha yayından kaldırılınca ve işletme sahibi askıya alınınca ilan listede kalır
   - İlanlarım: açık ve dolmuşlar maçı yakın olandan uzağa, sonra kapananlar maçı yeni olandan eskiye; süresi geçen ilan `CLOSED`'dır. Bekleyen istek sayısı dolmuş ilanda görünür, kapanmışta 0'dır; aramada null'dur
-  - Ayrıntıda başkası `own` `false` ve ilan sahibinin adını görür; cevapta telefon ve e-posta yoktur (FR-53)
+  - Ayrıntıda başkası `own` `false` ve ilan sahibinin adını görür; cevapta telefon ve e-posta yoktur (FR-53). Dolmuş ilan herkese, kapanmış ilan yalnız sahibine açılır; olmayan ilan 404'tür
   - Sorgu sayısı arama, ilanlarım ve rezervasyon listesinde 3 ve 9 kayıtta aynıdır
 
 ## 10. Çıktılar

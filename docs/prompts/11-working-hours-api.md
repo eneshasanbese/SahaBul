@@ -49,13 +49,14 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `service/impl/PitchServiceImpl.java` | değişecek | Eksik fiyat kontrolünü `SlotPrices.missing`'den alır |
 | `controller/interfaces/IPitchHoursController.java`, `controller/impl/PitchHoursControllerImpl.java` | yeni | `/api/business/pitches/{id}/working-hours` |
 
-Testler `backend/src/test/java/com/sahabul/hours/` altındadır:
+Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
-| `PitchHoursTest.java` | yeni | Günlük saat hesabı; veritabanı kullanmaz |
-| `SlotPricesTest.java` | yeni | Fiyat hesabı; veritabanı kullanmaz |
-| `WorkingHoursApiTest.java` | yeni | Kaydetme, geçmiş, çakışma, yetki |
+| `hours/PitchHoursTest.java` | yeni | Günlük saat hesabı; veritabanı kullanmaz |
+| `hours/SlotPricesTest.java` | yeni | Fiyat hesabı; veritabanı kullanmaz |
+| `validation/ValidWeekTest.java` | yeni | Yedi günün doğrulanması; veritabanı kullanmaz |
+| `hours/WorkingHoursApiTest.java` | yeni | Kaydetme, geçmiş, çakışma, yetki |
 
 ## 5. Teknik sözleşme
 
@@ -118,6 +119,7 @@ Testler `backend/src/test/java/com/sahabul/hours/` altındadır:
 | `slotAt(Instant startsAt)` | O anda başlayan açık saat; saha kapalıysa veya an tam saat değilse boş |
 | `with(rows)` | Değişiklik eklenmiş yeni `PitchHours`; kaydetmeden önce denemek için |
 | `overlap(week)` | Kapanışı ertesi günün açılışını geçen ilk gün. Pazarın ertesi günü pazartesidir |
+| `week(LocalDate date)` | O tarihte geçerli hafta, pazartesiden pazara; geçerli saat yoksa boş liste. `current` buradan gelir |
 | `isEmpty()` | Hiç saat girilmemiş |
 
 `OpenSlot(startsAt, hour, date, workingDay)`: `date` takvim günü, `workingDay` saatin bağlı olduğu çalışma günüdür. Gece yarısından sonraki saatte ikisi farklıdır.
@@ -143,8 +145,8 @@ Her çalışma gününün saatleri, o çalışma gününde geçerli satırdan al
 
 1. `OpenSlot`, `PitchHours`, `SlotPrices` ve testlerini yaz; `PitchServiceImpl`'deki eksik fiyat kontrolünü `SlotPrices.missing` ile değiştir.
    - Kontrol: `backend/` içinde `./mvnw test -Dtest='PitchHoursTest,SlotPricesTest,PitchTest'` → geçer
-2. `ErrorCode`'a kodları, `AccessRules`'a adresleri ekle; `@ValidWeek`'i, DTO'ları ve sorguları yaz.
-   - Kontrol: `./mvnw -DskipTests package` → `BUILD SUCCESS`
+2. `ErrorCode`'a kodları, `AccessRules`'a adresleri ekle; `@ValidWeek`'i, testini, DTO'ları ve sorguları yaz.
+   - Kontrol: `./mvnw test -Dtest=ValidWeekTest` → geçer
 3. `IPitchHoursService`'i ve adreslerini yaz. Kaydetme tek transaction'da şu sırayla çalışır:
    1. Sahaya yetkiyi, başlangıç tarihini ve `PitchHours.overlap`'i kontrol et.
    2. `IPitchScheduleService.lock` ile sahayı kilitle, saatleri kilitten sonra oku.
@@ -190,15 +192,20 @@ Her çalışma gününün saatleri, o çalışma gününde geçerli satırdan al
   | 16:00–02:00'den 01:00–20:00'ye geçiş | İlk gün 00:00 önceki güne, 01:00 yeni güne aittir |
 
   - Sabit tohumla üretilen rastgele haftalarda, çalışma günlerini saat saat sayan ayrı bir hesapla aynı saatler ve aynı `workingDay` çıkar; aynı saat iki güne düşen her haftayı `overlap` bulur, başka haftayı bulmaz
+  - Birden çok gün çakışırsa `overlap` haftanın ilkini verir; `with`, eldeki `PitchHours`'u değiştirmez
 - [ ] `SlotPricesTest`, 10:00–02:00 açık ve akşamı 18:00'de başlayan sahada (FR-17, 18):
   - Cuma 17:00 hafta içi gündüz, 18:00 hafta içi akşam; cumartesi 00:00 ve 01:00 hafta içi akşam
   - Cumartesi 10:00 hafta sonu gündüz; pazar 01:00 ve pazartesi 00:00 hafta sonu akşam; pazartesi 10:00 hafta içi gündüz
   - Bir fiyat veya akşamın başlangıcı boşsa sonuç boştur
+- [ ] `ValidWeekTest` → yedi gün eksiksiz ve birer kezse, saatler de 0–23 arasında ve birlikte dolu veya birlikte boşsa hafta kabul edilir; değilse kendi yazısıyla reddedilir (FR-16)
 - [ ] `WorkingHoursApiTest`:
   - Saati girilmemiş sahada `current` null, `upcoming` boştur; `validFrom` null ile kayıt bugünden geçerli olur (FR-16)
   - İleri tarihli kayıt `current`'ı değiştirmez; aynı tarihle yeniden kaydedilince satır sayısı artmaz, başka tarihle kaydedilince eski satırlar aynı kalır (FR-16)
   - Eksik, tekrarlanan ve sekizinci gün, yalnız açılışı dolu gün ve 24 değeri 400; geçmiş tarih ve çakışan günler 422 alır ve hiçbir satır yazılmaz. Pazarın kapanışı pazartesinin açılışıyla da karşılaştırılır
   - Yeni saatlerin dışında kalan kesinleşmiş rezervasyon ve süresi dolmamış ayırma 409 ile saat sırasıyla listelenir, saatler değişmez. Süresi dolmuş ayırma, başlangıç tarihinden önceki kayıt ve başlangıç gününün önceki güne ait gece saati engellemez (FR-21)
+  - Kayıt sahanın kilidini beklerken yapılan rezervasyonu ve kaydedilen başka saatleri görür (FR-21)
+  - Türkiye'de 01:00'de, UTC'nin tarihi dün olsa da tarihsiz kayıt Türkiye'nin tarihinden başlar
+  - `load`, bütün sahaların saatlerini tek sorguyla okur
   - Aynı anda gelen 8 kaydın hepsi 200 alır, sahada o tarihe ait 7 satır olur
   - Çalışan kaydeder; başka işletmenin sahası 403, olmayan saha 404, sahibi askıdaki çalışan `OWNER_SUSPENDED` alır; oyuncu ve yönetici 403, girişsiz istek 401 alır (FR-10, 70)
 

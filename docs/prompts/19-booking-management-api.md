@@ -57,6 +57,7 @@ Testler `backend/src/test/java/com/sahabul/booking/` altındadır:
 | `BookingListTest.java` | yeni | Sekmeler, sıra, sayfa |
 | `BookingDetailTest.java` | yeni | Role göre ayrıntı ve yetki |
 | `CancellationTest.java` | yeni | İptal, iade, bildirim, aynı anda gelen istekler |
+| `CancellationEventsTest.java` | yeni | Üç bildirimin alıcısı, hedefi ve metni; Spring açmaz |
 
 ## 5. Teknik sözleşme
 
@@ -183,13 +184,15 @@ Telefon rezervasyonunda oyuncu sütunu geçerli değildir. Metinler docs/05 Ekra
   - `cancellable`: maça 2 saat kala oyuncuda `false`, çalışanda `true`; başlamış maçta ikisinde de `false`. Gelecek maçta `started` ve `ended` `false`; süren maçta yalnız `started`, bitmiş maçta ikisi de `true`
   - Başka oyuncu 404, başka işletme 403, girişsiz istek 401 alır; ayrılmış ve süresi dolmuş kayıt bütün rollerde 404'tür (FR-10)
   - Sahibi askıdaki çalışan ayrıntıyı görür ve iptal eder (FR-70)
+- [ ] `CancellationEventsTest`: Oyuncuya giden iptal metninde işletmenin adı da yazar, işletmeye gidende yazmaz; iade metninde tutar yazar (FR-58)
 - [ ] `CancellationTest`:
   - Oyuncu maça 3 saatten çok varken iptal eder; daha az kaldıysa 422 alır, kayıt ve iade değişmez (FR-41). Tam 3 saat sınırını 18'deki `CancellationRuleTest` denetler
-  - İade tutarı ödenen tutardır; saha fiyatı sonradan değişse de aynıdır (FR-44)
+  - İade tutarı ödenen tutardır; saha fiyatı sonradan değişse de aynıdır. Reddedilen kart denemesi iade edilmez (FR-44)
   - İptal edilen saati başka oyuncu hemen ayırır, çalışan telefon rezervasyonu girer (FR-43)
   - Sahip, çalışan ve yönetici gerekçeyle iptal eder; boş, yalnız boşluk ve 501 karakterlik gerekçe 400, başlamış maç 422 alır (FR-42, 69)
   - Telefon rezervasyonunun iptalinde iade satırı ve müşteriye bildirim yoktur
-  - Bildirimler tablodaki gibi gider; işten ayrılmış çalışana gitmez (FR-58)
+  - Bildirimler tablodaki gibi gider; işten ayrılmış çalışana gitmez. Askıya alınmış oyuncunun iadesi ve bildirimi yine yazılır (FR-58, 61)
+  - İptal edilmiş rezervasyon, maç başlamış olsa da `BOOKING_ALREADY_CANCELLED` verir; iptal edenin adı sonradan değişse de kayıtta kalır
   - Oyuncu ve işletme aynı anda iptal edince biri 200, diğeri `BOOKING_ALREADY_CANCELLED` alır; tek iade vardır. Aynı oyuncunun 8 isteğinde de böyledir
   - Oyuncu `staff-cancel`'da, çalışan `cancel`'da 403 alır (FR-10)
 

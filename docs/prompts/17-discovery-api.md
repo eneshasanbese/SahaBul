@@ -62,6 +62,7 @@ Testler `backend/src/test/java/com/sahabul/` altındadır:
 | `discovery/PitchPageTest.java` | yeni | Saha sayfası, günün saatleri, yorumlar |
 | `discovery/PitchVisibilityTest.java` | yeni | Görünmeyen saha ve yetki |
 | `discovery/FavoriteTest.java` | yeni | Favoriler |
+| `discovery/PitchSearchQueryTest.java` | yeni | Arama parametrelerinin kuralları; Spring açmaz |
 
 ## 5. Teknik sözleşme
 
@@ -192,13 +193,14 @@ Koşul docs/04'ün 5.1 bölümündedir. `IPitchVisibilityService`:
   - İki sayfa birlikte bütün sonuçları tekrarsız verir; saatli aramada da böyledir
   - 15 günün 24 saatinde saatli arama, sahaların `…/slots` cevabındaki boş saatlerle ve fiyatlarla aynıdır. Veride gece yarısını geçen, 24 saat açık ve kapalı saha; rezervasyon, süren ve süresi dolmuş ayırma, kapatılmış saat bulunur (FR-18)
   - Saatli aramada fiyat filtresi o saatin fiyatına bakar
-  - Tablodaki kurallara uymayan parametreler 400 alır
-  - Sorgu sayısı 2 ve 7 sahada aynıdır; saatli aramada da böyledir
+  - Kurala uymayan arama 400 `VALIDATION_FAILED`, okunamayan tarih 400 `INVALID_REQUEST` alır
+  - Sorgu sayısı 2 ve 7 sahada aynıdır; saatli aramada da böyledir. Her saha başka işletmenindir
+- [ ] `PitchSearchQueryTest` (FR-22): Tablodaki her kural kendi mesajını verir; sınır değerler kabul edilir
 - [ ] `PitchPageTest`:
   - Fotoğrafsız, yorumsuz sahanın sayfası 200 döner; cevapta işletmenin telefonu yoktur (FR-09)
   - Süren ayırma, rezervasyon ve kapatılmış saat dolu, süresi dolmuş ayırma boştur; bugünün başlamış saatleri yoktur
   - Bugün ve 14. gün 200, dün ve 15. gün 422 alır (FR-26)
-  - Yorumlar ve cevaplar doğru sırada gelir; kaldırılmış yorum, onun cevabı ve kaldırılmış cevap gelmez; işletme cevabında işletmenin adı yazar (FR-46, 63)
+  - Yorumlar ve cevaplar doğru sırada gelir; kaldırılmış yorum, onun cevabı ve kaldırılmış cevap gelmez, `totalItems`'a da girmez; işletme cevabında işletmenin adı yazar (FR-46, 63)
 - [ ] `PitchVisibilityTest` (FR-15, 17, 70):
   - Yayında olmayan, bir fiyatı veya akşam başlangıcı eksik, işletmesi onaysız ve sahibi askıda olan saha aramada (saatli arama dahil) çıkmaz; sayfası, saatleri ve yorumları 404 alır. Engel kalkınca saha geri gelir
   - Görünmeyen sahanın yorumlarını kendi sahibi ve çalışanı görür, başka işletmenin sahibi 403 alır

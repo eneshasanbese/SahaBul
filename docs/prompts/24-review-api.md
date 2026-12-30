@@ -46,7 +46,7 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `repository/`: `ReviewRepository`, `ReviewReplyRepository` | değişecek | 5. bölümdeki sorgular |
 | `dto/review/`: `ReviewRequest`, `ReviewReplyRequest` | yeni | İki isteğin `record`'ları |
 | `dto/booking/`: `BookingCardResponse`, `BookingDetailResponse` | değişecek | 5. bölümdeki alanlar |
-| `service/schedule/ReviewRule.java` | yeni | Değerlendirme hakkı |
+| `service/schedule/ReviewRule.java` | yeni | Değerlendirme hakkı, maçın süresi ve bitişi |
 | `service/event/`: `NewReviewEvent`, `ReviewRepliedEvent` | yeni | Bildirim olayları |
 | `service/interfaces/IReviewService.java`, `service/impl/ReviewServiceImpl.java` | değişecek | Tek yorumu cevaplarıyla `ReviewResponse`'a çeviren metot |
 | `service/impl/BookingServiceImpl.java` | değişecek | Kart ve ayrıntının yeni alanları |
@@ -60,6 +60,7 @@ Testler `backend/src/test/java/com/sahabul/review/` altındadır:
 | `ReviewRuleTest.java` | yeni | Maçın bitiş sınırı |
 | `ReviewWritingTest.java` | yeni | Hak, doğrulama, tek değerlendirme, rezervasyon alanları |
 | `ReviewReplyTest.java` | yeni | Cevap, yetki, bildirim |
+| `ReviewEventsTest.java` | yeni | İki bildirimin alıcısı, hedefi ve metni; Spring açmaz |
 
 ## 5. Teknik sözleşme
 
@@ -162,6 +163,9 @@ Başlıklar docs/05 Ekran 6'dadır. Hedef, iki olayda da yorumdur.
 
 - [ ] `./mvnw test` → önceki testler dahil hepsi geçer; `AccessRulesTest` 2 yeni adresi de denetler (FR-10)
 - [ ] `ReviewRuleTest` (FR-45): bitiş saatinden bir saniye önce `false`, tam bitişte `true`; iptal edilmiş ve telefonla girilmiş rezervasyonda `false`
+- [ ] `ReviewEventsTest`: Sahibe giden metinde yalnız saha adı, yorumu yazana gidende işletme adı da yazar (FR-58)
+- [ ] `ErrorCodeTest`: `uk_reviews_booking_id` ihlali `ALREADY_REVIEWED` verir (FR-45)
+- [ ] `BookingListTest`, `BookingDetailTest`: Kart ve ayrıntı yeni alanlarla birlikte denetlenir
 - [ ] `ReviewWritingTest`:
   - Bitmiş maç değerlendirilir; yorumun boşlukları atılır; yorum 17'deki listede, ortalamada ve rezervasyonun kart ve ayrıntısında görünür, hak biter (FR-45, 46)
   - Gelecek, süren ve iptal edilmiş rezervasyon 422; ayrılmış, süresi dolmuş, telefonla girilmiş ve başkasının rezervasyonu 404 alır
@@ -175,7 +179,7 @@ Başlıklar docs/05 Ekran 6'dadır. Hedef, iki olayda da yorumdur.
 - [ ] `ReviewReplyTest`:
   - Başka oyuncu, yorumu yazan ve sahip cevap yazar; cevaplar yazılma sırasıyla döner, sahibinki işletme adı ve `businessReply: true` ile gelir (FR-46, 47)
   - Boş, yalnız boşluk ve 501 karakterlik cevap 400 alır
-  - Kişi art arda aynı metni gönderince tek cevap kalır; aynı anda gelen 8 aynı istekte de böyledir. Farklı metinli 8 isteğin hepsi yazılır (FR-47)
+  - Kişi art arda aynı metni gönderince tek cevap kalır; aynı anda gelen 8 aynı istekte de böyledir. Farklı metinli 8 isteğin hepsi yazılır. Araya başka cevabı girince veya son cevabı kaldırılınca aynı metin yeniden yazılır (FR-47)
   - `REVIEW_REPLIED` yorumu yazana gider; kendi cevabında ve yinelenen cevapta gitmez (FR-58)
   - Başka işletmenin sahibi, çalışan ve yönetici 403, girişsiz istek 401 alır (FR-10)
   - Yayında olmayan sahada oyuncu 404 alır, sahibi yazar; kaldırılmış yorumda herkes 404 alır

@@ -17,9 +17,10 @@
   - 02 → `AccessRules`, `ErrorCode` ve hata sınıfları, `PageQuery`, `PageResponse`, `Clock`, `TestUsers`
   - 06 → `ISessionService.closeAll`, `UserRepository.lockById`, `MutableClock`
   - 10, 17 → `TestBusinesses`
+  - 26 → testte `TestAds`
   - 18, 26 → `lockActivePlayer` ile başlayan ayırma, istek ve ilan açma
   - 26, 27 → `IAdClosingService.close`, `PlayerAdRepository`, `JoinRequestRepository`, `AdRule`
-  - 30 → `FakeMailService` ile okunan davet kodu
+  - 30 → `FakeMailService` ile okunan davet kodu, testte `TestInvitations`
 - **Diğer modüllere verdikleri:**
   - 34 → 5. bölümdeki API
 
@@ -54,6 +55,7 @@ Testler `backend/src/test/java/com/sahabul/user/` altındadır:
 | `UserListTest.java` | yeni | Sıra, arama, alanlar, yönetici |
 | `SuspensionTest.java` | yeni | Oturum, ilan ve istekler, işletme, diğer hesap durumları |
 | `SuspensionRaceTest.java` | yeni | Aynı anda gelen işlemler |
+| `../util/TurkishTextTest.java` | değişecek | `emailKey` |
 
 ## 5. Teknik sözleşme
 

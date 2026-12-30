@@ -47,7 +47,9 @@ Diğer yollar `backend/src/main/java/com/sahabul/` altındadır:
 |---|---|---|
 | `auth/AccessRules.java` | değişecek | 5. bölümdeki 12 adres |
 | `exception/ErrorCode.java` | değişecek | 5. bölümdeki 4 kod |
+| `exception/GlobalExceptionHandler.java` | değişecek | Fotoğraf formu olarak okunamayan istek (`MultipartException`) 400 `INVALID_REQUEST` alır |
 | `util/PhotoEncoder.java` | yeni | Fotoğrafı doğrular, iki kopyasını üretir |
+| `util/Texts.java` | değişecek | `stripToNull`: boşlukları atar, geriye bir şey kalmazsa null döndürür |
 | `validation/Price.java` | yeni | Fiyat kuralı |
 | `repository/`: `PitchRepository`, `PitchPhotoRepository`, `PitchWorkingHourRepository`, `BookingRepository`, `ReviewRepository`, `EmployeeRepository` | değişecek | 5. bölümdeki sorgular |
 | `dto/pitch/` | yeni | İstek ve cevap `record`'ları, `PitchStatus` |
@@ -64,11 +66,15 @@ Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
-| `support/TestBusinesses.java` | yeni | Onaylı işletme, çalışanı ve sahası; sonraki modüller de kullanır |
+| `support/TestBusinesses.java` | yeni | İşletme, çalışanı, sahası ve sahanın rezervasyonları; sonraki modüller de kullanır |
+| `support/TestPhotos.java` | yeni | JPEG ve PNG fotoğraf |
 | `pitch/PhotoEncoderTest.java` | yeni | Fotoğraf doğrulama ve kopyalar |
+| `validation/PriceTest.java` | yeni | Fiyat kuralı |
+| `util/TextsTest.java` | değişecek | `stripToNull` |
 | `pitch/PitchTest.java` | yeni | Bilgi, fiyat, durum, puan, yayın, çakışma |
 | `pitch/PitchPhotoTest.java` | yeni | Ekleme, sıra, kapak, silme, dosya boyutu |
 | `pitch/PitchAccessTest.java` | yeni | Rol, işletme ve askı |
+| `business/BusinessAdminTest.java` | değişecek | Ayrıntıdaki `pitches` |
 
 ## 5. Teknik sözleşme
 
@@ -130,7 +136,7 @@ Cevaplar:
 ```
 
 - Fotoğrafı olmayan sahada `coverPhotoId` null, `photoIds` boş listedir. Yorumu olmayan sahada `averageRating` null, `reviewCount` 0'dır.
-- `customerName`, uygulama rezervasyonunda oyuncunun, telefon rezervasyonunda müşterinin adıdır.
+- `customerName`, uygulama rezervasyonunda oyuncunun, telefon rezervasyonunda müşterinin adıdır; `HELD` kayıtta null'dır. `holdExpiresAt` yalnız `HELD` kayıtta doludur.
 - Fotoğraf cevabında `Cache-Control: public, max-age=31536000, immutable` bulunur.
 
 ### Saha durumu
@@ -166,6 +172,8 @@ Cevaplar:
 | Dört fiyat | `@Price`: boş olamaz, 0'dan büyük, en çok 8 hane ve 2 kuruş hanesi | Boşsa "Fiyatı yaz.", diğerleri Ekran 19'daki yazılar |
 | `eveningStartHour` | 0–23 | Ekran 19'daki yazı |
 
+Bir fiyatta birden çok hata varsa tabloda önce gelenin yazısı döner; -1,234 için "Fiyat 0'dan büyük olmalı." yazar.
+
 `name` ve `description`'ın başındaki ve sonundaki boşluklar doğrulamadan önce atılır.
 
 ### Yetki ve takvim
@@ -183,9 +191,10 @@ Cevaplar:
 
 `PhotoEncoder.encode(byte[])` docs/03'ün 9. bölümündeki kuralı uygular:
 
-1. Türü ve ölçüyü, resmi açmadan dosyanın başından okur. JPEG değilse, uzun kenarı 1280'i geçiyorsa veya dosya bozuksa hata verir.
-2. EXIF'teki yöne göre çevirir.
-3. Aynı ölçüde bir kopya ve uzun kenarı en çok 400 olan bir kopya yazar; ikisi de JPEG, kalite 0,85.
+1. Türü ve ölçüyü, resmi açmadan dosyanın başından okur. JPEG değilse veya uzun kenarı 1280'i geçiyorsa hata verir.
+2. Resmi açar; bozuk veya yarım dosyada hata verir. Java yarım JPEG'i hata vermeden açıp eksik yeri gri bırakır, yalnız uyarı verir. Bu yüzden okurken gelen her uyarı (`IIOReadWarningListener`) hata sayılır.
+3. EXIF'teki yöne göre çevirir.
+4. Aynı ölçüde bir kopya ve uzun kenarı en çok 400 olan bir kopya yazar; ikisi de JPEG, kalite 0,85.
 
 ### Sorgular
 
@@ -222,11 +231,13 @@ Cevaplar:
 - **Kapak olan fotoğrafı yeniden kapak yapma, yayındaki sahayı yeniden yayına alma, yayında olmayanı yayından kaldırma:** 200 döner, bir şey değişmez.
 - **Eksiği olan sahayı yayına alma:** Kabul edilir; durum "Çalışma saati eksik" veya "Fiyat eksik" olur.
 - **Başlamış maç ve süresi dolmuş ayırma:** Yayından kaldırmayı engellemez. Süresi dolan ayırma aynı işlemde `EXPIRED` olur; işlem çakışma yüzünden geri alınırsa bu da geri alınır.
+- **Aynı anda iki fotoğraf silme:** Fotoğrafın sırası saha kilitlendikten sonra okunur; sırada boşluk kalmaz.
+- **Fotoğraf adresine form yerine JSON gönderilmesi:** 400 `INVALID_REQUEST`.
 - **`photoId` başka sahanınsa:** 404 `NOT_FOUND`.
 - **Yayında olmayan sahanın fotoğrafı:** Adresini bilen açabilir; docs/06 fotoğrafları girişsiz açık tutar.
 - **`hasShower` veya `hasParking` gönderilmezse:** Jackson, `boolean` alanı eksik bulur ve istek 400 `INVALID_REQUEST` alır.
 - **İstek 2 MB'ı geçerse:** Sunucu gövdeyi sonuna kadar okumadan bağlantıyı kapatabilir ve uygulama 413 yerine bağlantı hatası görür. 14, fotoğrafı göndermeden önce küçülttüğü için bu sınıra gelmez.
-- **Render'da işleme süresi:** 0,1 işlemciyle bir fotoğraf 1–2 saniye sürer. Bu yüzden işleme sırasında transaction ve saha kilidi açık tutulmaz.
+- **Render'da işleme süresi:** 0,1 işlemciyle bir fotoğraf yaklaşık 3 saniye sürer; backend açıldıktan sonraki ilk fotoğraf 20 saniyeyi geçebilir. Bu yüzden işleme sırasında transaction ve saha kilidi açık tutulmaz.
 
 ## 8. Sınırlar
 
@@ -245,6 +256,7 @@ Cevaplar:
   - 1280x960 fotoğrafın küçük kopyası 400x300 olur; 200x100 fotoğraf büyütülmez
   - EXIF yönü 6 olan 1280x960 fotoğraf 960x1280 saklanır; çıktıda EXIF ve konum bilgisi yoktur
   - PNG, metin, boş dosya, yarım JPEG ve 1281 piksel genişlik reddedilir
+- [ ] `PriceTest` → 0, eksi, 3 kuruş haneli ve 9 haneli fiyat kendi yazısıyla reddedilir (FR-17)
 - [ ] `PitchTest`:
   - Yeni saha `UNPUBLISHED` başlar; yayına alınınca sırayla `HOURS_MISSING`, `PRICES_MISSING` ve `PUBLISHED` olur (FR-15, 17)
   - Ad ve açıklamanın boşlukları atılır; hatalı istek bütün alanların hatasını birlikte döndürür ve hiçbir şey kaydedilmez
@@ -252,10 +264,12 @@ Cevaplar:
   - Ortalaması 4,65 olan saha `4.7` döndürür; kaldırılmış yorum ortalamaya ve sayıya girmez (FR-46)
   - Listenin sorgu sayısı 2 ve 7 sahada aynıdır
   - Gelecek rezervasyonu ve süren ayırması olan sahayı kaldırma 409 alır; `conflicts` ikisini saat sırasıyla verir, saha yayında kalır. Yalnız başlamış maç ve süresi dolmuş ayırma varsa saha yayından kalkar (FR-21)
-  - Aynı anda gelen bilgi ve fiyat kayıtlarının ikisi de saklanır
+  - Aynı anda gelen bilgi ve fiyat kayıtlarının ikisi de saklanır; yayından kaldırma, o sırada yapılan rezervasyonu görür ve 409 alır
 - [ ] `PitchPhotoTest` (FR-15):
   - 5 fotoğraf eklenir, 6. 422 alır; aynı anda gelen 8 eklemenin 5'i 201 alır
-  - 4. fotoğraf kapak yapılınca başa geçer, diğerlerinin sırası korunur; silinince sıralar yine 1'den başlayarak kesintisizdir
+  - 4. fotoğraf kapak yapılınca başa geçer, diğerlerinin sırası korunur; silinince sıralar yine 1'den başlayarak kesintisizdir; aynı anda gelen iki silmede de öyledir
+  - Saha başka bir işlemde kilitliyken gönderilen bozuk dosya, kilidi beklemeden 422 alır
+  - Liste ve ayrıntı hiçbir `PitchPhoto` kaydını bütün olarak okumaz
   - İki fotoğraf adresi girişsiz JPEG ve 5. bölümdeki `Cache-Control` değerini döndürür
   - `RANDOM_PORT` ile açılan gerçek sunucuda 900 KB'lık fotoğraf kabul edilir, 1100 KB'lık 413 `FILE_TOO_LARGE` alır; MockMvc bu sınırı uygulamaz
 - [ ] `PitchAccessTest`:

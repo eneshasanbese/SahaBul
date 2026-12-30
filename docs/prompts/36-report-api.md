@@ -43,13 +43,14 @@ Yollar `backend/src/main/java/com/sahabul/` altındadır:
 | `service/interfaces/IReportService.java`, `service/impl/ReportServiceImpl.java` | yeni | Raporun hesabı |
 | `controller/interfaces/IReportController.java`, `controller/impl/ReportControllerImpl.java` | yeni | 5. bölümdeki adres |
 
-Testler `backend/src/test/java/com/sahabul/report/` altındadır:
+Testler `backend/src/test/java/com/sahabul/report/` altındadır; yolu `../` ile başlayan onun yanındadır:
 
 | Yol | Durum | İçerik |
 |---|---|---|
 | `OccupancyTest.java` | yeni | Yuvarlama ve satırlar; veritabanı kullanmaz |
 | `ReportTest.java` | yeni | Doluluk, dağılım, gelir, takvimle karşılaştırma |
 | `ReportAccessTest.java` | yeni | Rol, işletme, istek alanları |
+| `../hours/PitchHoursTest.java` | değişecek | `firstDay()` |
 
 ## 5. Teknik sözleşme
 
@@ -122,7 +123,7 @@ Testler `backend/src/test/java/com/sahabul/report/` altındadır:
 
 ### Sorgular
 
-Üçü de saha kimliklerinin listesini ve aralığın iki anını alır:
+Üçü de saha kimliklerinin listesini ve aralığın iki anını alır; "başlamış" diyenler şu anı da alır:
 
 - `BookingRepository`: başlamış `CONFIRMED` rezervasyonların sahası, başlangıcı, kaynağı ve fiyatı. Yalnız bu dört alan okunur, entity yüklenmez.
 - `SlotClosureRepository`: kapatılmış saatlerin sahası ve başlangıcı
@@ -166,7 +167,7 @@ Testler `backend/src/test/java/com/sahabul/report/` altındadır:
   - Aralığın ilk günü 00:00 ve son günü 23:00 sayılır; önceki gün 23:00 ve sonraki gün 00:00 sayılmaz
   - Bugün için içinde bulunulan saat dolu, boş ve kapatılmış hâllerinin üçünde de sayılır, sonraki saat sayılmaz; `to` ileri bir tarih olunca sonuç aynıdır
   - Aralık içinde iki kez değişen çalışma saatlerinde her gün kendi kaydıyla sayılır
-  - Çalışma saatlerinin dışında kalmış rezervasyon açık ve dolu sayılır; saha o gün kapalıysa sonuç 1 açık, 1 dolu, %100'dür
+  - Çalışma saatlerinin dışında kalmış rezervasyon açık ve dolu sayılır; saha o gün kapalıysa sonuç 1 açık, 1 dolu, %100'dür. Hem rezervasyonu hem kapatması olan saat dolu sayılır
   - `pitchId` yokken sahalar toplanır, başka işletme karışmaz, yayında olmayan saha da sayılır; aralığın ortasında açılan sahanın önceki günleri açık sayılmaz; `pitches` her durumda bütün sahaları ekleniş sırasıyla taşır
   - Rastgele rezervasyon, kapatma ve çalışma saatiyle doldurulmuş iki sahanın 21 günlük raporu, takvim adresinin aynı günlerdeki başlamış saatleriyle hücre hücre aynıdır
   - Tek saha için 3 günlük ve beş saha için 1 yıllık raporun sorgu sayısı saha ve gün sayısıyla artmaz
@@ -178,7 +179,7 @@ Testler `backend/src/test/java/com/sahabul/report/` altındadır:
   - Çalışan, oyuncu ve yönetici 403, girişsiz istek 401 alır (FR-10)
   - Başvurusu bekleyen veya hiç olmayan sahip `BUSINESS_NOT_APPROVED`; başka işletmenin sahası 403 `ACCESS_DENIED`, olmayan saha 404 alır
   - `from` ve `to` yokken iki alan hatası, yalnız biri yokken o alanın hatası, `to` `from`'dan önceyken `VALIDATION_FAILED`, `from=abc` iken `INVALID_REQUEST` gelir
-  - `from=-999999999-01-01`, `to=+999999999-12-31` (adreste `+` yerine `%2B`) 200 döner ve birkaç saniyeyi geçmez
+  - `from=-999999999-01-01`, `to=+999999999-12-31` (adreste `+` yerine `%2B`) 200 döner ve birkaç saniyeyi geçmez; iki tarihi de en eski veya en ileri gün olan aralığın raporu boştur
 
 ## 10. Çıktılar
 
