@@ -24,8 +24,10 @@ class Countdown extends ChangeNotifier {
     return '${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}';
   }
 
-  void start(int seconds) {
-    _end = now().add(Duration(seconds: seconds));
+  void start(int seconds) => startUntil(now().add(Duration(seconds: seconds)));
+
+  void startUntil(DateTime end) {
+    _end = end;
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     notifyListeners();

@@ -4,9 +4,29 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/theme/app_colors.dart';
 import '../layout/content_width.dart';
 
+/// Geri simgesinin hâli.
+enum HeaderBack {
+  normal,
+
+  /// Soluk durur, dokunulmaz.
+  passive,
+
+  /// Simge yoktur.
+  none,
+}
+
 /// Geri simgeli başlık. [onBack] verilmezse telefonun geri tuşu gibi davranır.
 class InnerHeader extends StatelessWidget {
-  const InnerHeader(this.title, {super.key, this.step, this.trailing, this.onBack});
+  const InnerHeader(
+    this.title, {
+    super.key,
+    this.step,
+    this.trailing,
+    this.onBack,
+    this.back = HeaderBack.normal,
+  });
+
+  static const _backHeight = 46.0;
 
   final String title;
 
@@ -16,6 +36,7 @@ class InnerHeader extends StatelessWidget {
   /// Sağdaki simge; 40'a kadar yükseklik başlığı yükseltmez.
   final Widget? trailing;
   final VoidCallback? onBack;
+  final HeaderBack back;
 
   @override
   Widget build(BuildContext context) {
@@ -29,17 +50,11 @@ class InnerHeader extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4, right: 16),
             child: Row(
               children: [
-                Semantics(
-                  button: true,
-                  label: 'Geri',
-                  child: InkWell(
-                    onTap: onBack ?? () => Navigator.maybePop(context),
-                    child: const Padding(
-                      padding: EdgeInsets.fromLTRB(16, 12, 10, 12),
-                      child: Icon(LucideIcons.chevronLeft, size: 22),
-                    ),
-                  ),
-                ),
+                if (back == HeaderBack.none)
+                  // Simge kalkınca başlığın yüksekliği değişmez.
+                  const SizedBox(width: 16, height: _backHeight)
+                else
+                  _backIcon(context),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -66,6 +81,26 @@ class InnerHeader extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _backIcon(BuildContext context) {
+    final passive = back == HeaderBack.passive;
+    return Semantics(
+      button: true,
+      enabled: !passive,
+      label: 'Geri',
+      child: InkWell(
+        onTap: passive ? null : onBack ?? () => Navigator.maybePop(context),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+          child: Icon(
+            LucideIcons.chevronLeft,
+            size: 22,
+            color: passive ? context.colors.hint : null,
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../models/json_time.dart';
+import '../../models/slot_hold.dart';
 import '../../screens/account/account_screen.dart';
 import '../../screens/account/login_screen.dart';
 import '../../screens/account/password_reset_screen.dart';
@@ -8,6 +9,7 @@ import '../../screens/account/register_screen.dart';
 import '../../screens/business/business_screen.dart';
 import '../../screens/business/businesses_screen.dart';
 import '../../screens/calendar/calendar_screen.dart';
+import '../../screens/payment/payment_screen.dart';
 import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
 import '../../screens/pitch/pitches_screen.dart';
@@ -22,6 +24,10 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.passwordReset: (_, _) => const PasswordResetScreen(),
   AppRoutes.pitches: (_, _) => const SearchScreen(),
   r'/pitches/:pitchId(\d+)': (_, state) => _pitchPage(state),
+  r'/bookings/:bookingId(\d+)/payment': (_, state) => switch (state.extra) {
+    final SlotHold hold => PaymentScreen(hold),
+    _ => const PaymentLost(),
+  },
   AppRoutes.account: (_, _) => const AccountScreen(),
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),

@@ -67,11 +67,11 @@ class _PasswordFieldState extends State<PasswordField> {
           IconTap(
             _visible ? LucideIcons.eyeOff : LucideIcons.eye,
             _visible ? 'Gizle' : 'Göster',
-            _toggle,
+            widget.enabled ? _toggle : null,
             size: 18,
             // Simgenin sağında 12 boşluk kalır.
             area: 42,
-            color: context.colors.textMuted,
+            color: widget.enabled ? context.colors.textMuted : context.colors.hint,
           ),
         ],
       ),

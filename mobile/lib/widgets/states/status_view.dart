@@ -3,15 +3,27 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../buttons/primary_button.dart';
 import '../layout/content_width.dart';
+import '../text/centered_line.dart';
+import '../text/text_link.dart';
+import 'small_spinner.dart';
 
-/// Kalan yerin ortasında simge, başlık ve açıklama: hata ve boş durumları.
+/// Kalan yerin ortasında simge, başlık ve açıklama: hata, boş ve sonuç durumları.
 class StatusView extends StatelessWidget {
-  const StatusView(this.icon, this.title, this.text, {super.key, this.button});
+  const StatusView(IconData this.icon, this.title, this.text, {super.key, this.button, this.link});
 
-  final IconData icon;
+  /// Simgenin yerinde yükleniyor işareti döner.
+  const StatusView.waiting(this.title, this.text, {super.key})
+    : icon = null,
+      button = null,
+      link = null;
+
+  final IconData? icon;
   final String title;
   final String text;
   final PrimaryButton? button;
+
+  /// Düğmenin altındaki ortalı bağlantı.
+  final TextLink? link;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +40,11 @@ class StatusView extends StatelessWidget {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(color: colors.infoBox, shape: BoxShape.circle),
-                  child: Icon(icon, size: 34, color: colors.link),
+                  child: Center(
+                    child: icon == null
+                        ? const SmallSpinner()
+                        : Icon(icon, size: 34, color: colors.link),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -43,6 +59,7 @@ class StatusView extends StatelessWidget {
                   style: TextStyle(color: colors.textMuted),
                 ),
                 if (button != null) ...[const SizedBox(height: 12), button!],
+                if (link != null) ...[const SizedBox(height: 12), CenteredLine(link: link)],
               ],
             ),
           ),
