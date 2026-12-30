@@ -50,7 +50,7 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
 3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
 4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
 
-Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–25 de yayında saha ister.
+Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–28 de yayında saha ister.
 
 ### 13 — İşletme ekranları ([13-business-screens.md](../../docs/prompts/13-business-screens.md))
 1. Yeni sahip hesabıyla kaydolup başvuru gönder: "İnceleniyor" görünür.
@@ -98,6 +98,8 @@ Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 2
 3. ⏳ Çalışan aynısını Takvim'den yapar (31'i bekler; şimdiden sahiple denenebilir).
 4. ⏳ Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (31'i ve askıya alma ekranı 34'ü bekler).
 
+Denenmeyenler: liste, ayrıntı ve iki iptal, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, dört adres de 401 döndü.
+
 ### 25 — Yorum ve değerlendirme ekranları ([25-review-screens.md](../../docs/prompts/25-review-screens.md))
 Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yakın boş saati ayırmak beklemeyi kısaltır.
 1. Oyuncu, Rezervasyon > Geçmiş'teki maçı açıp "Değerlendir"e basar; emojili bir yorum yazar: "Değerlendirmen" çıkar, puan saha sayfasındaki ortalamaya yansır.
@@ -105,13 +107,28 @@ Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yak
 3. Başka bir oyuncu hesabıyla (tercihen ikinci telefonda) saha sayfasından "Bütün yorumları gör"e bas: cevap işletme adı ve "İşletme" etiketiyle görünür.
 4. ⏳ Çalışan yorumları okur, "Cevap yaz"ı görmez (31'i bekler).
 
+Denenmeyenler:
+- Yorum okuma, değerlendirme ve cevap, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: olmayan sahanın yorumları 404, değerlendirme ve cevap 401 döndü.
+- Kodda görülen küçük eksik: listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor; "Uygulandı" için şart değildir.
+
+### 28 — İlan listesi ve ilan açma ekranları ([28-ad-list-screens.md](../../docs/prompts/28-ad-list-screens.md))
+Oyuncunun ödenmiş ve maçına 30 dakikadan çok kalmış bir rezervasyonu gerekir. İki oyuncu hesabı kullanılır.
+1. Birinci oyuncu rezervasyonun ayrıntısında "İlan açıp oyuncu ara"ya basar, iki satır doldurup "İlanı yayınla"ya basar: ilanın sayfası açılır (29 yazılana kadar geçici ekran). Geri basınca ayrıntıda "İlanım" satırı "Açık · … yer" yazar.
+2. Birinci oyuncunun İlanlar > İlanlarım sekmesinde ilan "Açık" görünür, kendi "Tüm ilanlar"ında görünmez.
+3. İkinci oyuncu "Tüm ilanlar"da ilanı görür; uyan mevki ve seviye filtresinde kalır, uymayanda kalkar.
+4. Birinci oyuncu rezervasyonu iptal eder: pencerede açık ilanın kapanacağı yazar. Sonra ilan İlanlarım'da "Kapandı" olur, ikinci oyuncunun listesinden kalkar.
+
+Denenmeyenler:
+- İlan arama, ilanlarım, isteklerim ve ilan açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
+- İsteklerim'in dolu hâli: istek 29'daki ekrandan gönderilir, 29 ile birlikte denenir.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-28, 29, 31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+29, 31, 34, 35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 

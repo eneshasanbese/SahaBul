@@ -110,4 +110,4 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 
 ## [2026-12-30] ingest | telefonda yapılacaklar listesi
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (kullanıcının isteği; oturumun kararları işlenmedi)
-- Güncellenen: `wiki/topics/acik-kararlar.md` — telefon adımları "Telefonda yapılacaklar" altında prompt prompt toplandı, 23 ve 25 eklendi
+- Güncellenen: `wiki/topics/acik-kararlar.md` — telefon adımları "Telefonda yapılacaklar" altında prompt prompt toplandı, 23, 25 ve 28 eklendi; üçünün denenmeyenleri kendi başlıklarına yazıldı
