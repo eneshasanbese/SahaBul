@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/menu_badge_provider.dart';
+import 'providers/pending_invitation.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/province_repository.dart';
@@ -36,6 +37,7 @@ class SahaBulApp extends StatelessWidget {
     providers: [
       Provider.value(value: api),
       Provider(create: (_) => ProvinceRepository(api)),
+      Provider(create: (_) => PendingInvitation()),
       ChangeNotifierProvider.value(value: session),
       ChangeNotifierProvider.value(value: theme),
       ChangeNotifierProvider.value(value: badges),

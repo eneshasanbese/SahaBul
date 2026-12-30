@@ -22,7 +22,7 @@ class AuthRepository {
       };
 
   Future<OpenedSession> verifyRegistration(String email, String code, String password) async =>
-      _readSession(
+      readSession(
         await _api.post(
           '$_path/register/verify',
           body: {'email': email, 'code': code, 'password': password},
@@ -30,7 +30,7 @@ class AuthRepository {
       );
 
   Future<OpenedSession> login(String email, String password) async =>
-      _readSession(await _api.post('$_path/login', body: {'email': email, 'password': password}));
+      readSession(await _api.post('$_path/login', body: {'email': email, 'password': password}));
 
   Future<void> logout() => _api.post('$_path/logout');
 
@@ -45,7 +45,8 @@ class AuthRepository {
     body: {'email': email, 'code': code, 'password': password},
   );
 
-  OpenedSession _readSession(dynamic json) => switch (json) {
+  /// Beklenmeyen veride [ServerError] fırlatır.
+  static OpenedSession readSession(dynamic json) => switch (json) {
     {'token': final String token, 'account': final account} => (
       token: token,
       user: SessionUser.fromJson(account),

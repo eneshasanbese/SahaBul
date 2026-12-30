@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../providers/login_provider.dart';
+import '../../providers/pending_invitation.dart';
 import '../../providers/session_provider.dart';
 import '../../repositories/auth_repository.dart';
 import '../../services/api_client.dart';
@@ -35,9 +36,11 @@ class _LoginScreenState extends State<LoginScreen> with FormSender {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _bottomButtons = GlobalKey();
+  late final _invitation = context.read<PendingInvitation>();
   late final _login = LoginProvider(
     AuthRepository(context.read<ApiClient>()),
     context.read<SessionProvider>(),
+    _invitation,
     returnTo: widget.returnTo,
   );
 
@@ -70,6 +73,15 @@ class _LoginScreenState extends State<LoginScreen> with FormSender {
     if (changed ?? false) _showInfo('Parolan değişti. Yeni parolanla giriş yap.');
   }
 
+  /// Davet için giriş yapması gereken kişi, e-postası dolu olarak buraya döner (FR-67).
+  Future<void> _openInvitation() async {
+    final mustLogIn = await context.push<bool>(AppRoutes.invitation);
+    if (!mounted || !(mustLogIn ?? false)) return;
+    _email.text = _invitation.email ?? '';
+    _password.clear();
+    _login.errors.replaceAll(const {});
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: ListenableBuilder(
@@ -78,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> with FormSender {
         header: const LoginHeader(),
         bottomKey: _bottomButtons,
         bottom: SecondaryButtonPair(
-          SecondaryButton('Davet kodum var', () => context.push(AppRoutes.invitation)),
+          SecondaryButton('Davet kodum var', _openInvitation),
           SecondaryButton('Sahalara göz at', () => context.go(AppRoutes.pitches)),
         ),
         [

@@ -37,6 +37,9 @@ abstract final class FieldRules {
     return valid ? null : 'Geçerli bir e-posta yaz.';
   }
 
+  /// Aynı e-postanın karşılaştırılan yazılışı; büyük-küçük harf ve kenar boşluğu fark etmez.
+  static String emailKey(String email) => email.trim().toLowerCase();
+
   /// [phone] "+90" ile başlar.
   static String? phone(String phone) =>
       _phone.hasMatch(phone) ? null : 'Cep telefonu 5 ile başlar ve 10 hanedir.';

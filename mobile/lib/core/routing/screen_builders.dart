@@ -4,6 +4,7 @@ import '../../models/booking_detail.dart';
 import '../../models/json_time.dart';
 import '../../models/slot_hold.dart';
 import '../../screens/account/account_screen.dart';
+import '../../screens/account/invitation_screen.dart';
 import '../../screens/account/login_screen.dart';
 import '../../screens/account/password_reset_screen.dart';
 import '../../screens/account/register_screen.dart';
@@ -14,6 +15,7 @@ import '../../screens/bookings/booking_detail_screen.dart';
 import '../../screens/bookings/bookings_screen.dart';
 import '../../screens/business/business_screen.dart';
 import '../../screens/business/businesses_screen.dart';
+import '../../screens/business/staff_screen.dart';
 import '../../screens/calendar/calendar_screen.dart';
 import '../../screens/payment/payment_screen.dart';
 import '../../screens/pitch/new_pitch_screen.dart';
@@ -29,6 +31,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.login: (_, state) => LoginScreen(returnTo: _returnTo(state)),
   AppRoutes.register: (_, state) => RegisterScreen(returnTo: _returnTo(state)),
   AppRoutes.passwordReset: (_, _) => const PasswordResetScreen(),
+  AppRoutes.invitation: (_, _) => const InvitationScreen(),
   AppRoutes.pitches: (_, _) => const SearchScreen(),
   r'/pitches/:pitchId(\d+)': (_, state) => _pitchPage(state),
   r'/pitches/:pitchId(\d+)/reviews': (_, state) =>
@@ -49,6 +52,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.account: (_, _) => const AccountScreen(),
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),
+  AppRoutes.employees: (_, _) => const StaffScreen(),
   AppRoutes.businesses: (_, _) => const BusinessesScreen(),
   AppRoutes.calendar: (_, _) => const CalendarScreen(),
   r'/businesses/:businessId(\d+)/calendar': (_, state) =>
