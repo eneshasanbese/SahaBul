@@ -92,7 +92,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Ay takvimi | `MonthCalendar(today, selection, isSelectable, onSelect, {range})`; `selection` ve `onSelect`'in değeri `DayRange`'dir. Seçimin son gününün ayıyla açılır |
 | | Gün seçici | `DayPicker(days, today, selected, onSelect)` |
 | `cards` | Kart | `AppCard(child)` |
-| | Bilgi kutusu, Simgeli bilgi kutusu | `InfoBox(text, {icon, link})`; `link`, yazının sonundaki bağlantı |
+| | Bilgi kutusu, Simgeli bilgi kutusu | `InfoBox(text, {icon, link, textAlign})`; `link`, yazının sonundaki bağlantı |
 | | Bilgi kartı | `InfoCard(items)` |
 | | Satır kartı | `RowCard(rows)` |
 | | Satır, Değerli satır, Etiketli satır, Çıkış satırı, Tehlikeli satır, Dış bağlantı satırı | `AppRow(icon, text, {onTap, value, tag, kind, busy})`; `kind`: `normal`, `noArrow`, `link` (oksuz, bağlantı renginde), `danger`, `external`; `busy` sağda küçük yükleniyor işareti gösterir ve dokunmayı kapatır |
@@ -115,7 +115,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Seçim çubuğu | `SelectionBar(selection, price, button, {error})`; `selection` bir parçadır, 22'de geri sayım gösterir. `price` hazır yazıdır: "1.500 TL", "kişi başı 150 TL" |
 | | Alt çubuk | `BottomBar(button)` |
 | `sheets` | Pencere, Kayan form penceresi | `showAppSheet<T>(context, builder)`; içeriği `SheetFrame(title, children, {link, under, footer, fullHeight, busy, error, gap, aboveSection, aboveChildren})` çizer: `link` başlığın sağındaki bağlantı, `under` başlığın altındaki kaymayan not veya etiket, `footer` alttaki düğme. Kayan form penceresinde `fullHeight: true`. İstek sürerken `busy: true` pencereyi kapattırmaz; `error`, `footer`'ın üstündeki hata yazısıdır. Boşluklar: `gap` parçaların arası (verilmezse 12), `aboveSection` bölüm başlığının üstündeki fazladan boşluk (9), `aboveChildren` parçaların üstü (6, `under` varsa `gap` kadar); karar penceresi docs/05'teki kendi ölçülerini verir |
-| | Seçenek satırı | `OptionRow(text, selected, onTap)` |
+| | Seçenek satırı | `OptionRow(text, selected, onTap)`; halkası ayrı parçadır: `OptionRing(selected, {enabled})` |
 | | Seçim penceresi | `showSelectSheet<T>(context, title, options, {selected, first, search, emptyText})` → seçilen değer veya `null`; `options`, `SelectOption(value, label)` listesini veren işlevdir: eldeki listeyi doğrudan, backend'den geleni `Future` olarak döndürür. `first` en üstte duran, arama alanına yazı yazılınca görünmeyen seçenektir |
 | | Onay penceresi | `showConfirmSheet(context, title, text, confirmLabel, cancelLabel, onConfirm, {danger, extra, errorText})` → yapıldıysa `true`; `onConfirm` `Future<bool>` döndürür, `false` pencereyi açık bırakır. Açıklaması olmayan pencerede `text` boştur ve yeri de kalmaz. Düğme tehlikeli düğmedir; `danger: false` ana düğme yapar. `errorText(ApiError)` koda özel yazıyı verir, `null` ise genel yazı çıkar |
 | | Karar penceresi | `showDecisionSheet(context, title, children, {tag, reject, approve})` → `SheetDecision.reject`, `SheetDecision.approve` veya seçilmeden kapatılırsa `null`. `reject` ve `approve` düğmelerin yazısıdır; ikisi birlikte verilmezse düğme yoktur. Düğme pencereyi kapatır; onayı ve isteği ekran yapar |
