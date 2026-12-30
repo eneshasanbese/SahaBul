@@ -21,6 +21,7 @@
   - 14 → `PitchEditScreen`, `PitchProvider`, `PitchRepository`, `OwnerSuspendedView`, `SwitchRow`, `showBookingConflicts`
 - **Diğer modüllere verdikleri:**
   - `PriceField`, `PriceInput` → 20 (fiyat filtresi), 28 (kişi başı ücret)
+  - `Formats.hour` → 20
 
 ## 3. Önce oku
 
@@ -41,19 +42,26 @@ Yollar `mobile/` altındadır:
 |---|---|---|
 | `lib/core/week_text.dart` | yeni | Gün adları, saat aralığı, değişiklik, kapanış ve çakışma yazıları |
 | `lib/core/price_input.dart` | yeni | Yazılan tutarı okuma ve alanda gösterme |
-| `lib/models/working_hours.dart` | yeni | 11'in cevabı |
-| `lib/models/pitch_detail.dart` | değişecek | 14 yazmadıysa `prices` |
+| `lib/core/formats.dart` | değişecek | `Formats.hour(9)` → "09:00" |
+| `lib/models/working_hours.dart` | yeni | 11'in cevabı; `DayHours`, `Week` |
+| `lib/models/json_time.dart` | değişecek | `readDate`, `writeDate`: "2027-01-01" biçimindeki tarih |
+| `lib/models/pitch_detail.dart` | değişecek | `prices` (`PitchPrices` veya `null`) |
 | `lib/repositories/pitch_repository.dart` | değişecek | `workingHours`, `updateWorkingHours`, `updatePrices` |
 | `lib/providers/working_hours_provider.dart` | yeni | Çalışma saatlerini yükleme ve kaydetme |
-| `lib/providers/pitch_provider.dart` | değişecek | `updatePrices` |
+| `lib/providers/pitch_provider.dart` | değişecek | `updatePrices`; askı kontrolü `checkingOwner` adıyla dışarı açılır |
 | `lib/widgets/fields/price_field.dart` | yeni | Tutar alanı |
 | `lib/widgets/pitch/day_hours_row.dart` | yeni | Gün saati satırı |
+| `lib/widgets/sheets/hour_sheet.dart` | yeni | `showHourSheet`: 24 tam saatten birini seçtirir |
+| `lib/widgets/sheets/sheet_frame.dart` | değişecek | `aboveFooter`: düğmenin üstündeki boşluk, varsayılan 16; gün penceresinde 8 |
 | `lib/screens/pitch/pitch_edit_screen.dart` | değişecek | Geçici görünümlerin yerine iki sekme |
 | `lib/screens/pitch/hours_tab.dart`, `hours_form.dart`, `day_hours_sheet.dart` | yeni | Çalışma saatleri sekmesi, formu, gün penceresi |
 | `lib/screens/pitch/prices_tab.dart` | yeni | Fiyatlar sekmesi |
-| `test/support/gallery.dart` | değişecek | Gün saati satırı |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Gün saati satırı |
+| `test/support/working_hours_json.dart` | yeni | 11'in cevabının örnekleri |
+| `test/support/pitch_screen.dart` | değişecek | `openPitch`, çalışma saati isteğine de cevap verir |
 | `test/core/week_text_test.dart`, `price_input_test.dart`, `test/screens/pitch/hours_tab_test.dart`, `prices_tab_test.dart` | yeni | 9. bölümdeki testler |
-| `test/screens/pitch/pitch_edit_screen_test.dart`, `new_pitch_screen_test.dart` | değişecek | Geçici görünümü arayan satırlar gerçek sekmeyi arar |
+| `test/screens/pitch/new_pitch_screen_test.dart` | değişecek | Yeni sahadan sonra çalışma saatleri de istenir |
+| `test/screens/pitch/pitch_layout_test.dart` | değişecek | İki sekme ve pencereleri |
 
 ## 5. Teknik sözleşme
 
@@ -63,12 +71,13 @@ Yollar `mobile/` altındadır:
 ### Çalışma saatleri
 
 - **`WorkingHoursProvider`:** `LoadProvider<WorkingHours>`. Sekme ilk açıldığında (`tab=hours` ile açılan ekranda hemen) oluşur ve ekranla yaşar; sekmeye dönünce yeniden iskelet çıkmaz. `RefreshOnReturn` onu da yeniler.
-- **`update(week, from)`:** Kendi `ActionState`'iyle çalışır. Cevabı `setData` ile yazar, sonra `PitchProvider.refresh()` çağırır; çünkü saha durumu değişmiş olabilir.
-- **`OWNER_SUSPENDED`:** Yüklemede de kaydetmede de hata `PitchProvider.setError` ile bütün ekrana yazılır. Yoksa Bilgiler sekmesi eski veriyle açık kalır.
+- **`update(week, from)`:** Cevabı `setData` ile yazar, sonra beklemeden `PitchProvider.refresh()` çağırır; çünkü saha durumu değişmiş olabilir. Hatayı fırlatır; kaydetmenin durumu, diğer sekmelerdeki gibi formdadır.
+- **`OWNER_SUSPENDED`:** Yükleme de kaydetme de `PitchProvider.checkingOwner` içinde çalışır; hata bütün ekrana yazılır. Yoksa Bilgiler sekmesi eski veriyle açık kalır.
 - **`WorkingHours.at(tarih)`:** Seçilen tarihte geçerli saatler: başlangıcı o gün veya daha önce olan son `upcoming`, yoksa `current`. "Bugün"de `current`.
-- **`HoursForm`:** Yalnız değiştirilen günleri ve başlangıç tarihini tutar; diğer günler her zaman `at(tarih)`'ten okunur. Böylece tarih değişince ve saatler arkada yenilenince değiştirilmemiş günler kendiliğinden güncellenir. Gün, `at(tarih)`'teki değerinden farklıysa "Değişti"dir; form yalnız böyle bir gün varsa değişmiş sayılır.
+- **`HoursForm`:** `FormProvider`'dan (07) türer; `HOURS_OVERLAP`'i `fieldErrorsOf` ile günlerin hatasına çevirir. Yalnız değiştirilen günleri ve başlangıç tarihini tutar; diğer günler her zaman `at(tarih)`'ten okunur. Böylece tarih değişince ve saatler arkada yenilenince değiştirilmemiş günler kendiliğinden güncellenir. Gün, `at(tarih)`'teki değerinden farklıysa "Değişti"dir; form yalnız böyle bir gün varsa değişmiş sayılır. Gün penceresi hiçbir şey değiştirilmeden "Tamam" ile kapanırsa o gün değiştirilmiş sayılmaz; yoksa sonra seçilen tarihte eski saatiyle kalırdı.
 - **Başlangıç tarihi:** "Bugün" `null`'dır ve `null` gönderilir; takvimde bugüne dokunmak da `null` yapar. Takvimin bugünü `Formats.today()`'dir.
 - **"Kaydet":** Hiçbir gün değişmemişse istek gönderilmez, "Değişiklikler kaydedildi." yine çıkar. Gönderilseydi o tarihe gereksiz bir kayıt eklenirdi; sonra daha erken bir tarihten yapılan değişiklik o tarihte eski saatlere dönerdi.
+- **Hatanın kalkması:** Günlerin hatası gün veya tarih değişince, tarihin hatası yalnız tarih değişince kalkar. Hatada sayfa 7 güne değil altındaki yazıya kayar; kısa ekranda ikisi birden sığmaz.
 - **Gün penceresi:** Sonucu gün saati ve "bütün günlere uygula" bilgisidir; istek göndermez. Anahtar kapatılıp açılınca pencerede seçilmiş saatler durur.
 
 `WeekText`:
@@ -89,12 +98,12 @@ Yollar `mobile/` altındadır:
   | "1500", "1.500", "1500," | 1500 |
   | "1.500,50", "1500,5", "1500.50" | 1500,5 |
   | "0", "0,00" | `zero` |
-  | "1.5000", "1,500", "0.500", ",5", 9 haneli tutar | `invalid` |
+  | "1.5000", "1,500", "0.500", ",5", "1500.", 9 haneli tutar | `invalid` |
 
   Nokta, arkasındaki gruplar tam üç haneyse binler ayırıcısı, sonda bir veya iki hane varsa kuruş ayırıcısıdır.
 - **`PriceField(label, controller, {helper, error, onChanged})`:** İpucu "TL", ondalıklı sayı klavyesi, yalnız `0-9.,`. Yapıştırılan "1.500 TL" "1.500" olur.
 - **Değişiklik:** Alanlar yazı olarak değil tutar olarak karşılaştırılır; "1.500,00" kayıtlı 1500'den farklı değildir.
-- **Çiftin hatası:** Ortak yazı çiftin altında, `error: ''` hatalı alanlardadır. Alan değişince kalan hataya göre yazı yeniden bulunur: iki alan boşken biri dolarsa yazı diğerinin yazısına döner.
+- **Çiftin hatası:** Hatalar `FormErrors`'ta dört fiyatın kendi adıyla durur; ortak yazı her çizimde iki alanın hatasından bulunur ve çiftin altına yazılır, hatalı alanlar `error: ''` alır. Böylece iki alan boşken biri dolarsa yazı diğerinin yazısına döner.
 - **`PitchProvider.updatePrices(prices)`:** Cevabı 14'teki `photoIds` kuralıyla yazar ve hatayı fırlatır; kaydetmenin durumu, Bilgiler'deki gibi sekmenin kendi `FormProvider`'ındadır (07). Bilgi kutusu `pricesMissing`'e bakar, alanlara değil.
 
 ### Hataların gösterilmesi
@@ -106,7 +115,7 @@ Yazılar docs/05 Ekran 19'dadır. Tabloda olmayan hatalarda 05'teki genel kural 
 | Telefonda | Saati olmayan gün, boş veya geçersiz fiyat, seçilmemiş akşam | Alanın altında; istek gitmez |
 | Çalışma saatleri | `HOURS_OVERLAP` | 7 günün altında, `WeekText.overlap` |
 | | `START_DATE_PAST` | Başlangıç tarihi alanında, `fieldErrors`'daki yazı |
-| | `PITCH_HAS_BOOKINGS` | Çakışma penceresi; form değişmez |
+| | `PITCH_HAS_BOOKINGS` | Çakışma penceresi; form değişmez, şerit çıkmaz |
 | Fiyatlar | `fieldErrors` | Alanın çiftinde |
 
 Günlerin çakışması telefonda hesaplanmaz; kural yalnız backend'dedir.
@@ -164,7 +173,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Dünkü güne dokunulmaz; `HOURS_OVERLAP` ve `START_DATE_PAST` yerinde yazar, ilgili değer değişince kalkar
   - Çakışma penceresi FR-21'deki kaydı gösterir; rezervasyona gidip dönünce değiştirilen gün kalır, diğer günler yenilenir
   - Kaydetme sürerken geri tuşu, sekmeler ve günler çalışmaz; bağlantı hatasında "Yeniden dene" aynı isteği gönderir
-  - Gün eski değerine dönünce "Değişti" kalkar; yalnız tarih seçilmişken geri tuşu sormadan kapatır; değişen gün varken çıkış onayı "Çalışma saatlerinde…" ile açılır
+  - Gün eski değerine dönünce "Değişti" kalkar; yalnız bakılıp "Tamam" denen gün, tarih değişince o tarihin saatini gösterir; yalnız tarih seçilmişken geri tuşu sormadan kapatır; değişen gün varken çıkış onayı "Çalışma saatlerinde…" ile açılır
   - Fotoğraf yüklenirken kaydedince saha durumu, yükleme bitince yenilenir
   - Çalışan yüklerken veya kaydederken `OWNER_SUSPENDED` gelirse iki sekmede de askı görünümü durur, şerit çıkmaz (FR-70)
 - [ ] `prices_tab_test` (FR-17, 19):

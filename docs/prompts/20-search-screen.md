@@ -16,7 +16,7 @@
   - 05 → `MainHeader`, `AppTabs`, `SearchField`, `FilterChips`, `PitchCard`, `RatingLine`, `SelectField`, `FieldPair`, `SegmentedPicker`, `showAppSheet`, `SheetFrame`, `showSelectSheet`, `StatusView`, `SkeletonCard`, `AppStrip`, `PagedProvider`, `PagedList`, `Formats`
   - 07 → `Countdown.now`, `FakeApi`, `TestApp`
   - 13 → `ProvinceRepository`, `Debouncer`, sekme başına liste düzeni
-  - 14 → `ApiClient.photoUrl`; 15 → `PriceField`, `PriceInput`
+  - 14 → `ApiClient.photoUrl`; 15 → `PriceField`, `PriceInput`, `Formats.hour`
   - 17 → arama ve favori adresleri
 - **Diğer modüllere verdikleri:**
   - `AppRoutes.pitch(id, {date, hour})` → 21
