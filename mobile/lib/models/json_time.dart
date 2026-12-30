@@ -12,3 +12,6 @@ DateTime readDate(String text) {
 
 /// "2027-01-01".
 String writeDate(DateTime date) => date.toIso8601String().split('T').first;
+
+/// "2026-12-28T17:00:00Z".
+String writeTime(DateTime time) => time.toUtc().toIso8601String().replaceFirst('.000', '');

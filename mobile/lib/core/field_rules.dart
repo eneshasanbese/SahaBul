@@ -24,6 +24,13 @@ abstract final class FieldRules {
     _ => null,
   };
 
+  /// Telefon rezervasyonunda müşterinin adı.
+  static String? customerName(String name) => switch (name.trim().length) {
+    0 => 'Müşterinin adını yaz.',
+    > _maxName => 'Müşterinin adı en çok $_maxName karakter olabilir.',
+    _ => null,
+  };
+
   static String? email(String email) {
     final trimmed = email.trim();
     final valid = trimmed.length <= _maxEmail && _email.hasMatch(trimmed);

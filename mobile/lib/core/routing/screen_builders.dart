@@ -6,6 +6,7 @@ import '../../screens/account/password_reset_screen.dart';
 import '../../screens/account/register_screen.dart';
 import '../../screens/business/business_screen.dart';
 import '../../screens/business/businesses_screen.dart';
+import '../../screens/calendar/calendar_screen.dart';
 import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
 import '../../screens/pitch/pitches_screen.dart';
@@ -20,6 +21,9 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),
   AppRoutes.businesses: (_, _) => const BusinessesScreen(),
+  AppRoutes.calendar: (_, _) => const CalendarScreen(),
+  r'/businesses/:businessId(\d+)/calendar': (_, state) =>
+      CalendarScreen(businessId: int.parse(state.pathParameters['businessId']!)),
   AppRoutes.myPitches: (_, _) => const PitchesScreen(),
   AppRoutes.newPitch: (_, _) => const NewPitchScreen(),
   r'/my-pitches/:pitchId(\d+)': (_, state) => PitchEditScreen(
