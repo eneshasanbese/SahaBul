@@ -114,7 +114,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 |---|---|---|---|---|---|---|
 | 26 | Backend | `26-player-ad-api.md` | İlan açma, listeleme, filtreleme, ayrıntı ve kapanma | — | FR-48–50, 55, 73 | Uygulandı |
 | 27 | Backend | `27-join-request-api.md` | Katılma isteği, kabul ve ret, vazgeçme, çıkarma, telefon paylaşımı | — | FR-51–55, 72, 73 | Uygulandı |
-| 28 | Mobil | `28-ad-list-screens.md` | İlanlar ve İlan aç; rezervasyon ekranlarındaki ilan satırları | 11, 12, 13, 15 | FR-48–51, 53–55, 73 | Yazıldı |
+| 28 | Mobil | `28-ad-list-screens.md` | İlanlar ve İlan aç; rezervasyon ekranlarındaki ilan satırları | 11, 12, 13, 15 | FR-48–51, 53–55, 73 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 29 | Mobil | `29-ad-detail-screen.md` | İlan ayrıntısının katılan ve ilan sahibi görünümleri | 14 | FR-49, 51–55, 71, 72 | Yazıldı |
 
 ### Çalışan

@@ -15,13 +15,13 @@
   - 04 → `SessionProvider`, `AppRoutes`, `screenBuilders`, `RefreshOnReturn`
   - 05 → `MainHeader`, `AppTabs`, `SearchField`, `FilterChips`, `PitchCard`, `RatingLine`, `SelectField`, `FieldPair`, `SegmentedPicker`, `showAppSheet`, `SheetFrame`, `showSelectSheet`, `StatusView`, `SkeletonCard`, `AppStrip`, `PagedProvider`, `PagedList`, `Formats`
   - 07 → `Countdown.now`, `FakeApi`, `TestApp`
-  - 13 → `ProvinceRepository`, `Debouncer`, `FormErrors`, `FormAnchors`, sekme başına liste düzeni
+  - 13 → `ProvinceRepository`, `showProvinceSheet`, `Debouncer`, `FormErrors`, `FormAnchors`, sekme başına liste düzeni
   - 14 → `ApiClient.photoUrl`; 15 → `PriceField`, `PriceInput`, `Formats.hour`
   - 16 → `CalendarScreen`; kısa ekran düzeni `PinnedTop`'a taşınır
   - 17 → arama ve favori adresleri
 - **Diğer modüllere verdikleri:**
   - `DiscoveryRepository`, `FavoriteRepository` → 21, 25
-  - `HourOptions` (seçilebilir günler ve saatler), `PinnedTop` → 28
+  - `HourOptions` (seçilebilir günler ve saatler), `PinnedTop`, `showDistrictFilterSheet` → 28
   - `screensWithoutHomes`: oyuncu, sahip ve çalışanla başka ekranı deneyen testler
 
 ## 3. Önce oku
@@ -48,6 +48,7 @@ Yollar `mobile/` altındadır:
 | `lib/widgets/layout/pinned_top.dart` | yeni | Üstte duran parçalar ve altındaki liste; kısa ekranda liste en az verilen yüksekliktedir |
 | `lib/screens/calendar/calendar_screen.dart` | değişecek | `PinnedTop` kullanır; görünüm değişmez |
 | `lib/widgets/pitch/favorite_pitch_card.dart` | yeni | Favori saha kartı ve Görünmeyen favori kartı |
+| `lib/screens/place_sheets.dart` | değişecek | `showDistrictFilterSheet`: filtrenin "İlçe seç" penceresi |
 | `lib/screens/search/search_screen.dart`, `filter_sheet.dart` | yeni | Ekran 7 ve Filtrele penceresi |
 | `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | İki kart |
 | `test/support/pitch_card_json.dart`, `search_screen.dart` | yeni | `PitchCardResponse` örneği; `openSearch` ve ekrana dokunan yardımcılar |
@@ -108,7 +109,7 @@ Yollar `mobile/` altındadır:
 ### Filtrele penceresi
 
 - `showAppSheet<PitchFilter>` ile açılır; ekrandaki filtrenin kopyasıyla başlar. "Sahaları göster" yeni filtreyi döndürür. Başka yolla kapanırsa ekrandaki filtre değişmez; "Temizle" de yalnız penceredeki alanları boşaltır.
-- "Bütün ilçeler", `showSelectSheet`'in `first` seçeneğidir.
+- "Bütün ilçeler", `showSelectSheet`'in `first` seçeneğidir. `showDistrictFilterSheet` onu `null` ilçe olarak, pencerenin seçilmeden kapanmasından ayrı döndürür.
 - Aynı il yeniden seçilirse ilçe kalır. İl değişince tarih ve saat kalır.
 - Hata yazısı, o alan çiftinde bir şey değişince silinir. İki çiftin hatası birlikte görünebilir. Hatalı ilk çift `FormAnchors` ile görünür yere kayar.
 - Fiyatlar `PriceInput.parse` ile okunur; `empty` ve `zero` filtre değildir, `invalid` hatadır.

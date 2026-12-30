@@ -20,7 +20,7 @@
   - 09 → il ve ilçe listesi, işletme ve yönetici adresleri, hata kodları
   - 10 → işletme ayrıntısındaki `pitches`
 - **Diğer modüllere verdikleri:**
-  - `ProvinceRepository` → 20
+  - `ProvinceRepository`, `showProvinceSheet` → 20, 28
   - `Debouncer` → 20, 34
   - `Formats.today()` → bugünün tarihini kullanan ekranlar
   - `FormAnchors` → 14, 15, 22, 28
@@ -64,6 +64,7 @@ Yollar `mobile/` altındadır:
 | `lib/widgets/states/form_skeleton.dart` | yeni | `FormSkeleton`: form sayfasının dört alanlık iskeleti |
 | `lib/widgets/sheets/reason_sheet.dart` | yeni | `showReasonSheet`: gerekçe isteyen onay penceresi |
 | `lib/widgets/business/business_card.dart`, `pitch_status_tag.dart` | yeni | İşletme kartı; sahanın durum etiketi |
+| `lib/screens/place_sheets.dart` | yeni | `showProvinceSheet`: "İl seç" penceresi |
 | `lib/screens/business/business_screen.dart`, `business_form.dart` | yeni | Ekran 16 |
 | `lib/screens/business/businesses_screen.dart`, `business_sheets.dart` | yeni | Ekran 22, işletme ve karar pencereleri |
 | `lib/app.dart`, `lib/main.dart` | değişecek | `ProvinceRepository`; `badgeSources`'un verilmesi |
