@@ -45,6 +45,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-25-isletme-ekranlari-kurallari]] — ekranların önceki kuralları
 - [[2026-12-26-isletme-saha-ve-takvim-ayrintilari]] — backend tarafındaki ayrıntılar
 - [[2026-12-26-calisma-saatleri-secilen-tarihe-gore]] — listenin gösterdiği tarih
+- [[2026-12-30-isletme-ekranlari-kod-ayrintilari]] — kod yazılırken netleşen ayrıntılar
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 20:23 — 15'in kararları

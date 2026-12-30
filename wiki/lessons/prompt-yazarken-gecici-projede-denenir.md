@@ -1,13 +1,14 @@
 ---
 tur: ders
 durum: tamamlandi
-guncelleme: 2026-12-29
+guncelleme: 2026-12-30
 tags: [pdd, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-26-2.jsonl
   - wiki/raw/sessions/0faeafc0-019f-4ba0-a541-815caabaf35d.2026-12-27.jsonl
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
+  - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
 ---
 
 # Prompt yazılırken geçici projede denenir
@@ -32,12 +33,16 @@ kaynak:
 
 Kod aşamasında aynı yöntem sürdü: 04, 05 ve 07'de 270 kural bozuldu, 24'ü ilk seferde yakalanmadı. 22'si için test eklendi veya güçlendirildi. Kalan ikisinde bozulan satır gereksizdi, silindi.
 
+13–16 ve 20–22'de 353 kural daha bozuldu, 30'u ilk seferde yakalanmadı. 21'i için test güçlendirildi, 8'i gereksiz koddu ve silindi, biri backend'in cevabına göre sonucu değiştirmiyordu.
+
 ## Kök neden
 Hataların çoğu tek bir prompt'ta değil, iki prompt'un veya bir kütüphanenin birleştiği yerdeydi.
 
-Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu. 07'den iki örnek:
+Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu. 07 ve 22'den örnekler:
 - "Yeni adım en üstten açılır" testi, içeriğin sığdığı bir ekranda koşuyordu; kaydırma yeri hiç fark etmiyordu.
 - Beklenti bir `ChangeNotifier` dinleyicisinin içindeydi; dinleyicideki hata yutulduğu için test düşmüyordu.
+- Ödeme ekranının kısa ekran testi, klavyeyi sınıra ulaşmayacak kadar alçak açıyordu.
+- "Yeniden sor"a yalnız bir kez dokunuluyordu; iki hızlı dokunuşun iki istek göndereceği görünmüyordu.
 
 ## Çözüm
 Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendirenler orada düzeltildi. Yakalanmayan her kural için test güçlendirildi.
@@ -56,6 +61,7 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - [[turkce-dil-ayari-kutuphaneyi-bozar]] — denemede çıkan ayrı ders
 - [[dokuman-tutarlilik-kontrolu]] — dokümanı okuyarak yapılan kontrol
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — deneme sonucunun kendisinin kontrolü
+- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'de aynı yöntem
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:14 — XML
@@ -68,3 +74,4 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - Aynı oturum, 2026-12-28 21:43 — takvim penceresi
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:45, 2026-12-29 02:58 ve 10:23 — 04, 05 ve 07'de bozulan kurallar
 - Aynı oturum, 2026-12-29 10:18 – 10:21 — kuralı sınamayan iki test
+- Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 14:15 – 17:26 — 13–16 ve 20–22'de bozulan kurallar

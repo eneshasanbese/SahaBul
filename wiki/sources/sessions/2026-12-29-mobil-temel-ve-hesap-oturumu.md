@@ -51,6 +51,7 @@ ajan: claude-code
 
 ## Bağlantılar
 - [[2026-12-28-son-promptlar-oturumu]] — önceki oturum, prompt aşamasının sonu
+- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — sonraki mobil oturum
 - [[arayuz]] — yazılan ekranların kuralları
 
 ## Kaynaklar

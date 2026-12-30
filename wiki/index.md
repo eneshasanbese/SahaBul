@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-29 · İçerik sayfası: 116
+Son güncelleme: 2026-12-30 · İçerik sayfası: 119
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -99,6 +99,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-28-selenium-testleri-ayri-projede]] — Selenium testleri ayrı SahaBul-Web projesinde, web üzerinde yazılır.
 - [[2026-12-28-kod-asamasi-duzeni]] — Mobil uzak backend'e bağlanır; canlıda ve telefonda denenmeyen prompt "Uygulandı" sayılmaz.
 - [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — Oturum düşünce şerit çıkmaz, "Yeniden dene" son değerleri gönderir, `today` zorunludur.
+- [[2026-12-30-isletme-ekranlari-kod-ayrintilari]] — Yalnız bakılan gün değişmiş sayılmaz, kısa ekranda takvimin saatlerine yer ayrılır.
+- [[2026-12-30-oyuncu-ekranlari-kod-ayrintilari]] — Bozuk tarihle gelen saat seçilmez, geri sayım tam bitiş anına kadar sürer.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -123,6 +125,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — Prompt şablonu ve 40 maddelik liste belirlendi, 00–31 numaralı prompt'lar yazıldı.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07'nin mobil kodu yazıldı ve telefonda denendi.
+- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'nin mobil kodu yazıldı, telefon denemeleri sona bırakıldı.
 
 ## Not özetleri
 
