@@ -15,11 +15,11 @@ import 'package:sahabul/services/secure_store.dart';
 
 import 'fake_api.dart';
 
-/// Takvim'in adresleri geçici ekran açar. Sahibin ve çalışanın ilk ekranı Takvim'dir;
-/// başka ekranı deneyen test onun isteklerini beklemez.
-final screensWithoutCalendar = {
+/// Saha arama ve Takvim geçici ekrandır. Bunlar oyuncunun, sahibin ve çalışanın ilk
+/// ekranıdır; başka ekranı deneyen test onların isteklerini beklemez.
+final screensWithoutHomes = {
   for (final MapEntry(key: path, value: builder) in screenBuilders.entries)
-    if (!path.endsWith(AppRoutes.calendar)) path: builder,
+    if (path != AppRoutes.pitches && !path.endsWith(AppRoutes.calendar)) path: builder,
 };
 
 /// Sahte güvenli depo ve sahte backend ile bütün uygulama. [screens] verilmezse

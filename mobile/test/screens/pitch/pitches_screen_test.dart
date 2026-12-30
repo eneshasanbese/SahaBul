@@ -18,7 +18,7 @@ void main() {
 
   Future<void> start(WidgetTester tester, Visitor visitor) async {
     setScreen(tester, const Size(360, 1000));
-    app = TestApp(screens: screensWithoutCalendar);
+    app = TestApp(screens: screensWithoutHomes);
     await app.pump(tester);
     await app.logIn(tester, visitor);
   }

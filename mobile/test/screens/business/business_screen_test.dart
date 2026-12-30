@@ -30,7 +30,7 @@ void main() {
 
   Future<void> start(WidgetTester tester, Size size) async {
     setScreen(tester, size);
-    app = TestApp(screens: screensWithoutCalendar);
+    app = TestApp(screens: screensWithoutHomes);
     app.fakeApi.when('GET', '/api/provinces', 200, provincesJson);
     await app.pump(tester);
   }

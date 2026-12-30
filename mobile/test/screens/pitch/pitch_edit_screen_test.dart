@@ -49,7 +49,7 @@ void main() {
 
   testWidgets('yüklenirken başlık "Saha düzenle", altında dört alanın iskeleti', (tester) async {
     setScreen(tester, const Size(360, 1400));
-    final app = TestApp(screens: screensWithoutCalendar);
+    final app = TestApp(screens: screensWithoutHomes);
     await app.pump(tester);
     await app.logIn(tester, Visitor.owner);
     final held = app.fakeApi.hold();

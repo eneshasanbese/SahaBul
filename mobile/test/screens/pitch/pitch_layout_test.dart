@@ -32,7 +32,7 @@ void main() {
         Future<TestApp> start(WidgetTester tester, Visitor visitor) async {
           setScreen(tester, size, textScale: textScale);
           setSystemBars(tester, top: 24, bottom: 16);
-          final app = TestApp(screens: screensWithoutCalendar);
+          final app = TestApp(screens: screensWithoutHomes);
           await app.theme.select(theme);
           await app.pump(tester);
           await app.logIn(tester, visitor);

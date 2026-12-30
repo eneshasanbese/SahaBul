@@ -25,7 +25,7 @@ Future<TestApp> openPitch(
   Size size = const Size(360, 1400),
 }) async {
   setScreen(tester, size);
-  final app = TestApp(screens: screensWithoutCalendar);
+  final app = TestApp(screens: screensWithoutHomes);
   await app.pump(tester);
   await app.logIn(tester, visitor);
   app.fakeApi

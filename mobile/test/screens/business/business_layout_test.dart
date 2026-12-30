@@ -30,7 +30,7 @@ void main() {
           setSystemBars(tester, top: 24, bottom: 16);
           Countdown.now = () => DateTime.utc(2026, 12, 26, 9);
           addTearDown(() => Countdown.now = DateTime.now);
-          final app = TestApp(screens: screensWithoutCalendar);
+          final app = TestApp(screens: screensWithoutHomes);
           app.fakeApi.when('GET', '/api/provinces', 200, provincesJson);
           await app.theme.select(theme);
           await app.pump(tester);

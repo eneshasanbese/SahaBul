@@ -31,7 +31,7 @@ void main() {
     Size size = const Size(360, 1000),
   }) async {
     setScreen(tester, size);
-    app = TestApp(screens: screensWithoutCalendar);
+    app = TestApp(screens: screensWithoutHomes);
     app.fakeApi.when('GET', '$_path/9/working-hours', 200, noHoursJson);
     await app.pump(tester);
     await app.logIn(tester, Visitor.owner);
