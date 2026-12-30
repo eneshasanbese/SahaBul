@@ -32,6 +32,10 @@ class ApiClient {
   @visibleForTesting
   BaseOptions get options => _dio.options;
 
+  /// Fotoğrafın adresi; [thumbnail] listeler için küçük kopyasıdır.
+  String photoUrl(int id, {bool thumbnail = false}) =>
+      '${_dio.options.baseUrl}/api/photos/$id${thumbnail ? '/thumbnail' : ''}';
+
   /// Cevap `Map` veya `List` olarak, gövdesizse `null` olarak döner.
   Future<dynamic> get(String path, {Map<String, dynamic>? query}) =>
       _send('GET', path, query: query);

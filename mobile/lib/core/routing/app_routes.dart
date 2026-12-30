@@ -39,7 +39,9 @@ abstract final class AppRoutes {
   static String payment(int bookingId) => '$bookings/$bookingId/payment';
   static String newAd(int bookingId) => '$bookings/$bookingId/new-ad';
   static String ad(int id) => '$ads/$id';
-  static String editPitch(int id) => '$myPitches/$id';
+
+  /// [tab]: `info`, `hours` veya `prices`; verilmezse Bilgiler açılır.
+  static String editPitch(int id, {String? tab}) => _withQuery('$myPitches/$id', {'tab': ?tab});
   static String businessCalendar(int businessId) => '$businesses/$businessId/calendar';
 
   static String _withQuery(String path, Map<String, String> query) =>

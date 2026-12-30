@@ -1,6 +1,12 @@
 /// Backend çağrısının ekranlara çıkan hataları.
 sealed class AppError implements Exception {
   const AppError();
+
+  /// Backend'in hata kodu [code] mu.
+  bool hasCode(String code) => false;
+
+  /// Çalışanın işletmesinin sahibi askıda (FR-70).
+  bool get ownerSuspended => hasCode('OWNER_SUSPENDED');
 }
 
 /// Bağlantı kurulamadı veya yarıda koptu.
@@ -30,4 +36,7 @@ class ApiError extends AppError {
 
   /// Cevabın tamamı; hatanın kendi alanları (ör. çakışan rezervasyonlar) buradan okunur.
   final Map<String, dynamic> body;
+
+  @override
+  bool hasCode(String code) => code == this.code;
 }

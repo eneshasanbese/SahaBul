@@ -11,6 +11,8 @@ import 'sheet_frame.dart';
 
 /// İşlemden önce onay ister; işlem yapıldıysa `true` döndürür.
 ///
+/// Açıklaması olmayan pencerede [text] boştur.
+///
 /// [onConfirm] `false` döndürürse pencere açık kalır. Yazı alanı olan [extra]'nın
 /// `controller`'ı kendi durumunda olmalıdır. [errorText] koda özel yazıyı verir,
 /// `null` ise genel yazı çıkar.
@@ -92,7 +94,7 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
     listenable: _action,
     builder: (_, _) => SheetFrame(
       widget.title,
-      [BodyText(widget.text), ?widget.extra],
+      [if (widget.text.isNotEmpty) BodyText(widget.text), ?widget.extra],
       busy: _action.busy,
       error: _errorText,
       footer: Column(

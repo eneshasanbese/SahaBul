@@ -4,13 +4,13 @@ import '../layout/line.dart';
 import '../text/bold_spans.dart';
 import 'app_card.dart';
 import 'app_row.dart';
-import 'status_tag.dart';
 
 /// Kaydın durumu, açıklaması ve gerekiyorsa altında yapılabilecek işlem.
 class StatusCard extends StatelessWidget {
   const StatusCard(this.tag, this.text, {super.key, this.row});
 
-  final StatusTag tag;
+  /// Durum etiketi.
+  final Widget tag;
 
   /// Kalın kısmı `**` arasında yazılır.
   final String text;

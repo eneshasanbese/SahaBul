@@ -18,6 +18,7 @@ abstract final class AppStrip {
   /// İşlem hatası. [text] verilmezse hatanın kendi yazısı görünür.
   ///
   /// Oturum düştüyse (401) bir şey göstermez; Giriş açılır ve nedenini o yazar.
+  /// Sahip askıdaysa da göstermez; ekran askı görünümüne geçer.
   static void error(
     BuildContext context,
     AppError error, {
@@ -25,6 +26,7 @@ abstract final class AppStrip {
     required VoidCallback onRetry,
   }) {
     if (error is ApiError && error.status == HttpStatus.unauthorized) return;
+    if (error.ownerSuspended) return;
     _show(context, text ?? error.shortText, onRetry: onRetry);
   }
 
