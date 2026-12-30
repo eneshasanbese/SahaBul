@@ -3,6 +3,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
 import 'package:sahabul/models/calendar.dart';
+import 'package:sahabul/models/day_slots.dart';
+import 'package:sahabul/models/pitch_detail.dart';
 import 'package:sahabul/models/pitch_status.dart';
 import 'package:sahabul/models/working_hours.dart';
 import 'package:sahabul/widgets/account/brand_spinner.dart';
@@ -58,9 +60,16 @@ import 'package:sahabul/widgets/fields/search_field.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
+import 'package:sahabul/widgets/pitch/address_card.dart';
 import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
 import 'package:sahabul/widgets/pitch/day_hours_row.dart';
+import 'package:sahabul/widgets/pitch/favorite_pitch_card.dart';
+import 'package:sahabul/widgets/pitch/feature_tag.dart';
 import 'package:sahabul/widgets/pitch/photo_grid.dart';
+import 'package:sahabul/widgets/pitch/photo_header.dart';
+import 'package:sahabul/widgets/pitch/price_card.dart';
+import 'package:sahabul/widgets/pitch/rating_link.dart';
+import 'package:sahabul/widgets/pitch/slot_grid.dart';
 import 'package:sahabul/widgets/sheets/app_sheet.dart';
 import 'package:sahabul/widgets/sheets/confirm_sheet.dart';
 import 'package:sahabul/widgets/sheets/conflict_sheet.dart';
@@ -80,6 +89,7 @@ import 'package:sahabul/widgets/text/detail_title.dart';
 import 'package:sahabul/widgets/text/inner_header.dart';
 import 'package:sahabul/widgets/text/main_header.dart';
 import 'package:sahabul/widgets/text/note_text.dart';
+import 'package:sahabul/widgets/text/plain_text.dart';
 import 'package:sahabul/widgets/text/section_title.dart';
 import 'package:sahabul/widgets/text/step_line.dart';
 import 'package:sahabul/widgets/text/text_link.dart';
@@ -125,6 +135,16 @@ final _replies = [
   ReplyData('Can Su', _saturday, longText),
 ];
 
+/// Beş saat; ikisi doludur.
+final _slots = [
+  for (var hour = 0; hour < 5; hour++)
+    BookableSlot(
+      startsAt: _saturday.add(Duration(hours: hour)),
+      price: 1500,
+      available: hour.isEven,
+    ),
+];
+
 TextEditingController _controller([String text = '']) => TextEditingController(text: text);
 
 const _positions = [
@@ -152,6 +172,7 @@ final gallery = <String, GalleryItem>{
   ),
   'Ayrıntı başlığı': GalleryItem((_) => const DetailTitle(longText, longText)),
   'Bölüm başlığı': GalleryItem((_) => const SectionTitle(longText, trailing: '3/5')),
+  'Düz yazı': GalleryItem((_) => const PlainText(longText)),
   'Açıklama': GalleryItem((_) => const BodyText('**Kalın kısım.** $longText')),
   'Not': GalleryItem((_) => const NoteText(longText)),
   'Bağlantı': GalleryItem((_) => const AppLink(longText, _nothing)),
@@ -228,6 +249,20 @@ final gallery = <String, GalleryItem>{
       corner: const Icon(LucideIcons.heart),
       onTap: () {},
     ),
+  ),
+  'Favori saha kartı': GalleryItem(
+    (_) => const FavoritePitchCard(
+      'https://test/1',
+      longText,
+      longText,
+      rating: RatingLine(4.6, 12345678),
+      price: Text('12.345.678,50–99.999.999,50 TL'),
+      onRemove: _nothing,
+      onTap: _nothing,
+    ),
+  ),
+  'Görünmeyen favori kartı': GalleryItem(
+    (_) => const FavoritePitchCard.hidden(null, longText, longText, onRemove: _nothing),
   ),
   'Puan satırı': GalleryItem((_) => const RatingLine(4.6, 12345678)),
   'Yıldızlar': GalleryItem((_) => const Stars(4, 16)),
@@ -386,6 +421,34 @@ final gallery = <String, GalleryItem>{
       ],
     ),
   ),
+  'Fotoğraf alanı': GalleryItem.fullWidth(
+    (_) => const Column(
+      children: [
+        PhotoHeader([]),
+        PhotoHeader(['a', 'b', 'c', 'd', 'e'], favorite: true, onFavorite: _nothing),
+        PhotoHeader.loading(),
+      ],
+    ),
+  ),
+  'Puan bağlantısı': GalleryItem(
+    (_) => const Column(
+      children: [RatingLink(4.6, 12345678, _nothing), RatingLink(null, 0, _nothing)],
+    ),
+  ),
+  'Özellik etiketi': GalleryItem((_) => const FeatureTag(LucideIcons.warehouse, longText)),
+  'Adres kartı': GalleryItem((_) => const AddressCard(longText, longText, _nothing)),
+  'Fiyat kartı': GalleryItem(
+    (_) => const PriceCard(
+      PitchPrices(
+        weekdayDay: 900,
+        weekdayEvening: 12345678.5,
+        weekendDay: 1200,
+        weekendEvening: 99999999.5,
+        eveningStartHour: 18,
+      ),
+    ),
+  ),
+  'Saat kutuları': GalleryItem((_) => SlotGrid(_slots, _slots.first, (_) {})),
   'İşletme saha kartı': GalleryItem(
     (_) => const BusinessPitchCard(
       null,

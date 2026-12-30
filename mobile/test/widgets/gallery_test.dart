@@ -16,6 +16,7 @@ const _names = {
   'Ayrıntı başlığı',
   'Bölüm başlığı',
   'Açıklama',
+  'Düz yazı',
   'Not',
   'Bağlantı',
   'Pasif bağlantı',
@@ -63,6 +64,8 @@ const _names = {
   'Durum etiketi',
   'Kayıt satırı',
   'Saha kartı',
+  'Favori saha kartı',
+  'Görünmeyen favori kartı',
   'Puan satırı',
   'Yıldızlar',
   'Puan özeti',
@@ -78,6 +81,12 @@ const _names = {
   'Fotoğraf ızgarası',
   'İşletme saha kartı',
   'Gün saati satırı',
+  'Fotoğraf alanı',
+  'Puan bağlantısı',
+  'Özellik etiketi',
+  'Adres kartı',
+  'Fiyat kartı',
+  'Saat kutuları',
   // calendar
   'Gün özeti',
   'Saat satırı',
@@ -107,8 +116,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 86 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(86));
+  test('FR-65: 95 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(95));
     expect(gallery.keys.toSet(), _names);
   });
 

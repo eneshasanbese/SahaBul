@@ -32,6 +32,9 @@ class FakeApi extends _Answers implements HttpClientAdapter {
   void when(String method, String path, int status, [Object? body]) =>
       _standing['$method $path'] = (status: status, body: body);
 
+  /// [when] ile verilen cevabı kaldırır; istek sıradaki cevabı alır.
+  void answerInOrder(String method, String path) => _standing.remove('$method $path');
+
   @override
   void _add(_Answer answer) => _answers.add(Future.value(answer));
 
