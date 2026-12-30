@@ -49,7 +49,7 @@ Yollar `mobile/` altındadır:
 | `lib/core/field_rules.dart` | yeni | Ad, e-posta, telefon, yeni parola ve kod kontrolü |
 | `lib/core/countdown.dart` | yeni | Saniyelik geri sayım |
 | `lib/core/form_provider.dart`, `step_form_provider.dart` | yeni | Formun gönderilmesi ve hataları; adımlı form |
-| `lib/models/session_user.dart` | değişecek | `fullName`, `email`, `phone`, `fromJson`; `UserRole`'e Türkçe ad |
+| `lib/models/session_user.dart` | değişecek | `fullName`, `email`, `phone`, `fromJson`; `UserRole`'e Türkçe ad ve `fromCode` |
 | `lib/models/registration_form.dart` | yeni | Kayıt formunun değerleri; ad ve e-postanın kenar boşluklarını atar |
 | `lib/repositories/auth_repository.dart`, `account_repository.dart` | yeni | 06'nın `/api/auth` ve `/api/account` adresleri |
 | `lib/providers/session_provider.dart` | değişecek | `start`, `startState`, `takeExpired` |
@@ -86,7 +86,7 @@ Yollar `mobile/` altındadır:
 - **`SessionGate(child)`:** `initState`'te `start`'ı çağırır. `Started` olmadan `child`'ı (yönlendiriciyi) ağaca koymaz; böylece Giriş ekranı bir an görünüp kaybolmaz.
 - **`takeExpired()`:** `expired` değerini döndürür ve `false` yapar. Giriş ekranı ilk açıldığında bunu okur; `true` ise oturum düşmesi şeridini gösterir.
 - **`SessionUser`:** `AccountResponse`'un beş alanını tutar. Eşitlik bütün alanlara bakar; bilgiler aynıysa `updateUser` haber vermez. `fromJson` beklenmeyen veride `ServerError` fırlatır.
-- **`UserRole` adları:** docs/06'daki rol adları. Rol etiketi bunu yazar.
+- **`UserRole` adları:** docs/06'daki rol adları. Rol etiketi bunu yazar. `UserRole.fromCode(kod)` tanınmayan kodda `ServerError` fırlatır; rol taşıyan bütün cevaplar bununla okunur.
 
 ### Girişten sonra dönülecek adres
 

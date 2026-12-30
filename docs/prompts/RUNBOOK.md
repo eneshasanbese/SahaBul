@@ -99,7 +99,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Yazıldı |
+| 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Yorum
 

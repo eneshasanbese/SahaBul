@@ -27,6 +27,7 @@
   - `EditGuard` → 14, 15, 28; `FormSkeleton` → 14
   - `PitchStatus`, `PitchStatusTag` → 14
   - `badgeSources`, `MenuBadgeProvider.refresh()` → 35, 38
+  - `showReasonSheet` → 23
   - Karar akışı → 34, 35; bekleyip sonra dolan pencere → 35
 
 ## 3. Önce oku
@@ -61,6 +62,7 @@ Yollar `mobile/` altındadır:
 | `lib/widgets/layout/form_anchors.dart` | yeni | İlk hatalı alana kaydırma |
 | `lib/widgets/layout/edit_guard.dart` | yeni | Kaydedilmemiş değişiklikte çıkış onayı |
 | `lib/widgets/states/form_skeleton.dart` | yeni | `FormSkeleton`: form sayfasının dört alanlık iskeleti |
+| `lib/widgets/sheets/reason_sheet.dart` | yeni | `showReasonSheet`: gerekçe isteyen onay penceresi |
 | `lib/widgets/business/business_card.dart`, `pitch_status_tag.dart` | yeni | İşletme kartı; sahanın durum etiketi |
 | `lib/screens/business/business_screen.dart`, `business_form.dart` | yeni | Ekran 16 |
 | `lib/screens/business/businesses_screen.dart`, `business_sheets.dart` | yeni | Ekran 22, işletme ve karar pencereleri |
@@ -128,7 +130,8 @@ Yollar `mobile/` altındadır:
   | düğmesiz kapandı | Hiçbir şey |
   | durum farklı ve karar verilmedi (karar penceresinde vazgeçmek dahil) | Listeyi ve rozeti ayrıca yeniler |
 
-- **Karar penceresi:** `showConfirmSheet`; ret alanı `extra`'dır. Boş gerekçede `onConfirm` istek göndermeden `false` döndürür. Başarıda rozet yenilenir ve bilgi şeridi çıkar.
+- **`showReasonSheet(context, başlık, metin, onay düğmesi, onConfirm(gerekçe), {hint, info, errorText})`:** `showConfirmSheet`'i, `extra`'sında 500 karakterlik "Gerekçe" alanı ve altında `info` bilgi kutusuyla açar; bağlantısı "Vazgeç"tir. Alanın `controller`'ı kendi durumlu bileşenindedir (05). Gerekçenin başındaki ve sonundaki boşluk atılır; boşsa istek gitmez, alanda "Gerekçeyi yaz." çıkar ve yazınca kalkar. Backend'in `reason` hatası da alanda görünür.
+- **Karar penceresi:** Onay `showConfirmSheet`, ret `showReasonSheet` ile sorulur. Başarıda rozet yenilenir ve bilgi şeridi çıkar.
 - `APPLICATION_ALREADY_DECIDED` başarı gibi işlenir, yalnız şeridin yazısı değişir (docs/05 Ekran 22). `VALIDATION_FAILED`'ın `reason` yazısı metin alanına yazılır.
 - **`PitchStatus`:** 10'daki dört kod ve Türkçe adı. `PitchStatusTag(status)` onu docs/05 Ekran 18'deki tonla çizer.
 

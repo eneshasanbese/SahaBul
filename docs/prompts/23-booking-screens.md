@@ -14,8 +14,8 @@
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `16-calendar-screen.md`, `19-booking-management-api.md`, `21-pitch-screen.md`, `22-payment-screen.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, `UserRole`
-  - 05 → `MainHeader`, `InnerHeader`, `AppTabs`, `BookingCard`, `StatusTag`, `DetailTitle`, `SectionTitle`, `InfoCard`, `RowCard`, `AppRow`, `NoteText`, `InfoBox`, `AppTextArea`, `showConfirmSheet`, `AppStrip`, `PagedProvider`, `PagedList`, `StateBuilder`, `StatusView`, `SkeletonBox`, `SkeletonCard`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`; 13 → sekme başına liste düzeni, `Formats.today()`
+  - 05 → `MainHeader`, `InnerHeader`, `AppTabs`, `BookingCard`, `StatusTag`, `DetailTitle`, `SectionTitle`, `InfoCard`, `RowCard`, `AppRow`, `NoteText`, `InfoBox`, `FormBody`, `showConfirmSheet`, `AppStrip`, `PagedProvider`, `PagedList`, `StateBuilder`, `StatusView`, `SkeletonBox`, `SkeletonCard`, `Formats`
+  - 07 → `UserRole.fromCode`, `FakeApi`, `TestApp`; 13 → sekme başına liste düzeni, `Formats.today()`, `showReasonSheet`
   - 19 → liste, ayrıntı ve iptal adresleri
   - 21 → `BookingRepository`, `MapLink`
 - **Bu ekranları açanlar:** 16 (Takvim'deki rezervasyon), 22 ("Rezervasyonu gör"); ikisinde de geçici ekranın yerine artık bu ekran açılır
@@ -39,19 +39,23 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/phone_link.dart` | yeni | Numarayı arama uygulamasında açma |
+| `lib/core/booking_text.dart` | yeni | `BookingText`: gün, saat, iptal tarihi, iptal eden ve iptal edilememe yazıları |
 | `lib/core/routing/screen_builders.dart` | değişecek | `/bookings`, `/bookings/:bookingId` |
 | `lib/models/booking_summary.dart`, `booking_detail.dart` | yeni | 19'un cevapları, `BookingTab` |
 | `lib/repositories/booking_repository.dart` | değişecek | `list`, `detail`, `cancel`, `staffCancel` |
 | `lib/providers/bookings_provider.dart`, `booking_detail_provider.dart` | yeni | Üç sekme; ayrıntı ve iptal |
 | `lib/screens/bookings/bookings_screen.dart` | yeni | Ekran 11 |
 | `lib/screens/bookings/booking_detail_screen.dart`, `player_section.dart`, `staff_section.dart`, `cancel_sheet.dart` | yeni | Ekran 12, role göre bölümleri, iptal penceresi |
-| `test/core/phone_link_test.dart`, `test/screens/bookings/` | yeni | 9. bölümdeki testler |
+| `lib/screens/bookings/booking_info_card.dart`, `cancel_row.dart` | yeni | İki bölümün ortak parçaları: tarih, saat ve tutar kartı; "Rezervasyonu iptal et" satırı |
+| `test/support/test_app.dart`, `calendar_screen.dart` | değişecek | Takvim'in, işletmenin ve sahanın testlerinde Rezervasyon ayrıntısı geçici ekrandır; yoksa o testler onun isteğini de bekler |
+| `test/support/booking_json.dart`, `booking_screens.dart` | yeni | 19'un örnek cevapları; ekranı açan ve okuyan yardımcılar |
+| `test/core/phone_link_test.dart`, `test/models/booking_test.dart`, `test/screens/bookings/` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
 - **Paketler, ortam değişkenleri, migration:** Yok.
 - **API:** Yeni adres yok; [19'daki](19-booking-management-api.md#api) dört adres kullanılır.
-- **Repository:** `list(tab, page)`, `detail(id)`, `cancel(id)` (gövdesiz), `staffCancel(id, reason)`. İki iptal de güncel `BookingDetail` döndürür. Tanınmayan rol veya eksik alan `ServerError`'dur.
+- **Repository:** `list(tab, page)`, `detail(id)`, `cancel(id)` (gövdesiz), `staffCancel(id, reason)`. İki iptal de güncel `BookingDetail` döndürür. Tanınmayan rol, durum veya kaynak ve eksik alan `ServerError`'dur. Birbirini tutmayan cevap da öyledir: `CANCELLED` iken `cancellation`'ın, telefon rezervasyonunda `enteredByName`'in, `customer` doluyken iptal edenin adının olmaması. 24 ve 26'nın eklediği alanlar okunmaz.
 
 ### Rezervasyonlarım
 
@@ -87,7 +91,7 @@ Yollar `mobile/` altındadır:
 
 ### İptal
 
-`showConfirmSheet` kullanılır; bilgi kutusu ve gerekçe alanı `extra`'dadır. Gerekçenin `controller`'ı `extra`'ya verilen durumlu bileşendedir (05). Baştaki ve sondaki boşluk atılır; boşsa istek gitmez.
+Oyuncuda `showConfirmSheet` açılır, bilgi kutusu `extra`'dadır. İşletme ve yöneticide 13'teki `showReasonSheet` açılır.
 
 | Cevap | Ne olur |
 |---|---|
@@ -104,7 +108,7 @@ Yollar `mobile/` altındadır:
 Komutlar `mobile/` içinde çalıştırılır.
 
 1. Modelleri, repository metotlarını, `PhoneLink`'i ve testini yaz.
-   - Kontrol: `flutter test test/core/phone_link_test.dart` → geçer
+   - Kontrol: `flutter test test/core/phone_link_test.dart test/models/booking_test.dart` → geçer
 2. Rezervasyonlarım ekranını yaz, `screenBuilders`'a ekle.
    - Kontrol: `flutter test test/screens/bookings` → liste testleri geçer
 3. Rezervasyon ayrıntısını oyuncu ve işletme bölümleriyle yaz, `screenBuilders`'a ekle.
@@ -139,6 +143,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
 - [ ] `phone_link_test`: adres `tel:+905550000009`'dur; `PlatformException` gelirse `false` döner
+- [ ] `booking_test`: iki cevap okunur; 5. bölümdeki beklenmeyen cevapların hepsi `ServerError` olur
 - [ ] `bookings_screen_test` (FR-31):
   - Kart, tarih kutusu, "saha adı · ilçe", saat ve tutarla çizilir; dokununca `/bookings/40` açılır
   - Üç sekme doğru `tab`'ı ister, her birinin boş yazısı farklıdır; dört iptal rolü doğru etiketi ve tonu alır
@@ -152,14 +157,14 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Üç rolde müşterinin adı, telefonu ve kaynak yazar (FR-30, FR-69); telefon rezervasyonunda "tesiste ödenir" ve girenin adı görünür
   - Numara arama uygulamasını açar, açılamazsa şerit çıkar; başlamış ve iptal edilmiş rezervasyonda iptal satırı yoktur (FR-42)
   - 31 Aralık 22:00 UTC'deki iptal "1 Ocak" yazar
-- [ ] `booking_detail_screen_test`, iptal:
+- [ ] `booking_cancel_test`:
   - Oyuncunun isteği gövdesiz, işletmeninki kırpılmış gerekçeyle gider; istek sürerken pencere kapanmaz (FR-41, FR-42)
   - Boş veya yalnız boşluk gerekçede istek gitmez; yazınca hata kalkar
   - `CANCEL_WINDOW_CLOSED` ve `MATCH_STARTED` yazıları pencerede çıkar, yazılan gerekçe kalır; kapatınca ekran yenilenir
   - Başkası iptal ettiyse pencere yazısız kapanır, iptal eden ve gerekçe görünür
   - Bağlantı koptuktan sonra yeniden basınca da "Vazgeç" deyince de ekran gerçek durumu gösterir
   - İptalden önce başlamış yenilemenin geç cevabı ekranı değiştirmez
-- [ ] İki ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adla, 500 karakterlik gerekçeyle, klavye açıkken ve iki temada taşmaz (FR-65)
+- [ ] `bookings_layout_test`: iki ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adla, 500 karakterlik gerekçeyle, klavye açıkken ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: oyuncu ödediği rezervasyonu listede görür ve iptal eder; iade tutarı ve tarihi çıkar, saat saha sayfasında yeniden boştur (FR-43)
 - [ ] Telefonda: çalışan takvimden rezervasyonu açar, müşteriyi arama uygulamasında açar, gerekçeyle iptal eder; oyuncu gerekçeyi görür. Yönetici aynısını İşletmeler'den açtığı takvimde yapar (FR-42, FR-69)
 - [ ] Telefonda: sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (FR-70)
