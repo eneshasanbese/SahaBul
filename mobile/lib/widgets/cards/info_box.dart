@@ -6,11 +6,12 @@ import '../text/text_link.dart';
 
 /// Renkli zeminde bilgi; [link] yazının sonundaki bağlantıdır.
 class InfoBox extends StatelessWidget {
-  const InfoBox(this.text, {super.key, this.icon, this.link});
+  const InfoBox(this.text, {super.key, this.icon, this.link, this.textAlign});
 
   final String text;
   final IconData? icon;
   final TextLink? link;
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -25,7 +26,12 @@ class InfoBox extends StatelessWidget {
       children: [
         if (icon != null) Icon(icon, size: 18, color: context.colors.link),
         Expanded(
-          child: LinkedText(text, link: link, style: const TextStyle(fontSize: 13.5)),
+          child: LinkedText(
+            text,
+            link: link,
+            style: const TextStyle(fontSize: 13.5),
+            textAlign: textAlign,
+          ),
         ),
       ],
     ),

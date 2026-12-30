@@ -111,6 +111,21 @@ class AdPosition {
 
   /// Yalnız bilgidir, uygulama tahsil etmez (FR-49).
   final num feePerPerson;
+
+  bool get full => openCount == 0;
+
+  /// "Forvet · İyi".
+  String get label => '${position.label} · ${level.label}';
+
+  /// Bütün yerleri dolmuş hâli.
+  AdPosition filled() => AdPosition(
+    id: id,
+    position: position,
+    level: level,
+    neededCount: neededCount,
+    openCount: 0,
+    feePerPerson: feePerPerson,
+  );
 }
 
 /// Listedeki ilan; backend'in `AdCardResponse` cevabı.

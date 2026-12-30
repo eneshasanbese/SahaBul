@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
+import '../option_ring.dart';
 
 /// Penceredeki seçenek; seçili olanın halkası dolgundur.
 class OptionRow extends StatelessWidget {
@@ -25,17 +25,7 @@ class OptionRow extends StatelessWidget {
           child: Row(
             spacing: 12,
             children: [
-              Container(
-                width: 21,
-                height: 21,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    width: selected ? 6.5 : 2,
-                    color: selected ? context.colors.link : context.colors.textMuted,
-                  ),
-                ),
-              ),
+              OptionRing(selected: selected),
               Expanded(
                 child: Text(text, style: const TextStyle(fontWeight: FontWeight.w500)),
               ),

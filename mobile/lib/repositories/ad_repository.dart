@@ -1,5 +1,6 @@
 import '../core/errors/app_error.dart';
 import '../models/ad.dart';
+import '../models/ad_detail.dart';
 import '../models/ad_filter.dart';
 import '../models/page_result.dart';
 import '../services/api_client.dart';
@@ -27,6 +28,11 @@ class AdRepository {
     await _api.get(path, query: {...filter.query, 'page': page, 'size': _pageSize}),
     AdSummary.fromJson,
   );
+
+  Future<AdDetail> detail(int id) async => AdDetail.fromJson(await _api.get('$_path/$id'));
+
+  /// Oyuncu kendi ilanını kapatır (FR-55).
+  Future<AdDetail> close(int id) async => AdDetail.fromJson(await _api.post('$_path/$id/close'));
 
   /// Rezervasyona ilan açar ve ilanın kimliğini döndürür (FR-48).
   Future<int> open(int bookingId, List<NewAdPosition> positions, String? note) async {

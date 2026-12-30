@@ -25,14 +25,15 @@ class SelectionBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 10,
             children: [
-              Row(
+              // Sığmayan tutar alt satıra geçer.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 8,
                 children: [
-                  Expanded(
-                    child: DefaultTextStyle.merge(
-                      style: TextStyle(fontSize: 13, color: context.colors.textMuted),
-                      child: selection,
-                    ),
+                  DefaultTextStyle.merge(
+                    style: TextStyle(fontSize: 13, color: context.colors.textMuted),
+                    child: selection,
                   ),
                   Text(price, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ],

@@ -7,6 +7,7 @@ import '../../screens/account/account_screen.dart';
 import '../../screens/account/login_screen.dart';
 import '../../screens/account/password_reset_screen.dart';
 import '../../screens/account/register_screen.dart';
+import '../../screens/ads/ad_detail_screen.dart';
 import '../../screens/ads/ads_screen.dart';
 import '../../screens/ads/new_ad_screen.dart';
 import '../../screens/bookings/booking_detail_screen.dart';
@@ -44,6 +45,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
     _ => const NewAdLost(),
   },
   AppRoutes.ads: (_, _) => const AdsScreen(),
+  r'/ads/:adId(\d+)': (_, state) => AdDetailScreen(int.parse(state.pathParameters['adId']!)),
   AppRoutes.account: (_, _) => const AccountScreen(),
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),

@@ -125,6 +125,10 @@ abstract final class Formats {
   /// İlanın kişi başı ücreti: "150 TL" veya "Ücretsiz" (FR-49).
   static String fee(num amount) => amount == 0 ? 'Ücretsiz' : money(amount);
 
+  /// "kişi başı 150 TL" veya "Ücretsiz" (FR-49).
+  static String feePerPerson(num amount) =>
+      amount == 0 ? fee(amount) : 'kişi başı ${money(amount)}';
+
   /// "4,6", "4,0".
   static String rating(num average) => average.toStringAsFixed(1).replaceFirst('.', ',');
 

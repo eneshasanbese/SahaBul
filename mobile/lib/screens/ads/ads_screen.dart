@@ -200,7 +200,6 @@ class _AdsScreenState extends State<AdsScreen> {
         SkeletonCard(SkeletonCardKind.playerAd),
         SkeletonCard(SkeletonCardKind.playerAd),
         SkeletonCard(SkeletonCardKind.playerAd),
-        SkeletonCard(SkeletonCardKind.playerAd),
       ],
     ),
   );
