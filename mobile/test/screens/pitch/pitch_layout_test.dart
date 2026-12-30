@@ -3,15 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sahabul/core/routing/app_routes.dart';
 import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/services/photo_picker.dart';
+import 'package:sahabul/widgets/fields/month_calendar.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
+import 'package:sahabul/widgets/pitch/day_hours_row.dart';
 import 'package:sahabul/widgets/pitch/photo_grid.dart';
 import 'package:sahabul/widgets/sheets/option_row.dart';
-import 'package:sahabul/widgets/text/app_tabs.dart';
 
 import '../../support/form_tester.dart';
 import '../../support/pitch_json.dart';
+import '../../support/pitch_screen.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
+import '../../support/working_hours_json.dart';
 
 final _longName = 'Çok Uzun Adlı Kapalı Halı Saha ve Spor Tesisi '.padRight(100, 'ğ');
 
@@ -45,6 +48,14 @@ void main() {
 
         testWidgets('FR-65: Saha düzenle $description', (tester) async {
           await _edit(tester, await start(tester, Visitor.owner));
+        });
+
+        testWidgets('FR-65: Çalışma saatleri $description', (tester) async {
+          await _hours(tester, await start(tester, Visitor.owner));
+        });
+
+        testWidgets('FR-65: Fiyatlar $description', (tester) async {
+          await _prices(tester, await start(tester, Visitor.owner));
         });
 
         testWidgets('FR-65: askı görünümü $description', (tester) async {
@@ -134,10 +145,66 @@ Future<void> _edit(WidgetTester tester, TestApp app) async {
   app.fakeApi.offline();
   await tester.submit('Sil');
   await app.back(tester);
+}
 
-  final tab = find.descendant(of: find.byType(AppTabs), matching: find.text('Fiyatlar'));
-  await tester.ensureVisible(tab);
-  await tester.tap(tab);
+/// En uzun yazılarla: araya değişmeyen gün giren değişiklik, haftanın en uzun adlı günleri.
+Future<void> _hours(WidgetTester tester, TestApp app) async {
+  app.fakeApi
+    ..when(
+      'GET',
+      hoursPath,
+      200,
+      workingHoursJson(
+        upcoming: {
+          '2027-11-10': weekJson({1: (16, 0), 3: (16, 0), 5: (16, 0), 7: null}),
+        },
+      ),
+    )
+    ..reply(200, pitchDetailJson({'name': _longName}));
+  await app.push(tester, AppRoutes.editPitch(9, tab: 'hours'));
+
+  await _tap(tester, find.widgetWithText(DayHoursRow, 'Çarşamba'));
+  await _tap(tester, find.text('Bütün günlere uygula'));
+  await _tap(tester, find.widgetWithText(SelectField, 'Açılış'));
+  await _tap(tester, find.widgetWithText(OptionRow, '20:00'));
+  await _tap(tester, tester.button('Tamam'));
+  expect(find.text('Değişti'), findsWidgets);
+
+  await _scrollTo(tester, find.widgetWithText(SelectField, 'Bugün'), const Offset(0, 60));
+  await _tap(tester, find.widgetWithText(SelectField, 'Bugün'));
+  expect(find.byType(MonthCalendar), findsOneWidget);
+  await app.back(tester);
+
+  app.fakeApi.reply(422, {'status': 422, 'code': 'HOURS_OVERLAP', 'dayOfWeek': 5});
+  await _press(tester, 'Kaydet');
+  expect(find.textContaining('kapanıyor ama').hitTestable(), findsOneWidget);
+  app.fakeApi.reply(409, {'status': 409, 'code': 'PITCH_HAS_BOOKINGS', 'conflicts': conflictsJson});
+  await _press(tester, 'Kaydet');
+  expect(find.text('Çalışma saatleri değiştirilemedi'), findsOneWidget);
+}
+
+Future<void> _prices(WidgetTester tester, TestApp app) async {
+  app.fakeApi.reply(
+    200,
+    pitchDetailJson({'name': _longName, 'status': 'PRICES_MISSING', 'pricesMissing': true}),
+  );
+  await app.push(tester, AppRoutes.editPitch(9, tab: 'prices'));
+  await _press(tester, 'Kaydet');
+  expect(find.text('Gündüz ve akşam fiyatını yaz.').hitTestable(), findsWidgets);
+
+  await _withKeyboard(tester, () async {
+    await tester.enterText(find.byType(EditableText).first, '12345678,50');
+    await tester.pumpAndSettle();
+  });
+  await _scrollTo(tester, find.byType(SelectField), const Offset(0, -60));
+  await _tap(tester, find.byType(SelectField));
+  expect(find.text('Saat seç'), findsOneWidget);
+}
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }
 

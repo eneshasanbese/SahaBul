@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
 import 'package:sahabul/models/pitch_status.dart';
+import 'package:sahabul/models/working_hours.dart';
 import 'package:sahabul/widgets/account/brand_spinner.dart';
 import 'package:sahabul/widgets/account/login_header.dart';
 import 'package:sahabul/widgets/account/profile_header.dart';
@@ -54,6 +55,7 @@ import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
 import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
+import 'package:sahabul/widgets/pitch/day_hours_row.dart';
 import 'package:sahabul/widgets/pitch/photo_grid.dart';
 import 'package:sahabul/widgets/sheets/app_sheet.dart';
 import 'package:sahabul/widgets/sheets/confirm_sheet.dart';
@@ -390,6 +392,13 @@ final gallery = <String, GalleryItem>{
       status: PitchStatus.hoursMissing,
       onTap: _nothing,
     ),
+  ),
+  'Gün saati satırı': GalleryItem(
+    (_) => const RowCard([
+      DayHoursRow('Çarşamba', DayHours(10, 2), _nothing, changed: true),
+      DayHoursRow('Perşembe', DayHours.closed(), _nothing),
+      DayHoursRow(longText, null, _nothing, changed: true),
+    ]),
   ),
   'Pencere': GalleryItem.opened(
     (context) => showAppSheet<void>(

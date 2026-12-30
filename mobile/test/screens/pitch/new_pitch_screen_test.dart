@@ -6,6 +6,7 @@ import 'package:sahabul/core/routing/screen_builders.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
+import 'package:sahabul/widgets/pitch/day_hours_row.dart';
 import 'package:sahabul/widgets/sheets/option_row.dart';
 import 'package:sahabul/widgets/text/app_tabs.dart';
 
@@ -13,8 +14,12 @@ import '../../support/form_tester.dart';
 import '../../support/pitch_json.dart';
 import '../../support/screen.dart';
 import '../../support/test_app.dart';
+import '../../support/working_hours_json.dart';
 
 const _path = '/api/business/pitches';
+
+/// Eklenen sahanın Saha düzenle ekranı açılırken giden istekler.
+const _opened = ['GET $_path/9', 'GET $_path/9/working-hours'];
 
 void main() {
   late TestApp app;
@@ -28,6 +33,7 @@ void main() {
   }) async {
     setScreen(tester, size);
     app = TestApp(screens: screenBuilders);
+    app.fakeApi.when('GET', '$_path/9/working-hours', 200, noHoursJson);
     await app.pump(tester);
     await app.logIn(tester, Visitor.owner);
     app.fakeApi.reply(200, []);
@@ -118,7 +124,7 @@ void main() {
       ..reply(200, pitchDetailJson({'status': 'UNPUBLISHED'}));
     await tester.submit('Sahayı ekle');
 
-    expect(requests(), ['POST $_path', 'GET $_path/9']);
+    expect(requests(), ['POST $_path', ..._opened]);
     expect(app.fakeApi.requests.first.body, {
       'name': 'A Sahası',
       'description': 'Sentetik çim.',
@@ -129,6 +135,7 @@ void main() {
     });
     expect(app.location, '/my-pitches/9?tab=hours');
     expect(tester.widget<AppTabs>(find.byType(AppTabs)).selected, 1);
+    expect(find.byType(DayHoursRow), findsNWidgets(7));
 
     app.fakeApi.reply(200, []);
     await app.back(tester);
@@ -188,7 +195,7 @@ void main() {
           ..reply(200, [pitchSummaryJson(4), pitchSummaryJson(9)])
           ..reply(200, pitchDetailJson()),
       );
-      expect(requests(), ['GET $_path', 'GET $_path/9']);
+      expect(requests(), ['GET $_path', ..._opened]);
       expect(app.location, '/my-pitches/9?tab=hours');
     });
 
@@ -204,7 +211,7 @@ void main() {
           ..reply(201, pitchDetailJson())
           ..reply(200, pitchDetailJson()),
       );
-      expect(requests(), ['GET $_path', 'POST $_path', 'GET $_path/9']);
+      expect(requests(), ['GET $_path', 'POST $_path', ..._opened]);
     });
 
     testWidgets('sunucu hatasında da önce listeye bakılır', (tester) async {
@@ -218,7 +225,7 @@ void main() {
         ..reply(200, pitchDetailJson());
       await tester.tap(find.text('Yeniden dene'));
       await tester.pumpAndSettle();
-      expect(requests(), ['GET $_path', 'GET $_path/9']);
+      expect(requests(), ['GET $_path', ..._opened]);
     });
 
     testWidgets('ilk liste gelmediyse bakılmaz', (tester) async {
@@ -229,7 +236,7 @@ void main() {
           ..reply(201, pitchDetailJson())
           ..reply(200, pitchDetailJson()),
       );
-      expect(requests(), ['POST $_path', 'GET $_path/9']);
+      expect(requests(), ['POST $_path', ..._opened]);
     });
 
     testWidgets('liste gelmezse saha eklenmez, yeniden denenir', (tester) async {
@@ -250,7 +257,7 @@ void main() {
         ..reply(201, pitchDetailJson())
         ..reply(200, pitchDetailJson());
       await tester.submit('Sahayı ekle');
-      expect(requests(), ['POST $_path', 'GET $_path/9']);
+      expect(requests(), ['POST $_path', ..._opened]);
     });
   });
 

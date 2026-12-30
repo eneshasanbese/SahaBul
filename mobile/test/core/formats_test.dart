@@ -96,6 +96,8 @@ void main() {
   test('saat ve saat aralığı', () {
     expect(Formats.time(DateTime.utc(2026, 1, 1, 9)), '09:00');
     expect(Formats.time(_saturday), '21:00');
+    expect(Formats.hour(9), '09:00');
+    expect(Formats.hour(0), '00:00');
     expect(Formats.hourRange(21), '21:00–22:00');
     expect(Formats.hourRange(9), '09:00–10:00');
     expect(Formats.hourRange(23), '23:00–00:00');
