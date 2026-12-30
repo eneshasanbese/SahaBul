@@ -11,10 +11,16 @@ import 'small_spinner.dart';
 ///
 /// `StateBuilder`'ın içinde kullanılır; yalnız kayıt varken çizer.
 class PagedList<T> extends StatelessWidget {
-  const PagedList(this.provider, this.itemBuilder, {super.key, this.header, this.gap = 10});
+  const PagedList(
+    this.provider,
+    this.itemBuilder, {
+    super.key,
+    this.header,
+    this.gap = 10,
+    this.top = 16,
+  });
 
   static const _side = 18.0;
-  static const _top = 16.0;
   static const _bottom = 18.0;
   static const _aboveFooter = 16.0;
 
@@ -24,6 +30,9 @@ class PagedList<T> extends StatelessWidget {
   /// Kartların üstünde duran ve onlarla kayan parça.
   final Widget? header;
   final double gap;
+
+  /// Listenin üstündeki boşluk; üstünde yerinde duran bir parça varsa [gap] kadardır.
+  final double top;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -40,7 +49,9 @@ class PagedList<T> extends StatelessWidget {
     return ListView.builder(
       // load() ile gelen liste en üstten başlar; sekmeler yerlerini ayrı saklar.
       key: PageStorageKey((provider, provider.loadCount)),
-      padding: EdgeInsets.only(top: _top, bottom: _bottom + MediaQuery.paddingOf(context).bottom),
+      // Aramadan sonra liste kaydırılınca klavye kapanır.
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: EdgeInsets.only(top: top, bottom: _bottom + MediaQuery.paddingOf(context).bottom),
       itemCount: headerCount + itemCount + (data.hasNext ? 1 : 0),
       itemBuilder: (_, position) {
         final index = position - headerCount;

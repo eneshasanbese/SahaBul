@@ -1,3 +1,5 @@
+import '../core/errors/app_error.dart';
+
 /// Sayfalı listenin bir sayfası.
 class PageResult<T> {
   const PageResult({
@@ -8,16 +10,25 @@ class PageResult<T> {
     required this.hasNext,
   });
 
-  factory PageResult.fromJson(
-    Map<String, dynamic> json,
-    T Function(Map<String, dynamic>) itemFromJson,
-  ) => PageResult(
-    items: [for (final item in json['items'] as List) itemFromJson(item as Map<String, dynamic>)],
-    page: json['page'] as int,
-    size: json['size'] as int,
-    totalItems: json['totalItems'] as int,
-    hasNext: json['hasNext'] as bool,
-  );
+  /// Beklenmeyen veride [ServerError] fırlatır.
+  factory PageResult.fromJson(dynamic json, T Function(dynamic json) itemFromJson) =>
+      switch (json) {
+        {
+          'items': final List<dynamic> items,
+          'page': final int page,
+          'size': final int size,
+          'totalItems': final int totalItems,
+          'hasNext': final bool hasNext,
+        } =>
+          PageResult(
+            items: [for (final item in items) itemFromJson(item)],
+            page: page,
+            size: size,
+            totalItems: totalItems,
+            hasNext: hasNext,
+          ),
+        _ => throw const ServerError(),
+      };
 
   final List<T> items;
   final int page;

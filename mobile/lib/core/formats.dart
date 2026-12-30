@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import 'countdown.dart';
+
 /// Tarih, saat, para ve puanın ekrandaki yazılışı (docs/05, Yazım biçimleri).
 ///
 /// Tarih işlevleri, [turkey] ile Türkiye saatine çevrilmiş değer alır. `today`
@@ -44,6 +46,12 @@ abstract final class Formats {
   /// Sonucun alanları (gün, saat …) Türkiye saatidir; telefonun saat dilimine
   /// bağlı kalmaması için değer UTC olarak işaretli kalır.
   static DateTime turkey(DateTime time) => time.toUtc().add(const Duration(hours: 3));
+
+  /// Türkiye'de bugün, saat 00:00.
+  static DateTime today() {
+    final now = turkey(Countdown.now());
+    return DateTime.utc(now.year, now.month, now.day);
+  }
 
   /// "20 Aralık", bu yıl değilse "20 Aralık 2025".
   static String date(DateTime date, {required DateTime today}) =>

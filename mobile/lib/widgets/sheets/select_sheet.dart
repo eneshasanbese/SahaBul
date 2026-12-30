@@ -14,6 +14,7 @@ import '../text/text_link.dart';
 import 'app_sheet.dart';
 import 'option_row.dart';
 import 'sheet_frame.dart';
+import 'sheet_message.dart';
 
 /// Seçim penceresindeki satır.
 class SelectOption<T> {
@@ -134,17 +135,19 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
 
   Widget _rows(String text) {
     if (_error case final error?) {
-      return _message(CenteredLine(text: error.shortText, link: TextLink('Yeniden dene', _retry)));
+      return SheetMessage(
+        CenteredLine(text: error.shortText, link: TextLink('Yeniden dene', _retry)),
+      );
     }
     final options = _options;
-    if (options == null) return _message(const SmallSpinner());
+    if (options == null) return const SheetMessage(SmallSpinner());
 
     final query = TurkishText.searchKey(text);
     final shown = [
       if (query.isEmpty) ?widget.first,
       ...options.where((option) => TurkishText.searchKey(option.label).contains(query)),
     ];
-    if (shown.isEmpty) return _message(CenteredLine(text: widget.emptyText ?? ''));
+    if (shown.isEmpty) return SheetMessage(CenteredLine(text: widget.emptyText ?? ''));
     return LinedColumn([for (final option in shown) _row(option)]);
   }
 
@@ -157,9 +160,4 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
       () => Navigator.pop(context, option.value),
     );
   }
-
-  Widget _message(Widget child) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: OptionRow.height),
-    child: Center(heightFactor: 1, child: child),
-  );
 }

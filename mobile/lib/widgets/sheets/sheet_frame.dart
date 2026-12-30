@@ -26,6 +26,9 @@ class SheetFrame extends StatelessWidget {
   static const _bottom = 22.0;
   static const _underTitle = 6.0;
 
+  /// Başlık pencerenin en çok bu kadarını kaplar; uzunu kendi içinde kayar.
+  static const _maxHeaderShare = 0.4;
+
   final String title;
   final List<Widget> children;
 
@@ -62,37 +65,46 @@ class SheetFrame extends StatelessWidget {
       child: PartSpacing(
         gap: gap,
         aboveSection: aboveSection,
-        child: Column(
-          mainAxisSize: fullHeight ? MainAxisSize.max : MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(padding: const EdgeInsets.fromLTRB(_side, 18, _side, 0), child: _header()),
-            Flexible(
-              fit: fullHeight ? FlexFit.tight : FlexFit.loose,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  _side,
-                  aboveChildren ?? (under == null ? _underTitle : gap),
-                  _side,
-                  footer == null ? bottom : 0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: gap,
-                  children: children,
+        child: LayoutBuilder(
+          builder: (_, constraints) => Column(
+            mainAxisSize: fullHeight ? MainAxisSize.max : MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: constraints.maxHeight * _maxHeaderShare),
+                child: SingleChildScrollView(
+                  primary: false,
+                  padding: const EdgeInsets.fromLTRB(_side, 18, _side, 0),
+                  child: _header(),
                 ),
               ),
-            ),
-            if (footer != null)
-              Padding(
-                padding: EdgeInsets.fromLTRB(_side, 16, _side, bottom),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
-                  children: [if (error != null) ErrorText(error!), footer!],
+              Flexible(
+                fit: fullHeight ? FlexFit.tight : FlexFit.loose,
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(
+                    _side,
+                    aboveChildren ?? (under == null ? _underTitle : gap),
+                    _side,
+                    footer == null ? bottom : 0,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: gap,
+                    children: children,
+                  ),
                 ),
               ),
-          ],
+              if (footer != null)
+                Padding(
+                  padding: EdgeInsets.fromLTRB(_side, 16, _side, bottom),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 8,
+                    children: [if (error != null) ErrorText(error!), footer!],
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

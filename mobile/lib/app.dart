@@ -8,6 +8,7 @@ import 'core/theme/app_theme.dart';
 import 'providers/menu_badge_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
+import 'repositories/province_repository.dart';
 import 'services/api_client.dart';
 import 'widgets/layout/app_frame.dart';
 import 'widgets/session_gate.dart';
@@ -34,6 +35,7 @@ class SahaBulApp extends StatelessWidget {
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       Provider.value(value: api),
+      Provider(create: (_) => ProvinceRepository(api)),
       ChangeNotifierProvider.value(value: session),
       ChangeNotifierProvider.value(value: theme),
       ChangeNotifierProvider.value(value: badges),

@@ -62,6 +62,15 @@ class SessionUser {
   /// İşletmesi onaylandı mı; yalnız sahipte anlamlıdır.
   final bool businessApproved;
 
+  /// İşletmesi yeni onaylanan sahip.
+  SessionUser approved() => SessionUser(
+    fullName: fullName,
+    email: email,
+    phone: phone,
+    role: role,
+    businessApproved: true,
+  );
+
   (String, String, String?, UserRole, bool) get _fields =>
       (fullName, email, phone, role, businessApproved);
 
