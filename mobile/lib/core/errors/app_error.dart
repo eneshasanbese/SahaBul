@@ -5,6 +5,9 @@ sealed class AppError implements Exception {
   /// Backend'in hata kodu [code] mu.
   bool hasCode(String code) => false;
 
+  /// Kayıt yok veya bu kişiye görünmüyor.
+  bool get notFound => hasCode('NOT_FOUND');
+
   /// Çalışanın işletmesinin sahibi askıda (FR-70).
   bool get ownerSuspended => hasCode('OWNER_SUSPENDED');
 }
