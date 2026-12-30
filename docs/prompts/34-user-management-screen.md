@@ -40,9 +40,12 @@ Yollar `mobile/` altındadır:
 | `lib/providers/users_provider.dart` | yeni | Liste, arama ve iki işlem |
 | `lib/widgets/cards/user_card.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) Kullanıcı kartı; `UserTags` |
 | `lib/screens/users/users_screen.dart` | yeni | Ekran 23 |
-| `lib/screens/users/user_sheet.dart`, `user_texts.dart` | yeni | Kullanıcı penceresi; rol ve onaya göre değişen metinler |
+| `lib/screens/users/user_sheet.dart`, `user_texts.dart` | yeni | `showUserSheet`; rol ve onaya göre değişen metinler |
 | `test/support/gallery.dart` | değişecek | Kullanıcı kartı: durum etiketsiz, "Askıda", "Doğrulanmamış" |
-| `test/providers/users_provider_test.dart`, `test/screens/users/users_screen_test.dart` | yeni | 9. bölümdeki testler |
+| `test/screens/business/businesses_screen_test.dart` | değişecek | Yalnız İşletmeler gerçek ekrandır; komşusu Kullanıcılar artık istek gönderir |
+| `test/support/users_screen.dart` | yeni | Örnek kullanıcı cevapları; ekranı açma, arama ve pencere yardımcıları |
+| `test/providers/users_provider_test.dart` | yeni | Liste yüklenirken veya yenilenirken biten işlem |
+| `test/screens/users/users_screen_test.dart`, `user_sheet_test.dart`, `users_layout_test.dart` | yeni | Liste, durumlar ve arama; pencereler; taşma |
 
 ## 5. Teknik sözleşme
 
@@ -73,13 +76,13 @@ Başarılı işlemden sonra liste yeniden istenmez.
 ### Ekran
 
 - **Not:** `totalItems`, `Formats.count` ile; yalnız arama ve sonuç varken görünür.
-- **Boş durum:** Arama olup olmadığına göre iki görünümden biri; yazıları docs/05'tedir.
+- **Boş durum:** Arama olup olmadığına göre iki görünümden biri; yazıları docs/05'tedir. Boş görünüm `UsersProvider`'ı kendisi dinler; yoksa boş listeden sonuçsuz aramaya geçerken eski yazı kalabilir.
 - **Klavye:** Pencere açılınca kapanır; liste kaydırılınca `PagedList` kapatır. Pencere açılmadan odak bırakılmazsa pencere kapanınca klavye geri gelir.
 - **Ekrana dönme:** `refresh()`; arama kalır. Kaydırma yeri 05'teki `PagedList` kuralına uyar.
 
 ### Pencereler
 
-Pencere karttaki `UserSummary` ile hemen açılır; ayrı bir istek gitmez.
+`showUserSheet(context, user, onReactivate)` karttaki `UserSummary` ile hemen açılır, ayrı bir istek gitmez; "Hesabı askıya al" seçilirse `true` döndürür.
 
 | Pencere | Nasıl çalışır |
 |---|---|
@@ -142,7 +145,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Sonuçsuz arama "Kullanıcı bulunamadı", aramasız boş liste "Henüz kullanıcı yok" yazar; arama silinince `search` gönderilmez
   - Arama değişince liste en üstten başlar
   - Önceki aramanın sonradan gelen cevabı listeye yazılmaz
-- [ ] `users_screen_test`, askıya alma ve yeniden açma (FR-61, FR-70, FR-71):
+  - Arama alanı odaktayken karta dokununca klavye kapanır, pencere kapanınca geri gelmez; listeyi kaydırınca da kapanır
+- [ ] `user_sheet_test`, askıya alma ve yeniden açma (FR-61, FR-70, FR-71):
   - Oyuncu, onaylı sahip, onaysız sahip ve çalışanda onay açıklaması ve bilgi kutusu docs/05'teki tablodaki gibidir
   - Onaylanmadan istek gitmez; "Vazgeç", karartılmış yer ve geri tuşu isteksiz ve şeritsiz kapatır
   - Başarıda pencere kapanır, kart yerinde kalır, etiketi değişir, şerit çıkar; liste yeniden istenmez
@@ -150,10 +154,9 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Cevaptaki ad, rol ve askı tarihi karttakinden farklıysa kart, şerit ve pencere cevaptakini gösterir
   - İki pencerede de bağlantı hatası ve 404 ana düğmenin üstünde yazar, şerit çıkmaz; pencere sonra kapatılırsa liste yenilenir, işlem başarılı olursa yenilenmez
   - İstek sürerken iki pencere de kapanmaz; düğmede yükleniyor işareti döner, ikinci istek gitmez
-  - Arama alanı odaktayken karta dokununca klavye kapanır, pencere kapanınca geri gelmez; listeyi kaydırınca da kapanır
   - İşlem 401 alırsa pencere kapanır, Giriş açılır
-- [ ] Oyuncu, sahip ve çalışan `/users` adresini açamaz, liste isteği gitmez (FR-10)
-- [ ] Ekran ve üç penceresi 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 97 karakterlik ad ve 75 karakterlik e-postayla, klavye açıkken ve iki temada taşmaz (FR-65)
+- [ ] `users_screen_test`: oyuncu, sahip ve çalışan `/users` adresini açamaz, liste isteği gitmez (FR-10)
+- [ ] `users_layout_test`: ekran ve üç penceresi 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 97 karakterlik ad ve 75 karakterlik e-postayla, klavye açıkken ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: yönetici, açık ilanı olan oyuncuyu e-postasıyla bulup askıya alır; oyuncunun telefonunda sıradaki işlem Giriş'i açar ve giriş yapamaz, ilanı İlanlar'dan kalkar. Yeniden açılınca giriş yapar, ilanı kapalı kalır (FR-61, FR-71)
 - [ ] Telefonda: onaylı sahip askıya alınınca sahası Saha arama'da görünmez, İşletmeler'de "Sahibi askıda" yazar; yeniden açılınca saha geri gelir (FR-70)
 
