@@ -137,3 +137,7 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-31] ingest | 37'nin telefon adımları
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (37'nin kararları işlenmedi)
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 37'nin adımları ve denenmeyenleri eklendi
+
+## [2026-12-31] ingest | 38'in telefon adımları
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (38'in kararları işlenmedi)
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 38'in hazırlığı, adımları ve denenmeyenleri eklendi

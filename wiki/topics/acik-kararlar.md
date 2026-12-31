@@ -176,13 +176,28 @@ Denenmeyenler:
 Denenmeyenler:
 - Raporun hiçbir seçeneği canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
 
+### 38 — Bildirimler ekranı ve telefon bildirimi ([38-notification-screen.md](../../docs/prompts/38-notification-screen.md))
+Yayında sahası olan sahip ve iki oyuncu gerekir. Telefon bildirimi için önce iki hazırlık yapılır:
+- Firebase konsolunda, backend'in bağlı olduğu projeye `com.sahabul` paket adıyla bir Android uygulaması eklenir. İnen `google-services.json`, `mobile/android/app/` içine konur. SHA anahtarı gerekmez. `git status` dosyayı göstermemelidir. Sonra uygulama yeniden derlenip kurulur; 38'li eski APK bildirim almaz.
+- Yayındaki backend'de `FIREBASE_CREDENTIALS_BASE64` değerinin dolu olduğuna bakılır. Değer hiçbir yere yazılmaz.
+
+1. Bildirimler, dosya olmadan da denenir: oyuncu ekranı açar, okunmamış bir bildirime dokunur. İlgili ekran açılır, geri dönünce kart okunmuş görünür ve rozet bir azalır. "Tümünü okundu say" rozeti siler.
+2. Oyuncu ilk girişte izin penceresini görür ve izin verir. Uygulama kapalıyken işletme, oyuncunun rezervasyonunu iptal eder: zil simgeli bildirim gelir. Dokununca Rezervasyon ayrıntısı açılır, geri tuşu Sahalar'a döner, bildirim listede okunmuş görünür.
+3. Aynısı uygulama açıkken yapılır: telefon bildirimi ve şerit çıkmaz, yalnız rozet artar.
+4. Oyuncu çıkış yapar, işletme bir rezervasyonunu daha iptal eder: telefona bildirim gelmez. Aynı telefonda ikinci oyuncu girince yalnız onun bildirimleri gelir.
+5. Uygulama silinip yeniden kurulur ve izin verilmez: bildirimler listede görünür, uygulama yeniden açılınca izin bir daha sorulmaz.
+
+Denenmeyenler:
+- Beş bildirim adresinin hiçbiri canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, hepsi 401 döndü.
+- `google-services.json` henüz yok. Uygulama onsuz derlendi; Firebase'den gerçek bildirim alınmadı, dosyayla derleme de denenmedi.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-38 yazılınca adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
