@@ -23,6 +23,7 @@ import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
 import '../../screens/pitch/pitches_screen.dart';
 import '../../screens/pitch_page/pitch_page_screen.dart';
+import '../../screens/reports/reports_screen.dart';
 import '../../screens/reviews/pitch_reviews_screen.dart';
 import '../../screens/search/search_screen.dart';
 import '../../screens/users/users_screen.dart';
@@ -61,6 +62,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.calendar: (_, _) => const CalendarScreen(),
   r'/businesses/:businessId(\d+)/calendar': (_, state) =>
       CalendarScreen(businessId: int.parse(state.pathParameters['businessId']!)),
+  AppRoutes.reports: (_, _) => const ReportsScreen(),
   AppRoutes.myPitches: (_, _) => const PitchesScreen(),
   AppRoutes.newPitch: (_, _) => const NewPitchScreen(),
   r'/my-pitches/:pitchId(\d+)': (_, state) => PitchEditScreen(
