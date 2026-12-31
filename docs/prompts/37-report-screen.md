@@ -33,20 +33,22 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/routing/screen_builders.dart` | değişecek | `/reports` |
-| `lib/models/report.dart` | yeni | 36'nın cevabı |
-| `lib/models/report_period.dart` | yeni | Beş tarih seçeneği ve günleri |
+| `lib/models/report.dart` | yeni | 36'nın cevabı: `Report`, `ReportPitch`, `OccupancyRow(hour, percents)` |
+| `lib/models/report_period.dart` | yeni | `PeriodOption`: beş seçenek ve yazıları; `ReportPeriod`: seçim ve günleri |
 | `lib/repositories/report_repository.dart` | yeni | 36'nın adresi |
 | `lib/providers/report_provider.dart` | yeni | Seçili saha, tarih ve rapor |
 | `lib/widgets/report/occupancy_card.dart`, `income_card.dart`, `occupancy_table.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) üç bileşen |
 | `lib/screens/reports/reports_screen.dart`, `range_sheet.dart` | yeni | Ekran 21, Aralık seç penceresi |
-| `test/support/gallery.dart` | değişecek | Üç bileşen; tabloda beş renk ve açık saati olmayan hücre |
-| `test/models/report_period_test.dart`, `test/screens/reports/reports_screen_test.dart`, `range_sheet_test.dart` | yeni | 9. bölümdeki testler |
+| `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Üç bileşen; tabloda beş renk ve açık saati olmayan hücre |
+| `test/support/report_screen.dart` | yeni | Örnek cevap; Raporlar'ı ve Aralık seç'i açan, tabloyu ve takvimi okuyan yardımcılar |
+| `test/models/report_period_test.dart`, `report_test.dart` | yeni | Seçeneklerin günleri; cevabın okunması |
+| `test/screens/reports/` | yeni | `reports_screen_test`, `range_sheet_test`, `reports_layout_test` |
 
 ## 5. Teknik sözleşme
 
 - **Paketler, ortam değişkenleri, migration:** Yok.
 - **API:** Yeni adres yok; [36'daki](36-report-api.md#api) adres kullanılır.
-- **`ReportRepository.get(DayRange, {pitchId})`:** `from` ve `to` `2026-12-01` biçimindedir. "Bütün sahalar"da `pitchId` parametresi eklenmez. Eksik veya yanlış türde alan `ServerError`'dur.
+- **`ReportRepository.get(DayRange, {pitchId})`:** `from` ve `to` `2026-12-01` biçimindedir. "Bütün sahalar"da `pitchId` parametresi eklenmez. Eksik veya yanlış türde alan ve yedi günden kısa satır `ServerError`'dur.
 
 ### `ReportPeriod`
 
@@ -88,9 +90,9 @@ Hazır dört seçenek günlerini saklamaz; her istekte `Formats.today()` ile yen
 
 ### Bileşenler
 
-- **`OccupancyCard(percent, note)`**, **`IncomeCard(rows, total)`**, **`OccupancyTable(rows)`** düz değer alır.
+- **`OccupancyCard(percent, note)`**, **`IncomeCard(rows, total)`** düz değer alır; gelir satırı `IncomeItem(name, description, amount)`'tur. **`OccupancyTable(rows)`** `OccupancyRow` listesi alır, hücresi `OccupancyCell(percent)`'tir.
 - **Doluluk notu:** Sayılar `Formats.count`, dolu saat `Formats.countOf` ile yazılır. Dolu veya kapatılmış saat yokken yazılacak cümle Ekran 21'dedir.
-- **Tablo:** Saat sütununun genişliği yazı ölçeğiyle büyür; sabit 36'ya büyük yazıda "10:00" Roboto'yla ancak sığar, daha geniş bir yazı tipiyle sığmaz. Satırlar ve sıraları cevaptan gelir.
+- **Tablo:** Saat sütununun genişliği yazı ölçeğiyle büyür; sabit 36'ya büyük yazıda "10:00" Roboto'yla ancak sığar, daha geniş bir yazı tipiyle sığmaz. Gün adları `FittedBox(fit: BoxFit.scaleDown)` içindedir; 320 genişlikte büyük yazıyla "Cum" sütununa sığmaz, kesilmek yerine küçülür. Satırlar ve sıraları cevaptan gelir.
 
 ### Pencereler
 
@@ -135,14 +137,15 @@ Komutlar `mobile/` içinde çalıştırılır.
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
-- [ ] `report_period_test` (FR-59): 27 Aralık 2026 Pazar'da "Bu hafta" 21–27 Aralık, "Geçen ay" 1–30 Kasım, "Son 30 gün" 28 Kasım – 27 Aralık'tır; pazartesi "Bu hafta" tek gündür; 1 Ocak'ta "Bu hafta" 28 Aralık'ta başlar; 15 Ocak'ta "Geçen ay" 1–31 Aralık'tır
+- [ ] `report_period_test` (FR-59): 27 Aralık 2026 Pazar'da "Bu hafta" 21–27 Aralık, "Geçen ay" 1–30 Kasım, "Son 30 gün" 28 Kasım – 27 Aralık'tır; pazartesi "Bu hafta" tek gündür; 1 Ocak'ta "Bu hafta" 28 Aralık'ta başlar; 1 Ocak'ta "Bu ay" tek gündür; "Geçen ay" 15 Ocak'ta 1–31 Aralık, 31 Mart 2027'de 1–28 Şubat'tır; seçilmiş aralık bugün değişince değişmez
+- [ ] `report_test`: her alan okunur; bir alan eksikse veya türü yanlışsa, satır yedi günden kısaysa sunucu hatasıdır
 - [ ] `reports_screen_test`, görünüm (FR-59, FR-60):
   - İlk istek ayın 1'inden bugüne, `pitchId`'siz gider; `2026-12-31T21:30:00Z`'de iki tarih de 1 Ocak 2027'dir
   - Kartlardaki sayı ve tutarlar docs/05'teki biçimdedir: "339 açık saatin 184'ü doldu. 4 kapatılmış saat sayılmadı.", "1.204 açık saatin 1.000'i doldu.", "5 açık saatin hiçbiri dolmadı."
   - 0, 20, 21, 60, 61, 81 ve 100 sırayla doluluk 1, 1, 2, 3, 4, 5 ve 5 renginde; 61 ve üstünün yazısı açık renktedir; 40, 41 ve 80 2, 3 ve 4'tür. `null` hücre zeminsiz "–"dir
 - [ ] `reports_screen_test`, seçim (FR-59):
-  - Sahalar cevaptaki sırayla, "Bütün sahalar" üstte listelenir; saha seçilince `pitchId` gider, tarih kalır; "Bütün sahalar"a dönünce `pitchId` gitmez
-  - Seçim değişince eski rapor kalkar, iskelet gelir, alanlar yerinde kalır; aynı seçim ve pencereyi kapatmak istek göndermez
+  - Sahalar cevaptaki sırayla, "Bütün sahalar" üstte listelenir; saha seçilince `pitchId` gider, tarih kalır; tarih değişince `pitchId` yine gider; "Bütün sahalar"a dönünce `pitchId` gitmez
+  - Seçim değişince eski rapor kalkar, iskelet gelir, alanlar yerinde kalır; saha alanı yüklenirken ve hatada pasifleşmez; aynı seçim ve pencereyi kapatmak istek göndermez
   - Tek sahada saha alanı yoktur; ilk cevaba kadar saha alanı pasiftir
   - Geç gelen eski cevap yazılmaz
 - [ ] `reports_screen_test`, durumlar (FR-64):
@@ -155,7 +158,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - "Uygula"dan sonra alanda "8–27 Aralık", iki aya yayılınca "28 Kas – 24 Ara", iki yıla yayılınca "28 Ara 2026 – 5 Oca 2027" yazar
   - Yalnız başlangıçla "Uygula" tek günü ister; pencere yeniden açılınca ilk dokunuş yeni başlangıçtır
   - Pencereyi kapatmak ve aynı aralığı uygulamak istek göndermez; kapatınca tarih alanı değişmez
-  - Tarih seç penceresinde geçerli seçenek seçili görünür
+  - Tarih seç ve Saha seç pencerelerinde geçerli seçenek seçili görünür
 - [ ] Oyuncu, çalışan, yönetici ve onaylanmamış sahip `/reports` adresini açamaz, rapor isteği gitmez (FR-10)
 - [ ] Ekran ve üç penceresi 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 24 satırlık tablo, uzun saha adı ve 10 haneli tutarla iki temada taşmaz; tabloda saat, gün adı ve "100" kesilmez, büyük yazıda saat sütunu 36'dan geniştir (FR-65)
 - [ ] Telefonda: sahip geçen ayı seçer, sonra tek sahasını seçer; Takvim'de saydığı bir günün dolu saatleri, o günü tek başına seçince karttaki sayıyla aynıdır (FR-59, FR-60)

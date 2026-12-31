@@ -64,7 +64,7 @@ Yollar `mobile/` altındadır:
 
 - **Paketler, ortam değişkenleri, migration:** Yok.
 - **API:** Yeni adres yok; [33'teki](33-complaint-api.md#5-teknik-sözleşme) sekiz adres kullanılır.
-- **Modeller:** Sonuç ve tarihi tek değerde durur: `ComplaintOutcome({result, at})`, bekleyen şikâyette `null`. Ayrıntıdaki içerik türe göre `ReviewContent`, `ReplyContent` veya `AdContent`'tir. Şunlar `ServerError`'dur: tanınmayan tür, neden veya sonuç; `result` ile `resolvedAt`'ten yalnız birinin dolu olması; listede `text` ile `startsAt`'in ikisinin de boş olması; türün içeriğinin gelmemesi.
+- **Modeller:** Sonuç ve tarihi tek değerde durur: `ComplaintOutcome({result, at})`, bekleyen şikâyette `null`. Ayrıntıdaki içerik türe göre `ReviewContent`, `ReplyContent` veya `AdContent`'tir. Şunlar `ServerError`'dur: tanınmayan tür, neden veya sonuç; `result` ile `resolvedAt`'ten yalnız birinin dolu olması; listede `text` ile `startsAt`'in ikisinin de boş olması; türün içeriğinin gelmemesi; yorumda, cevapta veya ilanda `complainable` ya da `complained` alanının gelmemesi (eksik alan "bayrak yok" sayılmaz).
 - **`ComplaintRepository`:** `send(tür, id, neden, açıklama)`; adresi tür seçer.
 - **`ComplaintAdminRepository`:** `list(status, type, page)`, `pendingCount()`, `detail(id)`, `reject(id)`, `removeContent(id)`. Tür seçilmediyse `type` parametresi eklenmez. `removeContent`, kapanan şikâyetlerin kimliklerini döndürür.
 
@@ -171,7 +171,8 @@ Komutlar `mobile/` içinde çalıştırılır.
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
-- [ ] `complaint_test`: 5. bölümdeki beklenmeyen veriler `ServerError`'dur; şikâyet edilen yorumun veya cevabın yalnız kendi bayrağı dolar
+- [ ] `complaint_test`: 5. bölümdeki beklenmeyen veriler ve yorumda veya cevapta gelmeyen bayrak alanı `ServerError`'dur; şikâyet edilen yorumun veya cevabın yalnız kendi bayrağı dolar
+- [ ] `ad_detail_test`: ilanda `complainable` veya `complained` gelmezse `ServerError`'dur
 - [ ] `pitch_reviews_provider_test`: şikâyet sürerken yenilenen listedeki yeni cevap kalır; şikâyetten önce başlayan yenilemenin geç cevabı bayrağı boşaltmaz
 - [ ] `complaint_flag_test`, yorum ve cevap (FR-62):
   - Bayrak yalnız iki alana göre çizilir; doluya dokununca pencere açılmaz ve ekran okuyucu "Şikâyet ettin" okur
@@ -184,11 +185,12 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `complaint_flag_test`, ilan (FR-62, FR-63):
   - Kendi ilanında ve kaldırılmış ilanda alanlar `false` ise başlıkta bayrak yoktur
   - Başarıda bayrak dolar, ilan yeniden istenmez, seçilen satır kalır ve istek gönderilebilir
+  - Bağlantı hatasından sonra pencere kapatılınca ilan yenilenir; şikâyet kaydolduysa bayrak dolu gelir, şerit çıkmaz
   - `NOT_FOUND`: isteği olan oyuncuda şerit çıkar; olmayanda "Bu ilan artık yok" görünür, şerit çıkmaz
 - [ ] `complaints_screen_test`, liste (FR-63):
   - Sekmeler doğru `status` ile yüklenir, sıra backend'inkidir; tarih, etiket ve üç not docs/05'teki gibidir. `2026-12-22T21:30:00Z` → "23 Aralık"; `totalItems` 1204 → "1.204 bekleyen şikâyet"
   - Notsuz ilanın alıntısı "Rıhtım Spor Tesisi, Cmt 26 Ara, 22:00"dir
-  - Filtre iki sekmede de geçerlidir; kapalı kalan sekme seçilince eski filtrenin kartları görünmeden yüklenir. "Bütün türler" ve etiket filtreyi kaldırır, seçmeden kapatmak değiştirmez
+  - Filtre iki sekmede de geçerlidir; kapalı kalan sekme seçilince eski filtrenin kartları görünmeden yüklenir. "Bütün türler" ve etiket filtreyi kaldırır, seçmeden kapatmak değiştirmez; aynı türü yeniden seçmek istek göndermez
   - İkinci sayfa tekrarsız gelir; dönünce ve sekme değişince kaydırma yeri kalır, sekmelerin yeri karışmaz; filtre değişince liste en üstten başlar
   - Yükleme, üç boş durum, iki hata ve tanınmayan değer docs/05'teki gibidir; üst parçalar yerinde kalır (FR-64)
 - [ ] `complaint_decision_test` (FR-63):
