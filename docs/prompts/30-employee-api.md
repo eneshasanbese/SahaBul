@@ -282,6 +282,7 @@ Süreler `MutableClock` ile ileri alınır; kod `FakeMailService`'teki e-postada
   - Liste, 1 ve 5 davette aynı sayıda sorgu çalıştırır
 - [ ] `InvitationAcceptTest` (FR-66, 67, 70):
   - Hesabı olmayan kişi telefon ve parolayla çalışan olur, dönen oturumla takvimi görür; telefonsuz istek 400, kayıtlı telefon 409 alır ve hesap açılmaz
+  - `verify` art arda iki kez çağrılınca da `REGISTER` döner; yer dolmaz, hesap açılmaz
   - Yarım kalmış kayıt çalışan hesabına döner, eski kayıt kodu geçersizdir
   - Oyuncu `LOGIN` alır; girişsiz kabulü `LOGIN_REQUIRED`, başkasının koduyla kabulü `INVALID_CODE` alır. Kendi koduyla rolü değişir, parolası değişmez, bütün oturumları kapanır
   - Sahip, yönetici, çalışan ve askıdaki hesap yalnız doğru kodda kendi kodunu alır, yanlış kodda `INVALID_CODE`. Davet eden sahip askıdayken `INVITATION_UNAVAILABLE`, askı kalkınca kabul geçer
@@ -291,6 +292,7 @@ Süreler `MutableClock` ile ileri alınır; kod `FakeMailService`'teki e-postada
   - Aynı anda gelen kabul ve iptalden yalnız biri işlenir; iki davetini aynı anda kabul eden kişinin tek işi olur (6 tekrar)
 - [ ] `InvitationBlockerTest` (FR-67):
   - Beş engel türü maç sırasıyla döner ve rol değişmez. Başlamış maç, süresi dolmuş ayırma ve reddedilmiş istek listede yoktur
+  - Maçına 30 dakikadan az kalan ilan ve istek engel sayılmaz; aynı maçın rezervasyonu `BOOKING` engelidir (FR-55)
   - Engeller bitince kabul geçer
   - Aynı anda gelen kabul, saat ayırma ve istek göndermeden sonra çalışanın etkin ayırması veya isteği kalmaz (8 tekrar)
 - [ ] `EmployeeRemovalTest` (FR-14):

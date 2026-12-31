@@ -153,6 +153,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Gelecek, 3 saatten az, süren, oynandı ve iptal edilmiş hâlleri Ekran 12'deki parçalarla çizilir; olmayan parçanın yeri boş kalmaz (FR-41)
   - İptal edilmişte iptal eden, tarih, başkası iptal ettiyse gerekçe, iade tutarı ve tarihi yazar (FR-44)
   - "Yol tarifi" sahanın adresini açar, açılamazsa şerit çıkar (FR-23); saha sayfasından dönünce ayrıntı yenilenir
+  - 28 Aralık 21:00 UTC'de başlayan maçın tarihi "Sal 29 Aralık", saati "00:00–01:00" yazar
 - [ ] `booking_detail_screen_test`, işletme ve yönetici:
   - Üç rolde müşterinin adı, telefonu ve kaynak yazar (FR-30, FR-69); telefon rezervasyonunda "tesiste ödenir" ve girenin adı görünür
   - Numara arama uygulamasını açar, açılamazsa şerit çıkar; başlamış ve iptal edilmiş rezervasyonda iptal satırı yoktur (FR-42)
@@ -164,6 +165,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Başkası iptal ettiyse pencere yazısız kapanır, iptal eden ve gerekçe görünür
   - Bağlantı koptuktan sonra yeniden basınca da "Vazgeç" deyince de ekran gerçek durumu gösterir
   - İptalden önce başlamış yenilemenin geç cevabı ekranı değiştirmez
+  - İptal penceresi açıkken oturum düşerse Giriş açılır, hata oluşmaz
 - [ ] `bookings_layout_test`: iki ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adla, 500 karakterlik gerekçeyle, klavye açıkken ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: oyuncu ödediği rezervasyonu listede görür ve iptal eder; iade tutarı ve tarihi çıkar, saat saha sayfasında yeniden boştur (FR-43)
 - [ ] Telefonda: çalışan takvimden rezervasyonu açar, müşteriyi arama uygulamasında açar, gerekçeyle iptal eder; oyuncu gerekçeyi görür. Yönetici aynısını İşletmeler'den açtığı takvimde yapar (FR-42, FR-69)

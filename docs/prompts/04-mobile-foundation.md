@@ -272,6 +272,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Alt menü yalnız menü ekranlarında görünür; her menü düğmesi kendi ekranını açar
   - `/pitches` → `push` saha → `push` ödeme → `pushReplacement` rezervasyon: geri tuşu önce sahayı, sonra Saha arama'yı açar
   - Oturum düşünce açık pencere kapanır, Giriş açılır, geri dönülecek ekran kalmaz, anahtar depodan silinir, `expired` `true` olur
+  - Çıkış onayı isteyen ekran, oturum düşünce sormadan kapanır
   - Yeniden girişte menü ekranı baştan açılır
   - Girişsiz kişi Saha arama'da gezdikten sonra oyuncu olarak girince ekran baştan açılır
   - `returnTo` saha sayfasıysa oyuncuda o sayfa sorgu bilgisiyle açılır, geri tuşu Saha arama'yı açar; sahipte Takvim açılır ve geri dönülecek ekran kalmaz

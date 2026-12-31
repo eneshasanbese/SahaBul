@@ -160,6 +160,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `cards_test`: halkalı satır seçilir, dolu satır soluktur ve seçilmez; satır en az 58 yüksekliktedir
 - [ ] `ad_detail_screen_test`, istek gönderme (FR-49, FR-51):
   - İlan, notu ve ücretsiz, dolu satırlarıyla çizilir; maç bugünse "Bugün, " yazar
+  - 26 Aralık 21:00 UTC'deki maç "Paz 27 Aralık · 00:00–01:00" yazar
   - Dolu satır seçilmez; seçim değişir, yeniden dokununca kalkar. İstek sürerken seçim değişmez, ikinci basış istek göndermez
   - Gönderince satırın kimliği gider, "İsteğin" bölümü gelir, halkalar ve seçim çubuğu kalkar, ilan yeniden istenmez
   - `lastHour` iken uyarı satır seçilmeden görünür (FR-54)
@@ -167,15 +168,20 @@ Komutlar `mobile/` içinde çalıştırılır.
   - `POSITION_FULL`'da yenileme başarısız olsa da satır dolu görünür; boş satır varken ve yokken doğru yazı çıkar, başka satır seçip bırakınca yazı geri gelmez
   - Yenilenen ilanda dolmuş satırın seçimi kalkar
   - Açarken, gönderirken ve ekrana dönünce gelen `NOT_FOUND` "Bu ilan artık yok" gösterir, "Yeniden dene" yoktur (FR-55)
+  - Ekrana dönünce bağlantı yoksa eski ilan kalır
 - [ ] `ad_request_test`, gönderilmiş istek (FR-51, FR-53, FR-54):
   - Bekleyen, kabul edilmiş, son 1 saat, süren, biten, rezervasyonu iptal edilmiş ve sonuçlanmış beş durum docs/05'teki etiket, yazı ve satırla çizilir; "1 Ocak'ta" doğru yazar
   - Telefon yalnız kabul edilmiş istekte görünür, arama uygulamasını açar, açılamazsa şerit çıkar
   - Geri çekme ve vazgeçme doğru adrese gider; `LAST_HOUR` yazısı pencerede kalır, kapatınca ekran yenilenir
   - İstek bu sırada kabul edildiyse veya rezervasyon iptal edildiyse pencere yazısız kapanır, yeni durum görünür
+  - Geri çekmede yeni durum okunamazsa pencere hatayla açık kalır
+  - Hata alan geri çekme penceresi kapatılınca ilan yenilenir
   - İstek gitmeden "Vazgeç" denince ilan yeniden istenmez
 - [ ] `own_ad_test`, ilan sahibi (FR-52, FR-53, FR-55, FR-71, FR-72):
   - "1/2", istek kartları geliş sırasıyla, katılanlar telefonlarıyla görünür; "İlanı açan" yoktur. Dolu satırın isteğinde yalnız "Kabul et" pasiftir ve not çıkar
   - Kabul edilen "Katılanlar"a geçer; işlem sürerken diğer kartın düğmesi istek göndermez. Son yer dolunca bilgi kutusu ve "Doldu" gelir
+  - Reddedilen istek listeden kalkar, düğmeler yeniden açılır
+  - Ret bağlantı hatası alırsa kart kalır, "Yeniden dene" aynı cevabı gönderir
   - İki "istek yok" yazısı ayrılır
   - Katılanın numarası arama uygulamasını açar, açılamazsa şerit çıkar
   - `JOIN_REQUEST_CHANGED` ekranı günceller ve şerit çıkarır; `POSITION_FULL` şeritsiz günceller

@@ -171,6 +171,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - 1 Ocak seçilip eski saatler girilince değişiklik geri alınır ve kutusu kalkar; hiçbir gün değişmeden kaydetmek istek göndermez (FR-16)
   - Saati olmayan sahada tek gün girip kaydetmek istek göndermez; "Bütün günlere uygula" yedi günü doldurur; kapalı günde açılış ve kapanışa dokunulmaz; "Bugün" `null` gönderir
   - Dünkü güne dokunulmaz; `HOURS_OVERLAP` ve `START_DATE_PAST` yerinde yazar, ilgili değer değişince kalkar
+  - Saatler yüklenemezse sekmede "Yeniden dene" çıkar ve yedi günü yükler
   - Çakışma penceresi FR-21'deki kaydı gösterir; rezervasyona gidip dönünce değiştirilen gün kalır, diğer günler yenilenir
   - Kaydetme sürerken geri tuşu, sekmeler ve günler çalışmaz; bağlantı hatasında "Yeniden dene" aynı isteği gönderir
   - Gün eski değerine dönünce "Değişti" kalkar; yalnız bakılıp "Tamam" denen gün, tarih değişince o tarihin saatini gösterir; yalnız tarih seçilmişken geri tuşu sormadan kapatır; değişen gün varken çıkış onayı "Çalışma saatlerinde…" ile açılır
@@ -180,6 +181,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Boş form istek göndermez, üç hata yazar; tek alan dolunca yazı diğerininkine döner; 0 ve 9 haneli fiyatın yazıları ayrıdır
   - Kaydedince gövde 10'daki biçimdedir, uyarı kutusu kalkar, Bilgiler sekmesindeki durum değişir
   - Kayıtlı fiyatlar "1500" ve "1250,50" biçiminde gelir; "1.500,00" yazmak çıkış onayı açtırmaz
+  - Fiyat alanına yalnız rakam, nokta ve virgül yazılır: "1.500 TL" yazınca "1.500" kalır
+  - 360 × 480 ekranda sayfa ilk hatalı çifte kayar
 - [ ] Çalışan Fiyatlar sekmesini görmez (FR-10)
 - [ ] İki sekme ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: sahip yeni sahaya saat ve fiyat girer, saha "Yayında" olur; çalışan cumayı ileri bir tarihten değiştirir. Türkçe klavyede fiyat alanına kuruş yazılabilir

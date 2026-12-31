@@ -176,11 +176,13 @@ Telefon rezervasyonunda oyuncu sütunu geçerli değildir. Metinler docs/05 Ekra
 - [ ] `BookingListTest` (FR-31):
   - Süren ve gelecek maçlar `UPCOMING`'de yakından uzağa, bitmiş maçlar `PAST`'ta, iptaller `CANCELLED`'da yeniden eskiye gelir
   - Ayrılmış, süresi dolmuş ve başka oyuncunun kaydı hiçbir sekmede yoktur
+  - Sahası sonradan yayından kalkan rezervasyon listede kalır
   - Aynı saatte iki sahada rezervasyonu olan oyuncunun sayfaları birlikte bütün kayıtları tekrarsız verir
   - Sorgu sayısı 3 ve 9 kayıtta aynıdır; tanınmayan `tab` 400 alır
 - [ ] `BookingDetailTest`:
   - Oyuncuda `customer` ve iptal edenin adı null'dur; sahip, çalışan ve yönetici müşterinin adını ve telefonunu görür (FR-30, 69)
   - Telefon rezervasyonunda girilen müşteri ve girenin adı gelir; oyuncu 404 alır
+  - Sahası sonradan yayından kalkan rezervasyonun ayrıntısı oyuncuya açılır
   - `cancellable`: maça 2 saat kala oyuncuda `false`, çalışanda `true`; başlamış maçta ikisinde de `false`. Gelecek maçta `started` ve `ended` `false`; süren maçta yalnız `started`, bitmiş maçta ikisi de `true`
   - Başka oyuncu 404, başka işletme 403, girişsiz istek 401 alır; ayrılmış ve süresi dolmuş kayıt bütün rollerde 404'tür (FR-10)
   - Sahibi askıdaki çalışan ayrıntıyı görür ve iptal eder (FR-70)

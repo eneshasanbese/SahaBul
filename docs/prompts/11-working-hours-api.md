@@ -159,7 +159,7 @@ Her çalışma gününün saatleri, o çalışma gününde geçerli satırdan al
 - **24 saat açık (ör. 06:00–06:00):** Ertesi gün 06:00'ya kadar sürer. Ertesi günün açılışı 06:00'dan erkense `HOURS_OVERLAP`'tir. 00:00–00:00'da taşan saat yoktur.
 - **Ertesi gün kapalıysa:** Gece yarısından sonraki saatler yine açıktır; kapalı gün çakışma sayılmaz.
 - **Açılışı 00:00 olan gün:** 00:00 bu günün kendi saatidir; akşamın başlangıcına kadar gündüz fiyatıyla satılır.
-- **Başlangıç gününün gece yarısından sonraki rezervasyonu:** Önceki çalışma gününe aittir, eski saatlerle değerlendirilir ve değişikliği engellemez.
+- **Başlangıç gününün gece yarısından sonraki rezervasyonu:** Önceki çalışma gününe aittir, eski saatlerle değerlendirilir ve değişikliği engellemez. Yeni gün daha erken açılıyorsa eski saatler o açılışta biter; sonrası yeni saatlerle değerlendirilir ve dışarıda kalan rezervasyon engel olur.
 - **Önceden girilmiş ileri tarihli değişiklik:** Bugünden başlayan yeni kayıt onu silmez; kendi tarihinde yine geçerli olur.
 - **İlk saatler ileri tarihle girilirse:** `current` null kalır, saha o tarihe kadar her gün kapalıdır. Saat girilmiş sayıldığı için saha durumu "Çalışma saati eksik" değildir.
 - **Yeni saatlerin dışında kalan kapatılmış saat (`slot_closures`):** Çakışma sayılmaz ve silinmez. Saha o saatte yeniden açılırsa saat kapalı kalır.
@@ -203,6 +203,8 @@ Her çalışma gününün saatleri, o çalışma gününde geçerli satırdan al
   - İleri tarihli kayıt `current`'ı değiştirmez; aynı tarihle yeniden kaydedilince satır sayısı artmaz, başka tarihle kaydedilince eski satırlar aynı kalır (FR-16)
   - Eksik, tekrarlanan ve sekizinci gün, yalnız açılışı dolu gün ve 24 değeri 400; geçmiş tarih ve çakışan günler 422 alır ve hiçbir satır yazılmaz. Pazarın kapanışı pazartesinin açılışıyla da karşılaştırılır
   - Yeni saatlerin dışında kalan kesinleşmiş rezervasyon ve süresi dolmamış ayırma 409 ile saat sırasıyla listelenir, saatler değişmez. Süresi dolmuş ayırma, başlangıç tarihinden önceki kayıt ve başlangıç gününün önceki güne ait gece saati engellemez (FR-21)
+  - 10:00–02:00'den ileri bir tarihte 00:00–01:00'e geçişte, o tarihin 01:00'indeki rezervasyon 409 ile listelenir (FR-16, 21)
+  - Bugünden başlayan yeni saatlerin dışında kalan, ama daha önce girilmiş ileri tarihli saatlerin açık tuttuğu rezervasyon engel olmaz (FR-16, 21)
   - Kayıt sahanın kilidini beklerken yapılan rezervasyonu ve kaydedilen başka saatleri görür (FR-21)
   - Türkiye'de 01:00'de, UTC'nin tarihi dün olsa da tarihsiz kayıt Türkiye'nin tarihinden başlar
   - `load`, bütün sahaların saatlerini tek sorguyla okur

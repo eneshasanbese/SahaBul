@@ -180,8 +180,10 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Çalışan listeyi gördükten sonra `OWNER_SUSPENDED` gelirse kartların yerinde askı görünümü çıkar; askı kalkınca liste döner
 - [ ] `new_pitch_screen_test` (FR-15):
   - Boş form istek göndermez, iki hata yazar; gövde 10'daki biçimdedir
+  - 320 × 480 ekranda gönderince sayfa ilk hatalı alana kayar
   - Başarıda `/my-pitches/9?tab=hours` açılır, geri tuşu Sahalar'a döner
   - Cevabı gelmeyen eklemeden sonra "Yeniden dene": saha eklenmişse ikinci `POST` gitmez, eklenmemişse gider
+  - "Yeniden dene"de liste de alınamazsa `POST` gitmez, şerit yeniden çıkar
   - Yazılmış bilgi varken geri tuşu "Yazdığın bilgiler silinir." onayını açar; istek sürerken çalışmaz
 - [ ] `pitch_edit_screen_test`:
   - Dört durumun ve eksiklerin açıklamaları docs/05'teki gibidir (FR-17)
@@ -197,6 +199,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Kapak hemen başa geçer, hata gelirse sıra geri döner; ilk fotoğrafta "Kapak fotoğrafı yap" yoktur
   - Kapak silinince sıradaki fotoğraf "Kapak" olur; silinmiş fotoğraf için 404 gelince pencere kapanır, liste yenilenir
   - Fotoğraf yüklenince formdaki kaydedilmemiş ad kalır
+  - Yükleme sürerken gelen eski yenileme cevabı fotoğrafları silmez; yükleme bitince saha yeniden istenir
 - [ ] Çalışan `/my-pitches/new` adresini açamaz, ilk ekranı açılır (FR-10)
 - [ ] İki ekran, yeni saha ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, iki temada ve 100 karakterlik adla taşmaz (FR-65)
 - [ ] Telefonda: galeriden bir kamera fotoğrafı ve bir ekran görüntüsü yüklenir, ikisi de dik ve net görünür; kapak değişince Sahalar kartındaki fotoğraf değişir (FR-15)

@@ -162,12 +162,15 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `payment_form_test`:
   - Bütün parçalar Ekran 10'daki sıra ve yazıyla çizilir; kartta "saha adı · ilçe" yazar; test uyarısı kayınca da görünür (FR-40)
   - Hatalı alanların yazıları birlikte çıkar, istek gitmez; değişen alanın hatası kalkar (FR-32, FR-33)
+  - 360 × 480 ekranda ilk hatalı alan görünen yere kayar; form kaydırılınca klavye kapanır
   - Test kartına dokununca numara yazılır, hatası kalkar, pencere kapanır (FR-40)
 - [ ] `payment_pay_test`, ödeme:
   - Gövde 18'deki biçimdedir; istek sürerken alanlar, düğme, "Test kartları" ve geri tuşu çalışmaz, geri simgesi pasif renktedir ve dokunulmaz (FR-35)
   - Geri simgesi sonuç sorulurken, sonuç öğrenilemeyince ve ödeme alınınca yoktur; süre dolunca vardır
   - Başarıda "Rezervasyonun kesinleşti"; geri tuşu işlemez, "Rezervasyonu gör" `/bookings/40`'ı açar ve ondan geri basınca saha sayfası gelir; "Sahalara dön" aramayı açar (FR-36)
   - Üç ret nedeni kendi yazısını gösterir, alanlar dolu kalır, her denemenin kimliği farklıdır (FR-37)
+  - Ödeme sürerken veya süre dolduktan sonra önceki şeritteki "Yeniden dene" ödeme göndermez (FR-28, FR-35)
+  - `PaymentCard.toString()` isim, numara, son kullanma ve CVV yazmaz (FR-39)
   - `HOLD_EXPIRED`, `BOOKING_ALREADY_PAID` ve `VALIDATION_FAILED` 5. bölümdeki gibi görünür
   - `NON_REFUNDABLE_NOT_ACCEPTED`: 320 × 480 ekranda onay kutusu görünen yere gelir; işaretlenmeden istek gitmez, işaretlenince `nonRefundableAccepted: true` gider (FR-29)
 - [ ] `payment_pay_test`, süre (FR-28): 28 saniye sonra "4:32"; bitince "Süre doldu"; maç başlasa da süre dolana kadar form kalır ve ödenir; dönünce saatler yenilenir ve onay sorulmaz. Ödeme sürerken biterse sonuç beklenir: başarıda kesinleşir, rette "Süre doldu"
@@ -176,6 +179,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Bağlantı gelince başarı, ret ve 404 doğru görünümü açar; 404'ten sonra "Yeniden dene" yeni kimlikle öder
   - 30 saniye öğrenilemezse "Ödemenin sonucu öğrenilemedi"; süre dolsa da değişmez, "Yeniden sor" aynı kimliği kullanır
   - Sorarken 401 gelirse Giriş açılır, istek yinelenmez
+  - Sonuç beklenirken oturum başka istekle düşerse sorma durur
+  - Ekran kapandıktan sonra gelen ret, hata ve bağlantı kopması hata vermez
 - [ ] `payment_exit_test` (FR-28): vazgeçince istek gitmez; bırakınca saha sayfası açılır ve saatler yenilenir; bağlantı hatasında pencere açık kalır; `BOOKING_ALREADY_PAID` "Rezervasyonun kesinleşti"yi açar; pencere açıkken veya bırakırken süre dolarsa yalnız pencere kapanır, Ödeme iki kez kapanmaz
 - [ ] `payment_form_test`: `extra` yoksa Saha arama açılır; hesap ve tema değişince form ve süre kalır
 - [ ] `payment_layout_test`: ekran, pencereleri ve sonuç görünümleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, klavye açıkken ve iki temada taşmaz; yazılan alan klavyenin ve uyarının arkasında kalmaz (FR-65)

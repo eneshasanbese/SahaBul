@@ -182,6 +182,7 @@ Başlıklar docs/05 Ekran 6'dadır. Hedef, iki olayda da yorumdur.
   - Kişi art arda aynı metni gönderince tek cevap kalır; aynı anda gelen 8 aynı istekte de böyledir. Farklı metinli 8 isteğin hepsi yazılır. Araya başka cevabı girince veya son cevabı kaldırılınca aynı metin yeniden yazılır (FR-47)
   - `REVIEW_REPLIED` yorumu yazana gider; kendi cevabında ve yinelenen cevapta gitmez (FR-58)
   - Başka işletmenin sahibi, çalışan ve yönetici 403, girişsiz istek 401 alır (FR-10)
+  - İşletmesi onaylı olmayan sahip `BUSINESS_NOT_APPROVED` alır (FR-12)
   - Yayında olmayan sahada oyuncu 404 alır, sahibi yazar; kaldırılmış yorumda herkes 404 alır
   - Test, yorumun satırını bir transaction'da kilitleyip `removed_at` yazar. Bu sırada gelen cevap bekler, transaction bitince 404 alır; cevap ve bildirim oluşmaz (FR-63)
 

@@ -264,10 +264,12 @@ Bir fiyatta birden çok hata varsa tabloda önce gelenin yazısı döner; -1,234
   - Ortalaması 4,65 olan saha `4.7` döndürür; kaldırılmış yorum ortalamaya ve sayıya girmez (FR-46)
   - Listenin sorgu sayısı 2 ve 7 sahada aynıdır
   - Gelecek rezervasyonu ve süren ayırması olan sahayı kaldırma 409 alır; `conflicts` ikisini saat sırasıyla verir, saha yayında kalır. Yalnız başlamış maç ve süresi dolmuş ayırma varsa saha yayından kalkar (FR-21)
+  - Yayındaki sahayı yeniden yayına almak ve yayında olmayanı yeniden kaldırmak 200 döner, durum değişmez
   - Aynı anda gelen bilgi ve fiyat kayıtlarının ikisi de saklanır; yayından kaldırma, o sırada yapılan rezervasyonu görür ve 409 alır
 - [ ] `PitchPhotoTest` (FR-15):
   - 5 fotoğraf eklenir, 6. 422 alır; aynı anda gelen 8 eklemenin 5'i 201 alır
   - 4. fotoğraf kapak yapılınca başa geçer, diğerlerinin sırası korunur; silinince sıralar yine 1'den başlayarak kesintisizdir; aynı anda gelen iki silmede de öyledir
+  - Başka sahanın fotoğrafını silme ve kapak yapma isteği 404 alır, fotoğraflar değişmez
   - Saha başka bir işlemde kilitliyken gönderilen bozuk dosya, kilidi beklemeden 422 alır
   - Liste ve ayrıntı hiçbir `PitchPhoto` kaydını bütün olarak okumaz
   - İki fotoğraf adresi girişsiz JPEG ve 5. bölümdeki `Cache-Control` değerini döndürür

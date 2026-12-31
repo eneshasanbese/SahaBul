@@ -95,7 +95,7 @@ Yollar `mobile/` altındadır:
 
 - **`BusinessProvider`:** `LoadProvider<Business>`; `apply(form)` ve `update(form)`. `Business.status`: `none`, `pending`, `rejected`, `approved`.
 - **Gönderme:** İsteğin sürmesini ve alan hatalarını, `BusinessForm`'un durumundaki `FormProvider` tutar. İstek `FormSender.send` ile gönderilir; bilgi şeridi ve ilk hatalı alana kaydırma ona verilen işlevin içindedir, "Yeniden dene"den sonra da çalışır.
-- **Form nerede açılır:** `/business` onaylanmamış, `/account/business` onaylı sahibindir. `/business`'ta `approved` gelirse form çizilmez, iskelet kalır ve `session.updateUser` onayı işler; 04'teki kuralla Takvim açılır. Ekran, `AppLifecycleListener.onResume`'da da `refresh()` çağırır; başvuru sonucunun telefon bildirimine dokunan kişi ekranın eski hâlini görürdü.
+- **Form nerede açılır:** `/business` onaylanmamış, `/account/business` onaylı sahibindir. `/business`'ta `approved` gelirse form çizilmez, iskelet kalır ve `session.updateUser` onayı işler; 04'teki kuralla Takvim açılır. Ekran, `AppLifecycleListener.onResume`'da da `refresh()` çağırır; başvuru sonucunun telefon bildirimine dokunan kişi ekranın eski hâlini görürdü. İstek sürerken oturum değiştiyse onay yazılmaz.
 - **`BusinessForm`:** Durumlu bileşen; `key`'i başvurunun durumudur, durum değişince baştan kurulur.
 
   | Konu | Kural |
@@ -205,8 +205,12 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Başarıda "İnceleniyor" ve bilgi kartı görünür, alan kalmaz
   - Reddedilende gerekçe ve dolu form görünür, vergi numarası değişir; `APPLICATION_NOT_EDITABLE` son hâli açar. Form doldurulurken başvuru başka telefondan gönderilip reddedildiyse form baştan kurulur
   - `/business`'ta `APPROVED` gelince form çizilmeden Takvim açılır
+  - İstek sürerken oturum kapanıp başka hesap açılırsa gelen `APPROVED` yeni oturumu değiştirmez
   - Onaylıda vergi numarası pasiftir ve istekte gitmez; kaydedince bilgi şeridi ana düğmenin 12 üstündedir
+  - Şeritteki "Yeniden dene" ile kaydedince de "Değişiklikler kaydedildi." çıkar
   - Değişiklik varken geri tuşu ve geri simgesi onay ister; kaydetme sürerken ikisi de çalışmaz; kaydettikten sonra sormadan kapatır
+  - Yalnız boşluk eklemek onay açtırmaz; il değişikliği açtırır
+  - Kaydederken 401 gelirse Giriş, çıkış onayı sorulmadan açılır
   - Başka menüye geçip dönünce yarım form kalır, yenileme düşerse hata görünmez; uygulama öne gelince de yenilenir
 - [ ] `businesses_screen_test` (FR-69, 70, 75):
   - Üç sekme doğru `status` ile yüklenir; kartların üçüncü satırı ve etiketi docs/05'teki gibidir

@@ -234,6 +234,7 @@ Testlerde FCM yerine `FakePushSender` vardır; arka plandaki gönderim Awaitilit
   - Liste yeniden eskiyedir ve sayfalanır; `REVIEW` hedefinde `pitchId` doludur, numarası yorumla aynı olan rezervasyonda boştur
   - Liste çağrısı hiçbir bildirimi okunmuş yapmaz; `read` sayıyı 1 azaltır, `read-all` 0 yapar ve başkasının sayısını değiştirmez
   - İkinci `read` 204 döner ve `read_at` değişmez; başkasının bildirimi 404 alır
+  - `read-all`, önceden okunmuş bildirimin `read_at` değerini değiştirmez
   - Oyuncu, sahip ve çalışan 5 adresin hepsini kullanır; girişsiz istek hepsinde 401, yönetici 403 alır
 - [ ] `DeviceTokenTest`:
   - Anahtar ikinci hesabın oturumuna geçer; aynı oturum yeni anahtar yazınca eskisi kalmaz; başka telefonların anahtarı durur

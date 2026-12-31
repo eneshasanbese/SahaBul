@@ -212,16 +212,20 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Beş hata kodunun her biri kendi yazısıyla görünür; iki alanın kenarı hata rengindedir, biri değişince ikisi de düzelir
   - Bağlantı hatasında şerit çıkar; "Yeniden dene" formu yeniden gönderir, alan değiştiyse yeni değerle; istek sürerken düğme ikinci istek göndermez
   - `returnTo` ile girişten sonra saha sayfası açılır, geri tuşu Saha arama'yı açar; "Kayıt ol" `returnTo`'yu taşır
+  - İstek sürerken ekran kapanırsa geç gelen başarılı cevap oturum açmaz, anahtar saklanmaz
 - [ ] `register_screen_test` (FR-01, 02, 03, 04):
   - Boş form dört alan hatası yazar; iki çakışma hatası birlikte görünür
   - İstek gövdesi 06'daki biçimdedir; doğrulamada parola da gider
   - `EMAIL_NOT_SENT` 1. adımda şerit çıkarır; "Yeniden dene" 2. adımı açar
+  - Yeni kod gönderilemezse 2. adımda kalınır ve şerit çıkar; "Yeniden dene" kodu yeniden ister
+  - Okunamayan kayıt cevabı sunucu hatası şeridi çıkarır, 1. adım dolu kalır
   - Süre "Yeni kod iste (0:45)" gibi yazılır, bitince bağlantı açılır ve yeni istek gönderir
   - Geri tuşu 1. adımı dolu alanlarla açar; doğrulama sürerken geri tuşu ve "Yeni kod iste" etkisizdir, yazılan kod kalır
   - Kısa ekranda kaydırılmış 1. adımdan sonra 2. adım en üstten başlar
   - 2. adımda telefon çakışması 1. adımı telefon hatasıyla açar
   - İşletme sahibi kaydı İşletmem'i, oyuncu kaydı Saha arama'yı açar
 - [ ] `password_reset_screen_test` (FR-05): üç adım; 3. adımda geçersiz kod 2. adımı hatayla açar; bitince Giriş ve "Parolan değişti…" şeridi
+- [ ] `password_reset_screen_test` (FR-05): 1. adımda geri basınca Giriş şeritsiz açılır
 - [ ] `account_screen_test` (FR-06, 08, 74):
   - Dört rolde görünen satırlar docs/05'teki gibidir; yöneticide ad ve telefon satırı yoktur
   - Ad ve telefon değişince pencere kapanır, ekrandaki bilgi değişir; dolu telefon ve yanlış mevcut parola pencerede alan hatası olur

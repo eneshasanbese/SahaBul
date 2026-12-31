@@ -172,7 +172,9 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Yükleme, bağlantı ve sunucu hatası docs/05'teki gibidir (FR-64)
   - 404: açılışta, dönüşte, öne gelince, favoriye eklerken ve ayırırken "Saha şu an yayında değil"; geri simgesi önceki ekrana döner
   - Dönüşte bağlantı yoksa eski bilgi kalır
+  - "Yol tarifi" haritayı sahanın adresiyle açar; açılamazsa "Harita açılamadı." yazar, "Yeniden dene" yoktur (FR-23)
 - [ ] `pitch_page_screen_test`, favori (FR-24): kalp hemen değişir; hatada geri döner ve şerit çıkar; üç hızlı dokunuşta istekler üst üste binmez ve son durum doğrudur
+- [ ] `pitch_page_screen_test`, favori (FR-24): ekleme sürerken yeniden dokunulup vazgeçilirse, ekleme başarısız olunca şerit çıkmaz ve başka istek gitmez; eklemeden önce veya ekleme sürerken istenen saha cevabı kalbi değiştirmez
 - [ ] `pitch_slots_test`, saatler:
   - Bugünde `date` gönderilmez, başka günde gönderilir; 15 gün vardır (FR-26)
   - Dolu saate dokunulmaz; seçili saate yeniden dokununca ve gün değişince seçim kalkar (FR-25)
@@ -180,12 +182,14 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Uygulama öne gelince saha ve saatler yenilenir; seçim ve kaydırma yeri kalır, dolan saatin seçimi kalkar, yenilenemezse eski bilgi kalır. Sayfa 10 dakika açık kalınca istek gitmez
   - Kapalı gün ve saati kalmamış bugün doğru yazıyı gösterir
   - Adresteki gün ve saat seçili gelir; saat doluysa yalnız gün seçilir ve saat sonradan boşalınca seçilmez; geçmiş gün "Bugün"e döner
+  - Gece yarısı geçtiyse yenileyince "Bugün" yeni gündür; adresteki gün bugünken de böyledir
   - Gün değişirken "Yorumlar" başlığı yerinden oynamaz; geç gelen eski gün yazılmaz; saatler gelmezse sayfanın kalanı durur
 - [ ] `pitch_hold_test`, ayırma:
   - Gövde 18'deki biçimdedir; istek sürerken saat, gün, düğme ve geri tuşu çalışmaz
   - Başarıda `/bookings/40/payment` açılır, `extra`'daki `expiresAt` 300 saniye sonrasıdır; dönünce saatler yenilenir, gün kalır, saat seçili değildir (FR-28)
   - `SLOT_TAKEN` ve `SLOT_NOT_BOOKABLE` yazıları çıkar; saatler yenilenemese de saat dolu görünür; başka saate dokununca yazı kalkar (FR-27)
   - Bağlantı hatasında seçim kalır, şerit seçim çubuğunun üstündedir
+  - Ayırma sürerken önceki şeritteki "Yeniden dene" ikinci istek göndermez
   - Ayırma sürerken öne gelinirse saatler istenmez ve seçim kalır. Bağlantı hatasından sonra öne gelinip saat dolu görünse de "Yeniden dene" aynı saati ayırır
 - [ ] `pitch_hold_test`, girişsiz (FR-09): pencere açılır, `/api/bookings` istenmez; giriş ve kayıt adresi günü ve saati taşır; oyuncu girişinden sonra aynı saat seçilidir, geri tuşu Saha arama'yı açar; vazgeçince seçim kalır
 - [ ] `pitch_page_layout_test`: ekran ve pencere 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 140 karakterlik adlarla, 24 saatle ve iki temada taşmaz; son satır seçim çubuğunun altında kalmaz (FR-65)

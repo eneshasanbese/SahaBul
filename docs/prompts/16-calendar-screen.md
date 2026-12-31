@@ -165,6 +165,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - `span` boşlukta ve gece yarısında durur
 - [ ] `calendar_screen_test`, görünüm:
   - Önce sahalar, sonra ilk sahanın günü istenir; bugünde `date` gönderilmez, başka günde gönderilir (FR-26)
+  - Sahalar gelmeden seçilen gün seçili kalır ve sahalar gelince istenir
   - Beş tür saat docs/05'teki başlık ve açıklamayla çizilir; ödeme bekleyen, başlamış boş ve başlamış kapalı saate dokunulmaz (FR-25)
   - Bugün açılınca en son başlamış saat üsttedir; saha değişince gün korunur; geç gelen eski gün yazılmaz
   - Ekrana dönünce ve uygulama öne gelince saatler yenilenir, kaydırma yeri kalır; yenilenemezse eski saatler kalır; gece yarısı geçtiyse "Bugün" yeni gündür
@@ -180,6 +181,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `calendar_screen_test`, kapatma ve açma (FR-20, FR-21):
   - 20:00'de bitişler 21:00, 22:00, 23:00 ve 00:00'dır; başlangıç değişince bitiş bir saat sonrasına döner; gövdede `startsAt` ve `hourCount` doğrudur
   - Çakışmada pencerenin yerine çakışma penceresi açılır; rezervasyona gidip dönünce saatler yenilenir
+  - Kapatırken bağlantı yoksa pencere seçilen bitişle açık kalır ve hata yazar; yeniden denenir
   - `SLOT_NOT_BOOKABLE` bilgi şeridi çıkarır; açmada `NOT_FOUND` sessizce başarılıdır
   - Saat açılıp yenileme başarısız olursa hata görünümü durur, eski satır kalmaz
   - Arkadaki yenileme sürerken açılan saat, eski cevap geç gelse de "Boş" kalır

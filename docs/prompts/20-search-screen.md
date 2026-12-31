@@ -87,7 +87,7 @@ Yollar `mobile/` altındadır:
 
   | İşlem | Ne yapar |
   |---|---|
-  | `searchChanged(metin)` | `Debouncer` bekleyince, metnin boşlukları atılmış hâli değiştiyse `load()` |
+  | `searchChanged(metin)` | `Debouncer` bekleyince, metnin boşlukları atılmış hâli değiştiyse `load()`. Ekran kapanınca bekleyen arama iptal olur |
   | `apply(filtre, metin)` | Filtreyi ve o anki arama metnini birlikte uygular, tek `load()` çağırır |
 
 - **`FavoritesProvider`:** `PagedProvider<PitchCardData>`. `removeFavorite(id)`:
@@ -162,6 +162,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Girişsizde sekme yoktur ve `/api/favorites` istenmez (FR-09)
   - Kartta fiyat aralığı, tek fiyat, puan ve "Henüz puan yok" doğru yazılır (FR-17)
   - 0,4 saniye dolmadan istek gitmez; yalnız boşluk yazılınca hiç gitmez; "1.234 saha bulundu" yazar, sonuç yoksa yazmaz
+  - Ekran kapanınca bekleyen arama gönderilmez
+  - Saha sayfasından dönünce aramanın klavyesi geri gelmez
   - İkinci sayfa kaydırınca gelir; gelmezse "Devamı yüklenemedi." çıkar ve kendiliğinden yeniden istenmez
   - Saha sayfasından dönünce iskelet çıkmaz, kaydırma yeri kalır; yenilenemezse eski liste kalır. Arama değişince liste en üstten başlar
   - Yükleme, bağlantı hatası ve boş durumda arama alanı yerinde kalır (FR-64)
@@ -172,9 +174,12 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Tarih var saat yok, en çok fiyat en azdan küçük, 9 haneli fiyat → istek gitmez; doğru alan hatalıdır
   - Başlamış saat pencere açılırken, tarih değişince ve "Sahaları göster"e basınca boşalır; 22:50'de seçilen 23:00, 23:01'de uygulanırsa pencere açık kalır
   - Pencere karartılmış yerden kapatılınca filtre değişmez; "Temizle" sonrası istek parametresizdir
+  - "Temizle" hata yazılarını da siler
+  - 320 × 480 ekranda 2 kat yazıyla hatalı çift görünen yere kayar
   - Arama beklerken etikete dokununca metin ve filtre tek istekte gider
 - [ ] `favorites_test` (FR-24):
   - Kart cevap beklenmeden kalkar; bağlantı hatasında eski yerine döner ve şerit çıkar; "Yeniden dene" kaldırır
+  - Sekme değişince klavye kapanır
   - İki kart art arda çıkarılırken ilkinin yenilemesi ikinciyi geri getirmez; son kart çıkınca boş durum görünür
   - Görünmeyen sahada "Şu an yayında değil" yazar, fiyat yoktur, karta dokununca bir şey açılmaz
   - Tüm sahalar'da tarih ve saat seçiliyken favoriden açılan adres `/pitches/1`'dir

@@ -205,6 +205,7 @@ Süresi dolan ayırma testte `hold_expires_at` geçmişe çekilerek kurulur.
   - Dolu ve kapalı saat `SLOT_TAKEN`; süresi dolmuş ayırmanın saati yeniden ayrılır (FR-27, 28)
   - 14. gün ayrılır; başlamış saat, 15. gün ve yarım saat `SLOT_NOT_BOOKABLE` alır (FR-25, 26)
   - Başka saat seçilince eski ayırma `EXPIRED` olur; yeni saat doluysa veya saha görünmüyorsa da böyledir. Kesinleşmiş rezervasyona dokunulmaz (FR-28)
+  - Oyuncu kendi ayırdığı saati 3 dakika sonra yeniden isteyince 300 saniye baştan başlar, eski kayıt `EXPIRED` olur
   - Aynı saate aynı anda gelen 8 oyuncudan yalnız biri 201 alır (FR-27)
   - Aynı oyuncunun iki sahaya aynı anda gelen isteklerinden sonra tek ayırması vardır
   - Aynı anda gelen ayırma ve yayından kaldırmadan yalnız biri olur
@@ -217,6 +218,8 @@ Süresi dolan ayırma testte `hold_expires_at` geçmişe çekilerek kurulur.
   - Boş alanlar, Luhn'a uymayan ve boşluklu numara, `13/40`, geçen ay ve 2 haneli CVV doğru alan hatasını alır; bu ay geçerlidir (FR-32–34)
   - İstekte tutar gönderilse de ödeme rezervasyondaki fiyatla yazılır (FR-34)
   - Aynı UUID'yle aynı anda gelen 6 istek aynı sonucu alır; tek ödeme ve oyuncuya tek bildirim oluşur (FR-35)
+  - Rezervasyon iptal edildikten sonra aynı UUID'yle gelen istek ilk sonucu alır (FR-35)
+  - Başka rezervasyonun ödemesinde kullanılmış UUID `CONFLICT` alır, saat `HELD` kalır (FR-35)
   - Farklı UUID'lerle aynı anda gelen 6 istekten yalnız biri ödeme alır, diğerleri `BOOKING_ALREADY_PAID`
   - Süresi dolmuş ve bırakılmış ayırma `HOLD_EXPIRED` alır, ödeme satırı yazılmaz (FR-28)
   - Ayrıldıktan sonra maça 3 saatten az kalırsa onaysız ödeme 422, onaylı ödeme 200 alır (FR-29)

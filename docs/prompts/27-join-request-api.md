@@ -218,6 +218,7 @@ Süre durumları [26'daki](26-player-ad-api.md#9-testler-ve-kabul-kriterleri) gi
   - İstek gönderilir, ilan sahibi geliş sırasıyla görür, kabul veya reddeder; her adımda doğru kişiye tek bildirim gider (FR-51, 52, 58)
   - Telefonlar yalnız kabulden sonra ve yalnız iki tarafa görünür; bekleyen istekte, başka oyuncuda, vazgeçince ve çıkarılınca hiçbir cevapta yoktur (FR-53)
   - Reddedilen, geri çeken, vazgeçen ve çıkarılan oyuncu yeniden gönderince `ALREADY_REQUESTED` alır; aynı anda gelen 8 aynı istekten biri 201 alır ve tek bildirim vardır
+  - Aynı rezervasyonun kapanan ilanında isteği olan oyuncu, yeni ilana istek gönderir
   - Satırsız istek 400; kendi ilanı 403; başka ilanın satırı, olmayan satır ve olmayan ilan 404 alır. İsteği başkası değiştiremez, ilan sahibi isteği geri çekemez (404). Sahip, çalışan ve yönetici 7 adreste 403, girişsiz istek 401 alır
   - Beş işlem de iki kez gönderilince ikisi de 200, bildirim tektir; ters geçişlerin hepsi `JOIN_REQUEST_CHANGED` alır ve kayıt değişmez
   - Aynı anda gelen kabul ve geri çekmeden yalnız biri işlenir (8 tekrar)
@@ -233,6 +234,7 @@ Süre durumları [26'daki](26-player-ad-api.md#9-testler-ve-kabul-kriterleri) gi
   - Sahibi kapatınca bekleyen düşer ve "İlan kapandı" alır; kabul edilen katılımını, telefonu ve ilanı görmeyi sürdürür, bildirim almaz, vazgeçebilir; ilan yeniden açılmaz. Çıkarma `AD_CLOSED` alır
   - Oyuncunun ve işletmenin iptalinde bekleyen ve kabul edilen "Maç iptal edildi" alır; reddedilen, geri çeken, çıkarılan ve ilan sahibi almaz. Kabul edilen `matchCancelled` `true` görür, vazgeçemez
   - Önceden kapatılmış ilanın kabul edilen oyuncusu iptalde haber alır, önceden düşen oyuncusu almaz; ilanın `close_reason` değeri değişmez
+  - Rezervasyonun hem kapanmış hem yeni ilanı varken iptalde, eskisinde kabul edilen ve yenisinde bekleyen oyuncu haber alır
   - Kapanmış ilanı, isteği hangi durumda olursa olsun gönderen görür ve `closeReason` ona null döner; isteği olmayan 404 alır
   - Maça 20 dakika kala iptalde yalnız kabul edilen haber alır
   - İlanı kilitleyip kapatan bir transaction sürerken gelen kabul ve gönderme bekler, sonra 409 ve 404 alır

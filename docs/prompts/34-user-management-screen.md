@@ -117,6 +117,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - **Başka yönetici önce davrandıysa:** İşlem yine başarılıdır. Karttaki bütün bilgiler cevaptaki satırdan yazılır; ad, rol veya askı tarihi de değişmiş olabilir.
 - **Arama beklerken karta dokunulursa:** Pencere açıkken liste yenilenir. İşlem, liste yüklenirken biterse yolda olan cevap eski satırı taşıyabilir; bu yüzden liste yeniden istenir.
 - **Eski aramanın geç gelen cevabı** yazılmaz; bunu `LoadProvider` sağlar.
+- **Arama beklerken ekran kapanırsa:** Bekleyen arama iptal olur, istek gitmez.
 - **Pasif ve doğrulanmamış hesap:** Askıya alınabilir. Askıdayken yalnız "Askıda" yazar, yeniden açılınca önceki etiketi döner.
 - **Uzun ad ve e-posta:** Kartta ve pencerede alt satıra geçer.
 - **Kısa ekran:** Durum görünümü kayabilir olmalıdır; klavye açıkken karta kalan yer azdır.
@@ -133,7 +134,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
-- [ ] `users_provider_test`: liste yüklenirken biten askıya almadan sonra ilk isteğin eski cevabı gelse de satır askıda kalır
+- [ ] `users_provider_test`: liste yüklenirken biten askıya almadan sonra ilk isteğin eski cevabı gelse de satır askıda kalır; liste yenilenirken biten yeniden açma da eski cevapla geri dönmez. Ekran kapanınca bekleyen arama gitmez
 - [ ] `users_screen_test`, liste (FR-61):
   - Üç rol doğru etiketi alır; `ACTIVE` kartta durum etiketi yoktur, `UNVERIFIED` ve `PASSIVE` nötr etiketlidir. Askıdaki pasif ve doğrulanmamış hesapta yalnız "Askıda" yazar, tonu olumsuzdur
   - İkinci sayfa kaydırınca gelir, başlık ve arama alanı yerinde kalır; devamı yüklenemezse "Yeniden dene" yükler

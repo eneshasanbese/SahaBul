@@ -240,6 +240,7 @@ Kapananların hepsi `CONTENT_REMOVED` ve aynı `resolved_at` değerini alır. Ka
   - Açık ve dolmuş ilan şikâyet edilir, kendi ilanı 403 alır. Kapatılmış ve maçına 29 dakika kalmış ilanda isteği olan 204, olmayan 404 alır. Kaldırılmış ilanda isteği olan da 404 alır
   - Neden yoksa "Bir neden seç.", tanınmayan nedende `INVALID_REQUEST`, 301 karakterde alan hatası döner; 300 Türkçe karakter yazılır, yalnız boşluk null olur
   - `complainable` ve `complained`, yukarıdaki her kişi ve içerik için doğrudur; girişsiz kişide, yöneticide ve başka işletmede ikisi de `false`'tur. Şikâyet eden cevap yazınca dönen yorumda `complained` `true` kalır; istek gönderdiği ilanda da
+  - Rezervasyon ayrıntısındaki yorumun başkasınca yazılmış cevabında `complainable` `true`'dur, saha yayından kalkınca `false` olur
   - Yorum listesinin sorgu sayısı 3 ve 9 yorumda aynıdır; oyuncu, sahip, çalışan ve girişsiz kişiyle ayrı ayrı bakılır
 - [ ] `ComplaintAdminTest` (FR-62, 63, 75):
   - Bekleyenler eskiden yeniye, sonuçlananlar sonuç tarihine göre yeniden eskiye gelir; eşit tarihlerde `id` aynı yöndedir. Tür filtresi, sayfalar ve `totalItems` doğrudur; `pending-count` filtreyle değişmez. `status` yoksa 400 döner

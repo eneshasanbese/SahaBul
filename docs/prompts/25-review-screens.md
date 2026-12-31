@@ -151,6 +151,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `pitch_reviews_screen_test`, cevap (FR-47):
   - Kırpılmış metin gider; kart yeni cevaplarla değişir, liste yeniden istenmez. Bilgi kutusu yalnız sahiptedir
   - Boş veya yalnız boşluk cevapta istek gitmez; yazınca hata kalkar
+  - Backend'in `text` hatası alanın altında yazar
   - Bağlantı koptuktan sonra metin kalır, yeniden gönderilir; pencere kapatılırsa liste yenilenir. Hiç göndermeden kapatınca yenilenmez
   - Yorum kaldırıldıysa pencere kapanır, kart kalkar ve şerit çıkar; son yorumsa boş durum görünür; saha da görünmüyorsa şerit çıkmaz (FR-63)
   - Liste devamı yüklenirken gönderilen cevap kaybolmaz ve kalan sayfa yine gelir
@@ -161,6 +162,9 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Puan seçili gelmez, seçilen puan değiştirilebilir; istek puan ve kırpılmış yorumla gider, ayrıntı yeniden istenmez
   - İkisi de eksikse iki hata birden çıkar; tamamlananın hatası kalkar
   - `ALREADY_REVIEWED` yazısız kapanır ve "Değerlendirmen" görünür; sunucu hatasında puan ve metin kalır
+  - Backend'in puan ve yorum hataları kendi yerinde yazar
+  - `ALREADY_REVIEWED`'dan sonra ayrıntı okunamazsa pencere açık kalır ve o hata yazar
+  - Hata alan pencere kapatılınca ekran yenilenir
   - İşletme ve yöneticide değerlendirme parçaları yoktur
 - [ ] `pitch_reviews_test` ve `booking_test`: özet, puan, hak ve yorum okunur; eksik veya bozuk alan sunucu hatasıdır
 - [ ] `pitch_reviews_provider_test`: yenilemede `NOT_FOUND` ve `OWNER_SUSPENDED` eski yorumların yerine geçer; sunucu hatasında eski yorumlar kalır (FR-64, FR-70)

@@ -296,6 +296,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - 401 ve `OWNER_SUSPENDED` hatasında şerit çıkmaz
 - [ ] `sheets_test`:
   - Pencere alt menüyü örter; karartılmış yere dokununca kapanır, istek sürerken dokunma ve geri tuşu kapatmaz
+  - Pencere aşağı sürüklenince kapanmaz
   - 320 × 640 ekranda 300 yükseklikte klavye açıkken taşma olmaz; 320 × 480 ekranda 80 kelimelik başlık kendi içinde kayar, içerik ve düğme görünür
   - Seçim penceresi seçili satır ortada açılır; "ığ" yazınca "Iğdır" bulunur, "ig" yazınca bulunmaz; pencere küçülmez
   - Oturum düşünce açık pencere kapanır
@@ -303,6 +304,8 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Yazı alanı olan pencere klavye açıkken kapatılınca hata oluşmaz
 - [ ] `text_limit_test`: 500 sınırına 300 tane "😀" yapıştırınca 250'si kalır ve sayaç "500/500" olur; 499 harften sonraki emoji bölünmeden atılır; dolu alanda araya harf yazılmaz, silme çalışır
 - [ ] `fields_test`: kod alanına "12a 34567" yapıştırınca "123456" kalır; 7. bölümdeki üç telefon yazımı aynı değeri verir; değer değişince hata kalkar; ay takviminde seçilemeyen gün dokunuşa cevap vermez, üçüncü dokunuş ve başlangıçtan önceki gün yeni aralık başlatır
+- [ ] `fields_test`, `secret` alan: telefon doldurmaz, kaydetmeyi önermez, klavye öğrenmez
+- [ ] `app_photo_test`: fotoğraf yoksa ve yüklenemezse ortada resim simgesi durur, hata oluşmaz
 
 ## 10. Çıktılar
 

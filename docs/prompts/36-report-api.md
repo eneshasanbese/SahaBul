@@ -169,6 +169,8 @@ Testler `backend/src/test/java/com/sahabul/report/` altındadır; yolu `../` ile
   - Aralık içinde iki kez değişen çalışma saatlerinde her gün kendi kaydıyla sayılır
   - Çalışma saatlerinin dışında kalmış rezervasyon açık ve dolu sayılır; saha o gün kapalıysa sonuç 1 açık, 1 dolu, %100'dür. Hem rezervasyonu hem kapatması olan saat dolu sayılır
   - `pitchId` yokken sahalar toplanır, başka işletme karışmaz, yayında olmayan saha da sayılır; aralığın ortasında açılan sahanın önceki günleri açık sayılmaz; `pitches` her durumda bütün sahaları ekleniş sırasıyla taşır
+  - Sahası olmayan işletmede bütün sayılar 0, yüzde null, `pitches` ve `occupancy` boştur
+  - Açık iki saatin ikisi de kapatılmışsa `openHours` 0, `closedHours` 2, yüzde null, `occupancy` boştur
   - Rastgele rezervasyon, kapatma ve çalışma saatiyle doldurulmuş iki sahanın 21 günlük raporu, takvim adresinin aynı günlerdeki başlamış saatleriyle hücre hücre aynıdır
   - Tek saha için 3 günlük ve beş saha için 1 yıllık raporun sorgu sayısı saha ve gün sayısıyla artmaz
 - [ ] `ReportTest`, gelir (FR-60):

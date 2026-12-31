@@ -217,10 +217,12 @@ Saatler `startsAt`'e göre tek listede toplanır; sonraki adım öncekinin üst�
   - O sırada sahanın kilidini tutan işlemin rezervasyonu da çakışma sayılır
   - Başlamış saat ve çalışma saati dışındaki saat kapanmaz, başlamış kapalı saat açılmaz: 409 `SLOT_NOT_BOOKABLE`
   - Açılan saat `FREE` olur; ikinci açma isteği ve başka sahanın adresiyle açma 404 alır
+  - Yayında olmayan sahanın saati de kapanır
 - [ ] `PhoneBookingTest` (FR-26, 27, 30):
   - Kayıt `PHONE`, `CONFIRMED`, o andaki fiyat ve girenin adıyla yazılır; sonraki fiyat değişikliği kaydı değiştirmez
   - Dolu ve kapalı saat `SLOT_TAKEN`; başlamış saat, 15. gün, yarım saat ve çalışma saati dışı `SLOT_NOT_BOOKABLE`; yayında olmayan saha `PITCH_NOT_PUBLISHED`, fiyatı eksik saha `PRICES_MISSING` alır
   - Aynı numarayla ikinci rezervasyon kabul edilir; `+902…` ile başlayan numara 400 alır
+  - Telefon rezervasyonu hiç bildirim kaydı oluşturmaz (FR-56)
   - Aynı saate aynı anda gelen 8 isteğin yalnız biri 201 alır, diğerleri `SLOT_TAKEN`; aynı saate aynı anda gelen kapatma ve rezervasyondan yalnız biri olur
   - Aynı anda gelen yayından kaldırma ve rezervasyondan yalnız biri olur; yayında olmayan sahada gelecek rezervasyon kalmaz
 - [ ] `CalendarAccessTest`:

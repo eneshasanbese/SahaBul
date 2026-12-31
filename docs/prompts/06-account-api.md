@@ -233,6 +233,8 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
 - **Kısa parolalı eski istek:** Girişte FR-03 aranmaz; yanlış parola her zaman `INVALID_CREDENTIALS` alır.
 - **Zaman:** Kod ve kilit süreleri `Clock` bean'inden hesaplanır; kodun `createdAt` alanını service yazar.
 - **Render'da eksik değişken:** Tanımlanmamış değişkenin yerine `${ADMIN_EMAIL}` yazısı kalır ve backend açılmaz. Yönetici istenmiyorsa değişken boş değerle tanımlanır. `main`'e gönderilen kod kendiliğinden yayınlandığı için dört değişken, kod gönderilmeden önce Render'a girilir.
+- **Yönetici bilgilerinden yalnız biri doluysa:** Sistemde yönetici yoksa backend açılmaz; ikisi de boşsa uyarı loglanır ve açılır.
+- **Çıkış:** Yalnız isteği gönderen oturumu siler; hesabın diğer telefonlardaki oturumları açık kalır.
 - **Testte gizli değer:** `resources/config/application.properties` asıl dosyayı ezer. Yoksa geliştiricinin `.env`'i testte yönetici oluşturur ve gerçek e-posta gönderebilir.
 
 ## 8. Sınırlar
@@ -267,17 +269,20 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
   - Kayıtsız e-posta ile yanlış parolanın cevabı aynıdır
   - Doğrulanmamış, pasif ve askıdaki hesap doğru parolayla kendi kodunu, yanlış parolayla `INVALID_CREDENTIALS` alır
   - Çıkıştan sonra eski anahtar 401 alır
+  - Çıkış, aynı hesabın başka telefondaki oturumunu kapatmaz
 - [ ] `PasswordResetTest` (FR-05):
   - Kayıtlı, kayıtsız ve doğrulanmamış e-postanın cevabı aynıdır; kod yalnız ilkine gider
   - Yeni parolayla giriş yapılır, eski oturumlar 401 alır, başka kullanıcının oturumu açık kalır, giriş kilidi kalkar, kod ikinci kez kullanılamaz
   - Pasif ve askıdaki hesap sıfırlamadan sonra da giriş yapamaz
+  - `verify`'da 3, `confirm`'de 2 yanlış denemeden sonra doğru kod `INVALID_CODE` alır
 - [ ] `AccountTest` (FR-08, 10):
   - Ad, telefon ve parola ayrı ayrı değişir; başka hesabın telefonu 409, kendi telefonu 200 alır
   - Yanlış mevcut parola 422 ve `currentPassword` satırı döndürür; parola değişince diğer oturumlar açık kalır
+  - Yanlış mevcut parola, girişteki yanlış deneme sayısını artırmaz (FR-07)
   - Yönetici ad ve telefon değiştirmede 403 alır
   - Test, kullanıcının satırını bir transaction'da kilitleyip `suspended_at` yazar. Bu sırada gelen ad, telefon ve parola değişikliği bekler; sonunda hesap hâlâ askıdadır
   - Onaylı işletmesi olan sahipte `businessApproved` `true`, başvurusu bekleyen sahipte `false`'tur
-- [ ] `AdminInitializerTest` (FR-02): boş değerlerde yönetici oluşmaz; geçersiz parolada ve başka hesabın e-postasında `IllegalStateException`; ikinci çalışmada yeni yönetici oluşmaz, var olan değişmez
+- [ ] `AdminInitializerTest` (FR-02): boş değerlerde yönetici oluşmaz; geçersiz parolada, yalnız e-posta doluyken ve başka hesabın e-postasında `IllegalStateException`; ikinci çalışmada yeni yönetici oluşmaz, var olan değişmez
 - [ ] `CleanupTaskTest`: 30 günü geçen oturum ve süresi geçmiş kod silinir, diğerleri kalır
 - [ ] `AccountValidationTest`, `OneTimeCodesTest`, `ErrorCodeTest` (FR-01, 02, 03, 04): alan kuralları sınır değerleriyle; kod hep 6 hanedir; koda bağlı olmayan indeks `CONFLICT` verir
 - [ ] `BrevoMailServiceTest`: istek 5. bölümdeki biçimdedir; 401 cevabı ve 10 saniyede gelmeyen cevap `MailDeliveryException` olur

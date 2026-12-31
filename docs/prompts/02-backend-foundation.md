@@ -179,6 +179,8 @@ Yeni adres yok.
   - 30 güne 5 dakika kalan oturum geçerlidir
   - Son kullanım 61 dakika önceyse yenilenir, 30 dakika önceyse değişmez
   - Yanlış rol, gövdesiz istekte bile 403 alır; doğru rol 200 alır
+  - Rolü değişen kullanıcı, açık oturumunda yeni rolüyle işlem görür
+  - `Bearer` ile başlamayan başlık girişsiz sayılır: açık adreste 200, `CurrentUser` `null`
 - [ ] `SessionTokensTest` (FR-10): anahtar 43 karakterdir, URL'ye uygundur ve her seferinde farklıdır; özet SHA-256'dır
 - [ ] `AccessRuleTest` (FR-10): `allow` rolsüz çağrılınca hata verir
 - [ ] `AccessRulesTest` (FR-10); listeyi okur, sonraki prompt'larda eklenen adresleri kendiliğinden kapsar:

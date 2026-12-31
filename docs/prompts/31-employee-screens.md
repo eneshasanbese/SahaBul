@@ -129,7 +129,7 @@ Ekran açılırken oturum varsa oyuncunun tek adımı, yoksa iki adım çizilir;
 - **Gönderme:** Ad ve e-posta kırpılır. İstek sürerken form `AbsorbPointer` ile dokunmaya kapalıdır, pencere kapanmaz.
 - **Hata:** `fieldErrors`'taki `people[1].email` gönderilen sıradaki satıra yazılır; ekranda karşılığı olmayan alan hatası sunucu hatası gibi düğmenin üstünde yazar. `INVITATION_NOT_SENT` ana düğmenin üstünde docs/05'teki yazıyı gösterir; kod hiç kimseye gitmemiştir.
 - **Bazı kodlar gitmediyse:** Cevap yine 201'dir. Pencere kapanır; cevaptaki ilk davetin `NOT_SENT` kişileri sayılır, 0 değilse docs/05'teki bilgi şeridi çıkar.
-- **Cevabı gelmeyen davet:** Bağlantı veya sunucu hatasında davet kaydedilmiş olabilir. Pencere açılırken görünen davetlerin kimlikleri saklanır. Böyle bir hatadan sonraki denemede önce liste istenir: önceden olmayan, aynı sayıda çalışan arayan ve aynı e-postalara giden davet varsa yeni istek gönderilmez, pencere başarı gibi kapanır. Bu davette e-postalar hâlâ gidiyor olabilir; `NOT_SENT` kişi olsa da şerit çıkmaz, etiket yeter.
+- **Cevabı gelmeyen davet:** Bağlantı veya sunucu hatasında davet kaydedilmiş olabilir. Pencere açılırken görünen davetlerin kimlikleri saklanır. Böyle bir hatadan sonraki denemede önce liste istenir: önceden olmayan, aynı sayıda çalışan arayan ve aynı e-postalara giden davet varsa yeni istek gönderilmez, pencere başarı gibi kapanır. Bu davette e-postalar hâlâ gidiyor olabilir; `NOT_SENT` kişi olsa da şerit çıkmaz, etiket yeter. Liste de alınamazsa yeni istek gönderilmez, hata pencerede yazar.
 - Hata alındıktan sonra pencere gönderilmeden kapatılırsa `refresh()` çağrılır; hiç hata alınmadıysa çağrılmaz.
 
 ## 6. Adımlar
@@ -151,7 +151,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 
 ## 7. Uç durumlar
 
-- **Kabul tamamlandı, cevap yolda kayboldu (girişsiz):** Yeniden deneme `ALREADY_WORKING` alır, oysa kişi az önce bu davetle çalışan olmuştur. Yalnız önceki deneme bağlantı veya sunucu hatasıyla bittiyse, yazılan e-posta ve parolayla `AuthRepository.login` denenir; başarılıysa oturum açılır, parola tutmazsa `ALREADY_WORKING` görünümü çıkar.
+- **Kabul tamamlandı, cevap yolda kayboldu (girişsiz):** Yeniden deneme `ALREADY_WORKING` alır, oysa kişi az önce bu davetle çalışan olmuştur. Yalnız önceki deneme bağlantı veya sunucu hatasıyla bittiyse, yazılan e-posta ve parolayla `AuthRepository.login` denenir; başarılıysa oturum açılır, parola tutmazsa `ALREADY_WORKING` görünümü çıkar. Kod yeniden doğrulanınca önceki deneme unutulur; giriş denenmez.
 - **Aynı durum oyuncuda:** Yeniden deneme 401 alır; `ApiClient` oturumu düşürür ve başarılı kabuldeki gibi Giriş açılır.
 - **Kod 2. adımda geçersizleşirse:** Süre dolmuş, sahip iptal etmiş veya yeni kod göndermiş olabilir; ayrılmaz, aynı yazı çıkar.
 - **1. adımdan sonra oyuncu olan hesap:** `accept` `LOGIN_REQUIRED` alır, giriş görünümüne geçilir.
@@ -178,33 +178,41 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Kabulden sonra oturum açılır, Takvim gelir (FR-03)
   - Boş ve hatalı alanda istek gitmez; kayıtlı telefon 2. adımda alanın altında yazar (FR-01)
   - `INVALID_CODE` iki adımda da 1. adımı hatalı kod alanıyla gösterir; e-posta silinmez
+  - Backend 2. adımda `email` hatası verirse 1. adıma dönülür, yazı alanın altındadır
+  - Geri tuşu 2. adımdan 1. adıma döner, yazılan e-posta ve kod kalır; oradan Giriş'e döner
   - Beş ret kodu ve `INVITATION_FULL`, iki adımda da docs/05'teki görünümü açar; "Tamam" ve geri Giriş'e döner, e-posta alanı boş kalır (FR-66, FR-70)
 - [ ] `staff_test`: tanınmayan enum değeri ve eksik alan `ServerError`'dur
 - [ ] `cards_test`: davet kartında yalnız dokunulan kişide ok vardır
 - [ ] `invitation_login_test`, girişe gidip dönme (FR-67):
   - E-posta Giriş'te, kod girişten sonra dolu gelir; adreste kod yoktur. Yanlış paroladan sonraki doğru girişte de böyledir
+  - 2. adımda `LOGIN_REQUIRED` alan hesap da girişe gider; girişten sonra kod dolu gelir
   - Başka hesapla girilince o hesabın ilk ekranı açılır; kod sonraki girişlerde de görünmez
   - Kod bir kez dolar; ekran kapanıp açılınca alan boştur
   - Daveti kabul et'ten geri tuşuyla dönünce Giriş'te yazılmış e-posta ve parola değişmez
 - [ ] `invitation_screen_test`, oyuncu (FR-67):
   - Adım sayısı, ilerleme çizgisi ve e-posta alanı yoktur; kabulden sonra Giriş ve "Oturumun kapandı. Yeniden giriş yap." görünür
   - Beş engel türü yazısı, simgesi, işletmesi, sahası ve saatiyle sırasını koruyarak listelenir; "Tamam" Hesabım'a döner, rol değişmez
-- [ ] `invitation_screen_test`, cevap gelmezse: girişsizde bağlantı ve sunucu hatasından sonra `ALREADY_WORKING` alan yeniden deneme girişle sonuçlanır, parola tutmazsa neden yazar; önceki deneme cevap aldıysa veya yeniden deneme başka kodla reddedilirse giriş denenmez. Oyuncuda 401 Giriş'i açar. İstek sürerken geri tuşu çalışmaz
+- [ ] `invitation_screen_test`, cevap gelmezse: girişsizde bağlantı ve sunucu hatasından sonra `ALREADY_WORKING` alan yeniden deneme girişle sonuçlanır, parola tutmazsa neden yazar; önceki deneme cevap aldıysa veya yeniden deneme başka kodla reddedilirse giriş denenmez. Oyuncuda 401 Giriş'i açar. İstek sürerken geri tuşu çalışmaz. Kod yeniden doğrulandıysa önceki deneme sayılmaz, giriş denenmez
 - [ ] `staff_screen_test`, liste (FR-13, FR-14):
   - Üç davet durumu ve yedi kişi durumu doğru yazı ve tonla çizilir; yalnız bekleyen, kodu gitmeyen ve kilitlenen kişiye dokunulur
   - "1 kişi kabul etti · 29 Aralık'a kadar", "Kimse kabul etmedi · 17 Eylül'de bitti", yıl değişince "3 Ocak 2027'ye kadar"; dolan davette bitiş yazmaz
   - Çalışan yokken başlıkta sayı yoktur ve not görünür; davet yokken "Davetler" yoktur. Boş, yükleniyor ve iki hata durumu docs/05'teki gibidir (FR-64)
+  - Ekrana dönünce liste arkada yenilenir
 - [ ] `invite_sheet_test`, davet formu (FR-13):
   - İki kişilik istek kırpılmış değerlerle gider; kart listenin başına gelir, şerit çıkmaz
   - Ekran 20'nin tablosundaki her yazı; yalnız harfi farklı e-posta da yinelenmiş sayılır
+  - Pencere ilk hatalı alana kayar
   - 10. kişiden sonra "Kişi ekle", tek satırda silme düğmesi yoktur; silinen satırın hatası kalmaz
   - `people[1].email` hatası 2. kişide yazar; `INVITATION_NOT_SENT` pencereyi açık bırakır, yeniden denemede liste istenmez
+  - Ekranda karşılığı olmayan alan hatası düğmenin üstünde yazar
   - İki kişiden birine kod gitmeyince pencere kapanır, yalnız o kişi "Kod gitmedi" olur ve "1 kişiye kod gönderilemedi." yazar; önceki davetin gitmeyen kişisi sayılmaz. Yeni kod gidince etiket "Bekliyor"a döner
   - Bağlantı ve sunucu hatasından sonra davet kaydedilmişse ikinci istek gitmez, kaydedilmemişse gider; önceden açılmış, başka kişiye giden veya başka sayıda çalışan arayan davet bu davet sayılmaz
+  - Cevabı gelmeyen davetten sonra liste de alınamazsa ikinci davet gönderilmez, hata yazar
 - [ ] `staff_screen_test`, kişi ve çalışan:
   - Yeni kodda "Yeni kod gönderildi."; gitmezse şerit, "Kod gitmedi" etiketi, yenilenen liste ve çalışan "Yeniden dene"
   - `INVITATION_CHANGED` yeni kodda ve iptalde pencereyi kapatır, listeyi yeniler, "Davetin durumu değişti." yazar
   - İptal ve çıkarma onaylanmadan istek gitmez; çıkarılan çalışan listeden kalkar (FR-14)
+  - Hata alan iptal penceresi "Vazgeç" ile kapanınca liste yenilenir
   - İstek sürerken üç pencere de kapanmaz
 - [ ] `invitation_layout_test` ve `staff_layout_test`: iki ekran ve pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, 50 karakterlik ad ve 75 karakterlik e-postayla, klavye açıkken ve iki temada taşmaz (FR-65)
 - [ ] Telefonda: sahip iki kişiyi bir kişilik davetle çağırır; hesabı olmayan kişi e-postasına gelen kodla katılır ve Takvim'i görür, ikinci kişi "Kontenjan doldu" görür (FR-66)

@@ -171,6 +171,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `new_ad_screen_test`, cevaplar:
   - Başarıda ilanın adresi açılır; geri basınca İlan aç değil, "İlanım" satırıyla Rezervasyon ayrıntısı görünür
   - Bağlantı koptuktan sonra "Yeniden dene", `AD_ALREADY_OPEN` alıp var olan ilanı açar
+  - `AD_ALREADY_OPEN` gelir ama rezervasyonda ilan yoksa sunucu hatası şeridi çıkar, form açık kalır
   - `AD_WINDOW_CLOSED` ve `BOOKING_ALREADY_CANCELLED` ekranı kapatır, kendi şeridini çıkarır, ayrıntı güncellenir
   - Backend'in satır hatası kendi satırına, not hatası nota gider; tanınmayan alan şerit çıkarır, yazılanlar kalır; şeritten sonra eksik formda eski hata yeniden yazmaz. Backend'in hatası, form değişmeden yeniden göndermeyi engellemez
   - Boş form sormadan kapanır; tek alanı değişen veya boş satır eklenen form çıkış onayı açar. Rezervasyon bilgisi olmadan açılırsa Rezervasyonlarım gelir. İstek sürerken geri, satır silme ve ikinci basış çalışmaz

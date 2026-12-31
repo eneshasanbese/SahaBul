@@ -204,6 +204,7 @@ Koşul docs/04'ün 5.1 bölümündedir. `IPitchVisibilityService`:
 - [ ] `PitchVisibilityTest` (FR-15, 17, 70):
   - Yayında olmayan, bir fiyatı veya akşam başlangıcı eksik, işletmesi onaysız ve sahibi askıda olan saha aramada (saatli arama dahil) çıkmaz; sayfası, saatleri ve yorumları 404 alır. Engel kalkınca saha geri gelir
   - Görünmeyen sahanın yorumlarını kendi sahibi ve çalışanı görür, başka işletmenin sahibi 403 alır
+  - Sahibi askıdaki çalışan yorumlarda 403 `OWNER_SUSPENDED` alır
 - [ ] `FavoriteTest` (FR-24):
   - Son eklenen üsttedir; görünmeyen saha `visible: false` ile listede kalır ve çıkarılabilir
   - Aynı anda gelen 8 ekleme isteğinin hepsi 204 alır, tek kayıt oluşur
