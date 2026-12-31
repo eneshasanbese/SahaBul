@@ -156,13 +156,25 @@ Yönetici, açık ilanı olan bir oyuncu ve yayında sahası olan onaylı bir sa
 Denenmeyenler:
 - Liste, arama, askıya alma ve yeniden açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, üç adres de 401 döndü.
 
+### 35 — Şikâyet ekranları ([35-complaint-screens.md](../../docs/prompts/35-complaint-screens.md))
+Yönetici, iki oyuncu, altında cevap olan bir yorum ve iki açık ilan gerekir. Yorumu ve ilanları şikâyet eden oyuncu yazmış olmamalıdır; kişi kendi içeriğini şikâyet edemez. 35'li sürüm kurulu olmalıdır.
+1. İki oyuncu Yorumlar'da aynı yorumu, biri ayrıca altındaki cevabı şikâyet eder: bayrak dolar ve bir daha dokunulmaz.
+2. Yönetici uygulamayı açar: menüde "Şikâyetler"de 3 yazar. Yorumu kaldırır: üç kart birden kalkar, menüdeki sayı silinir. Yorum saha sayfasında görünmez, puanı ortalamadan çıkar.
+3. Oyuncu bir ilanı şikâyet eder, yönetici ilanı kaldırır: ilan İlanlar'dan kalkar, sahibi ilanın yönetici tarafından kaldırıldığını görür.
+4. Oyuncu ikinci ilanı şikâyet eder, yönetici şikâyeti reddeder: ilan yerinde kalır, şikâyet Sonuçlanan'da "Reddedildi" yazar.
+
+2. adımdaki sayının 3 olması için önceden bekleyen şikâyet kalmamalıdır.
+
+Denenmeyenler:
+- Şikâyet etme, liste, ayrıntı, ret ve kaldırma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, sekiz adres de 401 döndü.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-35, 37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
