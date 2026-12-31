@@ -9,6 +9,8 @@ class AppCard extends StatelessWidget {
     super.key,
     this.padding = const EdgeInsets.symmetric(horizontal: side),
     this.onTap,
+    this.color,
+    this.borderColor,
   });
 
   /// Kartın içindeki yan boşluk.
@@ -19,12 +21,16 @@ class AppCard extends StatelessWidget {
   final EdgeInsets padding;
   final VoidCallback? onTap;
 
+  /// Verilmezse kartın olağan zemini ve kenarı.
+  final Color? color;
+  final Color? borderColor;
+
   @override
   Widget build(BuildContext context) => Material(
-    color: context.colors.surface,
+    color: color ?? context.colors.surface,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
-      side: BorderSide(width: _border, color: context.colors.border),
+      side: BorderSide(width: _border, color: borderColor ?? context.colors.border),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(

@@ -18,6 +18,7 @@ import '../../screens/business/businesses_screen.dart';
 import '../../screens/business/staff_screen.dart';
 import '../../screens/calendar/calendar_screen.dart';
 import '../../screens/complaints/complaints_screen.dart';
+import '../../screens/notifications/notifications_screen.dart';
 import '../../screens/payment/payment_screen.dart';
 import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
@@ -52,6 +53,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   },
   AppRoutes.ads: (_, _) => const AdsScreen(),
   r'/ads/:adId(\d+)': (_, state) => AdDetailScreen(int.parse(state.pathParameters['adId']!)),
+  AppRoutes.notifications: (_, _) => const NotificationsScreen(),
   AppRoutes.account: (_, _) => const AccountScreen(),
   AppRoutes.business: (_, _) => const BusinessScreen(approved: false),
   AppRoutes.accountBusiness: (_, _) => const BusinessScreen(approved: true),

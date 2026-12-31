@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Dosya depoda yoktur; o yokken uygulama telefon bildirimi olmadan derlenir.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.sahabul"
     compileSdk = flutter.compileSdkVersion

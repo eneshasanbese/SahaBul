@@ -7,6 +7,7 @@ import 'providers/menu_badge_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/api_client.dart';
+import 'services/push_messaging.dart';
 import 'services/secure_store.dart';
 
 Future<void> main() async {
@@ -18,6 +19,8 @@ Future<void> main() async {
   final session = SessionProvider(store);
   final api = ApiClient(baseUrl: apiBaseUrl, token: () => session.token, onExpired: session.expire);
 
+  final push = await FirebasePushMessaging.start();
+
   runApp(
     SahaBulApp(
       api: api,
@@ -25,6 +28,7 @@ Future<void> main() async {
       theme: theme,
       badges: MenuBadgeProvider(session, api, sources: badgeSources),
       router: AppRouter(session),
+      push: push,
     ),
   );
 }

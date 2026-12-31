@@ -7,10 +7,13 @@ import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/menu_badge_provider.dart';
 import 'providers/pending_invitation.dart';
+import 'providers/push_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
+import 'repositories/notification_repository.dart';
 import 'repositories/province_repository.dart';
 import 'services/api_client.dart';
+import 'services/push_messaging.dart';
 import 'widgets/layout/app_frame.dart';
 import 'widgets/session_gate.dart';
 
@@ -22,6 +25,7 @@ class SahaBulApp extends StatelessWidget {
     required this.theme,
     required this.badges,
     required this.router,
+    required this.push,
   });
 
   static const _turkish = Locale('tr', 'TR');
@@ -32,6 +36,9 @@ class SahaBulApp extends StatelessWidget {
   final MenuBadgeProvider badges;
   final AppRouter router;
 
+  /// Telefon bildirimi kurulmamışsa `null`.
+  final PushMessaging? push;
+
   @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
@@ -41,6 +48,11 @@ class SahaBulApp extends StatelessWidget {
       ChangeNotifierProvider.value(value: session),
       ChangeNotifierProvider.value(value: theme),
       ChangeNotifierProvider.value(value: badges),
+      ChangeNotifierProvider(
+        // Hiçbir ekran okumasa da izin sorulur ve dokunulan bildirim açılır.
+        lazy: false,
+        create: (_) => PushProvider(session, NotificationRepository(api), badges, router, push),
+      ),
     ],
     child: Consumer<ThemeProvider>(
       builder: (_, theme, _) => MaterialApp.router(

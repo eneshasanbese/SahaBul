@@ -2,4 +2,6 @@
 <resources>
     <!-- Açılış görünümünün zemini (docs/05, Temalar); app_colors.dart'taki brandBackground ile aynıdır. -->
     <color name="launch_background">#12633D</color>
+    <!-- Telefon bildiriminin rengi (docs/05 Ekran 6); açık temadaki ana düğme rengidir. -->
+    <color name="notification">#12633D</color>
 </resources>

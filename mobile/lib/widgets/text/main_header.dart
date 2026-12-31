@@ -18,20 +18,24 @@ class MainHeader extends StatelessWidget {
       child: ContentWidth(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 20, 18, 12),
-          child: Row(
-            spacing: 12,
-            children: [
-              Expanded(
-                child: Semantics(
+          child: SizedBox(
+            width: double.infinity,
+            // Sığmayan bağlantı alt satıra geçer.
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              children: [
+                Semantics(
                   header: true,
                   child: Text(
                     title,
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                   ),
                 ),
-              ),
-              ?action,
-            ],
+                ?action,
+              ],
+            ),
           ),
         ),
       ),

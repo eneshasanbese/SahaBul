@@ -4,6 +4,7 @@ import '../core/errors/app_error.dart';
 import '../core/routing/app_routes.dart';
 import '../repositories/business_admin_repository.dart';
 import '../repositories/complaint_admin_repository.dart';
+import '../repositories/notification_repository.dart';
 import '../services/api_client.dart';
 import 'session_provider.dart';
 
@@ -12,6 +13,13 @@ typedef BadgeSources = Map<Visitor, Map<String, Future<int> Function(ApiClient a
 
 /// Uygulamadaki rozetler (docs/05, Alt menü).
 final BadgeSources badgeSources = {
+  for (final visitor in const [
+    Visitor.player,
+    Visitor.pendingOwner,
+    Visitor.owner,
+    Visitor.employee,
+  ])
+    visitor: {AppRoutes.notifications: (api) => NotificationRepository(api).unreadCount()},
   Visitor.admin: {
     AppRoutes.businesses: (api) => BusinessAdminRepository(api).pendingCount(),
     AppRoutes.complaints: (api) => ComplaintAdminRepository(api).pendingCount(),

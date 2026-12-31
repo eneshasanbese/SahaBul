@@ -57,6 +57,14 @@ abstract final class Formats {
   static String date(DateTime date, {required DateTime today}) =>
       '${date.day} ${_monthOf(date).name}${date.year == today.year ? '' : ' ${date.year}'}';
 
+  /// "Bugün", "Dün", sonra [date].
+  static String dayName(DateTime day, {required DateTime today}) =>
+      switch (today.difference(DateTime.utc(day.year, day.month, day.day)).inDays) {
+        0 => 'Bugün',
+        1 => 'Dün',
+        _ => date(day, today: today),
+      };
+
   /// "22 Aralık'ta", "20 Aralık 2025'te".
   static String dateAt(DateTime date, {required DateTime today}) {
     final suffix = date.year == today.year ? _monthOf(date).at : _atSuffixes.of(date.year);
