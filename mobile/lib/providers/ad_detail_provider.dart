@@ -4,12 +4,14 @@ import '../core/load_provider.dart';
 import '../core/view_state.dart';
 import '../models/ad.dart';
 import '../models/ad_detail.dart';
+import '../models/complaint.dart';
 import '../repositories/ad_repository.dart';
+import '../repositories/complaint_repository.dart';
 import '../repositories/join_request_repository.dart';
 
-/// Tek ilan, istek gönderilecek satır ve ilandaki bütün işlemler (FR-51, FR-52).
+/// Tek ilan, istek gönderilecek satır ve ilandaki bütün işlemler (FR-51, FR-52, FR-62).
 class AdDetailProvider extends LoadProvider<AdDetail> {
-  AdDetailProvider(this._ads, this._requests, this._adId) {
+  AdDetailProvider(this._ads, this._requests, this._complaints, this._adId) {
     _sending.addListener(notifyListeners);
     _answering.addListener(notifyListeners);
   }
@@ -19,6 +21,7 @@ class AdDetailProvider extends LoadProvider<AdDetail> {
 
   final AdRepository _ads;
   final JoinRequestRepository _requests;
+  final ComplaintRepository _complaints;
   final int _adId;
   final _sending = ActionState();
   final _answering = ActionState();
@@ -116,6 +119,12 @@ class AdDetailProvider extends LoadProvider<AdDetail> {
   Future<void> leave(int requestId) => _changeByOther(() => _requests.leave(requestId));
 
   Future<void> remove(int requestId) => _changeByOther(() => _requests.remove(requestId));
+
+  /// İlanı şikâyet eder ve bayrağını doldurur; ilan yeniden istenmez.
+  Future<void> complain(ComplaintReason reason, String? description) async {
+    await _complaints.send(ComplaintType.ad, _adId, reason, description);
+    if (state case DataState(:final data)) setData(data.withComplaint());
+  }
 
   Future<void> close() => _change(() => _ads.close(_adId), const {});
 

@@ -8,11 +8,13 @@ import '../../core/view_state.dart';
 import '../../models/ad_detail.dart';
 import '../../providers/ad_detail_provider.dart';
 import '../../repositories/ad_repository.dart';
+import '../../repositories/complaint_repository.dart';
 import '../../repositories/join_request_repository.dart';
 import '../../services/api_client.dart';
 import '../../widgets/bars/app_strip.dart';
 import '../../widgets/bars/bottom_panel.dart';
 import '../../widgets/bars/selection_bar.dart';
+import '../../widgets/buttons/header_flag.dart';
 import '../../widgets/buttons/primary_button.dart';
 import '../../widgets/cards/ad_tags.dart';
 import '../../widgets/cards/info_card.dart';
@@ -25,6 +27,7 @@ import '../../widgets/states/state_builder.dart';
 import '../../widgets/states/status_view.dart';
 import '../../widgets/text/detail_title.dart';
 import '../../widgets/text/inner_header.dart';
+import '../complaints/complaint_sheet.dart';
 import 'joiner_section.dart';
 import 'owner_section.dart';
 
@@ -45,7 +48,12 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
   void initState() {
     super.initState();
     final api = context.read<ApiClient>();
-    _ad = AdDetailProvider(AdRepository(api), JoinRequestRepository(api), widget.adId)..load();
+    _ad = AdDetailProvider(
+      AdRepository(api),
+      JoinRequestRepository(api),
+      ComplaintRepository(api),
+      widget.adId,
+    )..load();
   }
 
   @override
@@ -60,6 +68,15 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
     if (_ad.sendError case final error?) AppStrip.error(context, error, onRetry: _send);
   }
 
+  Future<void> _complain() async {
+    final end = await showComplaintSheet(context, _ad.complain);
+    if (end == ComplaintSheetEnd.untouched || end == ComplaintSheetEnd.sent) return;
+    await _ad.refresh();
+    if (end == ComplaintSheetEnd.contentGone && _ad.state is! ErrorState && mounted) {
+      AppStrip.info(context, 'İlan kaldırıldığı için şikâyet edilemez.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) => RefreshOnReturn(
     onReturn: _ad.refresh,
@@ -69,7 +86,7 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
         backgroundColor: context.colors.listBackground,
         body: Column(
           children: [
-            const InnerHeader('İlan'),
+            InnerHeader('İlan', trailing: _flag()),
             Expanded(
               child: StateBuilder(
                 _ad,
@@ -88,6 +105,16 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
       ),
     ),
   );
+
+  /// Kimin şikâyet edebileceğini backend söyler (FR-62).
+  Widget? _flag() => switch (_ad.state) {
+    DataState(:final data) when data.complainable || data.complained => HeaderFlag(
+      complained: data.complained,
+      label: 'İlanı şikâyet et',
+      onTap: _complain,
+    ),
+    _ => null,
+  };
 
   List<Widget> _parts(BuildContext context, AdDetail ad) {
     final title = DetailTitle(

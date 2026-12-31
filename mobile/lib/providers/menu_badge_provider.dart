@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../core/errors/app_error.dart';
 import '../core/routing/app_routes.dart';
 import '../repositories/business_admin_repository.dart';
+import '../repositories/complaint_admin_repository.dart';
 import '../services/api_client.dart';
 import 'session_provider.dart';
 
@@ -11,7 +12,10 @@ typedef BadgeSources = Map<Visitor, Map<String, Future<int> Function(ApiClient a
 
 /// Uygulamadaki rozetler (docs/05, Alt menü).
 final BadgeSources badgeSources = {
-  Visitor.admin: {AppRoutes.businesses: (api) => BusinessAdminRepository(api).pendingCount()},
+  Visitor.admin: {
+    AppRoutes.businesses: (api) => BusinessAdminRepository(api).pendingCount(),
+    AppRoutes.complaints: (api) => ComplaintAdminRepository(api).pendingCount(),
+  },
 };
 
 /// Alt menü düğmelerinin rozet sayıları; anahtarı düğmenin adresidir.

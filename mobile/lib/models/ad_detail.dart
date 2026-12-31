@@ -23,6 +23,8 @@ class AdDetail {
     required this.requests,
     required this.participants,
     required this.totalRequestCount,
+    required this.complainable,
+    required this.complained,
   });
 
   /// Beklenmeyen veride [ServerError] fırlatır.
@@ -47,6 +49,8 @@ class AdDetail {
           'requests': final List<dynamic>? requests,
           'participants': final List<dynamic>? participants,
           'totalRequestCount': final int? totalRequestCount,
+          'complainable': final bool complainable,
+          'complained': final bool complained,
         }
         when !own || (requests != null && participants != null && totalRequestCount != null)) {
       final ad = AdDetail(
@@ -70,6 +74,8 @@ class AdDetail {
           for (final participant in participants ?? const []) AdParticipant.fromJson(participant),
         ],
         totalRequestCount: totalRequestCount ?? 0,
+        complainable: complainable,
+        complained: complained,
       );
       if (ad._rowsKnown) return ad;
     }
@@ -110,6 +116,12 @@ class AdDetail {
   /// İlana gelmiş bütün istekler, sonuçlananlar dahil.
   final int totalRequestCount;
 
+  /// Kişi bu ilanı şu an şikâyet edebilir (FR-62).
+  final bool complainable;
+
+  /// Kişi bu ilanı şikâyet etti.
+  final bool complained;
+
   AdPosition positionOf(int id) => positions.firstWhere((position) => position.id == id);
 
   /// İsteklerin ve katılanların satırları bu ilanda var.
@@ -123,28 +135,38 @@ class AdDetail {
   }
 
   /// [positionId] satırı dolmuş hâli.
-  AdDetail withFilled(int positionId) => AdDetail(
-    own: own,
-    ownerName: ownerName,
-    status: status,
-    closeReason: closeReason,
-    businessName: businessName,
-    pitchName: pitchName,
-    districtName: districtName,
-    provinceName: provinceName,
-    startsAt: startsAt,
-    note: note,
+  AdDetail withFilled(int positionId) => _copyWith(
     positions: [
       for (final position in positions) position.id == positionId ? position.filled() : position,
     ],
-    lastHour: lastHour,
-    started: started,
-    ended: ended,
-    myRequest: myRequest,
-    requests: requests,
-    participants: participants,
-    totalRequestCount: totalRequestCount,
   );
+
+  /// Kişinin şikâyet ettiği hâli.
+  AdDetail withComplaint() => _copyWith(complainable: false, complained: true);
+
+  AdDetail _copyWith({List<AdPosition>? positions, bool? complainable, bool? complained}) =>
+      AdDetail(
+        own: own,
+        ownerName: ownerName,
+        status: status,
+        closeReason: closeReason,
+        businessName: businessName,
+        pitchName: pitchName,
+        districtName: districtName,
+        provinceName: provinceName,
+        startsAt: startsAt,
+        note: note,
+        positions: positions ?? this.positions,
+        lastHour: lastHour,
+        started: started,
+        ended: ended,
+        myRequest: myRequest,
+        requests: requests,
+        participants: participants,
+        totalRequestCount: totalRequestCount,
+        complainable: complainable ?? this.complainable,
+        complained: complained ?? this.complained,
+      );
 }
 
 /// İlanın neden kapandığı (FR-55, FR-71).

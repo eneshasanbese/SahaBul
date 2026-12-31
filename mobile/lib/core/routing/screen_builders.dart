@@ -17,6 +17,7 @@ import '../../screens/business/business_screen.dart';
 import '../../screens/business/businesses_screen.dart';
 import '../../screens/business/staff_screen.dart';
 import '../../screens/calendar/calendar_screen.dart';
+import '../../screens/complaints/complaints_screen.dart';
 import '../../screens/payment/payment_screen.dart';
 import '../../screens/pitch/new_pitch_screen.dart';
 import '../../screens/pitch/pitch_edit_screen.dart';
@@ -56,6 +57,7 @@ final screenBuilders = <String, GoRouterWidgetBuilder>{
   AppRoutes.employees: (_, _) => const StaffScreen(),
   AppRoutes.businesses: (_, _) => const BusinessesScreen(),
   AppRoutes.users: (_, _) => const UsersScreen(),
+  AppRoutes.complaints: (_, _) => const ComplaintsScreen(),
   AppRoutes.calendar: (_, _) => const CalendarScreen(),
   r'/businesses/:businessId(\d+)/calendar': (_, state) =>
       CalendarScreen(businessId: int.parse(state.pathParameters['businessId']!)),

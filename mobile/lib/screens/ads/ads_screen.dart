@@ -14,9 +14,9 @@ import '../../providers/ads_provider.dart';
 import '../../repositories/ad_repository.dart';
 import '../../repositories/join_request_repository.dart';
 import '../../services/api_client.dart';
+import '../../widgets/cards/ad_summary_card.dart';
 import '../../widgets/cards/ad_tags.dart';
 import '../../widgets/cards/join_request_card.dart';
-import '../../widgets/cards/player_ad_card.dart';
 import '../../widgets/fields/filter_chips.dart';
 import '../../widgets/fields/filter_row.dart';
 import '../../widgets/layout/content_width.dart';
@@ -166,14 +166,8 @@ class _AdsScreenState extends State<AdsScreen> {
     ),
   };
 
-  Widget _adCard(AdSummary ad, {bool mine = false}) => PlayerAdCard(
-    Formats.turkey(ad.startsAt),
-    ad.businessName,
-    '${ad.pitchName} · ${ad.districtName}',
-    [
-      for (final row in ad.positions)
-        AdCardRow(row.position.label, row.level.label, row.openCount, row.feePerPerson),
-    ],
+  Widget _adCard(AdSummary ad, {bool mine = false}) => AdSummaryCard(
+    ad,
     tag: mine ? adTag(ad.status) : null,
     trailing: switch (ad.pendingRequestCount) {
       null || 0 => null,

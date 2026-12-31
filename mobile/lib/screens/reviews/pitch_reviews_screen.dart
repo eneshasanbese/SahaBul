@@ -5,12 +5,15 @@ import 'package:provider/provider.dart';
 import '../../core/errors/app_error.dart';
 import '../../core/formats.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/view_state.dart';
 import '../../models/pitch_review.dart';
 import '../../models/session_user.dart';
 import '../../providers/pitch_reviews_provider.dart';
 import '../../providers/session_provider.dart';
+import '../../repositories/complaint_repository.dart';
 import '../../repositories/review_repository.dart';
 import '../../services/api_client.dart';
+import '../../widgets/bars/app_strip.dart';
 import '../../widgets/cards/rating_summary.dart';
 import '../../widgets/pitch/owner_suspended_view.dart';
 import '../../widgets/pitch/pitch_hidden_view.dart';
@@ -20,9 +23,10 @@ import '../../widgets/states/skeleton_card.dart';
 import '../../widgets/states/state_builder.dart';
 import '../../widgets/states/status_view.dart';
 import '../../widgets/text/inner_header.dart';
+import '../complaints/complaint_sheet.dart';
 import 'reply_sheet.dart';
 
-/// Ekran 9: Saha yorumları (FR-46). Girişsiz kişi de okur (FR-09).
+/// Ekran 9: Saha yorumları (FR-46, FR-62). Girişsiz kişi de okur (FR-09).
 class PitchReviewsScreen extends StatefulWidget {
   const PitchReviewsScreen(this.pitchId, {super.key});
 
@@ -33,10 +37,7 @@ class PitchReviewsScreen extends StatefulWidget {
 }
 
 class _PitchReviewsScreenState extends State<PitchReviewsScreen> {
-  late final _reviews = PitchReviewsProvider(
-    ReviewRepository(context.read<ApiClient>()),
-    widget.pitchId,
-  );
+  late final PitchReviewsProvider _reviews;
   late final UserRole? _role = context.read<SessionProvider>().user?.role;
 
   /// Oyuncu ve sahip her yoruma cevap yazar (FR-47).
@@ -45,7 +46,9 @@ class _PitchReviewsScreenState extends State<PitchReviewsScreen> {
   @override
   void initState() {
     super.initState();
-    _reviews.load();
+    final api = context.read<ApiClient>();
+    _reviews = PitchReviewsProvider(ReviewRepository(api), ComplaintRepository(api), widget.pitchId)
+      ..load();
   }
 
   @override
@@ -56,6 +59,18 @@ class _PitchReviewsScreenState extends State<PitchReviewsScreen> {
 
   void _reply(PitchReview review) =>
       showReplySheet(context, _reviews, review, asBusiness: _role == UserRole.owner);
+
+  Future<void> _complain(PitchReview review, PitchReviewReply? reply) async {
+    final end = await showComplaintSheet(
+      context,
+      (reason, description) => _reviews.complain(review.id, reply?.id, reason, description),
+    );
+    if (end == ComplaintSheetEnd.untouched || end == ComplaintSheetEnd.sent) return;
+    await _reviews.refresh();
+    if (end == ComplaintSheetEnd.contentGone && _reviews.state is! ErrorState && mounted) {
+      AppStrip.info(context, 'İçerik kaldırıldığı için şikâyet edilemez.');
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -99,6 +114,7 @@ class _PitchReviewsScreenState extends State<PitchReviewsScreen> {
     review,
     today: Formats.today(),
     onReply: _canReply ? () => _reply(review) : null,
+    onComplain: (reply) => _complain(review, reply),
   );
 }
 
