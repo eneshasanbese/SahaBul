@@ -4,11 +4,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/theme/app_colors.dart';
 import '../buttons/icon_tap.dart';
 import '../cards/app_photo.dart';
+import '../layout/content_width.dart';
 import 'favorite_button.dart';
 
 /// Ayrıntı ekranının üstünde yana kaydırılan fotoğraflar, geri ve favori düğmesi.
 ///
-/// Durum çubuğunun arkasına uzar.
+/// Durum çubuğunun arkasına uzar. Fotoğraf ekran boyunca, düğmeler içerik genişliğindedir.
 class PhotoHeader extends StatefulWidget {
   const PhotoHeader(
     List<String> this.photoUrls, {
@@ -43,39 +44,45 @@ class _PhotoHeaderState extends State<PhotoHeader> {
   @override
   Widget build(BuildContext context) {
     final statusBar = MediaQuery.paddingOf(context).top;
-    final buttonTop = statusBar + _fromEdge;
     return SizedBox(
       height: statusBar + PhotoHeader.height,
       child: Stack(
         children: [
           Positioned.fill(child: _photos(context)),
           Positioned(
-            top: buttonTop,
-            left: _fromEdge,
-            child: _circle(
-              IconTap(
-                LucideIcons.chevronLeft,
-                'Geri',
-                () => Navigator.maybePop(context),
-                size: _iconSize,
-                area: _buttonSize,
-                color: context.colors.text,
-              ),
-            ),
-          ),
-          if (widget.onFavorite case final onFavorite?)
-            Positioned(
-              top: buttonTop,
-              right: _fromEdge,
-              child: _circle(
-                FavoriteButton(
-                  onFavorite,
-                  favorite: widget.favorite,
-                  size: _iconSize,
-                  area: _buttonSize,
+            top: statusBar + _fromEdge,
+            left: 0,
+            right: 0,
+            child: ContentWidth(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: _fromEdge),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _circle(
+                      IconTap(
+                        LucideIcons.chevronLeft,
+                        'Geri',
+                        () => Navigator.maybePop(context),
+                        size: _iconSize,
+                        area: _buttonSize,
+                        color: context.colors.text,
+                      ),
+                    ),
+                    if (widget.onFavorite case final onFavorite?)
+                      _circle(
+                        FavoriteButton(
+                          onFavorite,
+                          favorite: widget.favorite,
+                          size: _iconSize,
+                          area: _buttonSize,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
+          ),
         ],
       ),
     );
