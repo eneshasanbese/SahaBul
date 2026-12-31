@@ -315,7 +315,7 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 
 | Bileşen | Görünüm |
 |---|---|
-| Ana başlık | Alt menülü ekranların başlığı. Geri düğmesi yoktur. 22 boyut, 700. Zemin kart ve form zemini. Boşluk: üstte 20, yanlarda 18, altta 12. Sağda bağlantı (14) veya simgeli bağlantı olabilir |
+| Ana başlık | Alt menülü ekranların başlığı. Geri düğmesi yoktur. 22 boyut, 700. Zemin kart ve form zemini. Boşluk: üstte 20, yanlarda 18, altta 12. Sağda bağlantı (14) veya simgeli bağlantı olabilir; sığmazsa başlığın altına geçer |
 | İç başlık | Solda geri simgesi (22), 10 sağında başlık (18, 600, sığmazsa sonu "…"). Adımlı formda sağda "1/2" gibi adım sayısı (13, soluk yazı); ayrıntı ekranında sağda simge olabilir (22, bağlantı renginde). Zemin kart ve form zemini. Boşluk: üstte 16, yanlarda 16, altta 12 |
 | Başlık bayrağı | İç başlığın sağında bayrak simgesi (22, bağlantı renginde), dokunma alanı 40; Şikâyet penceresini açar. Kişi içeriği şikâyet ettiyse bayrak dolu ve alan içi ipucu renginde; dokunulmaz |
 | Sekme çubuğu | Başlığın altında, kart ve form zemininde; altında 1 çizgi (çizgi rengi). Yanlarda 18 boşluk. Sekmeler yazı genişliğinde, 44 yükseklikte, aralarında 22; yazı 14, 600, soluk yazı. Seçili sekme bağlantı renginde, altında 3 kalınlıkta çizgi (bağlantı rengi, üst köşeleri 2). Sığmayan sekmeler yana kayar |

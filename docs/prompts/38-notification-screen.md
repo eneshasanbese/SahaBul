@@ -49,12 +49,18 @@ Yollar `mobile/` altındadır:
 | `lib/providers/push_provider.dart` | yeni | İzin, FCM anahtarı, gelen ve dokunulan bildirim |
 | `lib/providers/notifications_provider.dart` | yeni | Liste ve okunmuş yapma |
 | `lib/providers/menu_badge_provider.dart` | değişecek | `badgeSources`'a dört satır |
+| `lib/widgets/cards/app_card.dart`, `icon_box.dart` | değişecek | `AppCard({color, borderColor})`, `IconBox({strong})`: okunmamış kartın renkleri |
+| `lib/widgets/text/main_header.dart` | değişecek | Sığmayan bağlantı başlığın altına geçer |
 | `lib/widgets/notification/day_header.dart`, `notification_card.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) üç bileşen; okunmamış kart aynı sınıftır |
 | `lib/screens/notifications/notifications_screen.dart` | yeni | Ekran 6 |
 | `test/support/fake_push.dart` | yeni | `PushMessaging`'in sahtesi: izin durumu, izin penceresinin cevabı, üç akış, çağrı listesi |
-| `test/support/test_app.dart`, `gallery.dart` | değişecek | `TestApp({push})`, verilmezse telefon bildirimi yoktur; gün başlığı, okunmuş ve okunmamış kart |
+| `test/support/notification_screen.dart` | yeni | Bildirim cevapları, telefon bildiriminin `data`'sı, ekranı açan yardımcılar |
+| `test/support/test_app.dart`, `gallery.dart` | değişecek | `TestApp({push})`, verilmezse telefon bildirimi yoktur; başka ekranı deneyen testlerde Bildirimler geçici ekrandır; gün başlığı, okunmuş ve okunmamış kart |
+| `test/support/complaint_screens.dart` | değişecek | Yalnız yöneticinin rozetleri verilir |
+| `test/main_test.dart` | değişecek | Firebase'in kanalı cevaplanır; yoksa `main()` testte sonsuza kadar bekler |
+| `test/core/formats_test.dart`, `test/widgets/text_test.dart`, `gallery_test.dart` | değişecek | `Formats.dayName`, sığmayan bağlantı, üç yeni bileşen |
 | `test/providers/menu_badge_test.dart` | değişecek | Oyuncu, sahip ve çalışanda `/api/notifications/unread-count` da istenir |
-| `test/services/firebase_push_messaging_test.dart`, `test/providers/push_provider_test.dart`, `test/screens/notifications/notifications_screen_test.dart` | yeni | 9. bölümdeki testler |
+| `test/services/firebase_push_messaging_test.dart`, `test/providers/push_provider_test.dart`, `test/models/app_notification_test.dart`, `test/screens/notifications/notifications_screen_test.dart`, `notifications_layout_test.dart` | yeni | 9. bölümdeki testler |
 
 ## 5. Teknik sözleşme
 
@@ -105,7 +111,7 @@ Yollar `mobile/` altındadır:
 
 ### `PushProvider`
 
-`PushProvider(session, repository, badges, router, messaging)`; uygulama boyunca tektir, `app.dart`'ta verilir. `messaging` `null` ise hiçbir şey yapmaz. Ekranlara gelen bildirimi `ChangeNotifier` olarak haber verir.
+`PushProvider(session, repository, badges, router, messaging)`; uygulama boyunca tektir. `main.dart` `FirebasePushMessaging.start()`'ın sonucunu `SahaBulApp({push})`'a verir; `app.dart` `PushProvider`'ı `lazy: false` ile kurar, çünkü onu Bildirimler dışında okuyan ekran yoktur. `messaging` `null` ise hiçbir şey yapmaz. Ekranlara gelen bildirimi `ChangeNotifier` olarak haber verir.
 
 **Bağlanma.** Oturum değişince ve uygulama öne gelince, bir sonraki kare çizildikten sonra çalışır:
 
@@ -145,12 +151,12 @@ Bildirimin açtığı adres, listede de telefon bildiriminde de buradan bulunur:
 
 - **`NotificationsProvider`:** `PagedProvider<AppNotification>`, sayfa boyu 20. `RefreshOnReturn`'de, `AppLifecycleListener.onResume`'da ve `PushProvider` haber verince `refresh()`.
 - **Bildirime dokununca:** `markRead(bildirim)`, ardından adres açılır. Adres rolün ilk ekranıysa `context.go`, değilse `context.push`.
-- **`markRead`:** Okunmuş bildirimde istek göndermez. Kartı `replace` ile hemen okunmuş yapar, rozeti 1 azaltır, sonra isteği gönderir. İstek bitince rozet yenilenir, hata sessizdir. Liste istekleri süren okunmuş isteğini bekler; yoksa ekrana hızlı dönen kişi kartı yine okunmamış görürdü.
+- **`markRead`:** Okunmuş bildirimde istek göndermez. Kartı `replace` ile hemen okunmuş yapar, rozeti 1 azaltır, sonra isteği gönderir. İstek bitince rozet yenilenir, hata sessizdir. Liste istekleri süren okunmuş isteklerinin hepsini bekler, yalnız sonuncuyu değil; yoksa ekrana hızlı dönen kişi kartı yine okunmamış görürdü.
 - **"Tümünü okundu say":** `ActionState`. Başarılı olunca yüklü kartların hepsi okunmuş, rozet 0 olur; sonra liste ve rozet yenilenir. Hata docs/05'teki işlem hatası şerididir.
 - **Bağlantı ne zaman görünür:** Liste doluyken rozetin sayısı 0'dan büyükse veya yüklü kartlardan biri okunmamışsa. Okunmamış bildirim henüz yüklenmemiş sayfada olabilir; sayı da gelmemiş olabilir.
 - **Gün başlığı:** `Formats.dayName(gün, today:)` "Bugün", "Dün" veya `Formats.date` döndürür. Başlık, günü önceki bildiriminkinden farklı olan kartın üstünde, onunla aynı liste öğesinde çizilir. Gün ve saat `Formats.turkey(createdAt)`'tan alınır.
 - **Boşluklar:** Parçaların arası docs/05'teki gibi 8'dir. Kartların arası `PagedList`'e `gap: 8` ile verilir; gün başlığı ile kartının arası liste öğesinin içindedir.
-- **`NotificationCard`:** Simgeyi `NotificationType`'tan seçer; başlık ve açıklama backend'den geldiği gibi yazılır. Okunmamış kartın ekran okuyucu yazısı "Okunmamış" ile başlar.
+- **`NotificationCard`:** Simgeyi `NotificationType`'tan seçer; başlık ve açıklama backend'den geldiği gibi yazılır. Okunmamış kartın ekran okuyucu yazısı "Okunmamış" ile başlar. Kart `Semantics(container: true)` içindedir; yoksa ekran okuyucu gün başlığını altındaki kartla tek düğme gibi okur.
 - **Rozet:** `badgeSources`'ta `player`, `pendingOwner`, `owner` ve `employee`'ye `/notifications` → `unreadCount()` eklenir.
 
 ## 6. Adımlar
@@ -202,31 +208,34 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Android'in -1, 0, 1 ve 3 cevapları `notAsked`, `denied`, `granted` ve `denied` olur; `permission()` izin istemez
   - `register()` `Messaging#register` çağırır, `getToken` çağırmaz; `Messaging#onRegistered` `ids`'e düşer
   - `onMessage`, `onMessageOpenedApp` ve açan bildirim doğru üyeden gelir; kanal hata verince dört metot da hata fırlatmaz
+- [ ] `app_notification_test` (FR-57): hedefin adresi listede ve telefon bildiriminde aynıdır; eksik veya tanınmayan değer telefon bildiriminde `null`, listede `ServerError`'dur
 - [ ] `push_provider_test`, izin ve anahtar (FR-56):
-  - Girişten önce izin sorulmaz; girişten sonra ilk ekran çizilince bir kez sorulur ve anahtar oturumla gönderilir
+  - Girişten önce ve açılışta oturum sorulamadıysa izin sorulmaz; girişten sonra ilk ekran çizilince bir kez sorulur ve anahtar oturumla gönderilir
   - Pencere açıkken uygulama öne gelirse ikinci kez sorulmaz; reddedilince sonraki girişte de sorulmaz, ayarlardan verilince anahtar gönderilir
   - Kayıtlı oturumla açılışta anahtar yeniden gönderilir; aynı oturumda ikinci kez gönderilmez; değişen anahtar gönderilir
   - 409'da şerit çıkmaz, öne gelince yeniden denenir
   - Başka hesapla girilince anahtar yeni oturumla gider; pencere açıkken hesap değişirse yeni oturumla gider, çıkılırsa kayıt yapılmaz; oturumsuz ve yöneticide gitmez, yöneticiden izin istenmez
 - [ ] `push_provider_test`, dokunma (FR-57):
-  - Arka plandayken ve kapalıyken dokununca dört hedefin ekranı açılır, bildirim okunmuş olur, okunmuş isteği bitince rozet yenilenir, geri tuşu rolün ilk ekranını açar
+  - Arka plandayken ve kapalıyken dokununca dört hedefin ekranı açılır, bildirim okunmuş olur, okunmuş isteği bitince, hata alsa da rozet yenilenir ve şerit çıkmaz, geri tuşu rolün ilk ekranını açar
   - Onaylanmamış sahipte `BUSINESS` `/business`'ı açar ve geri dönülecek ekran kalmaz; ekran öne gelince yenilenir
   - Oturum sorulamadıysa hedef "Yeniden dene"den sonra açılır; oturum yoksa Giriş açılır ve sonraki girişte hedef açılmaz
   - Çalışana kapalı `AD` hedefi yalnız Takvim'i açar; eksik ve tanınmayan `data` uygulamayı değiştirmez
 - [ ] `notifications_screen_test`, görünüm (FR-57):
   - `2026-12-26T21:00:00Z` 27 Aralık'ta "Bugün" altında "00:00", `20:59:00Z` "Dün" altında "23:59" yazar; başka yılın günü "31 Aralık 2025"tir
   - Aynı günün başlığı, sonraki sayfadan gelen kartta da yinelenmez; gece yarısından sonra öne gelince "Bugün" "Dün" olur
+  - Ekran okuyucu gün başlığını karttan ayrı okur, okunmamış kartı "Okunmamış" ile başlatır
   - 14 türün simgesi docs/05'teki gibidir; okunmamış kartın zemini, yazı kalınlığı ve simge rengi okunmuşunkinden farklıdır
   - Boş yazısı oyuncuda ve diğer rollerde docs/05'teki gibidir; yükleniyor, hata ve tanınmayan tür durumları (FR-64)
 - [ ] `notifications_screen_test`, okunma (FR-57):
-  - Ekranı açmak okunmuş isteği göndermez; dokunmak yalnız o bildirimi okunmuş yapar ve rozeti azaltır; okunmuş bildirim istek göndermez
+  - Ekranı açmak okunmuş isteği göndermez; dokunmak cevabı beklemeden yalnız o bildirimi okunmuş yapar ve rozeti azaltır; okunmuş bildirim istek göndermez
   - İstek düşerse şerit çıkmaz, sonraki yenilemede kart okunmamış görünür
-  - Okunmuş isteği sürerken geri dönülürse liste isteği onu bekler
-  - "Tümünü okundu say" 25 okunmamışı sıfırlar, sürerken ikinci istek göndermez, 500'de şerit çıkarır; okunmamış yalnız yüklenmemiş sayfadaysa da, sayı gelmediyse de bağlantı görünür
+  - Okunmuş isteği sürerken geri dönülürse liste isteği onu bekler; iki istek sürüyorsa, ikincisi önce bitse de ikisini bekler
+  - "Tümünü okundu say" 25 okunmamışı sıfırlar, sürerken ikinci istek göndermez, 500'de şerit çıkarır; okunmamış yalnız yüklenmemiş sayfadaysa da, sayı gelmediyse de, sayı listeden sonra gelirse de bağlantı görünür; şeritteki "Yeniden dene" isteği yineler
+  - "Tümünü okundu say" başarılı olup yenileme düşerse kartlar okunmuş, rozet 0 kalır, şerit çıkmaz. Liste boşsa sayı 0'dan büyük olsa da bağlantı görünmez
   - Altı hedef doğru adresi açar; geri tuşu Bildirimler'e döner
 - [ ] Uygulama açıkken gelen bildirim rozeti ve açık listeyi yeniler, açık ekranı değiştirmez, şerit çıkarmaz (FR-57)
 - [ ] `menu_badge_test`: `unread-count` oyuncu, onaylı ve onaylanmamış sahip ve çalışanda istenir, yöneticide istenmez (FR-10)
-- [ ] Ekran 320 × 568, 360 × 740, 740 × 360 ve 1000 × 800 boyutlarda, 2 kat yazı boyutunda, uzun saha adı ve dört haneli rozetle taşmaz (FR-65)
+- [ ] `notifications_layout_test`: ekran 320 × 568, 360 × 740, 740 × 360 ve 1000 × 800 boyutlarda, 2 kat yazı boyutunda, uzun saha adı ve dört haneli rozetle taşmaz (FR-65)
 - [ ] Yayın APK'sında Android SDK'nın `aapt2 dump resources` çıktısı `fcm_fallback_notification_channel_label` için "Bildirimler" gösterir
 - [ ] Telefonda (FR-56, FR-57, FR-58):
   - Oyuncu ilk girişte izin penceresini görür ve izin verir. Uygulama kapalıyken işletme rezervasyonunu iptal eder: zil simgeli bildirim gelir, dokununca Rezervasyon ayrıntısı açılır, bildirim listede okunmuş görünür
