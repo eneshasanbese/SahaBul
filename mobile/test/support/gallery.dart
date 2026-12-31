@@ -7,6 +7,7 @@ import 'package:sahabul/models/complaint.dart';
 import 'package:sahabul/models/day_slots.dart';
 import 'package:sahabul/models/pitch_detail.dart';
 import 'package:sahabul/models/pitch_status.dart';
+import 'package:sahabul/models/report.dart';
 import 'package:sahabul/models/session_user.dart';
 import 'package:sahabul/models/user_summary.dart';
 import 'package:sahabul/models/working_hours.dart';
@@ -83,6 +84,9 @@ import 'package:sahabul/widgets/pitch/photo_header.dart';
 import 'package:sahabul/widgets/pitch/price_card.dart';
 import 'package:sahabul/widgets/pitch/rating_link.dart';
 import 'package:sahabul/widgets/pitch/slot_grid.dart';
+import 'package:sahabul/widgets/report/income_card.dart';
+import 'package:sahabul/widgets/report/occupancy_card.dart';
+import 'package:sahabul/widgets/report/occupancy_table.dart';
 import 'package:sahabul/widgets/sheets/app_sheet.dart';
 import 'package:sahabul/widgets/sheets/confirm_sheet.dart';
 import 'package:sahabul/widgets/sheets/conflict_sheet.dart';
@@ -727,4 +731,17 @@ final gallery = <String, GalleryItem>{
   'Açılış görünümü': GalleryItem.fullWidth((_) => const SizedBox(height: 400, child: SplashView())),
   'Yükleniyor işareti': GalleryItem((_) => const BrandSpinner()),
   'Profil başı': GalleryItem((_) => const ProfileHeader(longText, 'Sistem yöneticisi')),
+  'Doluluk kartı': GalleryItem((_) => const OccupancyCard(100, longText)),
+  'Gelir kartı': GalleryItem(
+    (_) => const IncomeCard([
+      IncomeItem('Uygulama', longText, 9876543210.55),
+      IncomeItem('Telefon', longText, 0),
+    ], 9876543210.55),
+  ),
+  'Doluluk tablosu': GalleryItem(
+    (_) => const OccupancyTable([
+      OccupancyRow(0, [0, 21, 41, 61, 100, null, 100]),
+      OccupancyRow(23, [100, 100, 100, 100, 100, 100, 100]),
+    ]),
+  ),
 };
