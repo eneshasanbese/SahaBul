@@ -50,7 +50,7 @@ Yollar `mobile/` altındadır:
 | `lib/screens/payment/payment_screen.dart`, `payment_form.dart`, `test_cards_sheet.dart` | yeni | Ekran 10, form, Test kartları penceresi |
 | `test/support/gallery.dart`, `test/widgets/gallery_test.dart` | değişecek | Test kartı satırı; iç başlığın pasif simgeli ve simgesiz hâli; bekleyen durum görünümü |
 | `test/support/payment_screen.dart` | yeni | Saati saha sayfasından ayırıp Ödeme'yi açan yardımcı |
-| `test/core/request_id_test.dart`, `test/core/card_input_test.dart`, `test/screens/payment/` | yeni | 9. bölümdeki testler: `payment_form_test`, `payment_pay_test`, `payment_result_test`, `payment_exit_test`, `payment_layout_test` |
+| `test/core/request_id_test.dart`, `test/core/card_input_test.dart`, `test/models/payment_card_test.dart`, `test/screens/payment/` | yeni | 9. bölümdeki testler: `payment_form_test`, `payment_pay_test`, `payment_result_test`, `payment_exit_test`, `payment_layout_test` |
 
 ## 5. Teknik sözleşme
 
@@ -159,6 +159,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
 - [ ] `request_id_test`: 2000 kimlik sürüm 4 biçimindedir ve hepsi farklıdır
 - [ ] `card_input_test` (FR-33): gruplama, yapıştırma, ayraç silme ve ortaya yazmada imleç; üç test kartı Luhn'a uyar, son hanesi değişen uymaz; bu ay geçerli, geçen ay ve `13/30` geçersizdir
+- [ ] `payment_card_test`: `PaymentCard.toString()` isim, numara, son kullanma ve CVV yazmaz (FR-39)
 - [ ] `payment_form_test`:
   - Bütün parçalar Ekran 10'daki sıra ve yazıyla çizilir; kartta "saha adı · ilçe" yazar; test uyarısı kayınca da görünür (FR-40)
   - Hatalı alanların yazıları birlikte çıkar, istek gitmez; değişen alanın hatası kalkar (FR-32, FR-33)
@@ -170,7 +171,6 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Başarıda "Rezervasyonun kesinleşti"; geri tuşu işlemez, "Rezervasyonu gör" `/bookings/40`'ı açar ve ondan geri basınca saha sayfası gelir; "Sahalara dön" aramayı açar (FR-36)
   - Üç ret nedeni kendi yazısını gösterir, alanlar dolu kalır, her denemenin kimliği farklıdır (FR-37)
   - Ödeme sürerken veya süre dolduktan sonra önceki şeritteki "Yeniden dene" ödeme göndermez (FR-28, FR-35)
-  - `PaymentCard.toString()` isim, numara, son kullanma ve CVV yazmaz (FR-39)
   - `HOLD_EXPIRED`, `BOOKING_ALREADY_PAID` ve `VALIDATION_FAILED` 5. bölümdeki gibi görünür
   - `NON_REFUNDABLE_NOT_ACCEPTED`: 320 × 480 ekranda onay kutusu görünen yere gelir; işaretlenmeden istek gitmez, işaretlenince `nonRefundableAccepted: true` gider (FR-29)
 - [ ] `payment_pay_test`, süre (FR-28): 28 saniye sonra "4:32"; bitince "Süre doldu"; maç başlasa da süre dolana kadar form kalır ve ödenir; dönünce saatler yenilenir ve onay sorulmaz. Ödeme sürerken biterse sonuç beklenir: başarıda kesinleşir, rette "Süre doldu"

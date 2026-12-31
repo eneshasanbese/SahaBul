@@ -13,11 +13,11 @@
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `21-pitch-screen.md`, `25-review-screens.md`, `28-ad-list-screens.md`, `29-ad-detail-screen.md`, `33-complaint-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`, alt menüdeki "Şikâyetler"
-  - 05 → `MainHeader`, `InnerHeader` (`trailing`), `AppTabs`, `FilterRow`, `FilterChips`, `OptionRow`, `ReviewCard`, `ReplyList`, `ReplyTile`, `QuoteBox`, `PlayerAdCard`, `InfoCard`, `InfoBox`, `NoteText`, `SectionTitle`, `StatusTag`, `AppCard`, `AppTextArea`, `PrimaryButton`, `SecondaryButtonPair`, `SheetFrame`, `showAppSheet`, `showSelectSheet`, `showConfirmSheet`, `AppStrip`, `PagedProvider` (`replace`, `removeAll`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `SmallSpinner`, `ActionState`, `FormErrors`, `Formats`
-  - 07 → `FakeApi`, `TestApp`
+  - 05 → `MainHeader`, `InnerHeader` (`trailing`), `AppTabs`, `FilterRow`, `FilterChips`, `OptionRow`, `ReviewCard`, `ReplyList`, `ReplyTile`, `QuoteBox`, `PlayerAdCard`, `InfoCard`, `InfoBox`, `NoteText`, `SectionTitle`, `StatusTag`, `AppCard`, `AppTextArea`, `PrimaryButton`, `SecondaryButtonPair`, `SheetFrame`, `showAppSheet`, `showSelectSheet`, `showConfirmSheet`, `AppStrip`, `PagedProvider` (`replace`, `removeAll`), `PagedList`, `StateBuilder`, `StatusView`, `SkeletonCard`, `SmallSpinner`, `SheetMessage`, `ActionState`, `Formats`
+  - 07 → `FormProvider`, `FakeApi`, `TestApp`
   - 13 → `Formats.today()`, `badgeSources`, `MenuBadgeProvider.refresh()`, karar akışı, bekleyip sonra dolan pencere
   - 21 → `PitchReview`; 28 → `AdSummary`
-  - 25 → `PitchReviewsScreen`, `PitchReviewsProvider`, `PitchReviewCard` (`flag` ve cevap bayrağı bu prompt'ta eklenir); 29 → `AdDetailScreen`, `AdDetailProvider`
+  - 25 → `PitchReviewsScreen`, `PitchReviewsProvider`, `PitchReviewCard` (`onComplain` bu prompt'ta eklenir); 29 → `AdDetailScreen`, `AdDetailProvider`
   - 33 → sekiz adres, `complainable` ve `complained` alanları
 - **Diğer modüllere verdikleri:** Yok
 
@@ -37,28 +37,35 @@ Yollar `mobile/` altındadır:
 | Yol | Durum | İçerik |
 |---|---|---|
 | `lib/core/routing/screen_builders.dart` | değişecek | `/complaints` |
-| `lib/models/complaint.dart` | yeni | Enum'lar, `ComplaintSummary`, `ComplaintDetail` |
+| `lib/models/complaint.dart` | yeni | Enum'lar, `ComplaintSummary`, `ComplaintDetail`, şikâyet edilen içerik |
 | `lib/models/pitch_review.dart`, `ad_detail.dart` | değişecek | `complainable`, `complained`; bayrağı dolduran kopya |
 | `lib/repositories/complaint_repository.dart`, `complaint_admin_repository.dart` | yeni | Şikâyet etme; yöneticinin beş adresi |
 | `lib/providers/pitch_reviews_provider.dart`, `ad_detail_provider.dart` | değişecek | `complain` |
 | `lib/providers/complaints_provider.dart`, `complaint_detail_provider.dart` | yeni | Sekmeler ve filtre; açılan şikâyet |
 | `lib/providers/menu_badge_provider.dart` | değişecek | `badgeSources`'a bir satır |
 | `lib/widgets/buttons/complaint_flag.dart`, `header_flag.dart` | yeni | [05'in dağılımındaki](05-mobile-components.md#diğer-promptların-yazacağı-bileşenler) iki bayrak |
-| `lib/widgets/cards/complaint_card.dart` | yeni | Şikâyet kartı |
+| `lib/widgets/buttons/flag_tap.dart` | yeni | `FlagTap`: iki bayrağın ortak çizimi, dokunma alanı ve ekran okuyucu yazısı |
+| `lib/widgets/cards/complaint_card.dart`, `complaint_tag.dart` | yeni | Şikâyet kartı; kartın ve karar penceresinin sonuç etiketi |
+| `lib/widgets/cards/ad_summary_card.dart` | yeni | `AdSummaryCard`: `AdSummary`'den `PlayerAdCard`. İlanlar ve karar penceresi kullanır |
+| `lib/widgets/pitch/pitch_review_card.dart` | değişecek | `onComplain`: verilirse yorumun ve cevapların bayrağı çizilir |
 | `lib/screens/complaints/complaint_sheet.dart` | yeni | Şikâyet et penceresi; Ekran 9 ve 14 aynısını açar |
 | `lib/screens/complaints/complaints_screen.dart`, `complaint_detail_sheet.dart`, `complaint_texts.dart` | yeni | Ekran 24, karar penceresi, sayıya ve türe göre değişen metinler |
 | `lib/screens/reviews/pitch_reviews_screen.dart`, `lib/screens/ads/ad_detail_screen.dart` | değişecek | Bayraklar ve pencere |
+| `lib/screens/ads/ads_screen.dart` | değişecek | Kartlar `AdSummaryCard` ile |
 | `test/support/gallery.dart` | değişecek | İki bayrağın boş ve dolu hâli; bayraklı yorum kartı; şikâyet kartı: etiketsiz ve iki etiketle |
 | `test/screens/pitch_page/`, `test/screens/bookings/`, `test/screens/reviews/`, `test/screens/ads/` | değişecek | Örnek yorum, cevap ve ilan gövdelerine iki yeni alan |
 | `test/screens/business/businesses_screen_test.dart`, `test/providers/menu_badge_test.dart` | değişecek | Yönetici girişinde `/api/admin/complaints/pending-count` da istenir |
 | `test/providers/pitch_reviews_provider_test.dart` | değişecek | 9. bölümdeki şikâyet testleri |
-| `test/screens/complaints/` | yeni | 9. bölümdeki testler |
+| `test/models/complaint_test.dart` | yeni | Kod adları, içeriğin türe göre okunması, beklenmeyen veri, bayrağı dolduran kopya |
+| `test/support/complaint_json.dart`, `complaint_screens.dart` | yeni | Örnek cevaplar; Şikâyetler'i açan ve pencerelerini okuyan yardımcılar |
+| `test/screens/complaints/` | yeni | `complaint_flag_test`, `complaints_screen_test`, `complaint_decision_test`, `complaints_layout_test` |
 
 ## 5. Teknik sözleşme
 
 - **Paketler, ortam değişkenleri, migration:** Yok.
 - **API:** Yeni adres yok; [33'teki](33-complaint-api.md#5-teknik-sözleşme) sekiz adres kullanılır.
-- **Modeller:** Tanınmayan tür, neden veya sonuç `ServerError`'dur.
+- **Modeller:** Sonuç ve tarihi tek değerde durur: `ComplaintOutcome({result, at})`, bekleyen şikâyette `null`. Ayrıntıdaki içerik türe göre `ReviewContent`, `ReplyContent` veya `AdContent`'tir. Şunlar `ServerError`'dur: tanınmayan tür, neden veya sonuç; `result` ile `resolvedAt`'ten yalnız birinin dolu olması; listede `text` ile `startsAt`'in ikisinin de boş olması; türün içeriğinin gelmemesi.
+- **`ComplaintRepository`:** `send(tür, id, neden, açıklama)`; adresi tür seçer.
 - **`ComplaintAdminRepository`:** `list(status, type, page)`, `pendingCount()`, `detail(id)`, `reject(id)`, `removeContent(id)`. Tür seçilmediyse `type` parametresi eklenmez. `removeContent`, kapanan şikâyetlerin kimliklerini döndürür.
 
 ### Bayraklar
@@ -70,12 +77,13 @@ Yollar `mobile/` altındadır:
 | `false` | `false` | Yok |
 
 - **Yalnız bu iki alana bakılır.** Oturumdaki role, `own` alanına veya içeriği yazana göre karar verilmez.
-- **`ComplaintFlag(complained, label, onTap)`** `ReviewCard`'ın ve cevabın `flag` yerine, **`HeaderFlag`** (aynı değerler) `InnerHeader`'ın `trailing`'ine verilir.
+- **`ComplaintFlag(complained, label, onTap)`** `ReviewCard`'ın ve cevabın `flag` yerine, **`HeaderFlag`** (aynı değerler) `InnerHeader`'ın `trailing`'ine verilir. `ComplaintFlag`'in simgesi baş satırının ortasındadır; üst boşluğu büyüyen yazıya göre hesaplanır.
+- **`PitchReviewCard(…, {onComplain})`:** `onComplain(cevap)`; yorumun kendisi şikâyet ediliyorsa cevap `null`'dur. Verilmeyen kartta (Ekran 8, 12 ve karar penceresi) bayrak yoktur.
 - **Ekran okuyucu yazısı:** "Yorumu şikâyet et", "Cevabı şikâyet et", "İlanı şikâyet et"; doluysa "Şikâyet ettin". `Semantics(container: true)` ile yazılır, yoksa dolu bayrağın yazısı kartın yazısına karışır.
 
 ### Şikâyet et penceresi
 
-`showComplaintSheet(context, gönder)` pencerenin nasıl kapandığını döndürür. Ana düğme `footer`'dadır. Açıklamanın başındaki ve sonundaki boşluk atılır, boşsa `null` gönderilir. İstek sürerken pencere kapanmaz ve seçim değişmez.
+`showComplaintSheet(context, gönder)` pencerenin nasıl kapandığını `ComplaintSheetEnd` ile döndürür: `untouched` (istek gitmedi), `sent`, `contentGone` (`NOT_FOUND`) veya `failed` (son istek başka hata aldı). Kontrol ve istek 07'nin `FormProvider.send`'inden geçer. Ana düğme `footer`'dadır. Açıklamanın başındaki ve sonundaki boşluk atılır, boşsa `null` gönderilir. İstek sürerken pencere kapanmaz ve seçim değişmez.
 
 | Cevap | Pencere | Ekran 9 | Ekran 14 |
 |---|---|---|---|
@@ -100,7 +108,7 @@ En az bir hata alındıysa ve pencere gönderilmeden kapandıysa `refresh()` ça
 
 ### Karar penceresi
 
-Karta dokununca `showAppSheet` ve `SheetFrame` ile, karttaki türün başlığıyla hemen açılır. `ComplaintDetailProvider` pencereyle oluşur ve kapanır. İçeriği sekme değil, ayrıntıdaki `result` belirler. Bilgi kutusu ve düğme çifti yalnız `result` boşken vardır. Pencere bir sonuçla kapanır:
+Karta dokununca `showAppSheet` ve `SheetFrame` ile, karttaki türün başlığıyla hemen açılır. `ComplaintDetailProvider` pencereyle oluşur ve kapanır. İçeriği sekme değil, ayrıntıdaki `result` belirler. Bilgi kutusu ve düğme çifti yalnız `result` boşken vardır. Pencere bir `ComplaintAction` ile veya `null` ile kapanır: `RemoveCard(yazı)`, `AskRemoval(şikâyet, {rejectFailed})`, `RefreshList`.
 
 | Sonuç | Ekran ne yapar |
 |---|---|
@@ -113,7 +121,7 @@ Karta dokununca `showAppSheet` ve `SheetFrame` ile, karttaki türün başlığı
 
 - **Kartı kaldırma:** Bekleyen listesinde `removeAll(kimlikler)` ve rozet yenileme. Kart, liste cevabı beklenmeden kalkar. Kaldırmada kimlikler cevaptaki `closedComplaintIds`'tir; `remove` tek tek çağrılmaz.
 - **Ret:** İstek sürerken iki düğme de pasiftir ve pencere kapanmaz. Hata yazısı düğme çiftinin 8 üstündedir.
-- **Kaldırma onayı:** `showConfirmSheet`; `onConfirm` `removeContent(id)` çağırır. `COMPLAINT_ALREADY_RESOLVED` ret'teki gibi işlenir. Onay penceresi hatadan sonra kapatılırsa açık sekme ve rozet yenilenir.
+- **Kaldırma onayı:** `showConfirmSheet`; `onConfirm` `removeContent(id)` çağırır. `COMPLAINT_ALREADY_RESOLVED` ret'teki gibi işlenir. Onay penceresi hatadan sonra kapatılırsa açık sekme ve rozet yenilenir. Önce ret hata aldıysa, onay penceresi istek göndermeden kapatılınca da yenilenir.
 - **`ComplaintTexts`:** docs/05 Ekran 24'teki metinleri seçer.
 
   | Metin | Neye bakar |
@@ -135,7 +143,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 3. Şikâyet et penceresini yaz; Ekran 9 ve 14'e bağla.
    - Kontrol: `flutter test test/providers/pitch_reviews_provider_test.dart test/screens/complaints/complaint_flag_test.dart` → geçer
 4. Şikâyetler ekranını sekme, filtre ve listeyle yaz; `screenBuilders`'a ve `badgeSources`'a ekle.
-   - Kontrol: `flutter test test/screens/complaints/complaints_screen_test.dart test/providers` → liste, filtre ve rozet testleri geçer
+   - Kontrol: `flutter test test/screens/complaints/complaints_screen_test.dart test/providers` → geçer
 5. Karar penceresini, metinleri ve kaldırma onayını yaz.
    - Kontrol: `flutter analyze` → sorun yok; `flutter test` → bütün testler geçer
 6. Uygulamayı çalışan backend'le iki oyuncu, bir sahip ve bir yönetici hesabıyla dene.
@@ -163,6 +171,7 @@ Komutlar `mobile/` içinde çalıştırılır.
 ## 9. Testler ve kabul kriterleri
 
 - [ ] `flutter analyze` → sorun yok; `flutter test` → önceki prompt'larınkiler dahil bütün testler geçer
+- [ ] `complaint_test`: 5. bölümdeki beklenmeyen veriler `ServerError`'dur; şikâyet edilen yorumun veya cevabın yalnız kendi bayrağı dolar
 - [ ] `pitch_reviews_provider_test`: şikâyet sürerken yenilenen listedeki yeni cevap kalır; şikâyetten önce başlayan yenilemenin geç cevabı bayrağı boşaltmaz
 - [ ] `complaint_flag_test`, yorum ve cevap (FR-62):
   - Bayrak yalnız iki alana göre çizilir; doluya dokununca pencere açılmaz ve ekran okuyucu "Şikâyet ettin" okur
@@ -182,14 +191,14 @@ Komutlar `mobile/` içinde çalıştırılır.
   - Filtre iki sekmede de geçerlidir; kapalı kalan sekme seçilince eski filtrenin kartları görünmeden yüklenir. "Bütün türler" ve etiket filtreyi kaldırır, seçmeden kapatmak değiştirmez
   - İkinci sayfa tekrarsız gelir; dönünce ve sekme değişince kaydırma yeri kalır, sekmelerin yeri karışmaz; filtre değişince liste en üstten başlar
   - Yükleme, üç boş durum, iki hata ve tanınmayan değer docs/05'teki gibidir; üst parçalar yerinde kalır (FR-64)
-- [ ] `complaints_screen_test`, karar (FR-63):
+- [ ] `complaint_decision_test` (FR-63):
   - Pencere cevap gelmeden başlığıyla açılır; üç türün parçaları docs/05'teki gibidir, bayrak yoktur; bağlantı hatasında "Yeniden dene" doldurur
   - Sonuçlanan şikâyette etiket ve tarih vardır, düğme ve bilgi kutusu yoktur
   - Ret onaysızdır; kart liste cevabını beklemeden kalkar, şerit çıkar, rozet yenilenir, liste bir kez istenir. İstek sürerken iki düğme de pasiftir ve pencere kapanmaz
   - Onay metni ve şerit: tek şikâyet; 2 şikâyet; cevaplarla 3; yalnız cevaptan gelen; cevap; açık ilan; kapalı ilan tek ve 2 şikâyetle
   - `closedComplaintIds` `[1, 2, 3]` → üç kart birden kalkar, tek yenileme gider, "Yorum kaldırıldı, 3 şikâyet kapandı."
   - Ret veya kaldırma `COMPLAINT_ALREADY_RESOLVED` alırsa kart kalkar, "Bu şikâyet zaten sonuçlanmış." çıkar. Sonuçlanmış açılan şikâyet kapatılınca kart şeritsiz kalkar
-  - Hatadan sonra kapatılan iki pencere listeyi ve rozeti yeniler; "Vazgeç" istek göndermez
+  - Hatadan sonra kapatılan iki pencere listeyi ve rozeti yeniler; "Vazgeç" istek göndermez. Ret hata aldıktan sonra kaldırmadan vazgeçilince de yenilenir
 - [ ] `menu_badge_test` (FR-75): yöneticide bekleyen şikâyet sayısı görünür, 0 olunca kalkar; diğer rollerde istenmez
 - [ ] Oyuncu, sahip ve çalışan `/complaints` adresini açamaz, liste isteği gitmez (FR-10)
 - [ ] Şikâyetler, bütün pencereleri ve bayraklı Ekran 9 ve 14, 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, iki temada, uzun ad ve metinlerle taşmaz; Şikâyet et penceresinde klavye açıkken düğme klavyenin üstündedir (FR-65)

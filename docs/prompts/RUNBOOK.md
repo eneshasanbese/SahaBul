@@ -131,7 +131,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 32 | Backend | `32-user-management-api.md` | Kullanıcı listesi ve arama, askıya alma ve yeniden açma | — | FR-61, 70, 71 | Uygulandı |
 | 33 | Backend | `33-complaint-api.md` | Şikâyet etme, şikâyetleri sonuçlandırma, içerik kaldırma | — | FR-62, 63, 75 | Uygulandı |
 | 34 | Mobil | `34-user-management-screen.md` | Kullanıcılar | 23 | FR-61, 70, 71 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Yazıldı |
+| 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Rapor, bildirim ve teslim
 
