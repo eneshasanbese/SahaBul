@@ -151,13 +151,13 @@ Başlık ve açıklama docs/05 Ekran 6'daki tablodandır. İkisi de rezervasyonu
    - Kontrol: `./mvnw test -Dtest=CancellationRuleTest` → geçer
 3. `HoldServiceImpl.hold`'u yaz. Metodun kendisinde `@Transactional` yoktur; `TransactionTemplate` ile art arda iki transaction açar:
    1. Birincisi `releaseHolds`'u çalıştırır.
-   2. İkincisi önce `lockActivePlayer`'ı çağırır; boşsa `UNAUTHENTICATED` fırlatır. Sonra sırayla `IPitchScheduleService.lock`, `requireVisible` ve `lockBookable`'ı çağırır, fiyatı `SlotPrices`'tan alır ve `HELD` kaydı yazar. Bitiş zamanı kilit alındıktan sonraki andan hesaplanır.
+   2. İkincisi önce `lockActivePlayer`'ı çağırır; boşsa `UNAUTHENTICATED` fırlatır. Sonra sırayla `IPitchScheduleService.lock`, `requireVisible` ve `lockBookable`'ı çağırır, fiyatı `SlotPrices`'tan alır ve `HELD` kaydı yazar. Bitiş zamanı kilit alındıktan sonraki andan hesaplanır. Yoksa kilit beklenirken geçen süre oyuncunun 5 dakikasından düşer.
 4. Bırakmayı yaz: kayıt `lockOwn` ile kilitlenir; `HELD` ise `EXPIRED` olur, `CONFIRMED` ise hata verilir, diğer durumlarda bir şey değişmez.
    - Kontrol: `./mvnw test -Dtest=HoldTest` → geçer
 5. Ödemeyi yaz. Tek transaction'da, sırayla:
    1. Kaydı `lockOwn` ile kilitle.
    2. Bu `requestId` ile ödeme varsa ilk sonucu döndür. Ödeme başka rezervasyonunsa `CONFLICT` fırlat.
-   3. Durumu, süreyi ve 3 saat onayını kontrol et. "Şimdi" kilitten sonra okunur.
+   3. Durumu, süreyi ve 3 saat onayını kontrol et. "Şimdi" kilitten sonra okunur. Kilit beklenirken ayırmanın süresi dolmuş olabilir.
    4. Kartın sonucunu `TestCards`'tan al, `payments` satırını rezervasyondaki fiyatla yaz.
    5. Başarılıysa rezervasyonu `CONFIRMED` yap ve iki olayı yayınla.
 6. Sonuç sormayı yaz. O da önce `lockOwn` ile kilitler; bu yüzden salt okunur transaction kullanılmaz.

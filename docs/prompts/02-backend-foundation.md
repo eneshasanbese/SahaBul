@@ -87,7 +87,7 @@ Testler `backend/src/test/java/com/sahabul/` altındadır:
 
 - **Geçerli anahtar:** Oturum kaydı vardır, son kullanımı `idleDays` günden yenidir, hesap `ACTIVE` durumdadır ve askıda değildir.
 - **`SessionTokens.generate()`:** `SecureRandom` ile 32 bayt; dolgusuz, URL'ye uygun Base64 (43 karakter). **`hash(token)`:** SHA-256, küçük harfli onaltılık (64 karakter).
-- **`ISessionService.authenticate(token)`:** `Optional<CurrentUser>` döndürür. Oturumu ve kullanıcıyı tek sorguda okur. Son kullanım 1 saatten eskiyse onu tek `update` sorgusuyla yeniler; `Session` entity'si kaydedilmez.
+- **`ISessionService.authenticate(token)`:** `Optional<CurrentUser>` döndürür. Oturumu ve kullanıcıyı tek sorguda okur. Son kullanım 1 saatten eskiyse onu tek `update` sorgusuyla yeniler; `Session` entity'si kaydedilmez. Kaydedilseydi bütün alanları yazar, o sırada değişen bildirim anahtarını eski değeriyle ezebilirdi.
 - **Controller'da kullanımı:** `@AuthenticationPrincipal CurrentUser user` parametresi arayüzde yazılır. Girişsiz istekte `null`'dur.
 
 ### İzin listesi

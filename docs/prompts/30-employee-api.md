@@ -196,11 +196,11 @@ Ekrandaki karşılıklarını 31 yazar.
 
 ### Kurallar
 
-- **Kodu arama:** E-postanın süresi geçmemiş davetleri `id` sırasıyla kilitlenir. Kod, iptal edilmemiş ve 5 yanlış denemeye ulaşmamış satırların hepsiyle karşılaştırılır. Hiçbiri tutmazsa hepsinin `attempt_count`'u artar; bunun kalıcı olması için sınıf `@Transactional(noRollbackFor = AppException.class)` taşır.
+- **Kodu arama:** E-postanın süresi geçmemiş davetleri `id` sırasıyla kilitlenir. Sıra olmazsa iki istek birbirini bekleyip kilitlenebilir. Kod, iptal edilmemiş ve 5 yanlış denemeye ulaşmamış satırların hepsiyle karşılaştırılır. Hiçbiri tutmazsa hepsinin `attempt_count`'u artar; bunun kalıcı olması için sınıf `@Transactional(noRollbackFor = AppException.class)` taşır.
 - **Kilit sırası:** Önce davet, sonra kullanıcı satırı. Davet, kişi satırlarını da korur. Yeni kod, iptal ve çıkarma da aynı sırayı izler.
 - **Engeller**, kullanıcı satırı kilitlendikten sonra okunur; docs/03'teki oyuncu kilidiyle birlikte yeni ayırma ve isteği dışarıda bırakır.
 - **Çıkarma:** `ended_at` yazılır; `returns_to_player` `true` ise rol `PLAYER`, değilse hesap `PASSIVE` olur; oturumlar kapanır. `accepted_at` değişmez.
-- **E-posta:** Kodların BCrypt özeti transaction'dan önce üretilir. Davet kaydedilip transaction bittikten sonra e-postalar sanal iş parçacıklarıyla aynı anda gönderilir. Metin docs/03'ün 10. bölümündedir; bitiş `TurkeyTime` ile, "3 Ocak 2027, 14:31" biçiminde yazılır.
+- **E-posta:** Kodların BCrypt özeti transaction'dan önce üretilir. Hesabı uzun sürer; içeride yapılsa veritabanı bağlantısı boşuna tutulurdu. Davet kaydedilip transaction bittikten sonra e-postalar sanal iş parçacıklarıyla aynı anda gönderilir. Metin docs/03'ün 10. bölümündedir; bitiş `TurkeyTime` ile, "3 Ocak 2027, 14:31" biçiminde yazılır.
 - **Gönderim sonucu:** Satır `code_sent_at` boş kaydedilir. Bir e-postanın hatası diğerlerini durdurmaz. Hepsi sonuçlanınca, gidenlerin `code_sent_at`'i yeni bir transaction'da yazılır: önce davet kilitlenir, satırlar davetin kimliği ve `code_hash` ile bulunur.
 - **Hiç kimseye gitmeyen davet:** Satırlarıyla birlikte silinir ve `INVITATION_NOT_SENT` döner. Bu arada bir kişi kabul ettiyse davet kalır ve cevap 201'dir.
 - **Yeni kod:** `code_hash` ile birlikte `code_sent_at` boşaltılır, e-posta gidince dolar. Gitmezse `EMAIL_NOT_SENT` döner; yeni kod kayıtta, kişi `NOT_SENT` kalır, eski kod geçersizdir.

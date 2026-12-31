@@ -143,7 +143,7 @@ Telefon rezervasyonunda oyuncu sütunu geçerli değildir. Metinler docs/05 Ekra
    - Kontrol: `./mvnw test -Dtest=BookingDetailTest` → geçer
 4. İki iptal metodunu yaz. Tek transaction'da, sırayla:
    1. Kaydı kilitle: oyuncuda `lockOwn`, diğerlerinde `lockById` ve ardından `requireCalendar`.
-   2. Durumu, sonra süreyi denetle. "Şimdi" kilitten sonra okunur.
+   2. Durumu, sonra süreyi denetle. "Şimdi" kilitten sonra okunur. Kilit beklenirken iptal süresi dolmuş veya maç başlamış olabilir.
    3. Ortak metot kaydı `CANCELLED` yapar; iptal edenin kimliğini, o anki adını ve rolünü, varsa gerekçeyi yazar.
    4. Uygulama rezervasyonunda başarılı ödemenin tutarıyla `refunds` satırını yazar.
    5. Tablodaki olayları yayınlar ve ayrıntıyı döndürür.

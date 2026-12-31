@@ -204,12 +204,12 @@ Süre sınırları, konu ve metinler docs/03'ün 10. bölümündedir. Sunucu adr
    5. Doğrulamada kodu, parolayı ve telefonu kontrol et; hesabı aç, kod satırını sil, oturum aç.
    - Kontrol: `./mvnw test -Dtest=RegistrationTest` → geçer
 6. Girişi yaz; sırası şudur:
-   1. E-posta yoksa parolayı sabit bir BCrypt özetiyle karşılaştır, `INVALID_CREDENTIALS` döndür.
+   1. E-posta yoksa parolayı sabit bir BCrypt özetiyle karşılaştır, `INVALID_CREDENTIALS` döndür. Karşılaştırma atlanırsa hızlı gelen cevap, e-postanın kayıtlı olmadığını belli eder.
    2. Hesap kilitliyse parolaya bakmadan `ACCOUNT_LOCKED` döndür.
    3. Parola yanlışsa sayıyı artır. 5. yanlışta hesabı kilitle, sayıyı sıfırla ve `ACCOUNT_LOCKED` döndür.
    4. Parola doğruysa sayıyı sıfırla; sırayla askıda, doğrulanmamış ve pasif durumunu kontrol et; engel yoksa oturum aç.
    - Kontrol: `./mvnw test -Dtest=LoginTest` → geçer
-7. Parola sıfırlamayı yaz. İlk adres işi `applicationTaskExecutor`'a verip hemen 204 döndürür; hesabı arama, kodu yenileme ve gönderme arka planda yapılır.
+7. Parola sıfırlamayı yaz. İlk adres işi `applicationTaskExecutor`'a verip hemen 204 döndürür; hesabı arama, kodu yenileme ve gönderme arka planda yapılır. Yoksa cevabın süresi, e-postanın kayıtlı olduğunu belli eder.
    - Kontrol: `./mvnw test -Dtest=PasswordResetTest` → geçer
 8. Hesap adreslerini, çıkışı ve `CleanupTask`'ı yaz. Ad, telefon ve parola değiştirme kullanıcıyı `lockById` ile okur. Temizlik açılıştan 1 dakika sonra, ardından 24 saatte bir çalışır.
    - Kontrol: `./mvnw test` → bütün testler geçer

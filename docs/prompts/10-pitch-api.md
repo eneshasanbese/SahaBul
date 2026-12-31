@@ -200,7 +200,7 @@ Bir fiyatta birden çok hata varsa tabloda önce gelenin yazısı döner; -1,234
 
 - `PitchRepository`: işletmenin sahaları `id` sırasıyla; sahanın işletme kimliği; `PESSIMISTIC_WRITE` kilidiyle bir saha
 - `PitchWorkingHourRepository`: verilen sahalardan saati girilmiş olanların kimlikleri
-- `PitchPhotoRepository`: sahanın fotoğraf kimlikleri sırayla; verilen sahaların kapakları; tek fotoğrafın yalnız `image` veya yalnız `thumbnail` alanı; sırayı kaydıran iki `update`. `image` ve `thumbnail` başka hiçbir sorguda okunmaz.
+- `PitchPhotoRepository`: sahanın fotoğraf kimlikleri sırayla; verilen sahaların kapakları; tek fotoğrafın yalnız `image` veya yalnız `thumbnail` alanı; sırayı kaydıran iki `update`. `image` ve `thumbnail` başka hiçbir sorguda okunmaz. Yoksa her listede bütün fotoğraflar belleğe yüklenir.
 - `BookingRepository`: süresi dolan ayırmaları kapatan `update`; oyuncusuyla birlikte gelecekteki kayıtlar
 - `ReviewRepository.ratings(pitchIds)`: kaldırılmamış yorumların ortalaması ve sayısı. Yuvarlamayı PostgreSQL yapar (`round(avg(rating), 1)`, `nativeQuery`).
 - `EmployeeRepository`: kişinin süren işinin işletmesi ve sahibin askıda olup olmadığı

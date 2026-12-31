@@ -67,7 +67,7 @@ Yollar `mobile/` altındadır:
 
 ### İlanlar
 
-- **Sekmeler:** 13'teki işletme listesi gibi her sekme için ayrı `PagedProvider`; üçü de ekran açılırken oluşturulur. Sekme ilk seçildiğinde `load()`, sonraki seçilişlerinde `refresh()`; dönünce yalnız açık sekme yenilenir. Kaydırma yeri 05'teki `PagedList` kuralına uyar. Filtre `AdSearchProvider`'dadır; `apply(filtre)` tek `load()` çağırır.
+- **Sekmeler:** 13'teki işletme listesi gibi her sekme için ayrı `PagedProvider`; üçü de ekran açılırken oluşturulur. Yoksa hiç açılmayan sekme, ekran kapanırken hata verir. Sekme ilk seçildiğinde `load()`, sonraki seçilişlerinde `refresh()`; dönünce yalnız açık sekme yenilenir. Kaydırma yeri 05'teki `PagedList` kuralına uyar. Filtre `AdSearchProvider`'dadır; `apply(filtre)` tek `load()` çağırır.
 - **Boş durum:** Yazısı filtreye bağlıdır; filtre değişince yeniden çizilir.
 - **Filtre satırının notu:** `totalItems`; yalnız liste doluyken yazar. Filtre satırı ve etiketler yalnız "Tüm ilanlar"da vardır.
 - **Durumlar:** İlanın ve isteğin durumu cevaptaki `status`'tur; telefonun saatiyle karşılaştırma yapılmaz. Etiketi `adTag(status)` ve `requestTag(status, matchCancelled)` verir; "Maç iptal edildi" yalnız `ACCEPTED` ve `matchCancelled` iken yazar.

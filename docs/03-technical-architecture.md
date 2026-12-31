@@ -175,7 +175,7 @@ Bütün hata cevaplarını `exception/GlobalExceptionHandler` (`@RestControllerA
 - Ödemesi bekleyen saati olan oyuncu başka saat seçince eski ayırma önce, ayrı bir transaction'da `EXPIRED` yapılır. Yeni saat alınamazsa bu işlem geri alınmaz (FR-28).
 - Süreye bağlı kurallar zamanlanmış göreve dayanmaz, çünkü backend uykudayken görev çalışmaz. Süresi dolan ayırma, ilan ve istek, kayıttaki saate göre okunurken geçersiz sayılır. Süresi dolmuş ayırma, takvimi değiştiren her işlemden önce aynı transaction'da `EXPIRED` yapılır.
 - `scheduler/` yalnız temizlik yapar: süresi geçmiş oturum ve kod kayıtlarını backend açıldıktan sonra bir kez ve ardından 24 saatte bir siler. Süresi dolan ayırmalar ve reddedilmiş ödeme denemeleri silinmez. Temizlik çalışmasa da kurallar doğru işler. Daha sık çalışan görev eklenmez; Neon'un aylık kotasını tüketir.
-- Backend, ayırmada kalan saniyeyi döndürür; geri sayım telefonun saatine bağlı değildir.
+- Backend, ayırmada kalan saniyeyi döndürür; geri sayım telefonun saatine bağlı değildir. Telefonun saati yanlış olabilir.
 
 ## 8. Ödeme
 
