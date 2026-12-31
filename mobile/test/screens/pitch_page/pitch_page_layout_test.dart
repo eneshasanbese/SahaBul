@@ -26,8 +26,12 @@ final _review = {
       'businessReply': true,
       'createdAt': '2025-12-21T08:00:00Z',
       'text': _longName * 3,
+      'complainable': true,
+      'complained': false,
     },
   ],
+  'complainable': true,
+  'complained': false,
 };
 
 final _longPitch = pitchPageJson({

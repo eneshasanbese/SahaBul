@@ -18,6 +18,7 @@ import 'package:sahabul/widgets/states/small_spinner.dart';
 import 'package:sahabul/widgets/text/app_tabs.dart';
 
 import '../../support/business_json.dart';
+import '../../support/complaint_screens.dart' show complaintsCountPath;
 import '../../support/fake_api.dart';
 import '../../support/form_tester.dart';
 import '../../support/screen.dart';
@@ -43,7 +44,9 @@ void main() {
       screens: {AppRoutes.businesses: screenBuilders[AppRoutes.businesses]!},
       badges: badgeSources,
     );
-    app.fakeApi.when('GET', '$_path/pending-count', 200, {'count': badge});
+    app.fakeApi
+      ..when('GET', '$_path/pending-count', 200, {'count': badge})
+      ..when('GET', complaintsCountPath, 200, {'count': 0});
     await app.pump(tester);
     app.fakeApi.reply(200, pageJson(pending ?? [businessSummaryJson(1), businessSummaryJson(2)]));
     await app.logIn(tester, Visitor.admin);
@@ -55,7 +58,10 @@ void main() {
       if (!request.path.endsWith('pending-count')) request,
   ];
 
-  int badgeRequests() => app.fakeApi.requests.length - requests().length;
+  int badgeRequests() => [
+    for (final request in app.fakeApi.requests)
+      if (request.path == '$_path/pending-count') request,
+  ].length;
 
   Future<void> selectTab(WidgetTester tester, String label) async {
     await tester.tap(find.descendant(of: find.byType(AppTabs), matching: find.text(label)));

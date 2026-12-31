@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
 import 'package:sahabul/models/calendar.dart';
+import 'package:sahabul/models/complaint.dart';
 import 'package:sahabul/models/day_slots.dart';
 import 'package:sahabul/models/pitch_detail.dart';
 import 'package:sahabul/models/pitch_status.dart';
@@ -17,6 +18,8 @@ import 'package:sahabul/widgets/bars/app_strip.dart';
 import 'package:sahabul/widgets/bars/bottom_bar.dart';
 import 'package:sahabul/widgets/bars/selection_bar.dart';
 import 'package:sahabul/widgets/business/business_card.dart';
+import 'package:sahabul/widgets/buttons/complaint_flag.dart';
+import 'package:sahabul/widgets/buttons/header_flag.dart';
 import 'package:sahabul/widgets/buttons/icon_link.dart';
 import 'package:sahabul/widgets/buttons/primary_button.dart';
 import 'package:sahabul/widgets/buttons/secondary_button.dart';
@@ -29,6 +32,7 @@ import 'package:sahabul/widgets/cards/app_row.dart';
 import 'package:sahabul/widgets/cards/booking_card.dart';
 import 'package:sahabul/widgets/cards/card_subtitle.dart';
 import 'package:sahabul/widgets/cards/card_title.dart';
+import 'package:sahabul/widgets/cards/complaint_card.dart';
 import 'package:sahabul/widgets/cards/incoming_request_card.dart';
 import 'package:sahabul/widgets/cards/info_box.dart';
 import 'package:sahabul/widgets/cards/info_card.dart';
@@ -65,8 +69,8 @@ import 'package:sahabul/widgets/fields/phone_field.dart';
 import 'package:sahabul/widgets/fields/row_form.dart';
 import 'package:sahabul/widgets/fields/search_field.dart';
 import 'package:sahabul/widgets/fields/segmented_picker.dart';
-import 'package:sahabul/widgets/fields/star_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
+import 'package:sahabul/widgets/fields/star_picker.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
 import 'package:sahabul/widgets/payment/test_card_row.dart';
 import 'package:sahabul/widgets/pitch/address_card.dart';
@@ -135,14 +139,25 @@ void _nothing() {}
 
 void _ignore(int _) {}
 
-final _flag = SizedBox.square(
-  dimension: 40,
-  child: Align(alignment: Alignment.topRight, child: Icon(LucideIcons.flag, size: 16)),
+const _flag = ComplaintFlag(complained: false, label: 'Yorumu şikâyet et', onTap: _nothing);
+const _filledFlag = ComplaintFlag(complained: true, label: 'Yorumu şikâyet et', onTap: _nothing);
+
+ComplaintSummary _complaint(ComplaintType type, [ComplaintResult? result]) => ComplaintSummary(
+  id: 1,
+  type: type,
+  reason: ComplaintReason.misleading,
+  reporterName: longText,
+  createdAt: _lastYear,
+  outcome: result == null ? null : (result: result, at: _lastYear),
+  authorName: longText,
+  text: type == ComplaintType.ad ? null : longText,
+  businessName: longText,
+  startsAt: _saturday,
 );
 
 final _replies = [
   ReplyData(longText, _lastYear, longText, isBusiness: true, flag: _flag),
-  ReplyData('Ali Örgü', _saturday, 'Kısa cevap.', flag: _flag),
+  ReplyData('Ali Örgü', _saturday, 'Kısa cevap.', flag: _filledFlag),
   ReplyData('Can Su', _saturday, longText),
 ];
 
@@ -200,7 +215,7 @@ final gallery = <String, GalleryItem>{
     (_) => const InnerHeader(
       longText,
       step: '1/2',
-      trailing: Icon(LucideIcons.flag, size: 22),
+      trailing: HeaderFlag(complained: false, label: 'İlanı şikâyet et', onTap: _nothing),
       onBack: _nothing,
     ),
   ),
@@ -323,6 +338,15 @@ final gallery = <String, GalleryItem>{
       onReply: _nothing,
     ),
   ),
+  'Şikâyet bayrağı': GalleryItem((_) => const Row(children: [_flag, _filledFlag])),
+  'Başlık bayrağı': GalleryItem(
+    (_) => const Row(
+      children: [
+        HeaderFlag(complained: false, label: 'İlanı şikâyet et', onTap: _nothing),
+        HeaderFlag(complained: true, label: 'İlanı şikâyet et', onTap: _nothing),
+      ],
+    ),
+  ),
   'Cevap listesi': GalleryItem((_) => ReplyList(_replies, today: _today)),
   'Alıntı kutusu': GalleryItem((_) => const QuoteBox('Mehmet Ş.', longText)),
   'Rezervasyon kartı': GalleryItem(
@@ -401,6 +425,19 @@ final gallery = <String, GalleryItem>{
         UserCard(_user(AccountStatus.active), onTap: _nothing),
         UserCard(_user(AccountStatus.active, suspendedAt: DateTime.utc(2026)), onTap: _nothing),
         UserCard(_user(AccountStatus.unverified), onTap: _nothing),
+      ],
+    ),
+  ),
+  'Şikâyet kartı': GalleryItem(
+    (_) => Column(
+      spacing: 10,
+      children: [
+        for (final complaint in [
+          _complaint(ComplaintType.reply),
+          _complaint(ComplaintType.review, ComplaintResult.contentRemoved),
+          _complaint(ComplaintType.ad, ComplaintResult.rejected),
+        ])
+          ComplaintCard(complaint, today: _today, onTap: _nothing),
       ],
     ),
   ),

@@ -29,6 +29,8 @@ const _names = {
   'İkincil düğme çifti',
   'Pasif ikincil düğme',
   'Simgeli bağlantı',
+  'Şikâyet bayrağı',
+  'Başlık bayrağı',
   // fields
   'Alan',
   'Hatalı alan',
@@ -83,6 +85,7 @@ const _names = {
   'Davet kartı',
   'İşletme kartı',
   'Kullanıcı kartı',
+  'Şikâyet kartı',
   'Durum kartı',
   'Kişi satırı',
   // pitch
@@ -126,8 +129,8 @@ const _names = {
 };
 
 void main() {
-  test('FR-65: 105 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(105));
+  test('FR-65: 108 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(108));
     expect(gallery.keys.toSet(), _names);
   });
 

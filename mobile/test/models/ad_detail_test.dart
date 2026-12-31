@@ -36,6 +36,8 @@ void main() {
       adDetailJson({'status': 'YENI'}),
       adDetailJson({'closeReason': 'YENI'}),
       adDetailJson({'lastHour': null}),
+      adDetailJson({'complainable': null}),
+      adDetailJson({'complained': null}),
       requestedAdJson('YENI'),
       requestedAdJson('PENDING', request: {'createdAt': null}),
       // İlan sahibine listeler ve sayı gelmelidir.

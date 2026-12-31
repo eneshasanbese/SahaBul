@@ -8,6 +8,8 @@ Map<String, dynamic> reviewJson(int id, [Map<String, dynamic> changes = const {}
   'rating': 4,
   'comment': 'Yorum $id',
   'replies': <Object>[],
+  'complainable': false,
+  'complained': false,
   ...changes,
 };
 
@@ -16,12 +18,16 @@ Map<String, dynamic> replyJson(
   String text, {
   String name = 'Örnek Oyuncu',
   bool business = false,
+  bool complainable = false,
+  bool complained = false,
 }) => {
   'id': id,
   'authorName': name,
   'businessReply': business,
   'createdAt': '2026-12-22T08:00:00Z',
   'text': text,
+  'complainable': complainable,
+  'complained': complained,
 };
 
 /// Backend'in `PitchReviewsResponse` cevabı.

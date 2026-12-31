@@ -61,6 +61,8 @@ Map<String, dynamic> adDetailJson([Map<String, dynamic> changes = const {}]) => 
   'requests': null,
   'participants': null,
   'totalRequestCount': null,
+  'complainable': true,
+  'complained': false,
   ...changes,
 };
 
@@ -90,6 +92,7 @@ Map<String, dynamic> ownAdJson([Map<String, dynamic> changes = const {}]) => adD
   'requests': <Object>[],
   'participants': <Object>[],
   'totalRequestCount': 0,
+  'complainable': false,
   ...changes,
 });
 

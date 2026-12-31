@@ -4,22 +4,25 @@ import 'package:sahabul/core/routing/app_routes.dart';
 import 'package:sahabul/providers/menu_badge_provider.dart';
 import 'package:sahabul/widgets/app_badge.dart';
 
+import '../support/complaint_screens.dart' show businessesCountPath, complaintsCountPath;
 import '../support/fake_api.dart';
 import '../support/screen.dart';
+import '../support/staff_screen.dart' show SentRequests;
 import '../support/test_app.dart';
-
-const _pendingCount = 'GET /api/admin/businesses/pending-count';
 
 void main() {
   late TestApp app;
 
-  void answer(int count) =>
-      app.fakeApi.when('GET', '/api/admin/businesses/pending-count', 200, {'count': count});
+  void answer(int count) => app.fakeApi.when('GET', businessesCountPath, 200, {'count': count});
 
-  Future<void> open(WidgetTester tester, {int count = 3}) async {
+  void answerComplaints(int count) =>
+      app.fakeApi.when('GET', complaintsCountPath, 200, {'count': count});
+
+  Future<void> open(WidgetTester tester, {int count = 3, int complaints = 0}) async {
     setScreen(tester, const Size(360, 640));
     app = TestApp(badges: badgeSources);
     answer(count);
+    answerComplaints(complaints);
     await app.pump(tester);
     await app.logIn(tester, Visitor.admin);
   }
@@ -28,10 +31,24 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect('${app.fakeApi.requests.single}', _pendingCount);
+    expect(app.fakeApi.sentRequests, ['GET $businessesCountPath', 'GET $complaintsCountPath']);
     expect(find.descendant(of: find.byType(AppBadge), matching: find.text('3')), findsOneWidget);
     final button = tester.getRect(find.widgetWithText(InkWell, 'İşletmeler').last);
     expect(button.contains(tester.getCenter(find.byType(AppBadge))), isTrue);
+  });
+
+  testWidgets('FR-75: bekleyen şikâyet sayısı Şikâyetler\'de görünür, 0 olunca kalkar', (
+    tester,
+  ) async {
+    await open(tester, count: 0, complaints: 12);
+    final badge = find.byType(AppBadge);
+    expect(find.descendant(of: badge, matching: find.text('12')), findsOneWidget);
+    final button = tester.getRect(find.widgetWithText(InkWell, 'Şikâyetler').last);
+    expect(button.contains(tester.getCenter(badge)), isTrue);
+
+    answerComplaints(0);
+    await app.reopen(tester);
+    expect(badge, findsNothing);
   });
 
   testWidgets('FR-75: sayı 0 ise rozet yoktur', (tester) async {
@@ -82,17 +99,17 @@ void main() {
 
   testWidgets('yenilenemezse eski sayı kalır, hata görünmez', (tester) async {
     await open(tester);
-    app.fakeApi.when('GET', '/api/admin/businesses/pending-count', 500);
+    app.fakeApi.when('GET', businessesCountPath, 500);
     await app.reopen(tester);
 
-    expect(app.fakeApi.requests, hasLength(2));
+    expect(app.fakeApi.requests, hasLength(4));
     expect(find.widgetWithText(AppBadge, '3'), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
   });
 
   for (final visitor in Visitor.values) {
     if (visitor == Visitor.admin) continue;
-    testWidgets('${visitor.name}: bekleyen başvuru sayısı istenmez', (tester) async {
+    testWidgets('${visitor.name}: bekleyen başvuru ve şikâyet sayısı istenmez', (tester) async {
       app = TestApp(badges: badgeSources);
       await app.pump(tester);
       if (visitor != Visitor.guest) await app.logIn(tester, visitor);
@@ -106,6 +123,7 @@ void main() {
     /// Bekletilen yenilemeyi başlatır; dönen cevap sonra verilir.
     Future<HeldReply> openHeld(WidgetTester tester) async {
       app = TestApp(badges: badgeSources);
+      answerComplaints(0);
       app.fakeApi.reply(200, {'count': 3});
       await app.pump(tester);
       await app.logIn(tester, Visitor.admin);
