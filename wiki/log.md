@@ -147,3 +147,15 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 - Yeni: `wiki/decisions/2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari.md`
 - Güncellenen: `wiki/sources/sessions/2026-12-29-mobil-temel-ve-hesap-oturumu.md`, `wiki/decisions/2026-12-28-kod-asamasi-duzeni.md`, `wiki/lessons/prompt-yazarken-gecici-projede-denenir.md`, `wiki/topics/arayuz.md`, `wiki/index.md`
 - Yalnız bağlantı eklenen: dört karar sayfası ve `wiki/topics/acik-kararlar.md`
+
+## [2026-12-31] ingest | 39'un kalan adımları
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (39'un kararları işlenmedi)
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 39'un adımları ve denenmeyenleri eklendi, deponun herkese açık olduğu yazıldı
+
+## [2026-12-31] ingest | deponun herkese açık kalması
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/decisions/2026-12-27-teslim-ve-uctan-uca-deneme.md` — karar eklendi; `wiki/topics/acik-kararlar.md` — soru kapandı
+
+## [2026-12-31] ingest | imzalı APK
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — imzalı APK derlendi; kurulum, 38 ve 39 adımları güncellendi

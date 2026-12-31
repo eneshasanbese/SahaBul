@@ -32,7 +32,7 @@ Son teslim 3 Ocak 2027 Pazar 23.59. Yapılan madde bu listeden silinir.
 1. **Mobil ekranları telefonda denemek:** aşağıdaki "Telefonda yapılacaklar". Uygulamayı kurmak ve deneme hesaplarını hazırlamak da oradadır.
 2. **Backend'i canlıda denemek:** aşağıdaki "Backend'in canlıda denenmesi" adımları.
 3. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
-4. **Deponun herkese açılmasına karar vermek:** "Depoyu herkese açmak"; teslimden önce.
+4. **Sürümü GitHub'da yayınlamak:** "Telefonda yapılacaklar"daki 39.
 
 ## Telefonda yapılacaklar
 Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı" olmaları için yalnız buradaki adımlar kaldı; kullanıcı bunları sonra kendisi deneyecek.
@@ -43,9 +43,12 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
 - **⏳** işaretli adım henüz yazılmamış bir ekranı bekler; şimdi denenemez ve prompt'unu "Uygulandı" olmaktan alıkoyar.
 
 ### Önce hazırlık
-1. Son sürüm telefona kurulur. Telefonda 21'li sürüm var. Kablo takılıp depo klasöründe çalıştırılır:
+1. İmzalı sürüm telefona kurulur. Telefondaki eski sürümün imzası farklıdır, önce o silinir; yalnız telefondaki oturum gider, hesaplar kalır. Kablo takılıp depo klasöründe çalıştırılır:
    ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r mobile\build\app\outputs\flutter-apk\app-debug.apk
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" uninstall com.sahabul
+   ```
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install mobile\build\app\outputs\flutter-apk\app-release.apk
    ```
 2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var. 29 üçüncü bir oyuncu da ister.
 3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
@@ -177,11 +180,9 @@ Denenmeyenler:
 - Raporun hiçbir seçeneği canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
 
 ### 38 — Bildirimler ekranı ve telefon bildirimi ([38-notification-screen.md](../../docs/prompts/38-notification-screen.md))
-Yayında sahası olan sahip ve iki oyuncu gerekir. Telefon bildirimi için önce iki hazırlık yapılır:
-- Firebase konsolunda, backend'in bağlı olduğu projeye `com.sahabul` paket adıyla bir Android uygulaması eklenir. İnen `google-services.json`, `mobile/android/app/` içine konur. SHA anahtarı gerekmez. `git status` dosyayı göstermemelidir. Sonra uygulama yeniden derlenip kurulur; 38'li eski APK bildirim almaz.
-- Yayındaki backend'de `FIREBASE_CREDENTIALS_BASE64` değerinin dolu olduğuna bakılır. Değer hiçbir yere yazılmaz.
+Yayında sahası olan sahip ve iki oyuncu gerekir. `google-services.json` yerinde ve imzalı APK'nın içindedir. Yayındaki backend'de `FIREBASE_CREDENTIALS_BASE64` değerinin dolu ve aynı Firebase projesinden olduğuna bakılır; değer hiçbir yere yazılmaz.
 
-1. Bildirimler, dosya olmadan da denenir: oyuncu ekranı açar, okunmamış bir bildirime dokunur. İlgili ekran açılır, geri dönünce kart okunmuş görünür ve rozet bir azalır. "Tümünü okundu say" rozeti siler.
+1. Oyuncu Bildirimler'i açar, okunmamış bir bildirime dokunur. İlgili ekran açılır, geri dönünce kart okunmuş görünür ve rozet bir azalır. "Tümünü okundu say" rozeti siler.
 2. Oyuncu ilk girişte izin penceresini görür ve izin verir. Uygulama kapalıyken işletme, oyuncunun rezervasyonunu iptal eder: zil simgeli bildirim gelir. Dokununca Rezervasyon ayrıntısı açılır, geri tuşu Sahalar'a döner, bildirim listede okunmuş görünür.
 3. Aynısı uygulama açıkken yapılır: telefon bildirimi ve şerit çıkmaz, yalnız rozet artar.
 4. Oyuncu çıkış yapar, işletme bir rezervasyonunu daha iptal eder: telefona bildirim gelmez. Aynı telefonda ikinci oyuncu girince yalnız onun bildirimleri gelir.
@@ -189,15 +190,26 @@ Yayında sahası olan sahip ve iki oyuncu gerekir. Telefon bildirimi için önce
 
 Denenmeyenler:
 - Beş bildirim adresinin hiçbiri canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, hepsi 401 döndü.
-- `google-services.json` henüz yok. Uygulama onsuz derlendi; Firebase'den gerçek bildirim alınmadı, dosyayla derleme de denenmedi.
+- Uygulama `google-services.json` ile derlendi, ama Firebase'den gerçek bildirim alınmadı.
 
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
-### Sırası gelince eklenecekler
-39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+### 39 — İmzalı APK ve uçtan uca deneme ([39-release.md](../../docs/prompts/39-release.md))
+Bütün ekranların testi, uygulama simgesi ve README hazır. İmzalı APK 2026-12-31'de `google-services.json` ile derlendi; imzası, sürümü, simgesi ve Firebase ayarı kontrol edildi. Kalan adımlar yukarıdaki prompt'lar bitince sırayla yapılır:
+
+1. Yukarıdaki denemelerde kod değiştiyse imzalı APK yeniden derlenir.
+2. Kod `main`'e gönderilir. GitHub'da `v1.0.0` sürümü açılıp `app-release.apk` dosyası `sahabul-1.0.0.apk` adıyla eklenir. README'deki bağlantı oturumsuz bir tarayıcıda dosyayı indirmelidir.
+3. T1–T11 senaryoları, GitHub'dan indirilen APK ile yapılır.
+4. Görünüme bakılır: 320 genişlikte ve en büyük yazıda dört rolün ana ekranları, tablet emülatöründe dikey ve yatay, karanlık tema.
+5. Simgeye bakılır: Android 7.0 emülatöründe ve temalı simgesi açık bir Android 13 veya üstünde.
+
+Denenmeyenler:
+- İmzalı APK telefona kurulmadı; Firebase'den gerçek bildirim alınmadı.
+- Simge ve tablet görünümü telefonda veya emülatörde görülmedi, yalnız testte.
+- README'deki indirme bağlantısı sürüm açılana kadar çalışmaz.
 
 ## Zamanı gelen kontrol
 
@@ -208,9 +220,6 @@ Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmed
 - Yetkisiz rolün reddedilmesi: canlıda denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
 
 ## Teslimden önce verilecek karar
-
-### Depoyu herkese açmak
-APK [[2026-12-27-teslim-ve-uctan-uca-deneme|GitHub Releases'tan verilecek]]. Herkesin indirebilmesi için deponun herkese açık olması gerekir; o zaman bütün geçmiş, wiki ve commit'lerdeki e-posta adresi de görünür. Agent geçmişte bilinen anahtar biçimlerini taradı, eşleşme çıkmadı. [39 numaralı prompt](../../docs/prompts/39-release.md) bu adımı proje sahibine bırakır.
 
 ### Bulunamayan rezervasyonun yazısı
 [docs/05](../../docs/05-ui-ux-guidelines.md)'te, bulunamayan veya kişinin görme yetkisi olmayan rezervasyon için özel yazı yok. Rezervasyon ayrıntısı şimdilik genel hata görünümünü gösteriyor. Özel bir yazı istenip istenmediğine kullanıcı karar verecek.
@@ -230,7 +239,6 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 Ekranların telefondaki denemesi "Telefonda yapılacaklar"dadır. Onun dışında şunlar denenmedi:
 - Firebase'in gerçek telefona bildirim göndermesi (38)
 - Backend testlerinin Testcontainers (Docker) ile koşması
-- Uçtan uca senaryoların telefonda, yayındaki backend'le denenmesi ve APK'nın GitHub Releases'tan kurulması (39)
 
 ### Backend'in canlıda denenmesi
 Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenmedi. Kullanıcı sonra deneyecek. Çalışan başlık bu listeden silinir.
@@ -277,7 +285,7 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-24-hesap-ekranlari-kurallari]] — davetin kullandığı kod ekranının kuralları
 - [[2026-12-26-giris-engeli-yazilari]] — bu listeden kapanan giriş engeli sorusu
 - [[2026-12-26-teknik-altyapi-ayrintilari]] — harf sırası ve mobil bağlantı kararları
-- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme
+- [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme; bu listeden kapanan, deponun herkese açık olması
 - [[2026-12-28-kod-asamasi-duzeni]] — telefon denemelerinin sona kalması
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — denenmeyen ekranların yazıldığı oturum
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bulunamayan rezervasyon sorusunun çıktığı ekranlar
@@ -316,3 +324,4 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - Oturum `a1df5dde-47d6-4956-83e5-8b638aa58f8f`, 2026-12-30 — backend'in canlı denemelerinin sonraya bırakılması
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 — mobil ekranların telefon denemelerinin sonraya bırakılması
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 ve 19:57 — 23'ün denenmeyenleri; telefon adımlarının prompt prompt toplanması isteği
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-31 — 39'un kalan adımları; deponun herkese açık kalması sorusunun kapanması
