@@ -84,10 +84,10 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 10 | Backend | `10-pitch-api.md` | Saha bilgileri, fotoğraflar, fiyatlar, yayına alma ve kaldırma, saha durumu, ortalama puan | — | FR-15, 17, 19, 21, 46, 70 | Uygulandı |
 | 11 | Backend | `11-working-hours-api.md` | Çalışma saatleri ve geçmişi, bir günün saatlerinin ve fiyatlarının hesabı, çakışma kontrolü | — | FR-16, 18, 21, 25 | Uygulandı |
 | 12 | Backend | `12-calendar-api.md` | İşletme takvimi, saat kapatma ve açma, telefon rezervasyonu | — | FR-20, 21, 26, 27, 30, 69, 70 | Uygulandı |
-| 13 | Mobil | `13-business-screens.md` | İşletmem ve yöneticinin İşletmeler ekranı | 16, 22 | FR-11, 12, 68–70, 75 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 14 | Mobil | `14-pitch-screens.md` | Sahalar, saha ekleme, Saha düzenle'nin Bilgiler sekmesi, fotoğraflar, yayın durumu | 18, 19 | FR-15, 17, 21, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 15 | Mobil | `15-pitch-hours-prices-screens.md` | Saha düzenle'nin Çalışma saatleri ve Fiyatlar sekmeleri | 19 | FR-16–19, 21 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 16 | Mobil | `16-calendar-screen.md` | Takvim | 17 | FR-18, 20, 21, 25–27, 30, 43, 69, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 13 | Mobil | `13-business-screens.md` | İşletmem ve yöneticinin İşletmeler ekranı | 16, 22 | FR-11, 12, 68–70, 75 | Uygulandı |
+| 14 | Mobil | `14-pitch-screens.md` | Sahalar, saha ekleme, Saha düzenle'nin Bilgiler sekmesi, fotoğraflar, yayın durumu | 18, 19 | FR-15, 17, 21, 70 | Uygulandı |
+| 15 | Mobil | `15-pitch-hours-prices-screens.md` | Saha düzenle'nin Çalışma saatleri ve Fiyatlar sekmeleri | 19 | FR-16–19, 21 | Uygulandı |
+| 16 | Mobil | `16-calendar-screen.md` | Takvim | 17 | FR-18, 20, 21, 25–27, 30, 43, 69, 70 | Uygulandı |
 
 ### Saha gezme ve rezervasyon
 
