@@ -168,13 +168,21 @@ Yönetici, iki oyuncu, altında cevap olan bir yorum ve iki açık ilan gerekir.
 Denenmeyenler:
 - Şikâyet etme, liste, ayrıntı, ret ve kaldırma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, sekiz adres de 401 döndü.
 
+### 37 — Raporlar ekranı ([37-report-screen.md](../../docs/prompts/37-report-screen.md))
+İki sahası ve geçmiş rezervasyonları olan sahip gerekir. Yalnız başlamış saatler sayılır; işletme bu ay kurulduysa "Geçen ay" boş görünür, 1. adım o zaman "Bu ay" ile de denenir. 37'li sürüm kurulu olmalıdır.
+1. Sahip Raporlar'ı açar, "Geçen ay"ı, sonra bir sahasını seçer: iki alan seçileni yazar, doluluk, gelir ve tablo o sahaya göre değişir.
+2. Takvim'de aynı sahanın geçmiş bir gününde dolu saatleri sayar. Raporlar'da "Aralık seç" ile yalnız o günü seçer: karttaki dolu saat sayısı aynıdır.
+
+Denenmeyenler:
+- Raporun hiçbir seçeneği canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
+
 ### Durumu etkilemeyen iki bakış (05)
 Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
 - Telefonu yan çevir: ekran dikey kalır.
 - Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
 
 ### Sırası gelince eklenecekler
-37 ve 38 yazıldıkça adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
+38 yazılınca adımları buraya eklenir. 39'daki uçtan uca denemeler (T1–T11) en sonda yapılır.
 
 ## Zamanı gelen kontrol
 
