@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sahabul/core/day_range.dart';
 import 'package:sahabul/core/errors/app_error.dart';
+import 'package:sahabul/models/app_notification.dart';
 import 'package:sahabul/models/calendar.dart';
 import 'package:sahabul/models/complaint.dart';
 import 'package:sahabul/models/day_slots.dart';
@@ -73,6 +74,8 @@ import 'package:sahabul/widgets/fields/segmented_picker.dart';
 import 'package:sahabul/widgets/fields/select_field.dart';
 import 'package:sahabul/widgets/fields/star_picker.dart';
 import 'package:sahabul/widgets/fields/switch_row.dart';
+import 'package:sahabul/widgets/notification/day_header.dart';
+import 'package:sahabul/widgets/notification/notification_card.dart';
 import 'package:sahabul/widgets/payment/test_card_row.dart';
 import 'package:sahabul/widgets/pitch/address_card.dart';
 import 'package:sahabul/widgets/pitch/business_pitch_card.dart';
@@ -209,6 +212,22 @@ const _wantedRows = [
   WantedRow('Kaleci', 'Orta', 0, '1/2', full: false),
   WantedRow(longText, 'Başlangıç', 12345678.5, 'Doldu', full: true),
 ];
+
+NotificationCard _notification({required bool read}) => NotificationCard(
+  AppNotification(
+    link: NotificationLink.fromPush(const {
+      'notificationId': '1',
+      'targetType': 'BOOKING',
+      'targetId': '1',
+    })!,
+    type: NotificationType.bookingConfirmed,
+    title: longText,
+    body: longText,
+    read: read,
+    createdAt: _saturday,
+  ),
+  onTap: _nothing,
+);
 
 /// docs/05'teki adıyla her bileşen; yazıları bilerek uzundur.
 final gallery = <String, GalleryItem>{
@@ -744,4 +763,7 @@ final gallery = <String, GalleryItem>{
       OccupancyRow(23, [100, 100, 100, 100, 100, 100, 100]),
     ]),
   ),
+  'Gün başlığı': GalleryItem((_) => const DayHeader(longText, first: false)),
+  'Bildirim kartı': GalleryItem((_) => _notification(read: true)),
+  'Okunmamış bildirim kartı': GalleryItem((_) => _notification(read: false)),
 };

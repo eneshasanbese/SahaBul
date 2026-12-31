@@ -11,6 +11,7 @@ import 'package:sahabul/providers/menu_badge_provider.dart';
 import 'package:sahabul/providers/session_provider.dart';
 import 'package:sahabul/providers/theme_provider.dart';
 import 'package:sahabul/services/api_client.dart';
+import 'package:sahabul/services/push_messaging.dart';
 import 'package:sahabul/services/secure_store.dart';
 
 import 'fake_api.dart';
@@ -20,12 +21,13 @@ const pitchReviewsPath = r'/pitches/:pitchId(\d+)/reviews';
 const adDetailPath = r'/ads/:adId(\d+)';
 const newAdPath = r'/bookings/:bookingId(\d+)/new-ad';
 
-/// Saha arama, Takvim, Rezervasyon ayrıntısı ve Saha yorumları geçici ekrandır. İlk
-/// ikisi oyuncunun, sahibin ve çalışanın ilk ekranıdır, diğerleri başka ekranlardan
-/// açılır; başka ekranı deneyen test onların isteklerini beklemez.
+/// Saha arama, Takvim, Bildirimler, Rezervasyon ayrıntısı ve Saha yorumları geçici
+/// ekrandır. İlk ikisi oyuncunun, sahibin ve çalışanın ilk ekranıdır, diğerleri başka
+/// ekranlardan açılır; başka ekranı deneyen test onların isteklerini beklemez.
 final screensWithoutHomes = {
   for (final MapEntry(key: path, value: builder) in screenBuilders.entries)
     if (path != AppRoutes.pitches &&
+        path != AppRoutes.notifications &&
         path != bookingDetailPath &&
         path != pitchReviewsPath &&
         !path.endsWith(AppRoutes.calendar))
@@ -33,12 +35,14 @@ final screensWithoutHomes = {
 };
 
 /// Sahte güvenli depo ve sahte backend ile bütün uygulama. [screens] verilmezse
-/// bütün adresler geçici ekran açar, [badges] verilmezse rozet sayısı istenmez.
+/// bütün adresler geçici ekran açar, [badges] verilmezse rozet sayısı istenmez, [push]
+/// verilmezse telefon bildirimi yoktur.
 class TestApp {
   TestApp({
     Map<String, GoRouterWidgetBuilder> screens = const {},
     Map<String, String> stored = const {},
     BadgeSources badges = const {},
+    this._push,
     FakeApi? fakeApi,
   }) : fakeApi = fakeApi ?? FakeApi() {
     FlutterSecureStorage.setMockInitialValues({...stored});
@@ -49,6 +53,7 @@ class TestApp {
   static const sessionToken = 'test-anahtari';
 
   final FakeApi fakeApi;
+  final PushMessaging? _push;
   final store = const SecureStore();
   late final session = SessionProvider(store);
   late final theme = ThemeProvider(store);
@@ -67,7 +72,14 @@ class TestApp {
   /// Açılış görünümünün işareti hiç durmaz; o dururken [settle] `false` verilir.
   Future<void> pump(WidgetTester tester, {bool settle = true}) async {
     await tester.pumpWidget(
-      SahaBulApp(api: api, session: session, theme: theme, badges: badges, router: router),
+      SahaBulApp(
+        api: api,
+        session: session,
+        theme: theme,
+        badges: badges,
+        router: router,
+        push: _push,
+      ),
     );
     await (settle ? tester.pumpAndSettle() : tester.pump());
   }

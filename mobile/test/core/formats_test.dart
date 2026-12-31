@@ -32,6 +32,19 @@ void main() {
     expect(Formats.monthYear(DateTime.utc(2027)), 'Ocak 2027');
   });
 
+  test('gün başlığı: bugün, dün, sonra tarih', () {
+    final newYear = DateTime.utc(2027);
+    for (final (day, name) in [
+      (DateTime.utc(2027, 1, 1, 23, 59), 'Bugün'),
+      (DateTime.utc(2026, 12, 31, 23, 59), 'Dün'),
+      (DateTime.utc(2026, 12, 31), 'Dün'),
+      (DateTime.utc(2026, 12, 30, 23, 59), '30 Aralık 2026'),
+      (DateTime.utc(2027, 1, 2), '2 Ocak'),
+    ]) {
+      expect(Formats.dayName(day, today: newYear), name, reason: '$day');
+    }
+  });
+
   test('kısa gün ve ay adları', () {
     expect(Formats.weekdays, ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']);
     expect([

@@ -35,6 +35,25 @@ void main() {
     }
   });
 
+  testWidgets('başlığın sağdaki bağlantısı sığmazsa altına geçer', (tester) async {
+    for (final (textScale, below) in [(1.0, false), (2.0, true)]) {
+      setScreen(tester, const Size(320, 640), textScale: textScale);
+      await pumpComponent(
+        tester,
+        MainHeader('Bildirimler', action: AppLink('Tümünü okundu say', () {})),
+      );
+      final title = tester.getRect(find.text('Bildirimler'));
+      final link = tester.getRect(find.byType(AppLink));
+      if (below) {
+        expect(link.top, greaterThanOrEqualTo(title.bottom));
+        expect(link.left, 18);
+      } else {
+        expect(link.right, 320 - 18);
+        expect(link.center.dy, moreOrLessEquals(title.center.dy, epsilon: 1));
+      }
+    }
+  });
+
   testWidgets('geri simgesi verilen işi yapar, verilmezse önceki ekrana döner', (tester) async {
     var backs = 0;
     await pumpComponent(tester, InnerHeader('Kayıt', onBack: () => backs++));

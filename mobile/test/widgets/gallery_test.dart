@@ -129,11 +129,14 @@ const _names = {
   'Doluluk kartı',
   'Gelir kartı',
   'Doluluk tablosu',
+  'Gün başlığı',
+  'Bildirim kartı',
+  'Okunmamış bildirim kartı',
 };
 
 void main() {
-  test('FR-65: 111 bileşenin hepsi galeridedir', () {
-    expect(_names, hasLength(111));
+  test('FR-65: 114 bileşenin hepsi galeridedir', () {
+    expect(_names, hasLength(114));
     expect(gallery.keys.toSet(), _names);
   });
 

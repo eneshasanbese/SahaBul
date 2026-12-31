@@ -38,7 +38,7 @@ Future<TestApp> startComplaints(
   addTearDown(resetTime);
   final app = TestApp(
     screens: {AppRoutes.complaints: screenBuilders[AppRoutes.complaints]!},
-    badges: badgeSources,
+    badges: {Visitor.admin: badgeSources[Visitor.admin]!},
   );
   app.fakeApi
     ..when('GET', businessesCountPath, 200, {'count': 0})

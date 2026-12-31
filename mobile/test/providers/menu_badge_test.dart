@@ -6,6 +6,7 @@ import 'package:sahabul/widgets/app_badge.dart';
 
 import '../support/complaint_screens.dart' show businessesCountPath, complaintsCountPath;
 import '../support/fake_api.dart';
+import '../support/notification_screen.dart';
 import '../support/screen.dart';
 import '../support/staff_screen.dart' show SentRequests;
 import '../support/test_app.dart';
@@ -107,15 +108,28 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
+  testWidgets('FR-10: yöneticide okunmamış bildirim sayısı istenmez', (tester) async {
+    await open(tester);
+    expect(app.fakeApi.countOf('GET', unreadCountPath), 0);
+  });
+
   for (final visitor in Visitor.values) {
     if (visitor == Visitor.admin) continue;
-    testWidgets('${visitor.name}: bekleyen başvuru ve şikâyet sayısı istenmez', (tester) async {
+    testWidgets('FR-10: ${visitor.name} yalnız kendi rozetinin sayısını ister', (tester) async {
       app = TestApp(badges: badgeSources);
+      app.fakeApi.answerUnread(3);
       await app.pump(tester);
       if (visitor != Visitor.guest) await app.logIn(tester, visitor);
       await app.go(tester, visitor.home);
       await app.reopen(tester);
-      expect(app.fakeApi.requests, isEmpty);
+      if (visitor == Visitor.guest) {
+        expect(app.fakeApi.requests, isEmpty);
+      } else {
+        expect(app.fakeApi.sentRequests.toSet(), {'GET $unreadCountPath'});
+        final button = tester.getRect(find.widgetWithText(InkWell, 'Bildirimler').last);
+        expect(find.widgetWithText(AppBadge, '3'), findsOneWidget);
+        expect(button.contains(tester.getCenter(find.byType(AppBadge))), isTrue);
+      }
     });
   }
 
