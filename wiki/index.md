@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-31 · İçerik sayfası: 123
+Son güncelleme: 2026-12-31 · İçerik sayfası: 124
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -105,6 +105,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — "Katılanlar"da numara dokunulabilir, çıkarma simgesi yerinde kalır.
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — Çelişkili cevap hata sayılır, seçim çubuğunda sığmayan tutar alta geçer.
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — E-postada harf ve boşluk farkı sayılmaz, yeni kod gönderilirken davet iptal edilemez.
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — Yarım cevapta ekran hata gösterir, belirsiz kalan ret listeyi yeniler, dar ekranda yazı kesilmez.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -128,7 +129,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları çizildi; oyuncu, işletme ve yönetici ekranlarının dokümanları depoya alındı; hata ve bildirim metinleri yazıldı.
 - [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — Prompt şablonu ve 40 maddelik liste belirlendi, 00–31 numaralı prompt'lar yazıldı.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
-- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07 telefonda denendi, 23–34'ün mobil kodu yazıldı.
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07 telefonda denendi, 23–38'in mobil kodu yazıldı.
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'nin mobil kodu yazıldı, telefon denemeleri sona bırakıldı.
 
 ## Not özetleri

@@ -46,6 +46,7 @@ Kararları agent kod yazarken verdi ve her prompt'un sonunda bildirdi. Kullanıc
 - [[2026-12-27-davet-ve-calisan-ayrintilari]] — 31'in prompt yazılırken verilen kararları
 - [[2026-12-27-kullanici-ve-sikayet-ayrintilari]] — 34'ün prompt yazılırken verilen kararları
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — aynı oturumun önceki ekranları
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — aynı oturumun sonraki ekranları
 - [[acik-kararlar]] — telefonda denenecekler
 
 ## Kaynaklar

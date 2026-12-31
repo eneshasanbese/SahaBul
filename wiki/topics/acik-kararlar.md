@@ -283,6 +283,7 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bulunamayan rezervasyon sorusunun çıktığı ekranlar
 - [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — telefonda denenecek arama
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenecek çalışan ve kullanıcı ekranları
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenecek 35, 37 ve 38
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — denenmeyen diğer ekranların yazıldığı oturum
 
 ## Kaynaklar

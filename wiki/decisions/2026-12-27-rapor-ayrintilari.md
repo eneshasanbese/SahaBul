@@ -41,6 +41,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-20-calisma-saati-gecmisi]] — geçmiş günlerin o günkü saatlerle hesaplanması
 - [[2026-12-25-isletme-ekranlari-kurallari]] — raporun önceki kuralları
 - [[2026-12-24-simge-tablosu-ve-yazim-bicimleri]] — tarih ve sayının yazılışı
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — rapor ekranının kod yazılırken netleşen ayrıntıları
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 19:27 — 36'nın kararları

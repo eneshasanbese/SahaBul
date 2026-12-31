@@ -19,6 +19,7 @@ kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-4.jsonl
 ---
 
 # Arayüz
@@ -69,6 +70,7 @@ Nihai hâli [arayüz dokümanındadır](../../docs/05-ui-ux-guidelines.md).
 - [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — "Katılanlar"da dokunulabilir numara
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — rezervasyon, yorum ve ilan ekranlarının kod yazılırken netleşen ayrıntıları
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — çalışan ve kullanıcı ekranlarının kod yazılırken netleşen ayrıntıları
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — şikâyet, rapor ve bildirim ekranlarının kod yazılırken netleşen ayrıntıları
 
 Durum (2026-12-28): beş parça da bitti, 24 ekran yazıldı. Hata yazıları, bildirim metinleri, eksik ölçüler, geçiş şeması, küçük telefon ve tablet düzeni de yazıldı. Dokümanlar prompt listesi için baştan okununca iki yazı eksiği bulundu; ikisi de tamamlandı. Saatlerin yenilenmesi de karara bağlandı, arayüzde açık soru kalmadı. Prompt'lar yazılırken eklenen küçük kurallar [[2026-12-26-prompt-sablonu-ve-listesi-oturumu|00–31]] ve [[2026-12-28-son-promptlar-oturumu|32–39]] oturumlarının özetlerindeki toplu karar sayfalarındadır.
 
@@ -76,7 +78,7 @@ Kod (2026-12-29): ortak bileşenler ile Giriş, Kayıt, Parola sıfırlama ve He
 
 Kod (2026-12-30): işletme, saha, takvim, arama, saha sayfası ve ödeme ekranları yazıldı; telefonda denenmedi.
 
-Kod (2026-12-31): rezervasyon, yorum, ilan, çalışan ve kullanıcı ekranları yazıldı; telefonda denenmedi. Kalan ekranlar: şikâyet, rapor ve bildirimler.
+Kod (2026-12-31): rezervasyon, yorum, ilan, çalışan, kullanıcı, şikâyet, rapor ve bildirim ekranları yazıldı; telefonda denenmedi. Böylece 24 ekranın hepsi yazıldı.
 
 ## Bağlantılar
 - [[2026-12-24-arayuz-tasarimi-oturumu]] — 1. parçanın ve genel kararların oturumu
@@ -105,3 +107,4 @@ Kod (2026-12-31): rezervasyon, yorum, ilan, çalışan ve kullanıcı ekranları
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-28 23:26 – 2026-12-29 10:48 — ortak bileşenler ve hesap ekranları
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 14:15 – 17:26 — işletme ve oyuncu ekranlarının kodu
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 18:39 – 2026-12-31 00:58 — rezervasyon, yorum, ilan, çalışan ve kullanıcı ekranlarının kodu
+- Aynı oturum, 2026-12-31 19:00 – 21:07 — şikâyet, rapor ve bildirim ekranlarının kodu

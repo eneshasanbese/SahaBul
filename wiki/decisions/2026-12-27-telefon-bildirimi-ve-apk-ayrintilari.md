@@ -50,6 +50,7 @@ Başka seçenek konuşulmadı.
 - [[2026-12-27-bildirim-izni-ilk-giristen-sonra]] — iznin zamanı ve açıkken gelen bildirim
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve denemeler
 - [[2026-12-26-kucuk-telefon-ve-tablet]] — 600 genişlik sınırı
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — bildirim ekranının kod yazılırken netleşen ayrıntıları
 - [[arayuz]] — arayüz kararlarının toplandığı konu
 
 ## Kaynaklar

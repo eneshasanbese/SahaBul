@@ -141,3 +141,9 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-31] ingest | 38'in telefon adımları
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175` (38'in kararları işlenmedi)
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 38'in hazırlığı, adımları ve denenmeyenleri eklendi
+
+## [2026-12-31] ingest | 35, 37 ve 38'in kararları
+- Kaynak: `wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-4.jsonl` (oturum sürüyor, 21:07'ye kadar)
+- Yeni: `wiki/decisions/2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-29-mobil-temel-ve-hesap-oturumu.md`, `wiki/decisions/2026-12-28-kod-asamasi-duzeni.md`, `wiki/lessons/prompt-yazarken-gecici-projede-denenir.md`, `wiki/topics/arayuz.md`, `wiki/index.md`
+- Yalnız bağlantı eklenen: dört karar sayfası ve `wiki/topics/acik-kararlar.md`

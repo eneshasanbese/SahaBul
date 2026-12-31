@@ -10,6 +10,7 @@ kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/cade9c1d-c0db-4df9-9ae8-5a7c838e5243.2026-12-30.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-4.jsonl
 ---
 
 # Prompt yazılırken geçici projede denenir
@@ -38,6 +39,10 @@ Kod aşamasında aynı yöntem sürdü: 04, 05 ve 07'de 270 kural bozuldu, 24'ü
 
 23, 25, 28, 29, 31 ve 34'te 486 kural bozuldu, 16'sı ilk seferde yakalanmadı. 11'i için test eklendi veya güçlendirildi, 3'ü gereksiz koddu ve silindi, birini `flutter analyze` yakalıyor. Kalan biri, ekran kapanınca yapılan bellek temizliği; onu sınayan test yok.
 
+35, 37 ve 38'de 253 kural daha bozuldu, 3'ü ilk seferde yakalanmadı; üçü için de test güçlendirildi.
+
+38'de testler bir kez takıldı: uygulama açılışta Firebase'i beklemeye başlayınca, uygulamayı baştan açan eski test hiç bitmedi.
+
 ## Kök neden
 Hataların çoğu tek bir prompt'ta değil, iki prompt'un veya bir kütüphanenin birleştiği yerdeydi.
 
@@ -47,13 +52,16 @@ Yakalanmayan bozmalarda ise test, kuralı gerçekten sınamıyordu. 07 ve 22'den
 - Ödeme ekranının kısa ekran testi, klavyeyi sınıra ulaşmayacak kadar alçak açıyordu.
 - "Yeniden sor"a yalnız bir kez dokunuluyordu; iki hızlı dokunuşun iki istek göndereceği görünmüyordu.
 
+Takılan testte Firebase'in Android tarafı yoktu. Cevap gelmeyen istek hata da vermediği için uygulama açılışta sonsuza kadar bekliyordu.
+
 ## Çözüm
-Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendirenler orada düzeltildi. Yakalanmayan her kural için test güçlendirildi.
+Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendirenler orada düzeltildi. Yakalanmayan her kural için test güçlendirildi. Takılan testte Firebase'e sahte cevap verildi.
 
 ## Önlem
 - Sıradaki prompt, önceki prompt'ların denemesinin üstüne kurulur; böylece birleşme hataları da görünür.
 - Testler geçince önemli kurallar bilerek bozulur; yakalanmayan kuralın testi güçlendirilir. Bozulan satır hiçbir şeyi değiştirmiyorsa gereksizdir, silinir.
 - Dinleyicide beklenti yazılmaz; bildirimler sayılır, sonuç dışarıda kontrol edilir.
+- Açılışa beklenen yeni bir servis eklenince, uygulamayı baştan açan testte o servise de sahte cevap verilir.
 - Docker kapalıysa PostgreSQL geçici klasörden, ayrı bir portta çalıştırılır; kullanıcının veritabanına dokunulmaz.
 - Bütün ekranları ve bütün yetkileri birlikte sınayan test, tek ekranın testinin göremediği hatayı bulur.
 - Denenmeyen kısım raporda açıkça söylenir ve prompt'a kabul kriteri olarak yazılır.
@@ -65,7 +73,7 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - [[dokuman-tutarlilik-kontrolu]] — dokümanı okuyarak yapılan kontrol
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — deneme sonucunun kendisinin kontrolü
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'de aynı yöntem
-- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — 23–34'te aynı yöntem
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — 23–38'de aynı yöntem
 
 ## Kaynaklar
 - Oturum `0faeafc0-019f-4ba0-a541-815caabaf35d`, 2026-12-26 13:14 — XML
@@ -80,3 +88,4 @@ Her hatanın çözümü ilgili prompt'a yazıldı; önceki prompt'u ilgilendiren
 - Aynı oturum, 2026-12-29 10:18 – 10:21 — kuralı sınamayan iki test
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 14:15 – 17:26 — 13–16 ve 20–22'de bozulan kurallar
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 – 2026-12-31 00:53 — 23, 25, 28, 29, 31 ve 34'te bozulan kurallar
+- Aynı oturum, 2026-12-31 19:26 – 20:55 — 35, 37 ve 38'de bozulan kurallar, takılan test
