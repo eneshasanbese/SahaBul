@@ -140,7 +140,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 36 | Backend | `36-report-api.md` | Doluluk ve gelir hesabı | — | FR-59, 60 | Uygulandı |
 | 37 | Mobil | `37-report-screen.md` | Raporlar | 21 | FR-59, 60 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 38 | Mobil | `38-notification-screen.md` | Bildirimler, telefon bildirimi, okunmamış rozeti, bildirimden ekran açma | 6 | FR-56–58 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 39 | Backend + mobil | `39-release.md` | Yetki tablosunun bütünüyle sınanması, bütün ekranların durum ve boyut kontrolü, uçtan uca senaryolar, uygulama simgesi, imzalı Android kurulum dosyası (APK), README | — | FR-10, 64, 65 | Backend uygulandı |
+| 39 | Backend + mobil | `39-release.md` | Yetki tablosunun bütünüyle sınanması, bütün ekranların durum ve boyut kontrolü, uçtan uca senaryolar, uygulama simgesi, imzalı Android kurulum dosyası (APK), README | — | FR-10, 64, 65 | Backend uygulandı; mobil kısmın kodu ve imzalı APK hazır, testleri geçiyor; GitHub sürümü ve telefon senaryoları kaldı |
 
 ## Birden çok prompt'a bölünen işler
 

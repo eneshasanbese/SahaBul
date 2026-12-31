@@ -224,7 +224,7 @@ Komutlar `mobile/` içinde çalıştırılır.
   - "Takvimi aç" → `/businesses/5/calendar`; geri tuşu aynı sekmeye döner
 - [ ] `menu_badge_test` (FR-75): yönetici girişinde sayı görünür, 0 ise rozet yoktur; uygulama öne gelince yenilenir; 500 gelince eski sayı kalır; diğer rollerde `pending-count` istenmez; geç gelen cevap yenisinin yerini almaz; girişsiz kişi giriş yapıp aynı ekranda kalınca da istenir
 - [ ] Oyuncu `/businesses` ve `/business` adreslerini açamaz, ilk ekranı açılır (FR-10)
-- [ ] İki ekran ve bütün pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, iki temada, 150 karakterlik adla ve klavye açıkken taşmaz (FR-65)
+- [ ] İki ekran ve bütün pencereleri 320 × 480, 360 × 640 ve 1000 × 700 boyutlarda, 2 kat yazı boyutunda, iki temada, 150 karakterlik adla ve klavye açıkken taşmaz; 1280 genişlikte Onaylı sekmesinin arama alanı ortadaki 600'de kalır (FR-65)
 - [ ] Telefonda: yeni sahip başvurur; yönetici rozeti görür, gerekçeyle reddeder; sahip düzeltip yeniden gönderir; yönetici onaylar; sahip ekrana dönünce Takvim açılır (FR-11, 12, 69)
 
 ## 10. Çıktılar

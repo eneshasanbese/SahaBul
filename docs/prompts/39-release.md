@@ -99,7 +99,7 @@
 
 ### Bütün ekranlar testi
 
-`AllApi`, `GET` adreslerine gerçek cevaplarla aynı biçimde ve bilerek uzun adlarla, seçmeli bilgilerin en uzunlarıyla cevap verir. Beş kipi vardır: veri, boş, bekleyen, 500 ve bağlantı yok. Oturum ve sayı adresleri (`/api/account`, `…-count`) her kipte veri döndürür; tanımadığı adres testi düşürür.
+`AllApi`, testlerin sahte backend'i `FakeApi`'yi genişletir. `GET` adreslerine gerçek cevaplarla aynı biçimde ve bilerek uzun adlarla, seçmeli bilgilerin en uzunlarıyla cevap verir. Beş kipi vardır: veri, boş, bekleyen, 500 ve bağlantı yok. Oturum ve sayı adresleri (`/api/account`, `…-count`) her kipte veri döndürür; tanımadığı adres testi düşürür. Kip, test sürerken değiştirilebilir; bekleyen istekler bırakılınca veriyle cevaplanır.
 
 27 adresin her biri, açık olduğu her `Visitor` ile ve gerçek `screenBuilders` ile açılır:
 
@@ -110,7 +110,7 @@
 | 500, sonra "Yeniden dene" | "Bir sorun oluştu"; düğmeyle veri gelir |
 | Bağlantı yok, sonra "Yeniden dene" | "Bağlantı kurulamadı"; düğmeyle veri gelir |
 | Boş | Ekranın docs/05'teki boş yazısı |
-| Altı boyut | Sonuna kadar kaydırılınca taşma yoktur. 600'den geniş ekranda yazılar ve simgeler ortadaki 600'ün dışına çıkmaz; yana kayan içerik bu kontrolün dışındadır |
+| Altı boyut | Dikey kayan her alan yarım ekranlık adımlarla sonuna götürülür, taşma yoktur. 600'den geniş ekranda yazılar ve simgeler ortadaki 600'ün dışına çıkmaz; yana kayan içerik bu kontrolün dışındadır |
 
 Altı boyut:
 
@@ -139,7 +139,7 @@ Görünümü docs/05'tedir. Android 8 ve üstünde iki katman kullanılır; tek 
 ```
 
 - `ic_launcher_foreground.xml` 108 × 108 `vector`'dür. Telefon ortadaki 72 × 72'yi gösterir; docs/05'teki ölçüler bu alana göredir, merkez 54, 54'tür. Dikey çizgi 0'dan 108'e uzanır.
-- `app_icon.dart`, `image` paketiyle aynı çizimi 48, 72, 96, 144 ve 192 piksellik PNG olarak `mdpi`–`xxxhdpi` klasörlerine yazar. Kenarları yumuşak çizilir, köşelerin dışı saydamdır.
+- `app_icon.dart`, `image` paketiyle aynı çizimi 48, 72, 96, 144 ve 192 piksellik PNG olarak `mdpi`–`xxxhdpi` klasörlerine yazar. Kenarları yumuşak çizilir, köşelerin dışı saydamdır. Çizim değişirse iki dosya birlikte değişir.
 
 ### İmza
 
@@ -273,8 +273,8 @@ Bitince kayıtlar silinmez; sunumda kullanılır. Yayında sahalar, gelecek bir 
   | 6 | `InvitationBlockerTest` | 13 | `ParticipationTest`, `ScenarioTest` |
   | 7 | `EmployeeRemovalTest`, `ScenarioTest` | 14 | `ApplicationTest` |
 
-- [ ] `all_screens_test` (FR-64, FR-65): 5. bölümdeki tablodaki denemelerin hepsi geçer; 24 ekranın hiçbiri geçici ekran açmaz
-- [ ] `app_icon_test`: beş PNG `app_icon.dart`'ın çizdiğiyle aynıdır, köşeleri saydamdır; uyarlanan simgenin üç katmanı vardır
+- [ ] `all_screens_test` (FR-64, FR-65): 5. bölümdeki tablodaki denemelerin hepsi geçer; 24 ekranın 27 adresinin hiçbiri geçici ekran açmaz
+- [ ] `app_icon_test`: beş PNG `app_icon.dart`'ın çizdiğiyle aynıdır, köşeleri saydamdır; çizimin zemini, çizgisi, dairesi ve noktası docs/05'teki ölçü ve renktedir; uyarlanan simgenin üç katmanı ve zemin rengi doğrudur
 - [ ] İzlenebilirlik: depo kökünde aşağıdaki komut `<` ile başlayan satır yazmaz; her gereksinimin numarası en az bir testte geçer:
 
   ```bash
