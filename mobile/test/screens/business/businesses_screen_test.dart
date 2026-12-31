@@ -123,6 +123,14 @@ void main() {
       expect(find.byType(SearchField), findsNothing);
     });
 
+    testWidgets('FR-65: tablette arama alanı ortadaki 600 genişliktedir', (tester) async {
+      await open(tester, size: const Size(1280, 800));
+      await openTab(tester, 'Onaylı', [businessSummaryJson(3)]);
+
+      final search = tester.getRect(find.byType(SearchField));
+      expect((search.left, search.right), (340 + 18, 940 - 18));
+    });
+
     testWidgets('Onaylı kartında saha sayısı ve askıdaki sahip görünür', (tester) async {
       await open(tester);
       await openTab(tester, 'Onaylı', [
