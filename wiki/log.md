@@ -159,3 +159,11 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2026-12-31] ingest | imzalı APK
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
 - Güncellenen: `wiki/topics/acik-kararlar.md` — imzalı APK derlendi; kurulum, 38 ve 39 adımları güncellendi
+
+## [2027-01-01] ingest | telefon denemesi, 1. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 13 bitti ve kaldırıldı; 14, 15 ve 16'da yalnız çalışan adımları kaldı
+
+## [2027-01-01] ingest | telefon denemesi, 2. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 14, 15 ve 16 bitti ve kaldırıldı; 31'in ilk üç adımı kaldırıldı

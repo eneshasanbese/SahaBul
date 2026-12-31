@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2026-12-31
+guncelleme: 2027-01-01
 tags: [acik-kararlar, yayinlama, arayuz, odeme]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -43,7 +43,7 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
 - **⏳** işaretli adım henüz yazılmamış bir ekranı bekler; şimdi denenemez ve prompt'unu "Uygulandı" olmaktan alıkoyar.
 
 ### Önce hazırlık
-1. İmzalı sürüm telefona kurulur. Telefondaki eski sürümün imzası farklıdır, önce o silinir; yalnız telefondaki oturum gider, hesaplar kalır. Kablo takılıp depo klasöründe çalıştırılır:
+1. İmzalı sürüm 2026-12-31'de SM A127F'ye kuruldu. Başka telefona kurarken eski sürüm varsa imzası farklıdır, önce o silinir; yalnız telefondaki oturum gider, hesaplar kalır. Kablo takılıp depo klasöründe çalıştırılır:
    ```powershell
    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" uninstall com.sahabul
    ```
@@ -51,34 +51,13 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install mobile\build\app\outputs\flutter-apk\app-release.apk
    ```
 2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var. 29 üçüncü bir oyuncu da ister.
-3. İkinci bir telefon işi kolaylaştırır; 13'ün 4. ve 21'in 3. adımı için gereklidir.
+3. İkinci telefon olarak kullanıcının bilgisayarındaki `SahaBul_2` emülatörü (Android 14, Google Play yok) kullanılabilir. Telefon bildirimi ve Google Haritalar onda denenmez, gerçek telefonda denenir. Açmak için:
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SahaBul_2
+   ```
 4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
 
-Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 20–29 da yayında saha ister. 31'in ilk iki adımı için onaylı işletme yeter; 14, 15, 16, 23 ve 25'in çalışan adımları için önce onlar yapılır.
-
-### 13 — İşletme ekranları ([13-business-screens.md](../../docs/prompts/13-business-screens.md))
-1. Yeni sahip hesabıyla kaydolup başvuru gönder: "İnceleniyor" görünür.
-2. Yöneticiyle gir: İşletmeler simgesinde sayı vardır. Başvuruyu gerekçe yazarak reddet: kart kalkar, sayı azalır.
-3. Sahiple gir: gerekçe ve dolu form görünür. Bir bilgiyi düzeltip yeniden gönder.
-4. Sahibin uygulaması açıkken ikinci telefondan yönetici onaylasın; sahip uygulamadan çıkıp dönsün: Takvim açılır.
-
-### 14 — Saha ekranları ([14-pitch-screens.md](../../docs/prompts/14-pitch-screens.md))
-1. Sahip saha ekler; bir kamera fotoğrafı ve bir ekran görüntüsü yükler: ikisi de dik ve net görünür.
-2. Kapağı değiştir: Sahalar kartındaki fotoğraf da değişir.
-3. 15'in adımlarından sonra sahayı yayına al: "Yayında" yazar.
-4. Çalışan aynı sahanın açıklamasını değiştirir (önce 31'in 1. ve 2. adımı).
-
-### 15 — Çalışma saatleri ve fiyatlar ([15-pitch-hours-prices-screens.md](../../docs/prompts/15-pitch-hours-prices-screens.md))
-1. Bir günün saatlerini "Bütün günlere uygula" ile kaydet.
-2. Dört fiyatı gir, birini Türkçe klavyeyle kuruşlu yaz (1250,50): uyarı kutusu kalkar.
-3. Bir günü ileri bir tarihten değiştir: üstte değişikliği bildiren kutu çıkar.
-4. Çalışan cumayı ileri bir tarihten değiştirir (önce 31'in 1. ve 2. adımı).
-
-### 16 — Takvim ([16-calendar-screen.md](../../docs/prompts/16-calendar-screen.md))
-1. Sahip boş saate telefon rezervasyonu girer: satırda müşterinin adı çıkar.
-2. Üç saati birden kapat, birini aç.
-3. Yönetici İşletmeler'den bu işletmenin takvimini açar: boş saatlerde artı simgesi yoktur, geri tuşu İşletmeler'e döner.
-4. Çalışan, dolu saati içine alan bir aralığı kapatmayı dener: "Saatler kapatılamadı" penceresi çıkar (önce 31'in 1. ve 2. adımı).
+Adımlar yazıldığı sırayla denenir. Onaylı işletme ve yayındaki saha 2027-01-01'de hazırlandı, silinmez.
 
 ### 20 — Saha arama ([20-search-screen.md](../../docs/prompts/20-search-screen.md))
 1. Giriş yapmadan, sahanın ilini, yarını ve boş bir saati seçip ara: saha listede çıkar, karta dokununca Saha sayfası açılır.
@@ -99,7 +78,7 @@ Adımlar yazıldığı sırayla denenir: 13–15 bitmeden yayında saha olmaz, 2
 ### 23 — Rezervasyon ekranları ([23-booking-screens.md](../../docs/prompts/23-booking-screens.md))
 1. Oyuncu, ödediği ve başlamasına 3 saatten çok kalan rezervasyonu Rezervasyon sekmesinde açıp iptal eder: iade tutarı ve tarihi çıkar, saat Saha sayfasında yeniden boştur.
 2. Yönetici İşletmeler'den açtığı takvimde bir oyuncunun rezervasyonuna dokunur, müşterinin numarasına basar: arama uygulaması açılır. Sonra gerekçeyle iptal eder: oyuncu gerekçeyi görür.
-3. Çalışan aynısını Takvim'den yapar (önce 31'in 1. ve 2. adımı).
+3. Çalışan aynısını Takvim'den yapar.
 4. Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (34'ün 3. adımında, sahip askıdayken).
 
 Denenmeyenler: liste, ayrıntı ve iki iptal, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, dört adres de 401 döndü.
@@ -109,7 +88,7 @@ Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yak
 1. Oyuncu, Rezervasyon > Geçmiş'teki maçı açıp "Değerlendir"e basar; emojili bir yorum yazar: "Değerlendirmen" çıkar, puan saha sayfasındaki ortalamaya yansır.
 2. Sahip Sahalar'dan sahayı açıp "Yorumlar"a girer ve yoruma cevap yazar.
 3. Başka bir oyuncu hesabıyla (tercihen ikinci telefonda) saha sayfasından "Bütün yorumları gör"e bas: cevap işletme adı ve "İşletme" etiketiyle görünür.
-4. Çalışan yorumları okur, "Cevap yaz"ı görmez (önce 31'in 1. ve 2. adımı).
+4. Çalışan yorumları okur, "Cevap yaz"ı görmez.
 
 Denenmeyenler:
 - Yorum okuma, değerlendirme ve cevap, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: olmayan sahanın yorumları 404, değerlendirme ve cevap 401 döndü.
@@ -138,16 +117,13 @@ Denenmeyenler:
 - İlan ayrıntısı, istek gönderme, geri çekme, vazgeçme, kabul, ret, çıkarma ve kapatma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
 
 ### 31 — Davet ve çalışan ekranları ([31-employee-screens.md](../../docs/prompts/31-employee-screens.md))
-Onaylı bir işletme, hesabı olmayan iki e-posta ve bir oyuncu gerekir.
-1. Sahip Hesabım > Çalışanlar'dan "Çalışan davet et"i açar, aranan sayıya 1 yazıp hesabı olmayan iki kişiyi davet eder: davet kartı çıkar, ikisi de "Bekliyor"dur.
-2. Birinci kişi Giriş'teki "Davet kodum var"dan e-postasına gelen kodla katılır: Takvim açılır.
-3. İkinci kişi kendi koduyla dener: "Kontenjan doldu" görür. Sahibin ekranında davet "Doldu", ikinci kişi "Geçersiz" olur.
-4. Sahip, açık ilanı olan bir oyuncuyu davet eder. Oyuncu Hesabım > "Çalışan davetini kabul et"te kodu yazar: "Daveti henüz kabul edemezsin." ve ilanı görür.
-5. Oyuncu ilanı kapatır, listede çıkan diğer kayıtları da bitirir (gelecek rezervasyonunu iptal eder) ve daveti kabul eder: Giriş açılır, yeniden girince Takvim gelir.
-6. Çalışanın telefonunda uygulama açıkken sahip onu çıkarır: çalışanın sıradaki işlemi Giriş'i açar. 14, 15, 16, 23 ve 25'in çalışan adımları bundan önce yapılır.
+İlk davet, kabul ve dolan kontenjan 2027-01-01'de telefonda geçti. Birinci çalışanın hesabı duruyor; açık ilanı olan bir oyuncu gerekir. Kalan:
+1. Sahip, açık ilanı olan bir oyuncuyu davet eder. Oyuncu Hesabım > "Çalışan davetini kabul et"te kodu yazar: "Daveti henüz kabul edemezsin." ve ilanı görür.
+2. Oyuncu ilanı kapatır, listede çıkan diğer kayıtları da bitirir (gelecek rezervasyonunu iptal eder) ve daveti kabul eder: Giriş açılır, yeniden girince Takvim gelir.
+3. Çalışanın telefonunda uygulama açıkken sahip onu çıkarır: çalışanın sıradaki işlemi Giriş'i açar. 23 ve 25'in çalışan adımları bundan önce yapılır.
 
 Denenmeyenler:
-- Davet, yeni kod, iptal, kabul ve çıkarma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: sahibin beş adresi ve oyuncunun kabulü 401, boş gövdeyle kod doğrulama ve kabul 400 döndü.
+- Yeni kod gönderme, daveti iptal, oyuncunun kabulü ve çıkarma, canlı backend'de hesapla.
 
 ### 34 — Kullanıcılar ekranı ([34-user-management-screen.md](../../docs/prompts/34-user-management-screen.md))
 Yönetici, açık ilanı olan bir oyuncu ve yayında sahası olan onaylı bir sahip gerekir. Oyuncu ile yönetici aynı anda açık olmalıdır (iki telefon veya telefon ile emülatör).
@@ -207,7 +183,7 @@ Bütün ekranların testi, uygulama simgesi ve README hazır. İmzalı APK 2026-
 5. Simgeye bakılır: Android 7.0 emülatöründe ve temalı simgesi açık bir Android 13 veya üstünde.
 
 Denenmeyenler:
-- İmzalı APK telefona kurulmadı; Firebase'den gerçek bildirim alınmadı.
+- İmzalı APK telefona kuruldu ve Giriş ekranı açıldı; Firebase telefonda başladı, ama gerçek bildirim alınmadı.
 - Simge ve tablet görünümü telefonda veya emülatörde görülmedi, yalnız testte.
 - README'deki indirme bağlantısı sürüm açılana kadar çalışmaz.
 
