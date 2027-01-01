@@ -52,6 +52,8 @@ Kullanıcı ayrıca gerekçe belirtmedi.
 - [[2026-12-26-once-promptlar-sonra-kod]] — kod aşamasını sona bırakan karar
 - [[2026-12-26-prompt-sirasi]] — uygulanan sıra
 - [[2026-12-28-selenium-testleri-ayri-projede]] — backend'in de yazıldığı ayrı proje
+- [[2026-12-28-tek-backend-sahabul-web-deposunda]] — iki deponun iş bölümü
+- [[sahabul-web]] — backend'in, web'in ve testlerin kararları
 - [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — bu aşamada çıkan ayrıntılar
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — telefon denemesinin kontrolü
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — düzenin sürdüğü oturum

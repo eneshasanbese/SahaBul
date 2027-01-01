@@ -1,12 +1,13 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2026-12-31 · İçerik sayfası: 124
+Son güncelleme: 2027-01-01 · İçerik sayfası: 131
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
 ## Konular
 - [[acik-kararlar]] — Henüz verilmemiş kararlar ve doğrulanmamış bilgiler.
 - [[arayuz]] — Ekranlar, görünüm ve arayüzün nasıl yazıldığına dair kararlar.
+- [[sahabul-web]] — Backend, web arayüzü, testler ve yayın hattının durduğu ikinci depo.
 
 ## Kararlar
 - [[2026-12-18-takvim-ve-aninda-rezervasyon]] — Takvimi işletme yönetir, rezervasyon işletme onayı beklemez.
@@ -98,6 +99,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-28-mac-baslasa-da-odeme-alinir]] — Maç başlasa da oyuncu 5 dakikası dolana kadar öder.
 - [[2026-12-28-selenium-testleri-ayri-projede]] — Selenium testleri ayrı SahaBul-Web projesinde, web üzerinde yazılır.
 - [[2026-12-28-kod-asamasi-duzeni]] — Mobil uzak backend'e bağlanır; canlıda ve telefonda denenmeyen prompt "Uygulandı" sayılmaz.
+- [[2026-12-28-tek-backend-sahabul-web-deposunda]] — Mobil ve web aynı backend'e bağlanır; kodu, testleri ve pipeline'ı SahaBul-Web'dedir.
 - [[2026-12-29-mobil-altyapi-ve-form-ayrintilari]] — Oturum düşünce şerit çıkmaz, "Yeniden dene" son değerleri gönderir, `today` zorunludur.
 - [[2026-12-29-uygulama-ek-ayarsiz-canli-adrese-baglanir]] — Backend adresinin varsayılanı canlı adrestir; derlerken verilen adres önceliklidir.
 - [[2026-12-30-isletme-ekranlari-kod-ayrintilari]] — Yalnız bakılan gün değişmiş sayılmaz, kısa ekranda takvimin saatlerine yer ayrılır.
@@ -106,6 +108,9 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — Çelişkili cevap hata sayılır, seçim çubuğunda sığmayan tutar alta geçer.
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — E-postada harf ve boşluk farkı sayılmaz, yeni kod gönderilirken davet iptal edilemez.
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — Yarım cevapta ekran hata gösterir, belirsiz kalan ret listeyi yeniler, dar ekranda yazı kesilmez.
+- [[2026-12-30-web-arayuzu-react-ile]] — Web arayüzü React ile yazılır; hedef 24 ekran, önce ana akış.
+- [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — Build, unit, integration, E2E, AI Agent, Deploy; bir aşama düşerse yayın yapılmaz.
+- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; testler pull request ile, kullanıcı onaylarsa girer.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -116,6 +121,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[prompt-yazarken-gecici-projede-denenir]] — Geçici projede deneme, okuyarak bulunamayan hataları yakalar; kuralı bozmak testi de sınar.
 - [[turkce-dil-ayari-kutuphaneyi-bozar]] — Dili Türkçe olan bilgisayarda "I" → "ı"; backend varsayılan dili sabitler.
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, telefon denemesi adım adım kontrol edilir.
+- [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — Süre sınırı tam üstünden sınanmaz, internetten alınan araç her testte sorulmaz.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -131,6 +137,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07 telefonda denendi, 23–38'in mobil kodu yazıldı.
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'nin mobil kodu yazıldı, telefon denemeleri sona bırakıldı.
+- [[2027-01-01-sahabul-web-oturumu]] — Backend'in ilk prompt'ları, web ana akışı, Selenium, pipeline ve AI Agent yazıldı.
 
 ## Not özetleri
 

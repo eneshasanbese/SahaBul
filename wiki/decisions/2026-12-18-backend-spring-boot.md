@@ -42,6 +42,7 @@ Kullanıcı Spring Boot'u neden seçtiğini söylemedi. Agent'ın karşılaştı
 - [[2026-12-19-supabase-kontrol-noktasi]] — yedeğe geçişe ne zaman bakılacağı
 - [[2026-12-19-flutter-provider-ve-katmanlar]] — Flutter'daki backend çağrıları
 - [[2026-12-19-backend-mvc-klasor-yapisi]] — backend'in klasör ve katman yapısı
+- [[2026-12-28-tek-backend-sahabul-web-deposunda]] — backend kodunun durduğu depo
 
 ## Kaynaklar
 - Oturum `82dd18bb-fd17-41d9-86d4-6a47d1dc719f`, 2026-12-18 13:46 — ayrı klasör isteği
