@@ -99,7 +99,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Uygulandı |
 | 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Uygulandı |
 | 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Uygulandı |
-| 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Uygulandı |
 
 ### Yorum
 
@@ -122,7 +122,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 30 | Backend | `30-employee-api.md` | Çalışan daveti, kontenjan, daveti kabul etme, çalışan çıkarma | — | FR-13, 14, 66, 67, 70 | Uygulandı |
-| 31 | Mobil | `31-employee-screens.md` | Daveti kabul et ve Çalışanlar | 4, 20 | FR-01, 03, 13, 14, 66, 67, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 31 | Mobil | `31-employee-screens.md` | Daveti kabul et ve Çalışanlar | 4, 20 | FR-01, 03, 13, 14, 66, 67, 70 | Uygulandı |
 
 ### Yönetim
 
@@ -130,7 +130,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 |---|---|---|---|---|---|---|
 | 32 | Backend | `32-user-management-api.md` | Kullanıcı listesi ve arama, askıya alma ve yeniden açma | — | FR-61, 70, 71 | Uygulandı |
 | 33 | Backend | `33-complaint-api.md` | Şikâyet etme, şikâyetleri sonuçlandırma, içerik kaldırma | — | FR-62, 63, 75 | Uygulandı |
-| 34 | Mobil | `34-user-management-screen.md` | Kullanıcılar | 23 | FR-61, 70, 71 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 34 | Mobil | `34-user-management-screen.md` | Kullanıcılar | 23 | FR-61, 70, 71 | Uygulandı |
 | 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Uygulandı |
 
 ### Rapor, bildirim ve teslim
@@ -138,7 +138,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 36 | Backend | `36-report-api.md` | Doluluk ve gelir hesabı | — | FR-59, 60 | Uygulandı |
-| 37 | Mobil | `37-report-screen.md` | Raporlar | 21 | FR-59, 60 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 37 | Mobil | `37-report-screen.md` | Raporlar | 21 | FR-59, 60 | Uygulandı |
 | 38 | Mobil | `38-notification-screen.md` | Bildirimler, telefon bildirimi, okunmamış rozeti, bildirimden ekran açma | 6 | FR-56–58 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 | 39 | Backend + mobil | `39-release.md` | Yetki tablosunun bütünüyle sınanması, bütün ekranların durum ve boyut kontrolü, uçtan uca senaryolar, uygulama simgesi, imzalı Android kurulum dosyası (APK), README | — | FR-10, 64, 65 | Backend uygulandı; mobil kısmın kodu ve imzalı APK hazır, testleri geçiyor; GitHub sürümü ve telefon senaryoları kaldı |
 
