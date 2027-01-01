@@ -2,7 +2,7 @@
 tur: konu
 durum: aktif
 guncelleme: 2027-01-01
-tags: [acik-kararlar, yayinlama, arayuz, odeme]
+tags: [acik-kararlar, yayinlama, arayuz, odeme, web, test]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
   - wiki/raw/sessions/c44bceb3-af79-4cf6-9f0e-c8f4f9f74f8a.jsonl
@@ -20,6 +20,7 @@ kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
 ---
 
 # Açık kararlar
@@ -33,6 +34,7 @@ Son teslim 3 Ocak 2027 Pazar 23.59. Yapılan madde bu listeden silinir.
 2. **Backend'i canlıda denemek:** aşağıdaki "Backend'in canlıda denenmesi" adımları.
 3. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
 4. **Sürümü GitHub'da yayınlamak:** "Telefonda yapılacaklar"daki 39.
+5. **SahaBul-Web'i bitirmek:** aşağıdaki "SahaBul-Web'de kalanlar".
 
 ## Telefonda yapılacaklar
 Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı" olmaları için yalnız buradaki adımlar kaldı; kullanıcı bunları sonra kendisi deneyecek.
@@ -50,7 +52,7 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
    ```powershell
    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install mobile\build\app\outputs\flutter-apk\app-release.apk
    ```
-2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var. 29 üçüncü bir oyuncu da ister.
+2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var.
 3. İkinci telefon olarak kullanıcının bilgisayarındaki `SahaBul_2` emülatörü (Android 14, Google Play yok) kullanılabilir. Telefon bildirimi ve Google Haritalar onda denenmez, gerçek telefonda denenir. Açmak için:
    ```powershell
    & "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SahaBul_2
@@ -59,119 +61,14 @@ Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı
 
 Adımlar yazıldığı sırayla denenir. Onaylı işletme ve yayındaki saha 2027-01-01'de hazırlandı, silinmez.
 
-### 20 — Saha arama ([20-search-screen.md](../../docs/prompts/20-search-screen.md))
-1. Giriş yapmadan, sahanın ilini, yarını ve boş bir saati seçip ara: saha listede çıkar, karta dokununca Saha sayfası açılır.
-2. Oyuncuyla sahayı favoriye ekle: Favorilerim'de görünür. Çıkar: kalkar.
-3. Yeniden ekle, uçak modunu aç ve çıkarmayı dene: kart geri gelir. Uçak modunu kapat.
-
-### 21 — Saha sayfası ([21-pitch-screen.md](../../docs/prompts/21-pitch-screen.md))
-1. Giriş yapmadan saat seç, "Saati ayır"dan kaydol: aynı sahaya dönülür ve saat seçili gelir.
-2. "Yol tarifi"ne bas: harita sahanın adresiyle açılır.
-3. İki telefonda aynı saati seçip aynı anda "Saati ayır"a bas: biri Ödeme'yi, diğeri "Bu saat az önce doldu. Başka bir saat seç." yazısını görür.
-
-### 22 — Ödeme ([22-payment-screen.md](../../docs/prompts/22-payment-screen.md))
-1. Ekrandaki "Test kartları"ndan üç kartı dene: ikisi nedeniyle reddedilir, başarılı olan rezervasyonu kesinleştirir.
-2. "Öde"ye basar basmaz uçak modunu açıp kapat: ödemenin sonucu öğrenilir. Neon'da bu rezervasyonun tek ödeme satırı vardır.
-3. Kart alanlarına dokun: kayıtlı kart veya parola önerilmez, CVV'yi kaydetme sorusu çıkmaz.
-4. Yeni bir saat ayırıp "Saati bırak"a bas: Saha sayfasına dönülür, saat yeniden boştur.
-
-### 23 — Rezervasyon ekranları ([23-booking-screens.md](../../docs/prompts/23-booking-screens.md))
-1. Oyuncu, ödediği ve başlamasına 3 saatten çok kalan rezervasyonu Rezervasyon sekmesinde açıp iptal eder: iade tutarı ve tarihi çıkar, saat Saha sayfasında yeniden boştur.
-2. Yönetici İşletmeler'den açtığı takvimde bir oyuncunun rezervasyonuna dokunur, müşterinin numarasına basar: arama uygulaması açılır. Sonra gerekçeyle iptal eder: oyuncu gerekçeyi görür.
-3. Çalışan aynısını Takvim'den yapar.
-4. Sahibi askıya alınmış işletmenin çalışanı rezervasyonu görür ve iptal eder (34'ün 3. adımında, sahip askıdayken).
-
-Denenmeyenler: liste, ayrıntı ve iki iptal, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, dört adres de 401 döndü.
-
-### 25 — Yorum ve değerlendirme ekranları ([25-review-screens.md](../../docs/prompts/25-review-screens.md))
-Bitmiş bir maç gerekir: ödenmiş rezervasyonun saati geçince denenir. En yakın boş saati ayırmak beklemeyi kısaltır.
-1. Oyuncu, Rezervasyon > Geçmiş'teki maçı açıp "Değerlendir"e basar; emojili bir yorum yazar: "Değerlendirmen" çıkar, puan saha sayfasındaki ortalamaya yansır.
-2. Sahip Sahalar'dan sahayı açıp "Yorumlar"a girer ve yoruma cevap yazar.
-3. Başka bir oyuncu hesabıyla (tercihen ikinci telefonda) saha sayfasından "Bütün yorumları gör"e bas: cevap işletme adı ve "İşletme" etiketiyle görünür.
-4. Çalışan yorumları okur, "Cevap yaz"ı görmez.
-
-Denenmeyenler:
-- Yorum okuma, değerlendirme ve cevap, canlı backend'de hesapla. Yalnız oturumsuz istek denendi: olmayan sahanın yorumları 404, değerlendirme ve cevap 401 döndü.
-- Kodda görülen küçük eksik: listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor; "Uygulandı" için şart değildir.
-
-### 28 — İlan listesi ve ilan açma ekranları ([28-ad-list-screens.md](../../docs/prompts/28-ad-list-screens.md))
-Oyuncunun ödenmiş ve maçına 30 dakikadan çok kalmış bir rezervasyonu gerekir. İki oyuncu hesabı kullanılır.
-1. Birinci oyuncu rezervasyonun ayrıntısında "İlan açıp oyuncu ara"ya basar, iki satır doldurup "İlanı yayınla"ya basar: ilanın sayfası açılır. Geri basınca ayrıntıda "İlanım" satırı "Açık · … yer" yazar.
-2. Birinci oyuncunun İlanlar > İlanlarım sekmesinde ilan "Açık" görünür, kendi "Tüm ilanlar"ında görünmez.
-3. İkinci oyuncu "Tüm ilanlar"da ilanı görür; uyan mevki ve seviye filtresinde kalır, uymayanda kalkar.
-4. Birinci oyuncu rezervasyonu iptal eder: pencerede açık ilanın kapanacağı yazar. Sonra ilan İlanlarım'da "Kapandı" olur, ikinci oyuncunun listesinden kalkar.
-
-Denenmeyenler:
-- İlan arama, ilanlarım, isteklerim ve ilan açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
-- İsteklerim'in dolu hâli: istek 29'daki ekrandan gönderilir, 29'un adımlarında görülür.
-
-### 29 — İlan ayrıntısı ([29-ad-detail-screen.md](../../docs/prompts/29-ad-detail-screen.md))
-Birinci oyuncunun açık bir ilanı gerekir (28'in 1. adımı; 4. adımdaki iptalden önce veya yeni bir ilanla). Üç oyuncu hesabı kullanılır.
-1. İkinci oyuncu ilanı açar, bir satır seçip "İstek gönder"e basar: "İsteğin" bölümü "Cevap bekliyor" der. İlan, İlanlar > İsteklerim'de de görünür.
-2. Birinci oyuncu ilanında "İstekler (1)"i görür, "Kabul et"e basar: oyuncu "Katılanlar"a geçer, yeri dolar.
-3. Birinci oyuncu "Katılanlar"daki numaraya, ikinci oyuncu "İlan sahibi"ndeki telefon simgesine basar: ikisinde de arama uygulaması diğerinin numarasıyla açılır.
-4. İkinci oyuncu "Katılımdan vazgeç"i onaylar: numara iki tarafta da kalkar, yer boşalır. Birinci oyuncunun ekranı, çıkıp yeniden girince güncellenir.
-5. Üçüncü oyuncu "Tüm ilanlar"ı açık bırakır. Birinci oyuncu "İlanı kapat"ı onaylar. Üçüncü oyuncu listede duran karta basar: "Bu ilan artık yok" görünür.
-
-Denenmeyenler:
-- İlan ayrıntısı, istek gönderme, geri çekme, vazgeçme, kabul, ret, çıkarma ve kapatma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi.
-
-### 31 — Davet ve çalışan ekranları ([31-employee-screens.md](../../docs/prompts/31-employee-screens.md))
-İlk davet, kabul ve dolan kontenjan 2027-01-01'de telefonda geçti. Birinci çalışanın hesabı duruyor; açık ilanı olan bir oyuncu gerekir. Kalan:
-1. Sahip, açık ilanı olan bir oyuncuyu davet eder. Oyuncu Hesabım > "Çalışan davetini kabul et"te kodu yazar: "Daveti henüz kabul edemezsin." ve ilanı görür.
-2. Oyuncu ilanı kapatır, listede çıkan diğer kayıtları da bitirir (gelecek rezervasyonunu iptal eder) ve daveti kabul eder: Giriş açılır, yeniden girince Takvim gelir.
-3. Çalışanın telefonunda uygulama açıkken sahip onu çıkarır: çalışanın sıradaki işlemi Giriş'i açar. 23 ve 25'in çalışan adımları bundan önce yapılır.
-
-Denenmeyenler:
-- Yeni kod gönderme, daveti iptal, oyuncunun kabulü ve çıkarma, canlı backend'de hesapla.
-
-### 34 — Kullanıcılar ekranı ([34-user-management-screen.md](../../docs/prompts/34-user-management-screen.md))
-Yönetici, açık ilanı olan bir oyuncu ve yayında sahası olan onaylı bir sahip gerekir. Oyuncu ile yönetici aynı anda açık olmalıdır (iki telefon veya telefon ile emülatör).
-1. Yönetici Kullanıcılar'da oyuncuyu e-postasıyla arar ve askıya alır: kartta "Askıda" yazar. Oyuncunun telefonundaki sıradaki işlem Giriş'i açar, oyuncu giriş yapamaz, ilanı İlanlar'dan kalkar.
-2. Yönetici hesabı yeniden açar: oyuncu giriş yapar, ilanı kapalı kalır.
-3. Yönetici onaylı sahibi askıya alır: sahası Saha arama'da görünmez, İşletmeler'de "Sahibi askıda" yazar. 23'ün 4. adımı da bu sırada yapılır.
-4. Yönetici sahibi yeniden açar: saha aramaya geri gelir.
-
-Denenmeyenler:
-- Liste, arama, askıya alma ve yeniden açma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, üç adres de 401 döndü.
-
-### 35 — Şikâyet ekranları ([35-complaint-screens.md](../../docs/prompts/35-complaint-screens.md))
-Yönetici, iki oyuncu, altında cevap olan bir yorum ve iki açık ilan gerekir. Yorumu ve ilanları şikâyet eden oyuncu yazmış olmamalıdır; kişi kendi içeriğini şikâyet edemez. 35'li sürüm kurulu olmalıdır.
-1. İki oyuncu Yorumlar'da aynı yorumu, biri ayrıca altındaki cevabı şikâyet eder: bayrak dolar ve bir daha dokunulmaz.
-2. Yönetici uygulamayı açar: menüde "Şikâyetler"de 3 yazar. Yorumu kaldırır: üç kart birden kalkar, menüdeki sayı silinir. Yorum saha sayfasında görünmez, puanı ortalamadan çıkar.
-3. Oyuncu bir ilanı şikâyet eder, yönetici ilanı kaldırır: ilan İlanlar'dan kalkar, sahibi ilanın yönetici tarafından kaldırıldığını görür.
-4. Oyuncu ikinci ilanı şikâyet eder, yönetici şikâyeti reddeder: ilan yerinde kalır, şikâyet Sonuçlanan'da "Reddedildi" yazar.
-
-2. adımdaki sayının 3 olması için önceden bekleyen şikâyet kalmamalıdır.
-
-Denenmeyenler:
-- Şikâyet etme, liste, ayrıntı, ret ve kaldırma, canlı backend'de hesapla. Yalnız oturumsuz istek denendi, sekiz adres de 401 döndü.
-
-### 37 — Raporlar ekranı ([37-report-screen.md](../../docs/prompts/37-report-screen.md))
-İki sahası ve geçmiş rezervasyonları olan sahip gerekir. Yalnız başlamış saatler sayılır; işletme bu ay kurulduysa "Geçen ay" boş görünür, 1. adım o zaman "Bu ay" ile de denenir. 37'li sürüm kurulu olmalıdır.
-1. Sahip Raporlar'ı açar, "Geçen ay"ı, sonra bir sahasını seçer: iki alan seçileni yazar, doluluk, gelir ve tablo o sahaya göre değişir.
-2. Takvim'de aynı sahanın geçmiş bir gününde dolu saatleri sayar. Raporlar'da "Aralık seç" ile yalnız o günü seçer: karttaki dolu saat sayısı aynıdır.
-
-Denenmeyenler:
-- Raporun hiçbir seçeneği canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
-
 ### 38 — Bildirimler ekranı ve telefon bildirimi ([38-notification-screen.md](../../docs/prompts/38-notification-screen.md))
 Yayında sahası olan sahip ve iki oyuncu gerekir. `google-services.json` yerinde ve imzalı APK'nın içindedir. Yayındaki backend'de `FIREBASE_CREDENTIALS_BASE64` değerinin dolu ve aynı Firebase projesinden olduğuna bakılır; değer hiçbir yere yazılmaz.
 
-1. Oyuncu Bildirimler'i açar, okunmamış bir bildirime dokunur. İlgili ekran açılır, geri dönünce kart okunmuş görünür ve rozet bir azalır. "Tümünü okundu say" rozeti siler.
-2. Oyuncu ilk girişte izin penceresini görür ve izin verir. Uygulama kapalıyken işletme, oyuncunun rezervasyonunu iptal eder: zil simgeli bildirim gelir. Dokununca Rezervasyon ayrıntısı açılır, geri tuşu Sahalar'a döner, bildirim listede okunmuş görünür.
-3. Aynısı uygulama açıkken yapılır: telefon bildirimi ve şerit çıkmaz, yalnız rozet artar.
-4. Oyuncu çıkış yapar, işletme bir rezervasyonunu daha iptal eder: telefona bildirim gelmez. Aynı telefonda ikinci oyuncu girince yalnız onun bildirimleri gelir.
-5. Uygulama silinip yeniden kurulur ve izin verilmez: bildirimler listede görünür, uygulama yeniden açılınca izin bir daha sorulmaz.
+Bildirimler ekranı, uygulama kapalıyken ve açıkken gelen bildirim ve çıkış yapan telefona bildirim gelmemesi 2027-01-01'de geçti. Kalan:
+1. Uygulama silinip yeniden kurulur ve izin verilmez: bildirimler listede görünür, uygulama yeniden açılınca izin bir daha sorulmaz.
 
-Denenmeyenler:
-- Beş bildirim adresinin hiçbiri canlı backend'de hesapla denenmedi. Yalnız oturumsuz istek denendi, hepsi 401 döndü.
-- Uygulama `google-services.json` ile derlendi, ama Firebase'den gerçek bildirim alınmadı.
-
-### Durumu etkilemeyen iki bakış (05)
-Prompt 05 "Uygulandı"; bunlar testlerde geçti ama gerçek telefonda görülmedi.
-- Telefonu yan çevir: ekran dikey kalır.
-- Telefonun yazı boyutunu en büyüğe al: yazılar en çok 1,3 kat büyür, ekranlar taşmaz.
+### Yorumlar'daki küçük eksik (25)
+Listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor; prompt 25'in "Uygulandı" olmasını etkilemedi.
 
 ### 39 — İmzalı APK ve uçtan uca deneme ([39-release.md](../../docs/prompts/39-release.md))
 Bütün ekranların testi, uygulama simgesi ve README hazır. İmzalı APK 2026-12-31'de `google-services.json` ile derlendi; imzası, sürümü, simgesi ve Firebase ayarı kontrol edildi. Kalan adımlar yukarıdaki prompt'lar bitince sırayla yapılır:
@@ -179,13 +76,24 @@ Bütün ekranların testi, uygulama simgesi ve README hazır. İmzalı APK 2026-
 1. Yukarıdaki denemelerde kod değiştiyse imzalı APK yeniden derlenir.
 2. Kod `main`'e gönderilir. GitHub'da `v1.0.0` sürümü açılıp `app-release.apk` dosyası `sahabul-1.0.0.apk` adıyla eklenir. README'deki bağlantı oturumsuz bir tarayıcıda dosyayı indirmelidir.
 3. T1–T11 senaryoları, GitHub'dan indirilen APK ile yapılır.
-4. Görünüme bakılır: 320 genişlikte ve en büyük yazıda dört rolün ana ekranları, tablet emülatöründe dikey ve yatay, karanlık tema.
+4. Görünüme bakılır: 320 genişlikte ve en büyük yazıda dört rolün ana ekranları, tablet emülatöründe dikey ve yatay, karanlık tema. Sahibin ekranlarına en büyük yazıda emülatörde bakıldı, taşma yok; oyuncu, çalışan ve yönetici kaldı.
 5. Simgeye bakılır: Android 7.0 emülatöründe ve temalı simgesi açık bir Android 13 veya üstünde.
 
 Denenmeyenler:
-- İmzalı APK telefona kuruldu ve Giriş ekranı açıldı; Firebase telefonda başladı, ama gerçek bildirim alınmadı.
+- İmzalı APK telefona kuruldu ve Giriş ekranı açıldı; Firebase telefonda başladı.
 - Simge ve tablet görünümü telefonda veya emülatörde görülmedi, yalnız testte.
 - README'deki indirme bağlantısı sürüm açılana kadar çalışmaz.
+
+## SahaBul-Web'de kalanlar
+İşlerin sırası ve durumu [WEB-PLAN.md](https://github.com/eneshasanbese/SahaBul-Web/blob/main/WEB-PLAN.md) dosyasındadır. Biten madde bu listeden silinir.
+
+1. **AI Agent aşamasının GitHub'da ilk çalışması (2.5):** Aşama yazıldı ve yerelde sahte GitHub ile denendi. Push'tan önce kullanıcı GitHub'a gizli `GEMINI_API_KEY` değerini girer ve Actions ayarlarından pull request açma iznini verir.
+2. **"Hiçbir test çalışmazsa yayın durur" kuralı:** Gerçek Gemini ile 8 denemenin birinde ajan tek eksik buldu, testini yanlış yazdı ve uygulama doğruyken aşama düştü. Kuralın kalıp kalmayacağına kullanıcı karar verecek.
+3. **Yayının durduğunu denemek (2.6):** Bir test düşünce yayındaki sürümün değişmediği görülür. Bu, [03](../../docs/prompts/03-deployment.md)'ün kalan iki denemesinden biridir.
+4. **Kalan 15 web ekranı (3. aşama):** Süre yettikçe eklenir.
+5. **Web sayfalarını canlıda ve gerçek telefonda denemek:** Yerelde gerçek backend'le denendi.
+
+YDG dersinin teslim tarihi iki depoda da yazmıyor.
 
 ## Zamanı gelen kontrol
 
@@ -208,14 +116,6 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 ### Render'ın kart şartı
 Ücretsiz planın kart isteyip istemediği konusunda kaynaklar çelişiyor. Hesap açılırken görülecek; isterse kart girilmeden kullanıcıya sorulacak.
 
-### Veritabanında Türkçe arama ve sıralama
-[Ad araması](../../docs/02-functional-requirements.md) (FR-22) Türkçe küçük harf kuralı ve Türk alfabesi sırası istiyor. `tr-x-icu` harf sırası seçildi ve yerel PostgreSQL'de çalıştı. Neon'un dokümanı bunu desteklediğini yazıyor; 03'ün kodu uygulanınca Neon'da denenecek.
-
-### Bildirim, Docker ve uçtan uca deneme
-Ekranların telefondaki denemesi "Telefonda yapılacaklar"dadır. Onun dışında şunlar denenmedi:
-- Firebase'in gerçek telefona bildirim göndermesi (38)
-- Backend testlerinin Testcontainers (Docker) ile koşması
-
 ### Backend'in canlıda denenmesi
 Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenmedi. Kullanıcı sonra deneyecek. Çalışan başlık bu listeden silinir.
 
@@ -237,7 +137,7 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 1. Sahip, geçmiş bir haftanın raporunu açar; açık, dolu ve kapatılmış saatler takvimin aynı günlerindekilerle aynıdır.
 2. Ödenmiş bir maçın ve bir telefon rezervasyonunun tutarı gelirde doğru satıra yazılmıştır; iptal edilip iadesi yapılan maçın tutarı yoktur.
 
-**Yayın hattı:** Son commit'lerin GitHub'daki Actions sonucu yeşil mi, bakılacak; agent bunu bilgisayardan göremiyor. [03](../../docs/prompts/03-deployment.md)'ün "Uygulandı" olması için 9. bölümündeki pipeline maddeleri de denenir: `backend/` dışındaki değişiklik pipeline'ı başlatmaz, bir test düşünce yayındaki sürüm değişmez.
+**Yayın hattı:** SahaBul-Web'de Actions 2.4'ün commit'ine (`85703b6`) kadar yeşildir. [03](../../docs/prompts/03-deployment.md)'ün "Uygulandı" olması için iki deneme kaldı: ilgisiz bir dosyadaki değişiklik pipeline'ı başlatmaz, bir test düşünce yayındaki sürüm değişmez.
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
@@ -245,7 +145,7 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-20-veri-modeli-24-tablo]] — bu listeden kapanan, tabloların denenmesi
 - [[arayuz]] — arayüz parçalarının konusu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
-- [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — Türkçe arama ve sıralamanın bağlı olduğu karar
+- [[2026-12-24-arama-siralama-ve-puan-yuvarlama]] — bu listeden kapanan, Neon'da Türkçe sıralama
 - [[2026-12-24-baglanti-hatasi-ve-secim-pencereleri]] — sunucu hatası sorusunun çıktığı karar
 - [[2026-12-25-odemeden-cikinca-saat-bosalir]] — bu listeden kapanan ödeme soruları
 - [[2026-12-25-isletme-ekranlari-kurallari]] — bu listeden kapanan başvuru, takvim ve giriş soruları
@@ -269,6 +169,10 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenecek çalışan ve kullanıcı ekranları
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenecek 35, 37 ve 38
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — denenmeyen diğer ekranların yazıldığı oturum
+- [[sahabul-web]] — SahaBul-Web'de kalan işlerin konusu
+- [[2026-12-30-web-arayuzu-react-ile]] — kalan web ekranları
+- [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — denenecek yayın hattı
+- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — denenecek ajan
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -301,3 +205,5 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - Oturum `cade9c1d-c0db-4df9-9ae8-5a7c838e5243`, 2026-12-30 — mobil ekranların telefon denemelerinin sonraya bırakılması
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 ve 19:57 — 23'ün denenmeyenleri; telefon adımlarının prompt prompt toplanması isteği
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-31 — 39'un kalan adımları; deponun herkese açık kalması sorusunun kapanması
+- Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2026-12-29 10:01 — Neon'daki Türkçe sıralamanın doğrulanması, pipeline denemelerinin sonraya kalması
+- Aynı oturum, 2026-12-31 20:00 ve 2027-01-01 02:50 — E2E aşamasının geçmesi, Testcontainers ile koşan testler, ajanın kalan işleri

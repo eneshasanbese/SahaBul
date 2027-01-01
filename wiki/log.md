@@ -167,3 +167,32 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2027-01-01] ingest | telefon denemesi, 2. tur
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 14, 15 ve 16 bitti ve kaldırıldı; 31'in ilk üç adımı kaldırıldı
+
+## [2027-01-01] ingest | SahaBul-Web: web, pipeline, Selenium ve AI Agent
+- Kaynak: oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`
+- Yeni: `wiki/sources/sessions/2027-01-01-sahabul-web-oturumu.md`, `wiki/topics/sahabul-web.md`, `wiki/decisions/2026-12-28-tek-backend-sahabul-web-deposunda.md`, `wiki/decisions/2026-12-30-web-arayuzu-react-ile.md`, `wiki/decisions/2026-12-30-test-turleri-ve-pipeline-sirasi.md`, `wiki/decisions/2027-01-01-ai-agent-eksik-testleri-yazar.md`, `wiki/lessons/test-sonucu-saate-ve-internete-bagli-kalmaz.md`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — SahaBul-Web'de kalanlar eklendi, Neon'da sıralama ve Testcontainers maddeleri kapandı; bağlantı için `2026-12-18-backend-spring-boot`, `2026-12-19-render-ve-neon-ucretsiz-plan`, `2026-12-24-yirmi-dort-ekran`, `2026-12-28-kod-asamasi-duzeni`, `2026-12-28-selenium-testleri-ayri-projede`; `wiki/index.md`
+
+## [2027-01-01] ingest | telefon denemesi, 3. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 20, 21 ve 22 bitti ve kaldırıldı; 23'te yalnız sahibi askıdaki işletmenin adımı kaldı
+
+## [2027-01-01] ingest | SahaBul-Web: ajanın gerçek Gemini denemesi ve pipeline aşaması
+- Kaynak: oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`
+- Güncellenen: `wiki/topics/acik-kararlar.md`, `wiki/decisions/2027-01-01-ai-agent-eksik-testleri-yazar.md` — deneme sonuçları, yanlış alarma karşı eklenen kontrol
+
+## [2027-01-01] ingest | telefon denemesi, 4. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 28 ve 29 bitti ve kaldırıldı; 31'de yalnız çalışanı çıkarma adımı kaldı
+
+## [2027-01-01] ingest | telefon denemesi, 5. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 25 ve 35 bitti ve kaldırıldı; yorumlardaki küçük eksik ayrı başlığa taşındı
+
+## [2027-01-01] ingest | emülatörde büyük yazı ve yan çevirme
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 05'in iki bakışı Android 14 emülatöründe geçti ve kaldırıldı; 39'da en büyük yazı için üç rol kaldı
+
+## [2027-01-01] ingest | telefon denemesi, 6. tur
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 23, 31, 34 ve 37 bitti ve kaldırıldı; 38'de yalnız bildirim izni verilmeyen kurulum kaldı
