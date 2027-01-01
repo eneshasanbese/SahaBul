@@ -96,9 +96,9 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 17 | Backend | `17-discovery-api.md` | Saha arama ve sıralama, saha sayfası, boş ve dolu saatler, yorumları okuma, favoriler | — | FR-09, 17, 18, 22–24, 26, 46 | Uygulandı |
 | 18 | Backend | `18-booking-payment-api.md` | Saat ayırma ve bırakma, test ödeme modülü, ödeme sonucunu sorma | — | FR-25–29, 32–39 | Uygulandı |
 | 19 | Backend | `19-booking-management-api.md` | Rezervasyon listesi ve ayrıntısı, oyuncu, işletme ve yönetici iptali, iade | — | FR-31, 41–44, 69 | Uygulandı |
-| 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 20 | Mobil | `20-search-screen.md` | Saha arama, filtreler, favoriler | 7 | FR-09, 17, 22, 24 | Uygulandı |
+| 21 | Mobil | `21-pitch-screen.md` | Saha sayfası ve saat seçimi | 8 | FR-09, 15, 17, 18, 23–27, 46 | Uygulandı |
+| 22 | Mobil | `22-payment-screen.md` | Ödeme | 10 | FR-28, 29, 32, 33, 35–38, 40 | Uygulandı |
 | 23 | Mobil | `23-booking-screens.md` | Rezervasyonlarım, rezervasyon ayrıntısı ve iptal | 11, 12 | FR-23, 30, 31, 36, 41, 42, 44, 69, 70 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
 
 ### Yorum
@@ -106,7 +106,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | No | Tür | Dosya | Ne kurar | Ekran | Gereksinimler | Durum |
 |---|---|---|---|---|---|---|
 | 24 | Backend | `24-review-api.md` | Değerlendirme ve cevap yazma | — | FR-45, 47 | Uygulandı |
-| 25 | Mobil | `25-review-screens.md` | Saha yorumları, cevap yazma, değerlendirme penceresi | 9, 11, 12 | FR-09, 45–47, 63 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 25 | Mobil | `25-review-screens.md` | Saha yorumları, cevap yazma, değerlendirme penceresi | 9, 11, 12 | FR-09, 45–47, 63 | Uygulandı |
 
 ### Oyuncu ilanı
 
@@ -114,8 +114,8 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 |---|---|---|---|---|---|---|
 | 26 | Backend | `26-player-ad-api.md` | İlan açma, listeleme, filtreleme, ayrıntı ve kapanma | — | FR-48–50, 55, 73 | Uygulandı |
 | 27 | Backend | `27-join-request-api.md` | Katılma isteği, kabul ve ret, vazgeçme, çıkarma, telefon paylaşımı | — | FR-51–55, 72, 73 | Uygulandı |
-| 28 | Mobil | `28-ad-list-screens.md` | İlanlar ve İlan aç; rezervasyon ekranlarındaki ilan satırları | 11, 12, 13, 15 | FR-48–51, 53–55, 73 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 29 | Mobil | `29-ad-detail-screen.md` | İlan ayrıntısının katılan ve ilan sahibi görünümleri | 14 | FR-49, 51–55, 71, 72 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 28 | Mobil | `28-ad-list-screens.md` | İlanlar ve İlan aç; rezervasyon ekranlarındaki ilan satırları | 11, 12, 13, 15 | FR-48–51, 53–55, 73 | Uygulandı |
+| 29 | Mobil | `29-ad-detail-screen.md` | İlan ayrıntısının katılan ve ilan sahibi görünümleri | 14 | FR-49, 51–55, 71, 72 | Uygulandı |
 
 ### Çalışan
 
@@ -131,7 +131,7 @@ Maven ayrıca kurulmaz; proje kendi Maven Wrapper'ını kullanır.
 | 32 | Backend | `32-user-management-api.md` | Kullanıcı listesi ve arama, askıya alma ve yeniden açma | — | FR-61, 70, 71 | Uygulandı |
 | 33 | Backend | `33-complaint-api.md` | Şikâyet etme, şikâyetleri sonuçlandırma, içerik kaldırma | — | FR-62, 63, 75 | Uygulandı |
 | 34 | Mobil | `34-user-management-screen.md` | Kullanıcılar | 23 | FR-61, 70, 71 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
-| 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Yazıldı; kodu hazır, testleri geçiyor, telefonda denenecek |
+| 35 | Mobil | `35-complaint-screens.md` | Şikâyetler; yorum ve ilan ekranlarındaki şikâyet penceresi | 9, 14, 24 | FR-62, 63, 75 | Uygulandı |
 
 ### Rapor, bildirim ve teslim
 
