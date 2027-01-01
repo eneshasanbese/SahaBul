@@ -198,7 +198,7 @@ Yayındaki backend'le, GitHub'dan indirilen APK ile, gerçek telefonda sırayla 
 | T8 | Sahip Raporlar'ı bugün için açar | Biten maç dolulukta ve uygulama gelirinde görünür |
 | T9 | Yönetici 2. oyuncuyu askıya alır, sonra yeniden açar | Oyuncu "Oturumun kapandı" yazısıyla Giriş'e döner ve giremez; açılınca girer |
 | T10 | Bir oyuncu parolasını sıfırlar; uygulamayı kapatıp açar; çıkış yapar | Yeni parolayla girilir, oturum kapanıp açılınca sürer, çıkıştan sonra Giriş açılır |
-| T11 | Uçak kipinde ve en az 20 dakika istek almamış backend'le uygulama açılır | "Bağlantı kurulamadı" ve "Yeniden dene"; uyuyan backend'de iskelet, sonra veri |
+| T11 | Uçak kipinde ve en az 20 dakika istek almamış backend'le uygulama açılır | "Bağlantı kurulamadı" ve "Yeniden dene"; uyuyan backend'de oturum açıksa açılış görünümü, girişsiz Saha arama'da iskelet, sonra veri |
 
 Bitince kayıtlar silinmez; sunumda kullanılır. Yayında sahalar, gelecek bir rezervasyon, açık ilan, puanlı yorum ve bir çalışan kalmış olur. Sunum günü maç ve ilan geçmişte kaldıysa T3 ve T5 yeniden yapılır.
 
