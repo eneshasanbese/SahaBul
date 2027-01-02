@@ -16,7 +16,7 @@
   - 04 → `LoadProvider` (`replacesData`, `setData`, `setError`, `cancel`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `InnerHeader`, `DetailTitle`, `DayPicker`, `InfoBox`, `SelectionBar`, `RatingSummary`, `ReviewCard`, `CenteredLine`, `AppRow`, `AppPhoto`, `SkeletonBox`, `SkeletonCard`, `StatusView`, `SmallSpinner`, `SheetFrame`, `showAppSheet`, `AppStrip`, `Formats`
   - 07 → `AppRoutes.loginThen`, `registerThen`, `Countdown.now`, `FakeApi`, `TestApp`
-  - 13 → `Formats.today()`; 14 → `PitchText`, `PitchPrices`, `ApiClient.photoUrl`; 16 → `SlotText` (dolan ve seçilemeyen saatin yazısı)
+  - 13 → `Formats.today()`; 14 → `PitchText`, `ApiClient.photoUrl`; 15 → `PitchPrices`; 16 → `SlotText` (dolan ve seçilemeyen saatin yazısı)
   - 17 → saha, saat ve favori adresleri; 18 → `POST /api/bookings`
   - 20 → `DiscoveryRepository`, `FavoriteRepository`, `AppRoutes.pitch(id, {date, hour})`
 - **Diğer modüllere verdikleri:**

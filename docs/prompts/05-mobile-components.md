@@ -104,7 +104,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Yıldızlar | `Stars(filled, size)` |
 | | Puan özeti | `RatingSummary(average, count, {title})` |
 | | Yorum kartı | `ReviewCard(name, date, stars, text, replies, {required today, flag, onReply})` |
-| | Cevap listesi | `ReplyList(replies, {required today})`; cevapta işletme etiketi ve `flag` yeri. Tek cevabı `ReplyTile(reply, {required today})` çizer; 35 onu çizgisiz kullanır |
+| | Cevap listesi | `ReplyList(replies, {required today})`; `replies`, `ReplyData(name, date, text, {isBusiness, flag})` listesidir: `isBusiness` işletme etiketini çizer, `flag` bayrağın yeridir. Tek cevabı `ReplyTile(reply, {required today})` çizer; 35 onu çizgisiz kullanır |
 | | Alıntı kutusu | `QuoteBox(name, text)` |
 | | Rezervasyon kartı | `BookingCard(startsAt, businessName, pitchLine, {price, tag, trailing, onTap})` |
 | | İlan kartı | `PlayerAdCard(startsAt, businessName, pitchLine, positions, {tag, trailing, onTap})`; rezervasyon kartının aksine tutar almaz. `positions`, `AdCardRow(position, level, openSpots, fee)` listesidir: mevki ve seviye yazısı, kalan yer, ücret. Kalan yeri 0 olan satır doludur |
@@ -125,6 +125,13 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Küçük yükleniyor işareti | `SmallSpinner({onPrimary})` |
 
 Tabloda olmayan yardımcılar: `AppPhoto(url)` (fotoğraf, yoksa resim simgesi), `StateBuilder<T>`, `PagedList<T>`.
+
+Bileşenlerin içinde kullanılan, sonraki prompt'ların da adıyla kullandığı parçalar:
+
+- `BottomPanel(child)` (`bars`): ekranın altında sabit duran zemin. Seçim çubuğu ve alt çubuk bunun içindedir.
+- `IconTap(icon, label, onTap, {required size, required area, required color})` (`buttons`): dokunma alanı (`area`) simgeden büyük olan simge. `label` ekran okuyucu içindir; `onTap` `null` ise dokunulmaz.
+- `ErrorText(text)` (`fields`): alanın, seçimin veya düğmenin yanındaki hata yazısı.
+- `IconBox(icon, {required size})` (`cards`): kayıt satırının solundaki simge kutusu.
 
 ### Diğer prompt'ların yazacağı bileşenler
 
