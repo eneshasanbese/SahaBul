@@ -1,7 +1,7 @@
 ---
 tur: ders
 durum: tamamlandi
-guncelleme: 2026-12-29
+guncelleme: 2027-01-02
 tags: [test, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
@@ -36,6 +36,7 @@ kaynak:
 ## Bağlantılar
 - [[prompt-yazarken-gecici-projede-denenir]] — kural bozma yönteminin dersi
 - [[2026-12-28-kod-asamasi-duzeni]] — telefon denemesi şartı
+- [[yeni-yayin-tarayicida-eski-kalabilir]] — yeşil pipeline'a rağmen tarayıcıda eski kalan sayfa
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 23:47 — eski APK ve düzeltme

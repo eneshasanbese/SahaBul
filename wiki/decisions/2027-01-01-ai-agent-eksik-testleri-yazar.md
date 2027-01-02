@@ -1,13 +1,14 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2027-01-01
+guncelleme: 2027-01-02
 tags: [test, yapay-zeka]
 kaynak:
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-2.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-3.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-4.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-02.jsonl
 tarih: 2027-01-01
 karar_veren: kullanici
 yetkili_kaynak: gerekmez
@@ -36,6 +37,7 @@ Akışın ve sınırların tamamı SahaBul-Web'in [WEB-PLAN.md](https://github.c
 
 **Agent'ın verip kullanıcının onayladığı ayrıntılar:**
 - Uygulama hatası sayılması için test iki kez düşmelidir. Ardından iddia, onu çürütmeye çalışan iki ayrı soruda da doğrulanmalıdır; doğrulanmazsa test silinir ve yayın durmaz.
+- Test, sınadığı işlemi yapmadan düştüyse veya gereksinime aykırı kod satırı gösterilemiyorsa iddia reddedilir (2027-01-02).
 - Ajan internet kesintisini deneyen test yazamaz.
 - Bulunan eksiklerin hepsi zaten sınanıyorsa aşama geçer, yayın durmaz.
 - Testler bittikten sonra yalnız rapordaki yorum alınamazsa yayın durmaz.
@@ -73,7 +75,12 @@ YDG dersi, testlerden sonra çalışan bir yapay zekâ ajanı istiyor. Agent'ın
 - Yeni hâliyle ilk çalışması olan 33 numaralı pipeline'da önerdiği 3 testin hiçbiri tekrar değildi. Biri yine zayıftı, bu yüzden alınmadı: [[test-sonucu-saate-ve-internete-bagli-kalmaz]].
 - İlk pull request'teki iki test merge edilmeden düzeltildi: biri hafta sonu düşecekti, diğeri kaydın bitmesini beklemiyordu. İki kural ajanın prompt'una eklendi: [[test-sonucu-saate-ve-internete-bagli-kalmaz]].
 - #5'ten alınan iki testle koşan 34 numaralı pipeline'ın altı aşaması da geçti. Yalnız ajanın testleri değiştiği için ajan yeni test yazmadı, pull request açmadı.
-- Yedek modele gerçek bir sınır dolmasında geçildiği görülmedi; bunu yalnız ajanın kendi testleri sınıyor.
+- **35 numaralı pipeline** (2027-01-02) ajan aşamasında durdu: yazdığı testlerin hiçbiri çalışmadı, uygulamada hata yoktu. Prompt'a iki kural eklendi: listeden seçmeden önce seçeneğin gelmesi beklenir, emin olunmayan kütüphane metodu kullanılmaz. 36'da ajan yeni test eklemedi.
+- **37 numaralı pipeline** yanlış bir iddiayla durdu: "oyuncu vazgeçince ilan sahibi telefonunu görmeye devam ediyor" (FR-53). Uygulama doğruydu. Ajan ilan sahibi yerine işletme sahibiyle giriş yapmış, sayfada yanlış numarayı aramış ve vazgeçmeyi onaylamamıştı; test vazgeçme adımına hiç gelmemişti. Aşama yeniden çalıştırılınca geçti.
+- Bunun üzerine kullanıcının onayıyla iki kural eklendi: hazırlıkta düşen test uygulama hatası sayılmaz; ilanın sahibinin kim olduğuna ve öğe adındaki numaranın neyin numarası olduğuna bakılır.
+- Yeni kurallar gerçek Gemini'yle denendi. Aynı yanlış iddiayı yedek model eski kurallarla 4 seferin 3'ünde kabul etti; son hâliyle iki model de 8'er seferin hepsinde reddetti. Bilerek bozulan kodu iki model de 4'er seferin hepsinde yakaladı. Tek örnekle denendi, ajan başka konuda yine yanılabilir.
+- [pull request #6](https://github.com/eneshasanbese/SahaBul-Web/pull/6)'daki iki test (işletme araması ve yol tarifi) kuralları bozularak denendi, ikisi de düştü ve projeye alındı.
+- Yedek modele gerçek çalışmada ilk kez 37'de geçildi; ana model cevap vermemişti.
 - Ücretsiz kullanımda Google, gönderilen kodu ürünlerini geliştirmek için kullanabilir. Depo herkese açıktır; `.env` gönderilmez.
 
 ## Bağlantılar
@@ -81,6 +88,7 @@ YDG dersi, testlerden sonra çalışan bir yapay zekâ ajanı istiyor. Agent'ın
 - [[sahabul-web]] — SahaBul-Web'in bütün kararları
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — ajanın çalıştığı pipeline
 - [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — ajanın ilk testlerinden çıkan ders
+- [[yeni-yayin-tarayicida-eski-kalabilir]] — ajan aşaması durduğu için yayını bekleyen düzeltme
 - [[2026-12-28-selenium-testleri-ayri-projede]] — ajanın da ekleyebildiği E2E testleri
 
 ## Kaynaklar
@@ -100,4 +108,6 @@ YDG dersi, testlerden sonra çalışan bir yapay zekâ ajanı istiyor. Agent'ın
 - Aynı oturum, 2027-01-01 17:40 — agent'ın iki ayrıntısının onaylanması
 - Aynı oturum, 2027-01-01 18:13 – 19:11 — tekrar testin önlenmesi, fiyat testi ve #4'ün kapatılması
 - Aynı oturum, 2027-01-01 19:12 – 19:46 — 33 numaralı pipeline, #5'in kapatılması ve agent'ın kararının onaylanması
+- Aynı oturum, 2027-01-02 11:34 ve 11:36 — 35'in raporu ve eklenen iki kural
+- Aynı oturum, 2027-01-02 13:41 – 14:17 — 37'nin yanlış iddiası, kurallar, Gemini denemesi ve #6
 - GitHub Actions, 34 numaralı çalışma, 2027-01-01 20:01 — iki testle geçen pipeline

@@ -22,6 +22,7 @@ kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-4.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-02.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 ---
 
@@ -44,8 +45,7 @@ Mobil prompt'ların hepsi 2027-01-01'de telefonda ve emülatörde denendi ve bit
 ## SahaBul-Web'de kalanlar
 İşlerin sırası ve durumu [WEB-PLAN.md](https://github.com/eneshasanbese/SahaBul-Web/blob/main/WEB-PLAN.md) dosyasındadır. Biten madde bu listeden silinir.
 
-1. **Web sayfalarını canlıda ve gerçek telefonda denemek:** Yerelde gerçek backend'le denendi. 3.1–3.7'nin yayına çıktığı görüldü; 3.8–3.10 da yayında. Davet sayfası canlıda açıldı; Raporlar, Çalışanlar ve Bildirimler girişsiz kişiyi Giriş sayfasına gönderdi. Bu üç sayfanın içine canlıda henüz bakılmadı, sahip hesabıyla giriş gerekiyor.
-2. **Ajanın zayıf testleri:** Ajan, sınadığı kural bozulunca da geçen test yazabiliyor. Bu yüzden her pull request merge edilmeden önce kontrol edilir.
+1. **Ajanın hatalı testleri:** Ajan, sınadığı kural bozulunca da geçen test yazabiliyor; bu yüzden her pull request merge edilmeden önce kontrol edilir. Yanlış iddiayla yayını da durdurabilir; raporu okunur, uygulama doğruysa yalnız o aşama yeniden çalıştırılır ([[2027-01-01-ai-agent-eksik-testleri-yazar]]).
 
 WEB-PLAN.md'de bekleyen satır yok.
 
@@ -97,8 +97,8 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenen 35, 37 ve 38
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — sonradan denenen diğer ekranların yazıldığı oturum
 - [[sahabul-web]] — SahaBul-Web'de kalan işlerin konusu
-- [[2026-12-30-web-arayuzu-react-ile]] — canlıda denenecek web arayüzü
-- [[2027-01-01-web-ekranlari-ayrintilari]] — canlıda denenecek son ekranlar
+- [[2026-12-30-web-arayuzu-react-ile]] — bu listeden kapanan, web arayüzünün canlı denemesi
+- [[2027-01-01-web-ekranlari-ayrintilari]] — bu listeden kapanan, son ekranların canlı denemesi
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — bu listeden kapanan yayın hattı denemeleri
 - [[2027-01-01-ai-agent-eksik-testleri-yazar]] — bu listeden kapanan ajan maddeleri
 
@@ -138,3 +138,4 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 - Aynı oturum, 2027-01-01 11:17 – 17:40 — ajanın ve yayını durdurma denemesinin kapanması, web ekranlarının bitmesi
 - Aynı oturum, 2027-01-01 17:47 – 19:46 — yeni sayfaların canlıda girişsiz denenmesi, ajanın zayıf testi
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2027-01-02 11:04 ve 11:11 — kapanan iki madde
+- Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2027-01-02 13:41 – 14:48 — ajanın yanlış iddiası; web arayüzünün canlı denemesinin kapanması

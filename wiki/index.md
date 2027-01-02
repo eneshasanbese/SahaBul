@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2027-01-02 · İçerik sayfası: 135
+Son güncelleme: 2027-01-02 · İçerik sayfası: 136
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -110,8 +110,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — Yarım cevapta ekran hata gösterir, belirsiz kalan ret listeyi yeniler, dar ekranda yazı kesilmez.
 - [[2026-12-30-web-arayuzu-react-ile]] — Web arayüzü React ile yazılır; hedef 24 ekran, önce ana akış.
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — Build, unit, integration, E2E, AI Agent, Deploy; bir aşama düşerse yayın yapılmaz.
-- [[2027-01-01-web-ekranlari-ayrintilari]] — Seçimler adreste durur, listeler tek sütundur, açık sayfa yeni bildirimi kendiliğinden göstermez.
-- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; zaten sınanana test yazmaz; testler pull request ile, kullanıcı onaylarsa girer.
+- [[2027-01-01-web-ekranlari-ayrintilari]] — Seçimler adreste durur, listeler tek sütundur, açık sayfa yeni bildirimi kendiliğinden göstermez, kaydırma çubuğunun yeri hep ayrılır.
+- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; zaten sınanana test yazmaz; testler pull request ile, kullanıcı onaylarsa girer; hazırlıkta düşen test hata sayılmaz.
 - [[2027-01-02-runbook-durum-tutmaz]] — Durum sütunu kalktı; sıradaki, kabul kriterleri geçmeyen ilk prompt'tur.
 
 ## Dersler
@@ -125,6 +125,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, telefon denemesi adım adım kontrol edilir.
 - [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — Süre sınırı tam üstünden sınanmaz, internetten alınan araç her testte sorulmaz; kural bozulunca düşmeyen test alınmaz.
 - [[arka-plandaki-is-testi-kilitler]] — Her testten önce arka planda süren işler beklenir, yoksa tablo temizliği kilitlenir.
+- [[yeni-yayin-tarayicida-eski-kalabilir]] — Sayfanın değiştiği tarihinden değil içeriğinden anlaşılır; yayından sonra eski tarayıcıyla da bakılır.
 - [[wifi-adres-sorgusu-baglantiyi-keser]] — İnternet varken çıkan bağlantı hatası ağdan olabilir; sunumda mobil veri kullanılır.
 
 ## Oturum özetleri

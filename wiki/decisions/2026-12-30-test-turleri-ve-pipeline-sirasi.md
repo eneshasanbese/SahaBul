@@ -6,6 +6,7 @@ tags: [test, yayinlama, backend]
 kaynak:
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-3.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-02.jsonl
 tarih: 2026-12-30
 karar_veren: kullanici
 yetkili_kaynak: gerekmez
@@ -49,6 +50,7 @@ Pipeline 03 uygulanırken kuruldu. Web iskeletiyle gelen ilk düzende React derl
 ## Sonuçlar
 - E2E aşaması 2.3, AI Agent aşaması 2.5 ile eklendi; altı aşama da GitHub'da geçti: [[2027-01-01-ai-agent-eksik-testleri-yazar]].
 - Web ekranları bitince E2E'de 218, unit ve integration'da 1.433 test vardı.
+- 2027-01-02'de unit'te 296, integration'da 1.142, E2E'de 223 test vardı; hepsi geçti. Ardından ajanın iki E2E testi daha alındı.
 - E2E aşaması web arayüzünü kendi içinde yeniden derler, çünkü her aşama boş bir bilgisayarda başlar.
 - Düşen testin yayını durdurduğu [25 numaralı çalışmada](https://github.com/eneshasanbese/SahaBul-Web/actions/runs/53106803535) görüldü: integration düştü, sonraki aşamalar çalışmadı ve yayındaki sürüm değişmedi. Nedeni: [[arka-plandaki-is-testi-kilitler]].
 - İlgisiz dosyanın pipeline'ı başlatmadığı 2027-01-02'de görüldü: kullanıcı yalnız `WEB-PLAN.md`'yi değiştirip gönderdi (`1fe80c1`), çalışma açılmadı. Böylece [03](../../docs/prompts/03-deployment.md)'ün bütün kriterleri kapandı.
@@ -63,6 +65,7 @@ Pipeline 03 uygulanırken kuruldu. Web iskeletiyle gelen ilk düzende React derl
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — pipeline'ın yayınladığı yer
 - [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — bu testlerden çıkan ders
 - [[arka-plandaki-is-testi-kilitler]] — pipeline'ı bir kez durduran kilitlenme
+- [[yeni-yayin-tarayicida-eski-kalabilir]] — yeşil pipeline'ın göstermediği hata
 
 ## Kaynaklar
 - Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2026-12-28 22:11 ve 22:16 — test klasörleri ve uygulanması
@@ -74,3 +77,4 @@ Pipeline 03 uygulanırken kuruldu. Web iskeletiyle gelen ilk düzende React derl
 - Aynı oturum, 2027-01-01 11:38 — ekran testlerinin ekranla birlikte yazılması
 - Aynı oturum, 2027-01-01 17:35 — son test sayıları
 - Aynı oturum, 2027-01-02 10:35 — kullanıcının son pipeline denemesi
+- Aynı oturum, 2027-01-02 14:42 — türlerine göre test sayıları

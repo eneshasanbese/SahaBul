@@ -1,11 +1,12 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2027-01-01
+guncelleme: 2027-01-02
 tags: [web, arayuz, kapsam]
 kaynak:
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-3.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-02.jsonl
 tarih: 2026-12-30
 karar_veren: kullanici
 yetkili_kaynak: gerekmez
@@ -41,7 +42,8 @@ Kullanıcı ilk planda 5–6 sayfalık bir web arayüzü istemişti. 2026-12-30'
 - Ana akışın sekiz işi 2026-12-30'da bitti: hesap, saha arama, saha sayfası, ödeme, rezervasyonlar, takvim ve işletme başvuruları.
 - `Dockerfile` depo köküne taşındı; Render'da Root Directory boş bırakılır.
 - Kalan ekranlar 2027-01-01'de bitti (3.1–3.10); mobildeki 24 ekranın web hâli tamamlandı. Web'e özel ayrıntılar: [[2027-01-01-web-ekranlari-ayrintilari]].
-- Yeni ekranların canlıda ve telefonda denenmesi kaldı: [[acik-kararlar]].
+- Kullanıcı 2027-01-02'de arayüzleri canlıda hem mobilden hem web'den denedi, sorun bulmadı.
+- Backend'in sunduğu sayfa, yeni yayından sonra bazı tarayıcılarda eski kalıyordu; düzeltildi: [[yeni-yayin-tarayicida-eski-kalabilir]].
 
 ## Bağlantılar
 - [[sahabul-web]] — SahaBul-Web'in bütün kararları
@@ -50,6 +52,8 @@ Kullanıcı ilk planda 5–6 sayfalık bir web arayüzü istemişti. 2026-12-30'
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — web'i de derleyen pipeline
 - [[2026-12-28-selenium-testleri-ayri-projede]] — bu arayüzü sınayan testler
 - [[2027-01-01-web-ekranlari-ayrintilari]] — ekranların web'e özel ayrıntıları
+- [[yeni-yayin-tarayicida-eski-kalabilir]] — sayfaların sunulmasından çıkan ders
+- [[acik-kararlar]] — canlı denemenin kapandığı liste
 
 ## Kaynaklar
 - Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2026-12-28 21:57 — 5–6 sayfalık ilk plan
@@ -57,3 +61,4 @@ Kullanıcı ilk planda 5–6 sayfalık bir web arayüzü istemişti. 2026-12-30'
 - Aynı oturum, 2026-12-30 18:40 ve 18:43 — React, plan dosyası, Vite ve TypeScript
 - Aynı oturum, 2026-12-30 20:01 ve 20:11 — klasörün taşınması
 - Aynı oturum, 2027-01-01 12:17 – 17:35 — kalan ekranların yazılması
+- Aynı oturum, 2027-01-02 14:48 — kullanıcının canlı denemesi
