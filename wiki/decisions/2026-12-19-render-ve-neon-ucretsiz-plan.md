@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-26
+guncelleme: 2027-01-02
 tags: [yayinlama, backend, veritabani]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -47,6 +47,7 @@ Yayınlama yeri, backend seçiminden beri açıktı. Agent ücretsiz planların 
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — telefonda yayındaki backend'le deneme
 - [[2026-12-28-tek-backend-sahabul-web-deposunda]] — yayınlanan backend'in deposu
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — yayını başlatan pipeline
+- [[wifi-adres-sorgusu-baglantiyi-keser]] — backend'den değil ağdan gelen bağlantı hatası
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — seçenekler ve araştırma

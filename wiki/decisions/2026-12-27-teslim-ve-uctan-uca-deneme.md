@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-31
+guncelleme: 2027-01-02
 tags: [teslim, test, mobil]
 kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 tarih: 2026-12-27
 karar_veren: kullanici
 yetkili_kaynak: docs/03-technical-architecture.md
@@ -38,11 +39,12 @@ Kullanıcı ayrıca gerekçe belirtmedi; sonunda bütün konularda agent'ın ön
 - **Alanlara Appium için sabit kimlik vermek:** Bütün ekran prompt'larının yeniden elden geçmesi gerekirdi.
 
 ## Sonuçlar
+- İmzalı APK 2027-01-01'de GitHub'da `v1.0.0` olarak yayınlandı. Telefondaki senaryolar yedi turda denendi ve geçti; ikinci telefon olarak emülatör kullanıldı.
 - APK'yı herkesin indirebilmesi için deponun herkese açık olması gerekir. Depo açık; kullanıcı 2026-12-31'de açık kalmasını onayladı. Bütün geçmiş, wiki ve commit'lerdeki e-posta adresi de görünür; agent bunu sorarken söyledi. Geçmişte bilinen anahtar biçimleri tarandı, gerçek bir gizli değer çıkmadı.
 - Test projesinin konusu ertesi gün netleşti: [[2026-12-28-selenium-testleri-ayri-projede]].
 
 ## Bağlantılar
-- [[acik-kararlar]] — imzalı APK ve telefon denemesi için kalan adımlar
+- [[acik-kararlar]] — sunum günü için kalan adımlar
 - [[2026-12-28-selenium-testleri-ayri-projede]] — diğer projedeki testler
 - [[2026-12-27-telefon-bildirimi-ve-apk-ayrintilari]] — 39'un diğer ayrıntıları
 - [[2026-12-24-tema-yazi-tipi-ve-simgeler]] — simgenin rengi ve çizgisinin geldiği tasarım
@@ -54,3 +56,4 @@ Kullanıcı ayrıca gerekçe belirtmedi; sonunda bütün konularda agent'ın ön
 - Aynı oturum, 2026-12-27 23:27 — senaryo ve test kimliği seçimleri
 - Aynı oturum, 2026-12-28 00:01 — uygulanması
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-31 — deponun açık kalması
+- Aynı oturum, 2027-01-01 17:25 ve 19:27 — yayınlanan APK ve 7. turun bitmesi

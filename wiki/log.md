@@ -229,3 +229,8 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2027-01-02] ingest | 03'ün son pipeline denemesi
 - Kaynak: oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`
 - Güncellenen: `wiki/topics/acik-kararlar.md` — yayın hattının son denemesi kapandı ve kaldırıldı; `wiki/decisions/2026-12-30-test-turleri-ve-pipeline-sirasi.md`, `wiki/index.md`
+
+## [2027-01-02] ingest | 39, yayın, telefon turları ve teslim öncesi kontroller
+- Kaynak: `wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl`
+- Yeni: `wiki/decisions/2027-01-02-runbook-durum-tutmaz.md`, `wiki/lessons/wifi-adres-sorgusu-baglantiyi-keser.md`
+- Güncellenen: `wiki/sources/sessions/2026-12-29-mobil-temel-ve-hesap-oturumu.md`, `wiki/topics/acik-kararlar.md` — Supabase ve bulunamayan rezervasyon kapandı; `wiki/decisions/` altında `2026-12-18-backend-spring-boot`, `2026-12-19-supabase-kontrol-noktasi`, `2026-12-19-render-ve-neon-ucretsiz-plan`, `2026-12-26-prompt-sirasi`, `2026-12-27-telefon-bildirimi-ve-apk-ayrintilari`, `2026-12-27-teslim-ve-uctan-uca-deneme`, `2026-12-28-kod-asamasi-duzeni`, `2026-12-28-tek-backend-sahabul-web-deposunda`, `2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari`; `wiki/index.md`

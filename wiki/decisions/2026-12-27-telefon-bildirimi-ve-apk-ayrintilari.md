@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-28
+guncelleme: 2027-01-02
 tags: [bildirim, mobil, teslim]
 kaynak:
   - wiki/raw/sessions/fb2ea14f-1cce-4689-beab-10ff9b9bcf1e.2026-12-28.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 tarih: 2026-12-27
 karar_veren: kullanici
 yetkili_kaynak: docs/03-technical-architecture.md
@@ -29,6 +30,7 @@ Teknik kurallar [mimarinin](../../docs/03-technical-architecture.md) 10–12. b�
 - İmza anahtarı depo dışında, proje sahibinde durur. Kaybolursa yeni sürüm eskisinin üstüne kurulmaz.
 - README'de hesap bilgisi ve backend adresi yazmaz.
 - Android 7'de simge, köşesi yuvarlak kare görünür.
+- En düşük sürüm Android 7.0 kalır. İmzalı APK Android 7.0 emülatöründe açıldı ve canlı backend'e bağlandı (2027-01-01).
 
 ## Bağlam
 Bu kararları agent prompt yazarken verdi ve "uymayan varsa söyle" diyerek bildirdi. Kullanıcı o sırada tek tek cevaplamadı; wiki özetinde bunların onaylanmış sayılacağı söylenince "Onaylıyorum" dedi.
@@ -37,7 +39,8 @@ Bu kararları agent prompt yazarken verdi ve "uymayan varsa söyle" diyerek bild
 Agent'ın yazdığı gerekçeler maddelerin içindedir; diğerleri için gerekçe yazılmadı.
 
 ## Vazgeçilen seçenekler
-Başka seçenek konuşulmadı.
+- **Alt sınırı Android 8 yapmak:** Kullanıcı sordu. Yeni APK, yeni sürüm ve doküman değişikliği gerekirdi; Android 7.0 denenip sınır korundu.
+- Diğerlerinde başka seçenek konuşulmadı.
 
 ## Sonuçlar
 - Kod aşamasında Firebase'de Android uygulamasını açmak ve imza anahtarını üretmek proje sahibinin işidir.
@@ -57,3 +60,4 @@ Başka seçenek konuşulmadı.
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-27 22:08 — 38'in kararları
 - Aynı oturum, 2026-12-28 00:01 — 39'un kararları
 - Aynı oturum, 2026-12-28 21:47 — toplu onay
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2027-01-01 17:29 – 17:52 — Android 7.0 sınırı ve denemesi

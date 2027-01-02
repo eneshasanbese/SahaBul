@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2027-01-02 · İçerik sayfası: 133
+Son güncelleme: 2027-01-02 · İçerik sayfası: 135
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -15,7 +15,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-18-iptal-siniri-3-saat]] — Maça 3 saat kalana kadar iptalde tam iade, sonrasında iptal yok.
 - [[2026-12-18-kapsama-oyuncu-bulma-eklendi]] — Oyuncu bulma kapsamda; takım, mesajlaşma ve turnuva dışarıda.
 - [[2026-12-18-yorum-kurallari]] — Yorum hakkı rezervasyon kaydından belirlenir; yorumlara oyuncular ve sahip cevap verebilir.
-- [[2026-12-18-backend-spring-boot]] — Backend Spring Boot ile yazılır, yedek seçenek Supabase.
+- [[2026-12-18-backend-spring-boot]] — Backend Spring Boot ile yazılır; Supabase yedeği kapandı.
 - [[2026-12-18-postgresql-ve-flyway]] — Veritabanı PostgreSQL, tablolar Flyway ile oluşturulur.
 - [[2026-12-18-bir-saatlik-tek-dilim]] — Rezervasyon tam 1 saattir, iki saat isteyen iki rezervasyon yapar.
 - [[2026-12-18-rezervasyon-14-gun-siniri]] — Bütün işletmelerde en çok 14 gün ilerisine rezervasyon yapılır.
@@ -32,7 +32,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-19-fotograflar-veritabaninda]] — Fotoğraflar PostgreSQL'de durur, yeni dış servis eklenmez.
 - [[2026-12-19-flutter-provider-ve-katmanlar]] — Durum yönetimi Provider ile, backend çağrıları repository'de.
 - [[2026-12-19-veritabaninda-oturum-kaydi]] — Oturum JWT yerine veritabanı kaydıyla tutulur, hemen kapatılabilir.
-- [[2026-12-19-supabase-kontrol-noktasi]] — Supabase'e geçişe giriş modülü yayına alınınca bir kez bakılır.
+- [[2026-12-19-supabase-kontrol-noktasi]] — Üç ölçüt de sağlandı, Supabase seçeneği 2 Ocak'ta kapandı.
 - [[2026-12-19-kendi-test-odeme-modulumuz]] — iyzico yerine backend'de kendi test ödeme modülümüz var.
 - [[2026-12-19-odeme-suresi-ek-sure-kalkti]] — Ödeme süresi 5 dakikadır, ek süre yoktur.
 - [[2026-12-19-backend-mvc-klasor-yapisi]] — Backend MVC yapısında, arayüz ve impl ayrımıyla yazılır.
@@ -112,6 +112,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — Build, unit, integration, E2E, AI Agent, Deploy; bir aşama düşerse yayın yapılmaz.
 - [[2027-01-01-web-ekranlari-ayrintilari]] — Seçimler adreste durur, listeler tek sütundur, açık sayfa yeni bildirimi kendiliğinden göstermez.
 - [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; zaten sınanana test yazmaz; testler pull request ile, kullanıcı onaylarsa girer.
+- [[2027-01-02-runbook-durum-tutmaz]] — Durum sütunu kalktı; sıradaki, kabul kriterleri geçmeyen ilk prompt'tur.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -124,6 +125,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, telefon denemesi adım adım kontrol edilir.
 - [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — Süre sınırı tam üstünden sınanmaz, internetten alınan araç her testte sorulmaz; kural bozulunca düşmeyen test alınmaz.
 - [[arka-plandaki-is-testi-kilitler]] — Her testten önce arka planda süren işler beklenir, yoksa tablo temizliği kilitlenir.
+- [[wifi-adres-sorgusu-baglantiyi-keser]] — İnternet varken çıkan bağlantı hatası ağdan olabilir; sunumda mobil veri kullanılır.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -137,7 +139,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-25-oyuncu-ekranlari-oturumu]] — Oyuncu ekranları çizildi; oyuncu, işletme ve yönetici ekranlarının dokümanları depoya alındı; hata ve bildirim metinleri yazıldı.
 - [[2026-12-26-prompt-sablonu-ve-listesi-oturumu]] — Prompt şablonu ve 40 maddelik liste belirlendi, 00–31 numaralı prompt'lar yazıldı.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
-- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07 telefonda denendi, 23–38'in mobil kodu yazıldı.
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; mobil temel, hesap ve 23–39 yazıldı, imzalı APK yayınlandı, hepsi telefonda denendi.
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'nin mobil kodu yazıldı, telefon denemeleri sona bırakıldı.
 - [[2027-01-01-sahabul-web-oturumu]] — Backend'in ilk prompt'ları, web arayüzünün tamamı, Selenium, pipeline ve AI Agent yazıldı.
 

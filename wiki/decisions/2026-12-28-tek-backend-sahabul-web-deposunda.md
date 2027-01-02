@@ -1,7 +1,7 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2027-01-01
+guncelleme: 2027-01-02
 tags: [backend, calisma-duzeni]
 kaynak:
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
@@ -43,6 +43,7 @@ Kullanıcı ayrıca gerekçe belirtmedi. Agent, kopyanın eksisini önceden yazm
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — backend'in yayınlandığı yer
 - [[2026-12-28-selenium-testleri-ayri-projede]] — testlerin SahaBul-Web'de yazılması
 - [[2026-12-30-web-arayuzu-react-ile]] — aynı backend'i kullanan web arayüzü
+- [[2027-01-02-runbook-durum-tutmaz]] — README'nin backend kodu için bu depoya göndermesi
 
 ## Kaynaklar
 - Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2026-12-28 18:59 ve 19:02 — kullanıcının sorusu ve üç seçenek

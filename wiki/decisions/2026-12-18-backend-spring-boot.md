@@ -1,18 +1,19 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-19
+guncelleme: 2027-01-02
 tags: [backend, mobil]
 kaynak:
   - wiki/raw/sessions/82dd18bb-fd17-41d9-86d4-6a47d1dc719f.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 tarih: 2026-12-18
 karar_veren: kullanici
 yetkili_kaynak: docs/03-technical-architecture.md
 ---
 
-# Backend Spring Boot ile yazılacak, yedek seçenek Supabase
+# Backend Spring Boot ile yazıldı, yedek seçenek Supabase'di
 
-> Backend'i Spring Boot ile kendimiz yazıyoruz; olmazsa Supabase'e geçilecek.
+> Backend'i Spring Boot ile kendimiz yazıyoruz; Supabase yedeği 2027-01-02'de kapandı.
 
 ## Karar
 - Backend Spring Boot ile yazılır.
@@ -32,6 +33,7 @@ Kullanıcı Spring Boot'u neden seçtiğini söylemedi. Agent'ın karşılaştı
 - **Supabase (yedek):** Agent'ın son önerisiydi; hazır giriş sistemi ve PostgreSQL verir, ayrı sunucu istemez. Yetki için Row Level Security öğrenilmelidir.
 
 ## Sonuçlar
+- Spring Boot canlıda çalıştığı için Supabase'e geçiş seçeneği 2027-01-02'de kapandı: [[2026-12-19-supabase-kontrol-noktasi]].
 - Giriş sistemi, rol kontrolü ve iş kuralları elle yazılır. Supabase'e geçilirse bunlar yeniden yazılır; geçiş geciktikçe pahalılaşır.
 - Backend'in ayrıca yayınlanması gerekir: [[2026-12-19-render-ve-neon-ucretsiz-plan]].
 
@@ -50,3 +52,4 @@ Kullanıcı Spring Boot'u neden seçtiğini söylemedi. Agent'ın karşılaştı
 - Aynı oturum, 13:51 — Supabase karşılaştırması
 - Aynı oturum, 13:52 — kullanıcının kararı
 - Aynı oturum, 13:53 — geçişte yeniden yazılacak kısımlar
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2027-01-02 11:11 — Supabase seçeneğinin kapanması

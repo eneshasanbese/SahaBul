@@ -22,6 +22,7 @@ kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-4.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 ---
 
 # Açık kararlar
@@ -31,12 +32,12 @@ kaynak:
 ## Kullanıcının yapacakları
 Son teslim 3 Ocak 2027 Pazar 23.59. Yapılan madde bu listeden silinir.
 
-1. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
+1. **Prompt ile kod arasındaki 12 küçük doküman maddesini incelemek.** Kullanıcı inceleyip hangilerinin düzeltileceğini söyleyecek. Biri eksik test, diğerleri prompt veya doküman satırı; hiçbiri projenin kurulmasını engellemiyor.
 2. **SahaBul-Web'i bitirmek:** aşağıdaki "SahaBul-Web'de kalanlar".
-3. **Sunum günü:** ileri bir saate yeni rezervasyon ve ilan açmak; örnekler 2 Ocak 02.00'de geçmişte kaldı.
+3. **Sunum günü:** ileri bir saate yeni rezervasyon ve ilan açmak (örnekler 2 Ocak 02.00'de geçmişte kaldı), backend'i birkaç dakika önce uyandırmak, mobil veri kullanmak ([[wifi-adres-sorgusu-baglantiyi-keser]]).
 
 ## Mobil uygulama
-Mobil prompt'ların hepsi 2027-01-01'de telefonda ve emülatörde denendi, RUNBOOK'ta "Uygulandı" oldu. İmzalı APK GitHub'da `v1.0.0` sürümündedir; kod değişirse yeniden derlenir ve yeni sürüm olarak eklenir.
+Mobil prompt'ların hepsi 2027-01-01'de telefonda ve emülatörde denendi ve bitti. İmzalı APK GitHub'da `v1.0.0` sürümündedir; kod değişirse yeniden derlenir ve yeni sürüm olarak eklenir.
 
 - **Yorumlar'daki küçük eksik (25):** Listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor.
 - **Emülatörler:** Kullanıcının bilgisayarında `SahaBul_2` (Android 14, ikinci telefon) ve `SahaBul_Android7` vardır. İkincisi teslimden sonra, kullanıcı isteyince silinir.
@@ -50,19 +51,6 @@ Mobil prompt'ların hepsi 2027-01-01'de telefonda ve emülatörde denendi, RUNBO
 WEB-PLAN.md'de bekleyen satır yok.
 
 YDG dersinin teslim tarihi iki depoda da yazmıyor.
-
-## Zamanı gelen kontrol
-
-### Supabase seçeneği
-[[2026-12-19-supabase-kontrol-noktasi]] kararına göre giriş modülü yayına alınınca üç ölçüte bir kez bakılacak; üçü de sağlanırsa Supabase seçeneği kapanacak.
-- Telefondan kayıt ve giriş: kullanıcının denemesinde çalıştı.
-- Doğrulama kodunun e-postaya gelmesi: aynı denemede geldi.
-- Yetkisiz rolün reddedilmesi: canlıda denenmedi. Yalnız oturumsuz istek denendi, 401 döndü.
-
-## Teslimden önce verilecek karar
-
-### Bulunamayan rezervasyonun yazısı
-[docs/05](../../docs/05-ui-ux-guidelines.md)'te, bulunamayan veya kişinin görme yetkisi olmayan rezervasyon için özel yazı yok. Rezervasyon ayrıntısı şimdilik genel hata görünümünü gösteriyor. Özel bir yazı istenip istenmediğine kullanıcı karar verecek.
 
 ## Doğrulanmamış bilgiler
 
@@ -79,7 +67,9 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
-- [[2026-12-19-supabase-kontrol-noktasi]] — zamanı gelen kontrol
+- [[2026-12-19-supabase-kontrol-noktasi]] — bu listeden kapanan Supabase seçeneği
+- [[2027-01-02-runbook-durum-tutmaz]] — bekleyen doküman maddelerinin çıktığı inceleme
+- [[wifi-adres-sorgusu-baglantiyi-keser]] — sunumda mobil veri kullanılmasının nedeni
 - [[2026-12-20-veri-modeli-24-tablo]] — bu listeden kapanan, tabloların denenmesi
 - [[arayuz]] — arayüz parçalarının konusu
 - [[2026-12-24-saha-gezme-ekranlari-kurallari]] — bu listeden kapanan iki soru: girişsiz kişinin alt menüsü, görünmeyen favori
@@ -102,7 +92,7 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme; bu listeden kapanan, deponun herkese açık olması
 - [[2026-12-28-kod-asamasi-duzeni]] — telefon denemelerinin sona kalması
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — sonradan denenen ekranların yazıldığı oturum
-- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bulunamayan rezervasyon sorusunun çıktığı ekranlar
+- [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bu listeden kapanan, bulunamayan rezervasyonun yazısı
 - [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — telefonda denenen arama
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenen çalışan ve kullanıcı ekranları
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenen 35, 37 ve 38
@@ -148,3 +138,4 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 - Aynı oturum, 2026-12-31 20:00 ve 2027-01-01 02:50 — E2E aşamasının geçmesi, Testcontainers ile koşan testler, ajanın kalan işleri
 - Aynı oturum, 2027-01-01 11:17 – 17:40 — ajanın ve yayını durdurma denemesinin kapanması, web ekranlarının bitmesi
 - Aynı oturum, 2027-01-01 17:47 – 19:46 — yeni sayfaların canlıda girişsiz denenmesi, ajanın zayıf testi
+- Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2027-01-02 11:04 ve 11:11 — kapanan iki madde

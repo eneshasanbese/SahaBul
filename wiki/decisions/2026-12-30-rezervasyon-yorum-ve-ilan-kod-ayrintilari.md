@@ -1,10 +1,11 @@
 ---
 tur: karar
 durum: aktif
-guncelleme: 2026-12-31
+guncelleme: 2027-01-02
 tags: [rezervasyon, yorum, ilan, mobil]
 kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
+  - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2027-01-02.jsonl
 tarih: 2026-12-31
 karar_veren: kullanici
 yetkili_kaynak: docs/prompts/23-booking-screens.md
@@ -19,6 +20,7 @@ Ayrıntı [23](../../docs/prompts/23-booking-screens.md), [25](../../docs/prompt
 
 **Rezervasyon (23)**
 - Cevap kendi içinde tutmuyorsa sunucu hatası sayılır. Örnek: rezervasyon iptal edilmiş görünüyor ama iptal bilgisi yok.
+- Bulunamayan veya kişinin göremeyeceği rezervasyonda özel yazı yoktur, genel hata görünümü çıkar. Kullanıcı 2027-01-02'de değiştirmemeyi seçti.
 - Başvuruyu reddetme ile rezervasyon iptali aynı gerekçe penceresini kullanır ([13](../../docs/prompts/13-business-screens.md)).
 
 **Yorum ve değerlendirme (25)**
@@ -44,11 +46,11 @@ Kararları agent kod yazarken verdi ve her prompt'un sonunda bildirdi. Kullanıc
 - Aynı işi yapan pencere, kart ve kod tek yerde durur.
 
 ## Vazgeçilen seçenekler
-Ayrı bir seçenek konuşulmadı.
+- **Bulunamayan rezervasyona özel yazı:** Kod ve yeni APK gerektirirdi.
+- Diğerlerinde ayrı bir seçenek konuşulmadı.
 
 ## Sonuçlar
 - 23, 25, 28 ve 29 ile ortak parçaların yazıldığı 05, 07, 13 ve 20 numaralı prompt'lar kodla eşitlendi.
-- Bulunamayan rezervasyon için docs/05'te özel yazı yok: [[acik-kararlar]].
 
 ## Bağlantılar
 - [[arayuz]] — arayüz kararlarının toplandığı konu
@@ -57,7 +59,7 @@ Ayrı bir seçenek konuşulmadı.
 - [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — aynı ekranda kullanıcının seçtiği arama yolu
 - [[2026-12-30-oyuncu-ekranlari-kod-ayrintilari]] — önceki oyuncu ekranlarının kod ayrıntıları
 - [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — aynı oturumun sonraki ekranları
-- [[acik-kararlar]] — açık kalan yazı ve telefonda denenecekler
+- [[acik-kararlar]] — bulunamayan rezervasyon sorusunun kapandığı liste
 
 ## Kaynaklar
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-30 19:05 — 23'ün kararları
@@ -65,3 +67,4 @@ Ayrı bir seçenek konuşulmadı.
 - Aynı oturum, 2026-12-30 21:48 — 28'in kararları
 - Aynı oturum, 2026-12-30 22:20 — 29'un kararları
 - Aynı oturum, 2026-12-31 — özetin onayı
+- Aynı oturum, 2027-01-02 11:04 — bulunamayan rezervasyon kararı
