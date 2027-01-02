@@ -174,7 +174,7 @@ keyPassword=<aynı parola>
 
 Kısa ve Türkçedir; bölümleri sırayla:
 
-1. Uygulamanın ne olduğu ve dört rolün ne yaptığı; docs/01'den özet
+1. Uygulamanın ne olduğu, canlı backend'e bağlandığı, mobil ve backend kodunun hangi depoda olduğu ve dört rolün ne yaptığı; docs/01'den özet
 2. Kurulum: `…/releases/latest` bağlantısı, Android 7.0 ve üstü, telefonun "bilinmeyen uygulama" izni, bir süre kullanılmayan backend'in ilk açılışta geç cevap verdiği
 3. Ödemenin test ortamı olduğu ve gerçek kart girilmeyeceği; docs/03'teki test kartlarına bağlantı
 4. Dokümanların ne anlattığı, tek satırlık açıklamalarla

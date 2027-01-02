@@ -13,7 +13,7 @@
 
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `23-booking-screens.md`, `26-player-ad-api.md`, `27-join-request-api.md`, `28-ad-list-screens.md`
 - **Diğer modüllerden kullandıkları:**
-  - 04 → `LoadProvider` (`replacesData`, `setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
+  - 04 → `LoadProvider` (`replacesData`, `setData`, `setError`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
   - 05 → `InnerHeader`, `DetailTitle`, `SectionTitle`, `InfoCard`, `InfoBox`, `NoteText`, `AppLink`, `IconTap`, `OptionRing`, `BottomPanel`, `ErrorText`, `StatusCard`, `PersonRow`, `RowCard`, `AppRow`, `AppCard`, `SecondaryButtonPair`, `SelectionBar`, `PrimaryButton`, `showConfirmSheet`, `AppStrip`, `StateBuilder`, `StatusView`, `SkeletonBox`, `ActionState`, `Formats`
   - 07 → `FakeApi`, `TestApp`; 13 → `Formats.today()`; 23 → `PhoneLink`
   - 26, 27 → ilan ayrıntısı, kapatma ve istek adresleri

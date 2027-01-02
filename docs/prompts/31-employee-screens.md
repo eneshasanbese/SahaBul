@@ -14,8 +14,8 @@
 - **Önce bitmesi gerekenler:** `docs/prompts/05-mobile-components.md`, `07-account-screens.md`, `13-business-screens.md`, `30-employee-api.md`
 - **Diğer modüllerden kullandıkları:**
   - 04 → `LoadProvider` (`setData`, `refresh`), `RefreshOnReturn`, `AppRoutes`, `screenBuilders`
-  - 05 → `FormBody`, `InnerHeader`, `StepLine`, `CodeField`, `PhoneField`, `PasswordField`, `RowForm`, `PersonRow`, `RecordRow`, `AppRow`, `InfoBox`, `StatusTag`, `BottomBar`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `StateBuilder`, `StatusView`, `SkeletonBox`, `ActionState`, `FormErrors`, `Formats`, `TurkishText`
-  - 07 → `SessionProvider` (`open`, `expire`), `AuthRepository.login`, `LoginProvider`, `FieldRules`, `FormProvider`, `StepFormProvider`, `StepScaffold`, `FakeApi`, `TestApp`, `FormTester`
+  - 05 → `FormBody`, `InnerHeader`, `StepLine`, `CodeField`, `PhoneField`, `PasswordField`, `RowForm`, `SectionTitle`, `NoteText`, `AppCard`, `LinedColumn`, `PersonRow`, `RecordRow`, `AppRow`, `InfoBox`, `StatusTag`, `BottomBar`, `SheetFrame`, `showAppSheet`, `showConfirmSheet`, `AppStrip`, `StateBuilder`, `StatusView`, `SkeletonBox`, `ActionState`, `FormErrors`, `Formats`, `TurkishText`
+  - 07 → `SessionProvider` (`open`, `expire`), `AuthRepository.login`, `LoginProvider`, `FieldRules`, `FormProvider`, `StepFormProvider`, `FormSender`, `StepScaffold`, `FakeApi`, `TestApp`, `FormTester`
   - 13 → `FormAnchors`, `Formats.today()`
   - 30 → sekiz adresli davet ve çalışan API'si
 - **Bu ekranları açanlar:** Giriş'teki "Davet kodum var", Hesabım'daki "Çalışan davetini kabul et" ve "Çalışanlar" (07); geçici ekranların yerine artık bu ekranlar açılır

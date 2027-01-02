@@ -157,6 +157,8 @@ Aranan sayının kişi sayısını aşmasını ve e-postanın yinelenmesini serv
 | `SET_PASSWORD` | Pasif | Yalnız parolayı değiştirir, hesabı `EMPLOYEE` olarak açar. Gelen telefona bakmaz |
 | `LOGIN` | Aktif oyuncu | `LOGIN_REQUIRED` |
 
+`accept` ile açılan hesapta giriş kilidi kalkar, yanlış parola sayısı sıfırlanır.
+
 `accept-as-player` e-postayı oturumdaki kullanıcının kimliğinden bulur ve tek değer olarak okur; kullanıcı kilitten önce entity olarak okunursa kilitten sonra da eski hâli kalır. Metot rolü `EMPLOYEE`, `returns_to_player`'ı `true` yapar ve bütün oturumları kapatır. Parola, ad ve telefon değişmez.
 
 | `blockers[].type` | Kayıt |

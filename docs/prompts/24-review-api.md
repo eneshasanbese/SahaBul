@@ -61,6 +61,8 @@ Testler `backend/src/test/java/com/sahabul/review/` altındadır:
 | `ReviewWritingTest.java` | yeni | Hak, doğrulama, tek değerlendirme, rezervasyon alanları |
 | `ReviewReplyTest.java` | yeni | Cevap, yetki, bildirim |
 | `ReviewEventsTest.java` | yeni | İki bildirimin alıcısı, hedefi ve metni; Spring açmaz |
+| `../exception/ErrorCodeTest.java` | değişecek | Değerlendirme indeksinin kodu |
+| `../booking/`: `BookingListTest.java`, `BookingDetailTest.java` | değişecek | Cevabın tamamını denetleyen testlere yeni alanlar |
 
 ## 5. Teknik sözleşme
 

@@ -148,7 +148,7 @@ Yeni adres yok.
 
 ## 7. Uç durumlar
 
-- **Adres sırası:** İlk uyan kural geçerlidir. `/api/pitches/mine`, `/api/pitches/{id}`'den önce yazılmazsa girişsiz açılır.
+- **Adres sırası:** İlk uyan kural geçerlidir. Sabit adres (`/api/ads/mine`), aynı yerde değişken olan adresten (`/api/ads/{id}`) önce yazılmazsa onun kuralı geçerli olur.
 - **Rol ve doğrulama sırası:** Rol, istek gövdesi okunmadan kontrol edilir. Yanlış rolün gövdesi hatalı olsa da cevap 400 değil 403'tür.
 - **Filtredeki hata:** Filtrede oluşan her hata, veritabanı hatası dahil, `SecurityErrorHandler` ile aynı JSON biçiminde döner.
 - **Filtrenin iki kez çalışması:** `SessionAuthenticationFilter` bean yapılmaz, `SecurityConfig` içinde `new` ile oluşturulur. Bean olursa Spring Boot onu ayrıca sunucuya da kaydeder.

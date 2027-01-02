@@ -92,7 +92,7 @@ Bütün rollerdeki kullanıcı hesaplarını tutar.
 - Doğrulanmamış hesaba aynı e-postayla yeniden kaydolununca ad, telefon, parola ve rol bu satırda hemen değişir. Telefonun benzersizlik kontrolünde hesabın kendi numarası sayılmaz.
 - `suspended_at` doluysa hesap askıdadır; `status` ne olursa olsun giriş yapamaz. Askı kalkınca alan boşaltılır ve hesap önceki durumuna döner.
 - `returns_to_player`, çalışan işletmeden çıkarılınca ne olacağını belirler: `true` ise hesap yeniden oyuncu olur, `false` ise pasif olur. Oyuncu hesabı daveti kabul edince `true` yapılır; davetle açılan hesapta `false` kalır.
-- `failed_login_count` art arda yanlış parola sayısıdır; parola doğru girilince, giriş kilitlenince ve parola sıfırlanınca 0 olur.
+- `failed_login_count` art arda yanlış parola sayısıdır; parola doğru girilince, giriş kilitlenince, parola sıfırlanınca, kayıt tamamlanınca ve davet girişsiz kabul edilince 0 olur.
 - `locked_until` gelecekteyse giriş kilitlidir. Geçmişte kalan değer kilit sayılmaz.
 
 **Enum değerleri**

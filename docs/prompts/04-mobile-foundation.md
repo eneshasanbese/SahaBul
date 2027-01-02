@@ -259,10 +259,10 @@ Komutlar `mobile/` içinde çalıştırılır.
 - [ ] `app_theme_test` (FR-74):
   - İki temada 33 rengin değeri docs/05'teki tabloyla aynıdır
   - Varsayılan yazının boyutu, satır yüksekliği, harf aralığı ve rengi 5. bölümdeki gibidir
-  - Karanlık temada durum çubuğunun simgeleri açık, açık temada koyu renktir
 - [ ] `theme_provider_test` (FR-74):
   - Kayıt yoksa `system`; telefonun teması değişince uygulamanınki de değişir
   - Seçilen tema hemen uygulanır, yeniden açılışta ve çıkıştan sonra geçerlidir
+  - Karanlık temada durum çubuğunun simgeleri açık, açık temada koyu renktir
   - Depo hata verirse uygulama telefon ayarıyla açılır
 - [ ] `app_router_test`:
   - `AppScreen` 24 ekranın hepsini içerir; 27 adresin her birinin kime açık olduğu, 5. bölümden teste elle yazılan tabloyla aynıdır

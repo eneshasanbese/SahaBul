@@ -118,6 +118,7 @@ Yazılar docs/05 Ekran 19'dadır. Tabloda olmayan hatalarda 05'teki genel kural 
 | | `UnreadablePhoto`, `INVALID_PHOTO` | Bilgi şeridi, "Bu fotoğraf açılamadı…" |
 | | `PHOTO_LIMIT_REACHED` | Bilgi şeridi ve `refresh()` |
 | Kapak yapma | Hepsi | Eski sıra geri gelir, şerit |
+| | `NOT_FOUND` | Fotoğraf silinmiştir: ayrıca `refresh()` |
 | Fotoğraf silme | `NOT_FOUND` | Silinmiş sayılır: pencere kapanır, `refresh()` |
 
 ## 6. Adımlar

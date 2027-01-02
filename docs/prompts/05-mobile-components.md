@@ -42,7 +42,7 @@ Yollar `mobile/` altındadır:
 | `lib/core/text_limit.dart` | yeni | Metin alanının karakter sınırı |
 | `lib/core/action_state.dart` | yeni | Tek işlemin sürme ve hata durumu |
 | `lib/core/form_errors.dart` | yeni | Alan adı → hata yazısı |
-| `lib/core/load_provider.dart` | değişecek | `PagedProvider`'ın ihtiyacı olan korumalı üyeler |
+| `lib/core/load_provider.dart` | değişecek | 5. bölümdeki ek üyeler |
 | `lib/core/paged_provider.dart` | yeni | Sayfa sayfa yüklenen liste |
 | `lib/widgets/layout/` | yeni | `AppFrame`, `ContentWidth`, `FormBody` |
 | `lib/widgets/text/`, `buttons/`, `fields/`, `cards/`, `bars/`, `sheets/`, `states/` | yeni | 5. bölümdeki bileşenler; her sınıf kendi dosyasında |
@@ -75,7 +75,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Ortalı satır | `CenteredLine({text, link})` |
 | `buttons` | Ana düğme, Tehlikeli düğme | `PrimaryButton(label, onPressed, {busy, danger})` |
 | | İkincil düğme çifti, Pasif ikincil düğme | `SecondaryButtonPair(first, second)`; `SecondaryButton`'un `onPressed`'i `null` ise pasif |
-| | Simgeli bağlantı | `IconLink(icon, text, onTap)` |
+| | Simgeli bağlantı | `IconLink(icon, text, onTap)`; yorum kartındaki "Cevap yaz" için küçüğü `IconLink.small(icon, text, onTap)` |
 | `fields` | Alan, Hatalı alan, Pasif alan | `AppField(label, controller, {hint, helper, error, onChanged, keyboard, formatters, enabled, secret})`; `secret` kart alanları içindir |
 | | Metin alanı | `AppTextArea(label, controller, maxLength, {hint, helper, error, onChanged})` |
 | | Parola alanı | `PasswordField(…AppField değerleri)`; `enabled: false` iken göster simgesi de dokunulmaz |
@@ -93,7 +93,7 @@ Virgülle ayrılan bileşenler aynı sınıfın hâlleridir. Süslü parantezdek
 | | Gün seçici | `DayPicker(days, today, selected, onSelect)` |
 | `cards` | Kart | `AppCard(child)` |
 | | Bilgi kutusu, Simgeli bilgi kutusu | `InfoBox(text, {icon, link, textAlign})`; `link`, yazının sonundaki bağlantı |
-| | Bilgi kartı | `InfoCard(items)` |
+| | Bilgi kartı | `InfoCard(items)`; `items`, `InfoItem(label, value, {isNote})` listesidir. `isNote: true` not gibi serbest yazılar içindir |
 | | Satır kartı | `RowCard(rows)` |
 | | Satır, Değerli satır, Etiketli satır, Çıkış satırı, Tehlikeli satır, Dış bağlantı satırı | `AppRow(icon, text, {onTap, value, tag, kind, busy})`; `kind`: `normal`, `noArrow`, `link` (oksuz, bağlantı renginde), `danger`, `external`; `busy` sağda küçük yükleniyor işareti gösterir ve dokunmayı kapatır |
 | | Rol etiketi | `RoleTag(text, {small})` |
@@ -132,6 +132,7 @@ Bileşenlerin içinde kullanılan, sonraki prompt'ların da adıyla kullandığ�
 - `IconTap(icon, label, onTap, {required size, required area, required color})` (`buttons`): dokunma alanı (`area`) simgeden büyük olan simge. `label` ekran okuyucu içindir; `onTap` `null` ise dokunulmaz.
 - `ErrorText(text)` (`fields`): alanın, seçimin veya düğmenin yanındaki hata yazısı.
 - `IconBox(icon, {required size})` (`cards`): kayıt satırının solundaki simge kutusu.
+- `LinedColumn(children, {indent})` (`layout`): aralarında çizgi olan satırlar. `indent` çizginin iki yanındaki boşluktur, verilmezse 0'dır.
 
 ### Diğer prompt'ların yazacağı bileşenler
 
@@ -187,6 +188,16 @@ Bileşenlerin içinde kullanılan, sonraki prompt'ların da adıyla kullandığ�
 ### Durumlar
 
 - **`StateBuilder<T>(provider, skeleton, empty, builder, {error})`:** `ViewState`'in dört hâlini çizer. Hata hâlinde bağlantı veya sunucu hatasının `StatusView`'ı çıkar, "Yeniden dene" `load()` çağırır. `error(hata)` kendi görünümü olan hata kodunda o görünümü, diğerlerinde `null` döndürür.
+- **`LoadProvider`'a eklenenler:** `loadCount` herkese açıktır, diğerleri `@protected`'dır.
+
+  | Üye | Ne işe yarar |
+  |---|---|
+  | `loadCount` | `load()`'un kaç kez çağrıldığı; `PagedList`'in kaydırma yeri buna bağlıdır |
+  | `lastRequest` | Son isteğin numarası. Alt sınıf isteğinin başında saklar; cevap gelince numara değişmişse cevap eskimiştir |
+  | `refreshing` | `refresh()` sürüyor |
+  | `ignorePendingRequest()` | Süren isteğin cevabını geçersiz sayar |
+  | `changeState(state)` | Durumu değiştirip dinleyicilere haber verir; provider kapandıysa bir şey yapmaz |
+
 - **`PagedProvider<T>`:** `LoadProvider<PagedData<T>>`'dir. Alt sınıf `fetchPage(page)` ve `idOf(item)` yazar. `PagedData`: `items`, `totalItems`, `hasNext`, `more` (`idle`, `loading`, `failed`).
 
   | Metot | Ne yapar |
