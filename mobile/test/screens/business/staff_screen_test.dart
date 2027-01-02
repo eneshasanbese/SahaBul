@@ -372,6 +372,23 @@ void main() {
       expect(tester.recipients.first, ('Selin Ak', 'İptal ettin'));
     });
 
+    testWidgets('istek sürerken pencere kapanmaz', (tester) async {
+      final app = await openCancel(tester);
+      final reply = app.fakeApi.hold();
+      await tester.submit(cancelInvitation, settle: false);
+      await tester.binding.handlePopRoute();
+      await tester.tapAt(const Offset(20, 20));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(_cancelTitle), findsOneWidget);
+      expect(app.fakeApi.sentRequests, [cancelInvitationPath]);
+
+      reply.reply(200, _withSelin('CANCELLED'));
+      await tester.pumpAndSettle();
+      expect(tester.sheetOpen, isFalse);
+      expect(tester.recipients.first, ('Selin Ak', 'İptal ettin'));
+    });
+
     testWidgets('hatadan sonra yeniden denenen iptal listeyi ayrıca istemez', (tester) async {
       final app = await openCancel(tester);
       app.fakeApi.offline();
