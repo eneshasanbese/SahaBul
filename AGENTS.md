@@ -46,7 +46,7 @@ docs/              Nihai PDD dokümanları
   06-authentication-authorization.md  oturum, roller, yetki tablosu
   prompts/NN-<konu>.md              yapay zekâya verilecek YAP komutu, uygulama sırasıyla
   prompts/TEMPLATE.md               bütün prompt'ların şablonu
-  prompts/RUNBOOK.md                prompt'ların sıralı listesi ve durumu; projeyi sıfırdan kurma rehberi
+  prompts/RUNBOOK.md                prompt'ların sıralı listesi; projeyi sıfırdan kurma rehberi
 wiki/              Proje hafızası → wiki/AGENTS.md
 .agents/skills/    Bütün agent'ların ortak skill'leri
 .claude/commands/  Claude Code komutları; skill'i okutan ince sarmalayıcılar
@@ -59,7 +59,7 @@ wiki/              Proje hafızası → wiki/AGENTS.md
 Proje iki aşamada yürür:
 
 1. **Prompt aşaması:** Listedeki bütün prompt'lar sırayla yazılır. Bu aşamada `backend/` ve `mobile/` içine kod yazılmaz ve kod yazmak önerilmez.
-2. **Kod aşaması:** Listede "Yazılacak" satır kalmayınca ve kullanıcı başlatınca, prompt'lar [Sıra kuralına](#prompt-listesi) göre uygulanır.
+2. **Kod aşaması:** Listedeki bütün prompt'ların dosyası yazılınca ve kullanıcı başlatınca, prompt'lar [Sıra kuralına](#prompt-listesi) göre uygulanır.
 
 Prompt yazarken bir bilgiyi denemek gerekirse deneme proje klasörünün dışında, geçici bir klasörde yapılır.
 
@@ -78,13 +78,13 @@ Prompt aşamasında 1, 2 ve 6. adımlar, kod aşamasında 3–6. adımlar uygula
 
 Hangi prompt'un ne zaman yazılacağı ve neyi kapsadığı [`docs/prompts/RUNBOOK.md`](docs/prompts/RUNBOOK.md) dosyasındadır. Bir prompt'u yazmadan, değiştirmeden veya uygulamadan önce her seferinde bu dosyayı okuyun.
 
-- **Sıra:** Prompt aşamasında sıradaki, durumu "Yazılacak" olan ilk satırdır. Kod aşamasında sıradaki, [RUNBOOK'taki backend sorusunun](docs/prompts/RUNBOOK.md#önce-sor-hangi-backend) cevabına göre seçilir; cevap yoksa önce soru sorulur. Kullanıcı istemeden sıra atlanmaz.
-  - **Uzak backend:** Backend prompt'ları ile 00 ve 39'un backend kısımları atlanır. Sıradaki, durumu "Yazıldı" olan ilk mobil prompt'tur. 00 ve 39'un mobil kısımları da bu sıradadır: durum "Backend uygulandı" ise mobil kısım hâlâ yapılacaktır, "Mobil uygulandı" ise satır bitmiştir.
-  - **Kendi backend'imiz:** Sıradaki, durumu "Yazıldı" olan ilk satırdır. Yalnız bir kısmı uygulanmış 00 veya 39 da bitmemiş sayılır.
+- **Sıra:** Prompt aşamasında sıradaki, dosyası henüz yazılmamış ilk satırdır. Kod aşamasında uygulanacak prompt'lar [RUNBOOK'taki backend sorusunun](docs/prompts/RUNBOOK.md#önce-sor-hangi-backend) cevabına göre seçilir; cevap yoksa önce soru sorulur. Bunların içinde sıradakinin nasıl bulunacağı [RUNBOOK'un kurallarındadır](docs/prompts/RUNBOOK.md#kurallar). Kullanıcı istemeden sıra atlanmaz.
+  - **Uzak backend:** Backend prompt'ları ile 00 ve 39'un backend kısımları atlanır; mobil prompt'lar ile 00 ve 39'un mobil kısımları uygulanır.
+  - **Kendi backend'imiz:** Bütün prompt'lar uygulanır. Yalnız bir kısmı uygulanmış 00 veya 39 bitmemiş sayılır.
 - **Kapsam:** Prompt yalnız kendi satırındaki işi, ekranları ve gereksinimleri kapsar. Birden çok prompt'a yayılan işte "Birden çok prompt'a bölünen işler" tablosuna uyulur.
 - **Biçim:** Bütün prompt'lar [`TEMPLATE.md`](docs/prompts/TEMPLATE.md) şablonuyla yazılır.
 - **Deneme:** Prompt'taki iş geçici klasörde kurulup test edilir. Testler geçince önemli kurallar bilerek tek tek bozulur; testlerin yakalamadığı kural için test güçlendirilir.
-- **Durum:** Dosya yazılınca satır "Yazıldı", kodu bitip kabul kriterleri geçince "Uygulandı" yapılır; yalnız bir kısmı biten 00 ve 39'a ne yazılacağı RUNBOOK'tadır. Teslimden önce Durum sütunu ve açıklaması kaldırılır.
+- **Bitiş:** Kod aşamasında prompt, uygulanan kısmının bütün kabul kriterleri geçince biter; denenmeyen kriter kullanıcıya bildirilir. RUNBOOK'a durum bilgisi yazılmaz.
 - **Değişiklik:** Prompt eklemek, bölmek, birleştirmek veya sırasını değiştirmek için önce kullanıcıya sorulur, sonra tablo güncellenir. Tabloda olmayan prompt dosyası açılmaz.
 
 ### Teslim mesajı
@@ -92,7 +92,7 @@ Hangi prompt'un ne zaman yazılacağı ve neyi kapsadığı [`docs/prompts/RUNBO
 Prompt bitince kullanıcıya sade Türkçeyle, kısa bir mesaj yazılır. Bölümler bu sıradadır; içeriği olmayan bölüm yazılmaz:
 
 1. "Hedef okuyucu: …" satırı
-2. Dosyanın bağlantısı, listedeki durumu ve neyi kapsadığı
+2. Dosyanın bağlantısı ve neyi kapsadığı
 3. **Deneme:** neyle denendiği, kaç testin geçtiği, kaç kuralın bozulduğu ve kaçının ilk seferde yakalanmadığı, neyin denenmediği
 4. **Benim verdiğim kararlar** (uymayan varsa söyle): her karar kalın başlıklı tek madde, yanında yazıldığı dokümanın bağlantısı. Önemli ürün kararı burada bildirilmez, prompt yazılmadan önce sorulur.
 5. **Önceki prompt'larda değişenler**

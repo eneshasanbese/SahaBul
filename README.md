@@ -2,6 +2,8 @@
 
 SahaBul, halı saha işletmelerini tek yerde toplayan bir mobil rezervasyon uygulamasıdır. Oyuncu, sahaların boş ve dolu saatlerini görür ve kimseyi aramadan yerini ayırtır. Mobil uygulama Flutter, backend Spring Boot ile yazılmıştır.
 
+Uygulama canlıdadır: telefon, internetteki gerçek backend'e bağlanır. Mobil uygulamanın kodu bu depodadır; backend'in kodu [SahaBul-Web](https://github.com/eneshasanbese/SahaBul-Web) deposundaki `backend/` klasöründedir.
+
 | Rol | Ne yapar |
 |---|---|
 | Oyuncu | Saha arar, rezervasyon ve ödeme yapar, puan ve yorum yazar, maçına oyuncu arar veya ilana katılır |

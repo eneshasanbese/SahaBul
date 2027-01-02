@@ -459,6 +459,29 @@ Ekran bölümleri bileşenleri buradaki adlarıyla, yukarıdan aşağıya sıral
 | Yükleniyor işareti | 34 çapında dönen halka, 3 kalınlık. Halkanın kendisi Giriş başlığındaki saha çizgisi renginde, dönen parçası Açılış ve Giriş başlığının yazısı renginde |
 | Küçük yükleniyor işareti | 24 çapında dönen halka, 2,5 kalınlık. Halka çizgi renginde, dönen parçası bağlantı renginde. Ana düğmede 20 çapında; halka ana düğmenin yazısı renginde ve opaklığı %35, dönen parçası ana düğmenin yazısı renginde |
 
+**Ekran okuyucu**
+
+Ekran okuyucu, telefonun ekrandakileri sesli okuyan özelliğidir. Yazısı olan parça kendi yazısıyla okunur. Yazısı olmayan veya yazısı yetmeyen ortak parçalarda şunlar okunur; yalnız bir ekranda bulunan simgenin yazısı o ekranın prompt'undadır:
+
+| Parça | Okunan |
+|---|---|
+| Geri simgesi ve fotoğraf alanının geri düğmesi | "Geri" |
+| Parola alanının simgesi | "Göster"; parola görünürken "Gizle" |
+| Kod alanı | "Kod" |
+| Filtre düğmesi | "Filtrele" |
+| Filtre etiketi | Kendi yazısı ve "Filtreyi kaldır" ipucu |
+| Satır formunun silme düğmesi | Satırın sırası ve "sil": "1. satır, sil", "1. kişi, sil" |
+| Ay takviminin okları | "Önceki ay", "Sonraki ay" |
+| Ay takviminin günü | [Günlü tarih](#yazım-biçimleri): "Cmt 26 Aralık" |
+| Saat kutularında dolu saat | Saat ve "Dolu" |
+| Yıldızlar | "5 üzerinden 4 yıldız" |
+| Fotoğraf alanındaki ve ızgarasındaki fotoğraf | Sırası: "Fotoğraf 1" |
+| İskelet ve yükleniyor işaretleri | "Yükleniyor" |
+| İstek sürerken ana düğme | Düğmenin yazısı |
+
+- Başlıklar başlık, dokunulan parçalar düğme olarak tanıtılır. Dokunulmayan düğmenin etkin olmadığı, seçili olanın seçili olduğu da okunur.
+- Alanın ve formun hata yazısı, ekrana çıkınca kendiliğinden okunur.
+
 ## 4. Ortak durumlar
 
 FR-64'teki durumlar bütün ekranlarda aynı görünür. Yükleniyor, bağlantı hatası, sunucu hatası ve boş durumlarında başlık, sekme çubuğu, arama alanı, filtre satırı, filtre etiketleri ve alt menü yerinde kalır; iskelet veya durum görünümü kalan yere gelir.

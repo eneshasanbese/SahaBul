@@ -1,5 +1,7 @@
 # SahaBul: Proje Tanımı
 
+Projeyi kurmaya [kurulum rehberinden](prompts/RUNBOOK.md) başlanır: gereken araçlar, prompt'ların sırası ve kod yazılmadan önce sorulacak soru oradadır.
+
 ## 1. Konu
 
 SahaBul, halı saha işletmelerini tek yerde toplayan bir mobil rezervasyon uygulamasıdır. Oyuncu, sahaların boş ve dolu saatlerini görür ve kimseyi aramadan yerini ayırtır.
