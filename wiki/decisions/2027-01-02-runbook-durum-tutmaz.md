@@ -35,13 +35,13 @@ Kullanıcı, yalnız `docs/` verilen başka bir ajanın neredeyse aynı projeyi 
 
 ## Sonuçlar
 - Durum bilgisi artık yalnız wiki'dedir: [[acik-kararlar]].
-- Prompt ile kod arasında bulunan 12 küçük doküman maddesi kullanıcının incelemesini bekliyor.
+- Prompt ile kod arasında bulunan 12 küçük fark aynı gün düzeltildi: 11'i doküman satırı, biri eksik testti. Uygulama kodu değişmedi.
 
 ## Bağlantılar
 - [[2026-12-26-prompt-sirasi]] — Durum sütununu çalışma için koyan karar
 - [[2026-12-28-kod-asamasi-duzeni]] — "Uygulandı" şartının kullanıldığı aşama
 - [[2026-12-28-tek-backend-sahabul-web-deposunda]] — README'nin gönderdiği depo
-- [[acik-kararlar]] — bekleyen doküman maddeleri
+- [[acik-kararlar]] — sunum gününe kalan işler
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — kararın verildiği oturum
 
 ## Kaynaklar

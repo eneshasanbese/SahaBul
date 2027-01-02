@@ -37,7 +37,7 @@ ajan: claude-code
 - 39 yazıldı: bütün ekranları altı boyutta ve her durumda açan test, uygulama simgesi, imza ayarı, README. 2.317 test geçiyor.
 - İmzalı APK derlendi, kullanıcı GitHub'da `v1.0.0` olarak yayınladı. Kullanıcı yedi turda telefonda denedi; bütün mobil prompt'lar 2027-01-01'de bitti.
 - Görünüm, dört rolle emülatörde büyük yazı, dar ekran, tablet ve karanlık temada kontrol edildi. Simge ve canlı bağlantı Android 7.0'da da denendi.
-- Prompt'lar ve kabul kriterleri iki deponun kodu ve testleriyle karşılaştırıldı: davranış farkı çıkmadı, 12 küçük madde listelendi. Backend'in 1.434 birim ve entegrasyon testi geçti.
+- Prompt'lar ve kabul kriterleri iki deponun kodu ve testleriyle karşılaştırıldı: davranış farkı çıkmadı, 12 küçük madde listelendi ve 2 Ocak'ta düzeltildi. Backend'in 1.434 birim ve entegrasyon testi geçti.
 - `docs/`'un tek başına projeyi kurdurmaya yetip yetmediği incelendi: [[2027-01-02-runbook-durum-tutmaz]].
 - Ders gereksinimleri kod, test ve canlı üzerinden tek tek kontrol edildi, hepsi karşılanıyor.
 - Kayıt oturum sürerken alındı, 2027-01-02 11:12'ye kadar olan kısmı içerir.
@@ -62,7 +62,7 @@ ajan: claude-code
 | [38'e](../../../docs/prompts/38-notification-screen.md) başla | Bildirimler ve telefon bildiriminin kodu | Takılan açılış testi ve ekran okuyucunun birleştirdiği başlık düzeltildi |
 | [39'a](../../../docs/prompts/39-release.md) başla | Son test, simge, imza ayarı, README | Tablette fotoğrafın üstündeki düğmeler kenarda kalıyordu, düzeltildi |
 | "Ben her şeyi yapıcam, sadece ne yapmam gerektiğini söyle" | Yedi turluk telefon listesi | Kullanıcının isteğiyle ikinci telefon yerine emülatör kuruldu |
-| Farkları listele, onaylarsam düzelt | Mobil ve backend için 12 madde | Kullanıcı inceliyor, henüz düzeltilmedi |
+| Farkları listele, onaylarsam düzelt | Mobil ve backend için 12 madde | Kullanıcı hepsini onayladı, 2 Ocak'ta düzeltildi |
 | Yalnız `docs/` ile aynı proje çıkar mı? | Dört küçük eksik | Üçü düzeltildi, biri böyle kaldı |
 
 ## Kararlar
@@ -80,7 +80,7 @@ ajan: claude-code
 - Uyuyan backend'in ilk cevabı 54 saniye sürdü, 30 saniyelik test süresi yetmedi. Deneme backend uyanıkken yinelendi.
 
 ## Açık konular
-- Bekleyen 12 doküman maddesi ve sunum günü: [[acik-kararlar]].
+- Sunum günü yapılacaklar: [[acik-kararlar]].
 
 ## Bağlantılar
 - [[2026-12-28-son-promptlar-oturumu]] — önceki oturum, prompt aşamasının sonu
