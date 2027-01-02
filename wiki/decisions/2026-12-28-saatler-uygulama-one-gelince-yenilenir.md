@@ -40,6 +40,7 @@ Ekrana dönünce yenilenme kararlaştırılmıştı. Agent 16'yı yazarken kalan
 - [[2026-12-26-saha-saatleri-ve-takvim-ekrani-ayrintilari]] — takvimin diğer ayrıntıları
 - [[2026-12-27-arama-odeme-ve-rezervasyon-ayrintilari]] — Saha sayfasının diğer ayrıntıları
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — aylık sınırın kaynağı
+- [[2027-01-01-web-ekranlari-ayrintilari]] — web'de bildirimlerin aynı şekilde yenilenmesi
 
 ## Kaynaklar
 - Oturum `fb2ea14f-1cce-4689-beab-10ff9b9bcf1e`, 2026-12-28 21:29 — üç seçenek

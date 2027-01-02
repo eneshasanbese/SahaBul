@@ -196,3 +196,36 @@ Yalnız sona eklenir; eski kayıtlar düzenlenmez.
 ## [2027-01-01] ingest | telefon denemesi, 6. tur
 - Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
 - Güncellenen: `wiki/topics/acik-kararlar.md` — 23, 31, 34 ve 37 bitti ve kaldırıldı; 38'de yalnız bildirim izni verilmeyen kurulum kaldı
+
+## [2027-01-01] ingest | v1.0.0 yayını ve telefon denemesi, 7. turun ilk kısmı
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 38 bitti ve kaldırıldı; 39'da uyuyan backend, yorum senaryosu, görünüm ve simge kaldı
+
+## [2027-01-01] ingest | SahaBul-Web: ajanın GitHub'daki çalışması ve kalan web ekranları (2.5–3.10)
+- Kaynak: `wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-3.jsonl`
+- Yeni: `wiki/decisions/2027-01-01-web-ekranlari-ayrintilari.md`, `wiki/lessons/arka-plandaki-is-testi-kilitler.md`
+- Güncellenen: `wiki/sources/sessions/2027-01-01-sahabul-web-oturumu.md`, `wiki/decisions/2027-01-01-ai-agent-eksik-testleri-yazar.md`, `wiki/decisions/2026-12-30-test-turleri-ve-pipeline-sirasi.md`, `wiki/decisions/2026-12-30-web-arayuzu-react-ile.md`, `wiki/decisions/2026-12-28-saatler-uygulama-one-gelince-yenilenir.md`, `wiki/lessons/test-sonucu-saate-ve-internete-bagli-kalmaz.md`, `wiki/topics/sahabul-web.md`, `wiki/topics/acik-kararlar.md`, `wiki/index.md`
+
+## [2027-01-01] ingest | uygulama simgesi ve Android 7.0
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 39'un simge adımı kapandı, Android 7.0'da backend bağlantısı eklendi
+
+## [2027-01-01] ingest | uyuyan backend ve Android 7.0'da bağlantı
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 39'da T11 ve Android 7.0 kapandı; yorum senaryosu ve görünüm kaldı
+
+## [2027-01-01] ingest | telefon denemesi, 7. tur ve oyuncunun görünüm kontrolü
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 39'un bütün senaryoları kapandı; görünümde üç rol kaldı
+
+## [2027-01-01] ingest | SahaBul-Web: ajan zaten sınanana test yazmaz, pull request #4 ve #5
+- Kaynak: `wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-4.jsonl`
+- Güncellenen: `wiki/decisions/2027-01-01-ai-agent-eksik-testleri-yazar.md`, `wiki/lessons/test-sonucu-saate-ve-internete-bagli-kalmaz.md`, `wiki/sources/sessions/2027-01-01-sahabul-web-oturumu.md`, `wiki/topics/acik-kararlar.md`, `wiki/topics/sahabul-web.md`, `wiki/index.md`
+
+## [2027-01-01] ingest | görünüm kontrolü ve mobil prompt'ların bitmesi
+- Kaynak: oturum `0a581563-d590-436a-a870-a1de28c9e175`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — 39 "Uygulandı" oldu, telefon listesi kaldırıldı; backend'in canlı denemelerinden iki ayrıntı kaldı
+
+## [2027-01-02] ingest | 03'ün son pipeline denemesi
+- Kaynak: oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`
+- Güncellenen: `wiki/topics/acik-kararlar.md` — yayın hattının son denemesi kapandı ve kaldırıldı; `wiki/decisions/2026-12-30-test-turleri-ve-pipeline-sirasi.md`, `wiki/index.md`

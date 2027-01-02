@@ -1,6 +1,6 @@
 # SahaBul Wiki — İndeks
 
-Son güncelleme: 2027-01-01 · İçerik sayfası: 131
+Son güncelleme: 2027-01-02 · İçerik sayfası: 133
 
 Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 
@@ -110,7 +110,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — Yarım cevapta ekran hata gösterir, belirsiz kalan ret listeyi yeniler, dar ekranda yazı kesilmez.
 - [[2026-12-30-web-arayuzu-react-ile]] — Web arayüzü React ile yazılır; hedef 24 ekran, önce ana akış.
 - [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — Build, unit, integration, E2E, AI Agent, Deploy; bir aşama düşerse yayın yapılmaz.
-- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; testler pull request ile, kullanıcı onaylarsa girer.
+- [[2027-01-01-web-ekranlari-ayrintilari]] — Seçimler adreste durur, listeler tek sütundur, açık sayfa yeni bildirimi kendiliğinden göstermez.
+- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — Ajan Gemini ile eksik testleri yazar; zaten sınanana test yazmaz; testler pull request ile, kullanıcı onaylarsa girer.
 
 ## Dersler
 - [[dokuman-tutarlilik-kontrolu]] — Numara kontrolü yetmez; kural değişince dokümanlar tam okunur.
@@ -121,7 +122,8 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[prompt-yazarken-gecici-projede-denenir]] — Geçici projede deneme, okuyarak bulunamayan hataları yakalar; kuralı bozmak testi de sınar.
 - [[turkce-dil-ayari-kutuphaneyi-bozar]] — Dili Türkçe olan bilgisayarda "I" → "ı"; backend varsayılan dili sabitler.
 - [[sonuc-kontrol-edilmeden-dogru-sayilmaz]] — Betiğin "oldu" demesi yetmez; eski çıktı silinir, telefon denemesi adım adım kontrol edilir.
-- [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — Süre sınırı tam üstünden sınanmaz, internetten alınan araç her testte sorulmaz.
+- [[test-sonucu-saate-ve-internete-bagli-kalmaz]] — Süre sınırı tam üstünden sınanmaz, internetten alınan araç her testte sorulmaz; kural bozulunca düşmeyen test alınmaz.
+- [[arka-plandaki-is-testi-kilitler]] — Her testten önce arka planda süren işler beklenir, yoksa tablo temizliği kilitlenir.
 
 ## Oturum özetleri
 - [[2026-12-18-proje-tanimi-oturumu]] — Proje tanımı soru-cevapla netleşti ve yazıldı.
@@ -137,7 +139,7 @@ Her satır: `[[dosya-adi]]` — tek cümlelik özet.
 - [[2026-12-28-son-promptlar-oturumu]] — 32–39 numaralı prompt'lar yazıldı, kalan iki soru kapandı, prompt aşaması bitti.
 - [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — Kod aşaması başladı; 00, 04, 05 ve 07 telefonda denendi, 23–38'in mobil kodu yazıldı.
 - [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — 13–16 ve 20–22'nin mobil kodu yazıldı, telefon denemeleri sona bırakıldı.
-- [[2027-01-01-sahabul-web-oturumu]] — Backend'in ilk prompt'ları, web ana akışı, Selenium, pipeline ve AI Agent yazıldı.
+- [[2027-01-01-sahabul-web-oturumu]] — Backend'in ilk prompt'ları, web arayüzünün tamamı, Selenium, pipeline ve AI Agent yazıldı.
 
 ## Not özetleri
 

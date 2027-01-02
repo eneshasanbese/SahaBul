@@ -1,7 +1,7 @@
 ---
 tur: konu
 durum: aktif
-guncelleme: 2027-01-01
+guncelleme: 2027-01-02
 tags: [acik-kararlar, yayinlama, arayuz, odeme, web, test]
 kaynak:
   - wiki/raw/sessions/aa537604-0ae1-49b8-bd32-6fe28aeae237.jsonl
@@ -21,6 +21,7 @@ kaynak:
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.jsonl
   - wiki/raw/sessions/0a581563-d590-436a-a870-a1de28c9e175.2026-12-31-2.jsonl
   - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01.jsonl
+  - wiki/raw/sessions/44d99d9e-9d03-4be6-aa46-a744a2d741d8.2027-01-01-4.jsonl
 ---
 
 # Açık kararlar
@@ -30,68 +31,23 @@ kaynak:
 ## Kullanıcının yapacakları
 Son teslim 3 Ocak 2027 Pazar 23.59. Yapılan madde bu listeden silinir.
 
-1. **Mobil ekranları telefonda denemek:** aşağıdaki "Telefonda yapılacaklar". Uygulamayı kurmak ve deneme hesaplarını hazırlamak da oradadır.
-2. **Backend'i canlıda denemek:** aşağıdaki "Backend'in canlıda denenmesi" adımları.
-3. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
-4. **Sürümü GitHub'da yayınlamak:** "Telefonda yapılacaklar"daki 39.
-5. **SahaBul-Web'i bitirmek:** aşağıdaki "SahaBul-Web'de kalanlar".
+1. **Yetkisiz rolün reddedildiğine bakmak** ve Supabase seçeneğini kapatmak: "Supabase seçeneği".
+2. **SahaBul-Web'i bitirmek:** aşağıdaki "SahaBul-Web'de kalanlar".
+3. **Sunum günü:** ileri bir saate yeni rezervasyon ve ilan açmak; örnekler 2 Ocak 02.00'de geçmişte kaldı.
 
-## Telefonda yapılacaklar
-Aşağıdaki prompt'ların kodu bitti, testleri geçiyor. RUNBOOK'ta "Uygulandı" olmaları için yalnız buradaki adımlar kaldı; kullanıcı bunları sonra kendisi deneyecek.
+## Mobil uygulama
+Mobil prompt'ların hepsi 2027-01-01'de telefonda ve emülatörde denendi, RUNBOOK'ta "Uygulandı" oldu. İmzalı APK GitHub'da `v1.0.0` sürümündedir; kod değişirse yeniden derlenir ve yeni sürüm olarak eklenir.
 
-- Bir prompt'un bütün adımları geçince RUNBOOK'taki satırı "Uygulandı" yapılır ve başlığı bu listeden silinir.
-- Çalışmayan adım, ne görüldüğüyle birlikte agent'a yazılır; prompt "Yazıldı" kalır.
-- Adımlar canlı veriyi değiştirir. Deneme işletmesi, deneme sahası ve test kartı kullanılır; parolaları kullanıcı yazar.
-- **⏳** işaretli adım henüz yazılmamış bir ekranı bekler; şimdi denenemez ve prompt'unu "Uygulandı" olmaktan alıkoyar.
-
-### Önce hazırlık
-1. İmzalı sürüm 2026-12-31'de SM A127F'ye kuruldu. Başka telefona kurarken eski sürüm varsa imzası farklıdır, önce o silinir; yalnız telefondaki oturum gider, hesaplar kalır. Kablo takılıp depo klasöründe çalıştırılır:
-   ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" uninstall com.sahabul
-   ```
-   ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install mobile\build\app\outputs\flutter-apk\app-release.apk
-   ```
-2. Beş ayrı e-posta hazırlanır: sahip, iki oyuncu, davet edilecek iki kişi. Yöneticinin hesabı zaten var.
-3. İkinci telefon olarak kullanıcının bilgisayarındaki `SahaBul_2` emülatörü (Android 14, Google Play yok) kullanılabilir. Telefon bildirimi ve Google Haritalar onda denenmez, gerçek telefonda denenir. Açmak için:
-   ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SahaBul_2
-   ```
-4. Backend uzun süre kullanılmadıysa ilk cevap yaklaşık bir dakika sürer; bu hata değildir.
-
-Adımlar yazıldığı sırayla denenir. Onaylı işletme ve yayındaki saha 2027-01-01'de hazırlandı, silinmez.
-
-### 38 — Bildirimler ekranı ve telefon bildirimi ([38-notification-screen.md](../../docs/prompts/38-notification-screen.md))
-Yayında sahası olan sahip ve iki oyuncu gerekir. `google-services.json` yerinde ve imzalı APK'nın içindedir. Yayındaki backend'de `FIREBASE_CREDENTIALS_BASE64` değerinin dolu ve aynı Firebase projesinden olduğuna bakılır; değer hiçbir yere yazılmaz.
-
-Bildirimler ekranı, uygulama kapalıyken ve açıkken gelen bildirim ve çıkış yapan telefona bildirim gelmemesi 2027-01-01'de geçti. Kalan:
-1. Uygulama silinip yeniden kurulur ve izin verilmez: bildirimler listede görünür, uygulama yeniden açılınca izin bir daha sorulmaz.
-
-### Yorumlar'daki küçük eksik (25)
-Listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor; prompt 25'in "Uygulandı" olmasını etkilemedi.
-
-### 39 — İmzalı APK ve uçtan uca deneme ([39-release.md](../../docs/prompts/39-release.md))
-Bütün ekranların testi, uygulama simgesi ve README hazır. İmzalı APK 2026-12-31'de `google-services.json` ile derlendi; imzası, sürümü, simgesi ve Firebase ayarı kontrol edildi. Kalan adımlar yukarıdaki prompt'lar bitince sırayla yapılır:
-
-1. Yukarıdaki denemelerde kod değiştiyse imzalı APK yeniden derlenir.
-2. Kod `main`'e gönderilir. GitHub'da `v1.0.0` sürümü açılıp `app-release.apk` dosyası `sahabul-1.0.0.apk` adıyla eklenir. README'deki bağlantı oturumsuz bir tarayıcıda dosyayı indirmelidir.
-3. T1–T11 senaryoları, GitHub'dan indirilen APK ile yapılır.
-4. Görünüme bakılır: 320 genişlikte ve en büyük yazıda dört rolün ana ekranları, tablet emülatöründe dikey ve yatay, karanlık tema. Sahibin ekranlarına en büyük yazıda emülatörde bakıldı, taşma yok; oyuncu, çalışan ve yönetici kaldı.
-5. Simgeye bakılır: Android 7.0 emülatöründe ve temalı simgesi açık bir Android 13 veya üstünde.
-
-Denenmeyenler:
-- İmzalı APK telefona kuruldu ve Giriş ekranı açıldı; Firebase telefonda başladı.
-- Simge ve tablet görünümü telefonda veya emülatörde görülmedi, yalnız testte.
-- README'deki indirme bağlantısı sürüm açılana kadar çalışmaz.
+- **Yorumlar'daki küçük eksik (25):** Listenin devamı yüklenirken, o sırada kaldırılmış bir yoruma cevap yazılırsa uyarı çıkar ama kart sonraki yenilemeye kadar kalabilir. 20'den çok yorum istediği için telefonda denenmesi zor.
+- **Emülatörler:** Kullanıcının bilgisayarında `SahaBul_2` (Android 14, ikinci telefon) ve `SahaBul_Android7` vardır. İkincisi teslimden sonra, kullanıcı isteyince silinir.
 
 ## SahaBul-Web'de kalanlar
 İşlerin sırası ve durumu [WEB-PLAN.md](https://github.com/eneshasanbese/SahaBul-Web/blob/main/WEB-PLAN.md) dosyasındadır. Biten madde bu listeden silinir.
 
-1. **AI Agent aşamasının GitHub'da ilk çalışması (2.5):** Aşama yazıldı ve yerelde sahte GitHub ile denendi. Push'tan önce kullanıcı GitHub'a gizli `GEMINI_API_KEY` değerini girer ve Actions ayarlarından pull request açma iznini verir.
-2. **"Hiçbir test çalışmazsa yayın durur" kuralı:** Gerçek Gemini ile 8 denemenin birinde ajan tek eksik buldu, testini yanlış yazdı ve uygulama doğruyken aşama düştü. Kuralın kalıp kalmayacağına kullanıcı karar verecek.
-3. **Yayının durduğunu denemek (2.6):** Bir test düşünce yayındaki sürümün değişmediği görülür. Bu, [03](../../docs/prompts/03-deployment.md)'ün kalan iki denemesinden biridir.
-4. **Kalan 15 web ekranı (3. aşama):** Süre yettikçe eklenir.
-5. **Web sayfalarını canlıda ve gerçek telefonda denemek:** Yerelde gerçek backend'le denendi.
+1. **Web sayfalarını canlıda ve gerçek telefonda denemek:** Yerelde gerçek backend'le denendi. 3.1–3.7'nin yayına çıktığı görüldü; 3.8–3.10 da yayında. Davet sayfası canlıda açıldı; Raporlar, Çalışanlar ve Bildirimler girişsiz kişiyi Giriş sayfasına gönderdi. Bu üç sayfanın içine canlıda henüz bakılmadı, sahip hesabıyla giriş gerekiyor.
+2. **Ajanın zayıf testleri:** Ajan, sınadığı kural bozulunca da geçen test yazabiliyor. Bu yüzden her pull request merge edilmeden önce kontrol edilir.
+
+WEB-PLAN.md'de bekleyen satır yok.
 
 YDG dersinin teslim tarihi iki depoda da yazmıyor.
 
@@ -117,27 +73,9 @@ Mimari, Render ve Neon'un Frankfurt'ta kurulmasını söylüyor. Bölge ikisinin
 Ücretsiz planın kart isteyip istemediği konusunda kaynaklar çelişiyor. Hesap açılırken görülecek; isterse kart girilmeden kullanıcıya sorulacak.
 
 ### Backend'in canlıda denenmesi
-Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenmedi. Kullanıcı sonra deneyecek. Çalışan başlık bu listeden silinir.
-
-**Çalışan daveti** ([30](../../docs/prompts/30-employee-api.md))
-1. Onaylı işletmenin sahibi, kendi okuyabildiği bir e-posta adresini çalışan olarak davet eder; davet e-postası gelir.
-2. E-postadaki kodla davet kabul edilir; kişi çalışan olarak işletmenin takvimini görür.
-3. Sahip çalışanı çıkarır; kişinin açık oturumu hemen kapanır.
-
-**Askıya alma** ([32](../../docs/prompts/32-user-management-api.md))
-1. Yönetici bir deneme oyuncusunu adıyla arar ve askıya alır; oyuncunun açık oturumu hemen kapanır, yeniden giriş yapamaz.
-2. Yönetici hesabı yeniden açar; oyuncu giriş yapar.
-
-**Şikâyet** ([33](../../docs/prompts/33-complaint-api.md))
-1. Bir deneme oyuncusu, başka oyuncunun yorumunu şikâyet eder; şikâyet yöneticinin bekleyenler listesinde görünür.
-2. Yönetici yorumu kaldırır; yorum saha sayfasından ve puan ortalamasından çıkar, şikâyet sonuçlananlara geçer.
-3. Aynısı bir ilanla denenir; ilan aramadan çıkar, bekleyen isteğin sahibine "İlan kapandı" bildirimi gider.
-
-**Raporlar** ([36](../../docs/prompts/36-report-api.md))
-1. Sahip, geçmiş bir haftanın raporunu açar; açık, dolu ve kapatılmış saatler takvimin aynı günlerindekilerle aynıdır.
-2. Ödenmiş bir maçın ve bir telefon rezervasyonunun tutarı gelirde doğru satıra yazılmıştır; iptal edilip iadesi yapılan maçın tutarı yoktur.
-
-**Yayın hattı:** SahaBul-Web'de Actions 2.4'ün commit'ine (`85703b6`) kadar yeşildir. [03](../../docs/prompts/03-deployment.md)'ün "Uygulandı" olması için iki deneme kaldı: ilgisiz bir dosyadaki değişiklik pipeline'ı başlatmaz, bir test düşünce yayındaki sürüm değişmez.
+Çalışan daveti, askıya alma, şikâyet ve raporlar 2027-01-01'de telefondan denendi ve çalıştı. Testleri geçen iki ayrıntıya canlıda bakılmadı:
+- Yönetici ilanı kaldırınca bekleyen isteğin sahibine "İlan kapandı" bildirimi gider ([33](../../docs/prompts/33-complaint-api.md)).
+- İptal edilip iadesi yapılan maçın tutarı gelirde yoktur ([36](../../docs/prompts/36-report-api.md)).
 
 ## Bağlantılar
 - [[2026-12-19-render-ve-neon-ucretsiz-plan]] — bölge ve kart şartının bağlı olduğu karar
@@ -163,16 +101,17 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - [[2026-12-26-teknik-altyapi-ayrintilari]] — harf sırası ve mobil bağlantı kararları
 - [[2026-12-27-teslim-ve-uctan-uca-deneme]] — APK'nın dağıtımı ve telefondaki deneme; bu listeden kapanan, deponun herkese açık olması
 - [[2026-12-28-kod-asamasi-duzeni]] — telefon denemelerinin sona kalması
-- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — denenmeyen ekranların yazıldığı oturum
+- [[2026-12-30-isletme-ve-oyuncu-ekranlari-oturumu]] — sonradan denenen ekranların yazıldığı oturum
 - [[2026-12-30-rezervasyon-yorum-ve-ilan-kod-ayrintilari]] — bulunamayan rezervasyon sorusunun çıktığı ekranlar
-- [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — telefonda denenecek arama
-- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenecek çalışan ve kullanıcı ekranları
-- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenecek 35, 37 ve 38
-- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — denenmeyen diğer ekranların yazıldığı oturum
+- [[2026-12-30-ilan-sahibi-numaraya-dokunarak-arar]] — telefonda denenen arama
+- [[2026-12-31-calisan-ve-kullanici-ekranlari-kod-ayrintilari]] — telefonda denenen çalışan ve kullanıcı ekranları
+- [[2026-12-31-sikayet-rapor-ve-bildirim-kod-ayrintilari]] — telefonda denenen 35, 37 ve 38
+- [[2026-12-29-mobil-temel-ve-hesap-oturumu]] — sonradan denenen diğer ekranların yazıldığı oturum
 - [[sahabul-web]] — SahaBul-Web'de kalan işlerin konusu
-- [[2026-12-30-web-arayuzu-react-ile]] — kalan web ekranları
-- [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — denenecek yayın hattı
-- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — denenecek ajan
+- [[2026-12-30-web-arayuzu-react-ile]] — canlıda denenecek web arayüzü
+- [[2027-01-01-web-ekranlari-ayrintilari]] — canlıda denenecek son ekranlar
+- [[2026-12-30-test-turleri-ve-pipeline-sirasi]] — bu listeden kapanan yayın hattı denemeleri
+- [[2027-01-01-ai-agent-eksik-testleri-yazar]] — bu listeden kapanan ajan maddeleri
 
 ## Kaynaklar
 - Oturum `aa537604-0ae1-49b8-bd32-6fe28aeae237`, 2026-12-18 23:06 — Render'ın kart şartı
@@ -207,3 +146,5 @@ Aşağıdakilerin kodu bitti ve testleri geçiyor; yayındaki backend'de denenme
 - Oturum `0a581563-d590-436a-a870-a1de28c9e175`, 2026-12-31 — 39'un kalan adımları; deponun herkese açık kalması sorusunun kapanması
 - Oturum `44d99d9e-9d03-4be6-aa46-a744a2d741d8`, 2026-12-29 10:01 — Neon'daki Türkçe sıralamanın doğrulanması, pipeline denemelerinin sonraya kalması
 - Aynı oturum, 2026-12-31 20:00 ve 2027-01-01 02:50 — E2E aşamasının geçmesi, Testcontainers ile koşan testler, ajanın kalan işleri
+- Aynı oturum, 2027-01-01 11:17 – 17:40 — ajanın ve yayını durdurma denemesinin kapanması, web ekranlarının bitmesi
+- Aynı oturum, 2027-01-01 17:47 – 19:46 — yeni sayfaların canlıda girişsiz denenmesi, ajanın zayıf testi
